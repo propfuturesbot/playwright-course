@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frame inside a shadow root · Orderly</title>
+    <link rel="stylesheet" href="/frames/frames.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Frame inside a shadow root</h1>
+      <label for="shadow-frame-note">Delivery note</label>
+      <input id="shadow-frame-note" type="text" autocomplete="off" />
+      <div class="row">
+        <button type="button" id="shadow-frame-save">Save note</button>
+      </div>
+      <p id="shadow-frame-result" role="status"></p>
+    </main>
+    <script>
+      document.getElementById('shadow-frame-save').addEventListener('click', () => {
+        const note = document.getElementById('shadow-frame-note').value.trim();
+        document.getElementById('shadow-frame-result').textContent =
+          note === '' ? 'Nothing to save' : 'Saved note: ' + note;
+      });
+    </script>
+  </body>
+</html>

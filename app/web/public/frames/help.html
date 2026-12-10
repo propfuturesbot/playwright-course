@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Help · Orderly</title>
+    <link rel="stylesheet" href="/frames/frames.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Orderly help</h1>
+      <p>This small window was opened with <code>window.open</code>.</p>
+      <h2 style="font-size: 15px">Keyboard shortcuts</h2>
+      <ul>
+        <li>Control+K opens the command palette on the inputs practice page.</li>
+        <li>Escape closes any dialog.</li>
+      </ul>
+      <button type="button" class="secondary" id="close-help">Close help</button>
+    </main>
+    <script>
+      document.getElementById('close-help').addEventListener('click', () => window.close());
+    </script>
+  </body>
+</html>

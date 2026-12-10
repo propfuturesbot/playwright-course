@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inner frame · Orderly</title>
+    <link rel="stylesheet" href="/frames/frames.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Inner frame</h1>
+      <button type="button" id="inner-button">Confirm in inner frame</button>
+      <p id="inner-result" role="status">Not confirmed</p>
+    </main>
+    <script>
+      let count = 0;
+      document.getElementById('inner-button').addEventListener('click', () => {
+        count += 1;
+        document.getElementById('inner-result').textContent =
+          count === 1 ? 'Confirmed 1 time' : 'Confirmed ' + count + ' times';
+      });
+    </script>
+  </body>
+</html>

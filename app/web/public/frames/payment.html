@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment form · Orderly</title>
+    <link rel="stylesheet" href="/frames/frames.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Payment form</h1>
+      <form id="payment-form" novalidate>
+        <label for="card-name">Name on card</label>
+        <input id="card-name" name="cardName" type="text" autocomplete="off" aria-describedby="card-name-error" />
+        <p id="card-name-error" class="error" hidden>Enter the name on the card.</p>
+        <div class="row">
+          <button type="submit">Pay</button>
+        </div>
+      </form>
+      <p id="payment-result" role="status"></p>
+    </main>
+    <script>
+      const form = document.getElementById('payment-form');
+      const input = document.getElementById('card-name');
+      const error = document.getElementById('card-name-error');
+      const result = document.getElementById('payment-result');
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name = input.value.trim();
+        if (name === '') {
+          error.hidden = false;
+          input.setAttribute('aria-invalid', 'true');
+          input.focus();
+          return;
+        }
+        error.hidden = true;
+        input.removeAttribute('aria-invalid');
+        result.textContent = 'Payment sent';
+        // Tell the parent page. Same origin only.
+        window.parent.postMessage({ type: 'orderly:payment', cardName: name }, window.location.origin);
+      });
+    </script>
+  </body>
+</html>

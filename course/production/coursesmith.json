@@ -1,0 +1,8 @@
+{
+ "course_id": "68115101-47dd-4172-afcb-f4b28ecb2253",
+ "app_url": "https://www.coursesmith.ai/courses/68115101-47dd-4172-afcb-f4b28ecb2253",
+ "created": "2026-12-10",
+ "topics": 54,
+ "lessons": 402,
+ "note": "Created through the app's own API (POST /courses, /courses/{id}/topics, /topics/{id}/subtopics) from a signed-in browser tab. Lesson ids are not stored here yet: list them with GET /courses/{id}/topics and each topic's subtopics, keyed by the 'N.M' prefix of the title."
+}

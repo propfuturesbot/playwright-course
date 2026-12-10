@@ -1,0 +1,4 @@
+Orderly sample file
+
+This file is downloaded through a link with the "download" attribute.
+It has three lines of text so a test can read it and check the content.

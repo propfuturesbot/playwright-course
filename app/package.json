@@ -1,0 +1,17 @@
+{
+  "name": "orderly",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Orderly: the app under test for the Playwright course",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/run.mjs build",
+    "test": "node scripts/run.mjs test",
+    "typecheck": "node scripts/run.mjs typecheck",
+    "lint": "node scripts/run.mjs lint"
+  },
+  "workspaces": ["server", "web"]
+}

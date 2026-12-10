@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connect account · Orderly</title>
+    <link rel="stylesheet" href="/frames/frames.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Connect Ledgerline</h1>
+      <p>Ledgerline is an invented accounting service. Allow it to read your orders?</p>
+      <label for="account-name">Account name</label>
+      <input id="account-name" type="text" value="demo-account" autocomplete="off" />
+      <div class="row">
+        <button type="button" id="allow">Allow access</button>
+        <button type="button" id="deny" class="secondary">Deny</button>
+      </div>
+    </main>
+    <script>
+      // Returns a value to the window that opened this popup, then closes.
+      function finish(message) {
+        if (window.opener) {
+          window.opener.postMessage(message, window.location.origin);
+        }
+        window.close();
+      }
+      document.getElementById('allow').addEventListener('click', () => {
+        const account = document.getElementById('account-name').value.trim() || 'demo-account';
+        finish({ type: 'orderly:oauth', result: 'allowed', account: account, code: 'code-' + account });
+      });
+      document.getElementById('deny').addEventListener('click', () => {
+        finish({ type: 'orderly:oauth', result: 'denied' });
+      });
+    </script>
+  </body>
+</html>
