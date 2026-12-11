@@ -166,7 +166,11 @@
    "owner_review": "pending"
   },
   "7.1": {
-   "id": 60061253
+   "id": 60061253,
+   "uploaded": "coursesmith script 88c14b98-29a9-4177-958f-9747cba2a349",
+   "sha256": "6dfe5fb4af1152cb98bd14762aabbc816cac747ff62f639e5d96b58ea1420809",
+   "made_with": "CourseSmith + Claude (Codex at limit)",
+   "owner_review": "pending"
   },
   "7.2": {
    "id": 60061255,
