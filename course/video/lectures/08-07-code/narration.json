@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "File upload. The test files live in a files folder next to the test, so we build their paths from the test's own folder. That works wherever you run it from."
+  },
+  {
+   "id": "c02",
+   "text": "Uploads are saved, so this test makes its own workspace and signs in as its admin. On a customer's Files tab, the file input is labelled Add files."
+  },
+  {
+   "id": "c03",
+   "text": "setInputFiles sets the file straight on the input, no file dialog needed. One file, and the delivery note shows in the attachments. Pass a list, and two files go up at once."
+  },
+  {
+   "id": "c04",
+   "text": "You don't even need a file on disk. Here's one made in memory: a name, a type, and three megabytes of zeros. That's over Orderly's two megabyte limit, so the page shows an alert."
+  },
+  {
+   "id": "c05",
+   "text": "Some pages open the file chooser from a button instead. Then you start waiting for the file chooser event first, click, and await it. Once you have the chooser, set the file on it."
+  },
+  {
+   "id": "c06",
+   "text": "And to clear the input, set an empty list."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run both tests, and watch the attachments list grow."
+  },
+  {
+   "id": "c08",
+   "text": "Two passes: uploads straight to the input, the size check, and the file chooser."
+  },
+  {
+   "id": "c09",
+   "text": "So: setInputFiles for file inputs, one file or a list, from disk or from memory. For a file chooser, start waiting before you click. And an empty list clears the input. Next, scrolling and virtualized lists."
+  }
+ ]
+}

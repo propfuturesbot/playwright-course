@@ -1,0 +1,8 @@
+npx playwright test -c course/video/lectures/08-07-code/run/record.config.ts
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/08-07-file-upload-setinputfiles-and-the-file-chooser/upload.spec.ts:9:1 › upload to a customer: one, several, too big (3.1s)
+  ✓  2 [chromium] › course/lessons/08-07-file-upload-setinputfiles-and-the-file-chooser/upload.spec.ts:39:1 › the file chooser, and clearing the input (2.3s)
+
+  2 passed (6.1s)

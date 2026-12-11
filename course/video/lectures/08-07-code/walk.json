@@ -1,0 +1,253 @@
+{
+ "title": "08-07",
+ "file": "upload.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/08-07-file-upload-setinputfiles-and-the-file-chooser/upload.spec.ts",
+ "code_sha256": "7c7dca892f24f398775e631457b6e83e3c792ad6519917769436f7f0e7e05c0d",
+ "code": "import path from 'node:path';\nimport { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\nimport { createWorkspace } from '../_shared/workspace';\n\nconst note = path.join(__dirname, 'files', 'delivery-note.txt');\nconst prices = path.join(__dirname, 'files', 'price-update.csv');\n\ntest('upload to a customer: one, several, too big', async ({\n  page,\n  request,\n}) => {\n  // Uploads are saved, so this test gets its own workspace.\n  const users = await createWorkspace(request);\n  await signIn(page, users.admin);\n  await page.goto('http://localhost:4100/customers/cus_001');\n  await page.getByRole('tab', { name: 'Files' }).click();\n\n  const input = page.getByLabel('Add files');\n  const files = page.getByRole('list', { name: 'Attachments' });\n\n  await input.setInputFiles(note);\n  await expect(files).toContainText('delivery-note.txt');\n\n  await input.setInputFiles([note, prices]);\n  await expect(files.getByRole('listitem')).toHaveCount(5);\n\n  // A file made in memory: 3 MB of zeros, no file on disk.\n  await input.setInputFiles({\n    name: 'scan.pdf',\n    mimeType: 'application/pdf',\n    buffer: Buffer.alloc(3 * 1024 * 1024),\n  });\n  await expect(page.getByRole('alert')).toHaveText(\n    'scan.pdf is larger than 2 MB.',\n  );\n});\n\ntest('the file chooser, and clearing the input', async ({\n  page,\n}) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/inputs');\n  const summary = page.getByTestId('input-summary');\n\n  // Start waiting first, then click, then await.\n  const chooserPromise = page.waitForEvent('filechooser');\n  await page.getByLabel('Upload a document').click();\n  const chooser = await chooserPromise;\n  await chooser.setFiles(note);\n  await expect(summary).toContainText('delivery-note.txt');\n\n  await page.getByLabel('Upload a document').setInputFiles([]);\n  await expect(summary).toContainText('\"files\": []');\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 08-07-file-upload-setinputfiles-and-the-file-chooser",
+  "          notes.md",
+  "          upload.spec.ts",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 6,
+     "text": "path.join(__dirname, 'files', 'delivery-note.txt')",
+     "note": "next to the test"
+    }
+   ],
+   "audio": "08-07/voice/c01.mp3",
+   "duration": 12.145
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 8,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 14,
+     "text": "createWorkspace(request)",
+     "note": "its own workspace"
+    },
+    {
+     "line": 19,
+     "text": "getByLabel('Add files')",
+     "note": "the file input"
+    }
+   ],
+   "audio": "08-07/voice/c02.mp3",
+   "duration": 17.673
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 21,
+   "showLines": 27,
+   "marks": [
+    {
+     "line": 22,
+     "text": "input.setInputFiles(note)",
+     "note": "one file"
+    },
+    {
+     "line": 25,
+     "text": "input.setInputFiles([note, prices])",
+     "note": "two at once"
+    }
+   ],
+   "audio": "08-07/voice/c03.mp3",
+   "duration": 10.913
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 27,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 29,
+     "text": "input.setInputFiles({",
+     "note": "made in memory"
+    },
+    {
+     "line": 34,
+     "text": "getByRole('alert')",
+     "note": "too big: an alert"
+    }
+   ],
+   "audio": "08-07/voice/c04.mp3",
+   "duration": 11.382
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 37,
+   "showLines": 54,
+   "marks": [
+    {
+     "line": 50,
+     "text": "page.waitForEvent('filechooser')"
+    },
+    {
+     "line": 53,
+     "text": "chooser.setFiles(note)"
+    }
+   ],
+   "audio": "08-07/voice/c05.mp3",
+   "duration": 20.402
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "typeFrom": 54,
+   "showLines": 58,
+   "marks": [
+    {
+     "line": 56,
+     "text": "setInputFiles([])",
+     "note": "clear the input"
+    }
+   ],
+   "audio": "08-07/voice/c06.mp3",
+   "duration": 5.236
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "audio": "08-07/voice/c07.mp3",
+   "duration": 2.926,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "08-07/run/pass.mp4",
+     "frames": 300,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/08-07-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/08-07-file-upload-setinputfiles-and-the-file-chooser/upload.spec.ts:9:1 › upload to a customer: one, several, too big (3.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/08-07-file-upload-setinputfiles-and-the-file-chooser/upload.spec.ts:39:1 › the file chooser, and clearing the input (2.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (6.1s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "audio": "08-07/voice/c08.mp3",
+   "duration": 4.458,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "08-07/run/pass.mp4",
+     "frames": 300,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 99
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/08-07-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/08-07-file-upload-setinputfiles-and-the-file-chooser/upload.spec.ts:9:1 › upload to a customer: one, several, too big (3.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/08-07-file-upload-setinputfiles-and-the-file-chooser/upload.spec.ts:39:1 › the file chooser, and clearing the input (2.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (6.1s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "File upload",
+   "points": [
+    "setInputFiles() on the input",
+    "One file, a list, or from memory",
+    "File chooser: wait, then click",
+    "An empty list clears it"
+   ],
+   "audio": "08-07/voice/c09.mp3",
+   "duration": 13.653
+  }
+ ],
+ "preview": false
+}

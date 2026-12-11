@@ -1,0 +1,142 @@
+{
+ "lecture": "08-07",
+ "title": "File upload: setInputFiles and the file chooser",
+ "file": "upload.spec.ts",
+ "code_from": "course/lessons/08-07-file-upload-setinputfiles-and-the-file-chooser/upload.spec.ts",
+ "voice": "lectures/08-07-code/voice",
+ "narration": "lectures/08-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/08-07-code/run/run.mp4",
+   "terminal": "lectures/08-07-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/08-07-code/run/record.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 6,
+     "text": "path.join(__dirname, 'files', 'delivery-note.txt')",
+     "note": "next to the test"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 8,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 14,
+     "text": "createWorkspace(request)",
+     "note": "its own workspace"
+    },
+    {
+     "line": 19,
+     "text": "getByLabel('Add files')",
+     "note": "the file input"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 21,
+   "showLines": 27,
+   "marks": [
+    {
+     "line": 22,
+     "text": "input.setInputFiles(note)",
+     "note": "one file"
+    },
+    {
+     "line": 25,
+     "text": "input.setInputFiles([note, prices])",
+     "note": "two at once"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 27,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 29,
+     "text": "input.setInputFiles({",
+     "note": "made in memory"
+    },
+    {
+     "line": 34,
+     "text": "getByRole('alert')",
+     "note": "too big: an alert"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 37,
+   "showLines": 54,
+   "marks": [
+    {
+     "line": 50,
+     "text": "page.waitForEvent('filechooser')"
+    },
+    {
+     "line": 53,
+     "text": "chooser.setFiles(note)"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 54,
+   "showLines": 58,
+   "marks": [
+    {
+     "line": 56,
+     "text": "setInputFiles([])",
+     "note": "clear the input"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "File upload",
+   "points": [
+    "setInputFiles() on the input",
+    "One file, a list, or from memory",
+    "File chooser: wait, then click",
+    "An empty list clears it"
+   ]
+  }
+ ]
+}
