@@ -232,7 +232,10 @@
    "note": "re-uploaded: crowded code notes in steps c03-c05 removed (they covered code)"
   },
   "7.9": {
-   "id": 60061269
+   "id": 60061269,
+   "sha256": "52c4b4215d7912c8e79acf2cac53330f950eb017532670799d6afea240daa2be",
+   "made_with": "CourseSmith explanation (script 374a1d18-d68d-4260-84f0-cdf216fe3c49) + code walks lectures/07-09a-code (visible) and 07-09b-code (shadow DOM), real runs + closing card, join.py",
+   "owner_review": "pending"
   },
   "7.10": {
    "id": 60061271
