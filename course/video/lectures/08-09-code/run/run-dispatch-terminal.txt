@@ -1,0 +1,7 @@
+npx playwright test -c course/video/lectures/08-09-code/run/record-dispatch.config.ts
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › course/lessons/08-09-focus-blur-dispatchevent-and-the-force-option/focus-blur.spec.ts:38:1 › a click waits until the overlay is gone (1.2s)
+
+  1 passed (1.9s)

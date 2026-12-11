@@ -1,0 +1,16 @@
+npx playwright test -c course/video/lectures/08-09-code/run/record-force.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/08-09-focus-blur-dispatchevent-and-the-force-option/focus-blur.spec.ts:38:1 › a click waits until the overlay is gone (6.5s)
+
+    Error: expect(locator).toBeVisible() failed
+    Locator: getByText('Report sent')
+    Expected: visible
+    Error: element(s) not found
+
+      47 |     .click({ force: true });
+      48 |
+    > 49 |   await expect(page.getByText('Report sent')).toBeVisible();
+
+  1 failed

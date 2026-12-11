@@ -1,0 +1,60 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Focus, blur, and two shortcuts you should be wary of. Every test signs in first."
+  },
+  {
+   "id": "c02",
+   "text": "On the mouse playground, double-click the project name and it becomes a field. This field saves when you leave it. So after fill, blur takes the focus away, like clicking somewhere else, and the new name is saved."
+  },
+  {
+   "id": "c03",
+   "text": "focus does the opposite. A keyboard user tabbing onto the Shipping info button sees a tooltip, and focus shows us exactly that."
+  },
+  {
+   "id": "c04",
+   "text": "Now the waiting playground. An overlay covers the Send report button for two seconds. A normal click waits until the button would really receive it, then clicks, and the report is sent."
+  },
+  {
+   "id": "c05",
+   "text": "There's a force option that skips those checks. Let's try it."
+  },
+  {
+   "id": "c06",
+   "text": "Run that test."
+  },
+  {
+   "id": "c07",
+   "text": "It fails. Report sent never appears. The forced click didn't wait, so it landed on the overlay, and the button never got it. That's the same thing a real user would hit."
+  },
+  {
+   "id": "c08",
+   "text": "And dispatchEvent sends a click event straight to the button, with no checks at all."
+  },
+  {
+   "id": "c09",
+   "text": "Run it."
+  },
+  {
+   "id": "c10",
+   "text": "It passes, while the overlay is still covering the button. Green, but no user could have done that. That's worse than a failure, because it hides a real problem."
+  },
+  {
+   "id": "c11",
+   "text": "So back to a plain click."
+  },
+  {
+   "id": "c12",
+   "text": "And run all three tests, the honest way, with the click waiting for the overlay to go."
+  },
+  {
+   "id": "c13",
+   "text": "Three passes: blur saved the name, focus showed the tooltip, and the click waited for the overlay."
+  },
+  {
+   "id": "c14",
+   "text": "So: blur and focus act like a user leaving or entering a field. Let a plain click wait for the page. force and dispatchEvent skip the checks that make a test honest, so keep them for rare cases you understand. Next, the interview corner for actions."
+  }
+ ]
+}

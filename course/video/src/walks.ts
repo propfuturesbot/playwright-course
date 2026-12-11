@@ -22,6 +22,7 @@ import w08_05 from '../lectures/08-05-code/walk.json';
 import w08_06 from '../lectures/08-06-code/walk.json';
 import w08_07 from '../lectures/08-07-code/walk.json';
 import w08_08 from '../lectures/08-08-code/walk.json';
+import w08_09 from '../lectures/08-09-code/walk.json';
 
 export const walks: { id: string; walk: Walk }[] = [
   { id: '06-01', walk: w06_01 as unknown as Walk },
@@ -46,4 +47,5 @@ export const walks: { id: string; walk: Walk }[] = [
   { id: '08-06', walk: w08_06 as unknown as Walk },
   { id: '08-07', walk: w08_07 as unknown as Walk },
   { id: '08-08', walk: w08_08 as unknown as Walk },
+  { id: '08-09', walk: w08_09 as unknown as Walk },
 ];

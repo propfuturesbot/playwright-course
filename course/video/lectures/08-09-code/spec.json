@@ -1,0 +1,181 @@
+{
+ "lecture": "08-09",
+ "title": "Focus, blur, dispatchEvent and the force option",
+ "file": "focus-blur.spec.ts",
+ "code_from": "course/lessons/08-09-focus-blur-dispatchevent-and-the-force-option/focus-blur.spec.ts",
+ "voice": "lectures/08-09-code/voice",
+ "narration": "lectures/08-09-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/08-09-code/run/run.mp4",
+   "terminal": "lectures/08-09-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/08-09-code/run/record.config.ts"
+  },
+  "force": {
+   "video": "lectures/08-09-code/run/run-force.mp4",
+   "terminal": "lectures/08-09-code/run/run-force-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/08-09-code/run/record-force.config.ts"
+  },
+  "dispatch": {
+   "video": "lectures/08-09-code/run/run-dispatch.mp4",
+   "terminal": "lectures/08-09-code/run/run-dispatch-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/08-09-code/run/record-dispatch.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 10,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 15,
+     "text": ".dblclick()"
+    },
+    {
+     "line": 20,
+     "text": "name.blur()",
+     "note": "leave the field"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 24,
+   "showLines": 36,
+   "marks": [
+    {
+     "line": 31,
+     "text": ".focus()",
+     "note": "like a keyboard user"
+    },
+    {
+     "line": 33,
+     "text": "getByRole('tooltip')"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 36,
+   "showLines": 48,
+   "marks": [
+    {
+     "line": 45,
+     "text": "name: 'Send report' }).click()",
+     "note": "waits for the overlay"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('blur saves a field that saves on leaving', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/mouse');\n  await page.getByText('Spring catalog').dblclick();\n\n  const name = page.getByRole('textbox', { name: 'Project name' });\n  await name.fill('Summer catalog');\n  // Like clicking somewhere else: the field loses focus.\n  await name.blur();\n\n  await expect(name).toBeHidden();\n  await expect(page.getByText('Summer catalog')).toBeVisible();\n});\n\ntest('focus shows the tooltip a keyboard user sees', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/mouse');\n\n  await page.getByRole('button', { name: 'Shipping info' }).focus();\n\n  await expect(page.getByRole('tooltip')).toHaveText(\n    'Orders placed before 2 PM ship the same day',\n  );\n});\n\ntest('a click waits until the overlay is gone', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  // An overlay covers this button for 2 seconds. The click\n  // waits until the button would really receive it.\n  await page\n    .getByRole('button', { name: 'Send report' })\n    .click({ force: true });\n\n  await expect(page.getByText('Report sent')).toBeVisible();\n});\n",
+   "focus": [
+    45,
+    47
+   ],
+   "marks": [
+    {
+     "line": 45,
+     "text": "await page"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "force"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "force",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('blur saves a field that saves on leaving', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/mouse');\n  await page.getByText('Spring catalog').dblclick();\n\n  const name = page.getByRole('textbox', { name: 'Project name' });\n  await name.fill('Summer catalog');\n  // Like clicking somewhere else: the field loses focus.\n  await name.blur();\n\n  await expect(name).toBeHidden();\n  await expect(page.getByText('Summer catalog')).toBeVisible();\n});\n\ntest('focus shows the tooltip a keyboard user sees', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/mouse');\n\n  await page.getByRole('button', { name: 'Shipping info' }).focus();\n\n  await expect(page.getByRole('tooltip')).toHaveText(\n    'Orders placed before 2 PM ship the same day',\n  );\n});\n\ntest('a click waits until the overlay is gone', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  // An overlay covers this button for 2 seconds. The click\n  // waits until the button would really receive it.\n  await page\n    .getByRole('button', { name: 'Send report' })\n    .dispatchEvent('click');\n\n  await expect(page.getByText('Report sent')).toBeVisible();\n});\n",
+   "focus": [
+    45,
+    47
+   ],
+   "marks": [
+    {
+     "line": 45,
+     "text": "await page"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "dispatch"
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "dispatch",
+   "continue": true
+  },
+  {
+   "id": "c11",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('blur saves a field that saves on leaving', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/mouse');\n  await page.getByText('Spring catalog').dblclick();\n\n  const name = page.getByRole('textbox', { name: 'Project name' });\n  await name.fill('Summer catalog');\n  // Like clicking somewhere else: the field loses focus.\n  await name.blur();\n\n  await expect(name).toBeHidden();\n  await expect(page.getByText('Summer catalog')).toBeVisible();\n});\n\ntest('focus shows the tooltip a keyboard user sees', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/mouse');\n\n  await page.getByRole('button', { name: 'Shipping info' }).focus();\n\n  await expect(page.getByRole('tooltip')).toHaveText(\n    'Orders placed before 2 PM ship the same day',\n  );\n});\n\ntest('a click waits until the overlay is gone', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  // An overlay covers this button for 2 seconds. The click\n  // waits until the button would really receive it.\n  await page.getByRole('button', { name: 'Send report' }).click();\n\n  await expect(page.getByText('Report sent')).toBeVisible();\n});\n",
+   "focus": [
+    45,
+    45
+   ],
+   "marks": [
+    {
+     "line": 45,
+     "text": "await page"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c13",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c14",
+   "kind": "remember",
+   "heading": "Focus, blur, force",
+   "points": [
+    "blur() leaves a field",
+    "focus() enters it",
+    "A plain click waits: let it",
+    "force and dispatchEvent skip checks"
+   ]
+  }
+ ]
+}
