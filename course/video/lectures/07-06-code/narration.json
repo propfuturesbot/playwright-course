@@ -1,0 +1,9 @@
+{"lines": [
+ {"id": "c01", "text": "All four tests use Orderly's locator playground. The first one chains: find the region named Shipping address, then look for the Save button only inside it. That's how we say which Save we mean."},
+ {"id": "c02", "text": "within says the same thing the other way round: the Edit button, within the Billing address region. Start from what you want, then say where it lives."},
+ {"id": "c03", "text": "and means both descriptions must fit the same element: a list item that also has the desk lamp's test id. Then we click its Add to cart button."},
+ {"id": "c04", "text": "or is for a page that can be in either of two states. The courier is either still on the way or has arrived. We wait for whichever shows up first, then check that the courier really arrived."},
+ {"id": "c05", "text": "Let's run all four."},
+ {"id": "c06", "text": "Four passes. Every search was scoped to the right place, so there's never a question of which button we meant."},
+ {"id": "c07", "text": "So: chain to search inside something, within to say where a thing lives, and when two descriptions must both fit, or when either state is fine. Next, we'll look at strictness, and why first and nth are the wrong fix."}
+]}

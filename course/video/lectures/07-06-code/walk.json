@@ -1,0 +1,241 @@
+{
+ "title": "07-06",
+ "file": "operators.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/07-06-chaining-locator-within-and-or/operators.spec.ts",
+ "code_sha256": "93e5bbeac44a813d91b35f85c91126efa4ebaab14c6eb4465b556dfb1c1f541e",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\nconst locatorsPage = 'http://localhost:4100/playground/locators';\n\ntest('chaining: a button inside one region', async ({ page }) => {\n  await page.goto(locatorsPage);\n\n  const shipping = page.getByRole('region', {\n    name: 'Shipping address',\n  });\n  await shipping.getByRole('button', { name: 'Save' }).click();\n\n  await expect(shipping).toContainText('Saved shipping address');\n});\n\ntest('within: the same idea, button first', async ({ page }) => {\n  await page.goto(locatorsPage);\n\n  const billing = page.getByRole('region', {\n    name: 'Billing address',\n  });\n  const edit = page\n    .getByRole('button', { name: 'Edit' })\n    .within(billing);\n  await edit.click();\n\n  await expect(billing).toContainText('Editing billing address');\n});\n\ntest('and: two descriptions of one element', async ({ page }) => {\n  await page.goto(locatorsPage);\n\n  const lamp = page\n    .getByRole('listitem')\n    .and(page.getByTestId('product-card-lmp-330'));\n  await lamp.getByRole('button', { name: 'Add to cart' }).click();\n\n  await expect(page.getByText('Cart:')).toHaveText(\n    'Cart: 1 item (Desk lamp)',\n  );\n});\n\ntest('or: whichever of two states is on screen', async ({\n  page,\n}) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  const waiting = page.getByText('Waiting for the courier...');\n  const arrived = page.getByText('The courier has arrived');\n  await expect(waiting.or(arrived)).toBeVisible();\n\n  await expect(arrived).toBeVisible();\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 07-06-chaining-locator-within-and-or",
+  "          notes.md",
+  "          operators.spec.ts",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 9,
+     "text": "getByRole('region', {",
+     "note": "the Shipping region"
+    },
+    {
+     "line": 12,
+     "text": "shipping.getByRole('button', { name: 'Save' })",
+     "note": "Save, inside it"
+    }
+   ],
+   "audio": "07-06/voice/c01.mp3",
+   "duration": 18.218
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 15,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 24,
+     "text": ".getByRole('button', { name: 'Edit' })",
+     "note": "the Edit button"
+    },
+    {
+     "line": 25,
+     "text": ".within(billing)",
+     "note": "within Billing address"
+    }
+   ],
+   "audio": "07-06/voice/c02.mp3",
+   "duration": 13.818
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 29,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 35,
+     "text": ".getByRole('listitem')",
+     "note": "a list item"
+    },
+    {
+     "line": 36,
+     "text": ".and(page.getByTestId('product-card-lmp-330'))",
+     "note": "and the lamp's test id"
+    }
+   ],
+   "audio": "07-06/voice/c03.mp3",
+   "duration": 13.927
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 42,
+   "showLines": 58,
+   "marks": [
+    {
+     "line": 55,
+     "text": "waiting.or(arrived)",
+     "note": "either state is fine"
+    },
+    {
+     "line": 57,
+     "text": "expect(arrived).toBeVisible()",
+     "note": "then the real check"
+    }
+   ],
+   "audio": "07-06/voice/c04.mp3",
+   "duration": 17.091
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "audio": "07-06/voice/c05.mp3",
+   "duration": 1.161,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-06/run/pass.mp4",
+     "frames": 326,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-06-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 4 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-06-chaining-locator-within-and-or/operators.spec.ts:6:1 › chaining: a button inside one region (1.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/07-06-chaining-locator-within-and-or/operators.spec.ts:17:1 › within: the same idea, button first (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/07-06-chaining-locator-within-and-or/operators.spec.ts:31:1 › and: two descriptions of one element (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  4 [chromium] › course/lessons/07-06-chaining-locator-within-and-or/operators.spec.ts:44:1 › or: whichever of two states is on screen (4.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  4 passed (8.7s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "07-06/voice/c06.mp3",
+   "duration": 5.944,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-06/run/pass.mp4",
+     "frames": 326,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 46
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-06-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 4 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-06-chaining-locator-within-and-or/operators.spec.ts:6:1 › chaining: a button inside one region (1.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/07-06-chaining-locator-within-and-or/operators.spec.ts:17:1 › within: the same idea, button first (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/07-06-chaining-locator-within-and-or/operators.spec.ts:31:1 › and: two descriptions of one element (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  4 [chromium] › course/lessons/07-06-chaining-locator-within-and-or/operators.spec.ts:44:1 › or: whichever of two states is on screen (4.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  4 passed (8.7s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Combining locators",
+   "points": [
+    "Chain: search inside something",
+    "within: the thing, then where it lives",
+    "and: both descriptions fit one element",
+    "or: either of two states"
+   ],
+   "audio": "07-06/voice/c07.mp3",
+   "duration": 11.424
+  }
+ ],
+ "preview": false
+}

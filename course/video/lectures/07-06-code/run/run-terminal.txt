@@ -1,0 +1,10 @@
+npx playwright test -c course/video/lectures/07-06-code/run/record.config.ts
+
+Running 4 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/07-06-chaining-locator-within-and-or/operators.spec.ts:6:1 › chaining: a button inside one region (1.4s)
+  ✓  2 [chromium] › course/lessons/07-06-chaining-locator-within-and-or/operators.spec.ts:17:1 › within: the same idea, button first (1.2s)
+  ✓  3 [chromium] › course/lessons/07-06-chaining-locator-within-and-or/operators.spec.ts:31:1 › and: two descriptions of one element (1.2s)
+  ✓  4 [chromium] › course/lessons/07-06-chaining-locator-within-and-or/operators.spec.ts:44:1 › or: whichever of two states is on screen (4.1s)
+
+  4 passed (8.7s)
