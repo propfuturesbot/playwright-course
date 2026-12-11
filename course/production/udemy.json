@@ -55,7 +55,11 @@
    "sha256": "57fb60ebc9e46b722e2af4ba45cbcf0deb1096b03b87f93c5e44bb535d119821"
   },
   "2.6": {
-   "id": 60061191
+   "id": 60061191,
+   "uploaded": "coursesmith script 974c944b-ef56-40d5-8a64-40e2cd23a905",
+   "sha256": "39c36e817c4c7f70c05228a19c3deb5957bbebe8cd16fe9c6c2b8cde501cbf96",
+   "made_with": "CourseSmith + Claude (Codex at limit)",
+   "owner_review": "pending"
   },
   "2.7": {
    "id": 60061193,
