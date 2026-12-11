@@ -339,7 +339,11 @@
    "id": 60061347
   },
   "11.9": {
-   "id": 60061349
+   "id": 60061349,
+   "uploaded": "coursesmith script 9a494ef9-6a5f-4def-a794-4ab7e8872c0d",
+   "sha256": "6278113d92cedc9512499b12677ed6ca3f55c807c016188a3f81a574076ac339",
+   "made_with": "CourseSmith + Claude (Codex at limit)",
+   "owner_review": "pending"
   },
   "12.1": {
    "id": 60061351
