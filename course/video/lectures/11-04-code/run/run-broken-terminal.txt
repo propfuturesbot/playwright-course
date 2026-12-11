@@ -1,0 +1,8 @@
+npx playwright test -c course/video/lectures/11-04-code/run/record-broken.config.ts
+Running 1 test using 1 worker
+  ✘  1 [chromium] › course/lessons/11-04-html-modals-are-not-dialogs/modals.spec.ts:12:1 › edit inside the modal, then save (6.9s)
+    TimeoutError: locator.click: Timeout 5000ms exceeded.
+      - attempting click action
+          - <dialog open="" class="dialog" aria-modal="true" id="example-modal" aria-labelledby="example-modal-title">…</dialog> intercepts pointer events
+    > 26 |     .click({ timeout: 5_000 });
+  1 failed

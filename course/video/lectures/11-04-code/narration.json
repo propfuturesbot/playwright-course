@@ -1,0 +1,56 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "HTML modals look like dialogs, but they aren't the browser's own dialogs. Every test signs in and opens the dialogs playground."
+  },
+  {
+   "id": "c02",
+   "text": "To prove it, this test listens for browser dialogs, and expects none at all. Then it opens the Edit profile modal."
+  },
+  {
+   "id": "c03",
+   "text": "An HTML modal is just part of the page, so you find it like anything else: by its dialog role and its name. Focus moves into it, onto the display name. Fill it, save, and the modal closes, focus goes back to the button that opened it, and no browser dialog ever appeared."
+  },
+  {
+   "id": "c04",
+   "text": "A modal can open another modal on top. Delete profile opens a confirm, found the same way, by its role and name."
+  },
+  {
+   "id": "c05",
+   "text": "Confirm, and both close."
+  },
+  {
+   "id": "c06",
+   "text": "A side drawer is a dialog too. Tick open orders only, apply, and the drawer closes."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run all three."
+  },
+  {
+   "id": "c08",
+   "text": "Three passes: a modal, a modal on top of a modal, and a drawer."
+  },
+  {
+   "id": "c09",
+   "text": "Now, with the modal open, let's try to click the Open drawer button behind it, with a five second timeout."
+  },
+  {
+   "id": "c10",
+   "text": "Run it."
+  },
+  {
+   "id": "c11",
+   "text": "A timeout, and the call log explains: the modal dialog intercepts pointer events. While a modal is open, the page behind it can't be clicked, by a user or by a test. Close the modal first."
+  },
+  {
+   "id": "c12",
+   "text": "Take that click out again."
+  },
+  {
+   "id": "c13",
+   "text": "So: HTML modals and drawers are part of the page. Find them by their dialog role and name, work inside them, and check they close. No dialog listener needed. Next, downloads."
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+npx playwright test -c course/video/lectures/11-04-code/run/record.config.ts
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/11-04-html-modals-are-not-dialogs/modals.spec.ts:12:1 › edit inside the modal, then save (2.5s)
+  ✓  2 [chromium] › course/lessons/11-04-html-modals-are-not-dialogs/modals.spec.ts:37:1 › a modal on top of a modal (2.3s)
+  ✓  3 [chromium] › course/lessons/11-04-html-modals-are-not-dialogs/modals.spec.ts:54:1 › the filters drawer (2.3s)
+
+  3 passed (7.8s)

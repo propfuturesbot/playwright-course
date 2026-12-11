@@ -1,0 +1,396 @@
+{
+ "title": "11-04",
+ "file": "modals.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/11-04-html-modals-are-not-dialogs/modals.spec.ts",
+ "code_sha256": "769ab3e382bf49682711e1b929929442891f9d9c84d2f3db38f296465ea66841",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/dialogs');\n});\n\ntest('edit inside the modal, then save', async ({ page }) => {\n  // An HTML modal is part of the page: no 'dialog' event.\n  const browserDialogs: string[] = [];\n  page.on('dialog', (dialog) => {\n    browserDialogs.push(dialog.message());\n    return dialog.dismiss();\n  });\n\n  const openModal = page.getByRole('button', {\n    name: 'Open modal',\n  });\n  await openModal.click();\n\n  const modal = page.getByRole('dialog', { name: 'Edit profile' });\n  const name = modal.getByLabel('Display name');\n  await expect(name).toBeFocused();\n  await name.fill('Robin Hale');\n  await modal.getByRole('button', { name: 'Save' }).click();\n\n  await expect(modal).toBeHidden();\n  await expect(page.getByText('Profile saved')).toBeVisible();\n  await expect(openModal).toBeFocused();\n  expect(browserDialogs).toEqual([]);\n});\n\ntest('a modal on top of a modal', async ({ page }) => {\n  await page.getByRole('button', { name: 'Open modal' }).click();\n  const modal = page.getByRole('dialog', { name: 'Edit profile' });\n  await modal\n    .getByRole('button', { name: 'Delete profile' })\n    .click();\n\n  const confirm = page.getByRole('dialog', {\n    name: 'Delete profile?',\n  });\n  await confirm.getByRole('button', { name: 'Delete' }).click();\n\n  await expect(confirm).toBeHidden();\n  await expect(modal).toBeHidden();\n  await expect(page.getByText('Profile deleted')).toBeVisible();\n});\n\ntest('the filters drawer', async ({ page }) => {\n  await page.getByRole('button', { name: 'Open drawer' }).click();\n\n  const drawer = page.getByRole('dialog', { name: 'Filters' });\n  await drawer.getByLabel('Open orders only').check();\n  await drawer\n    .getByRole('button', { name: 'Apply filters' })\n    .click();\n\n  await expect(drawer).toBeHidden();\n  await expect(\n    page.getByText('Filters applied: open orders only'),\n  ).toBeVisible();\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 11-04-html-modals-are-not-dialogs",
+  "          modals.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 9,
+     "text": "playground/dialogs",
+     "note": "the dialogs page"
+    }
+   ],
+   "audio": "11-04/voice/c01.mp3",
+   "duration": 11.345
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 11,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 15,
+     "text": "page.on('dialog'",
+     "note": "should never fire"
+    },
+    {
+     "line": 23,
+     "text": "openModal.click()"
+    }
+   ],
+   "audio": "11-04/voice/c02.mp3",
+   "duration": 13.686
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 24,
+   "showLines": 35,
+   "marks": [
+    {
+     "line": 25,
+     "text": "page.getByRole('dialog', { name: 'Edit profile' })",
+     "note": "a role, not an event"
+    },
+    {
+     "line": 27,
+     "text": "toBeFocused()",
+     "note": "focus moves in"
+    },
+    {
+     "line": 33,
+     "text": "expect(openModal).toBeFocused()"
+    }
+   ],
+   "audio": "11-04/voice/c03.mp3",
+   "duration": 16.625
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 35,
+   "showLines": 47,
+   "marks": [
+    {
+     "line": 44,
+     "text": "page.getByRole('dialog', {",
+     "note": "a modal on a modal"
+    }
+   ],
+   "audio": "11-04/voice/c04.mp3",
+   "duration": 15.016
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 47,
+   "showLines": 52,
+   "marks": [
+    {
+     "line": 50,
+     "text": "expect(modal).toBeHidden()"
+    }
+   ],
+   "audio": "11-04/voice/c05.mp3",
+   "duration": 6.0
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "typeFrom": 52,
+   "showLines": 67,
+   "marks": [
+    {
+     "line": 57,
+     "text": "page.getByRole('dialog', { name: 'Filters' })",
+     "note": "a drawer is a dialog too"
+    }
+   ],
+   "audio": "11-04/voice/c06.mp3",
+   "duration": 16.175
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "audio": "11-04/voice/c07.mp3",
+   "duration": 1.207,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-04/run/pass.mp4",
+     "frames": 336,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-04-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/11-04-html-modals-are-not-dialogs/modals.spec.ts:12:1 › edit inside the modal, then save (2.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/11-04-html-modals-are-not-dialogs/modals.spec.ts:37:1 › a modal on top of a modal (2.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/11-04-html-modals-are-not-dialogs/modals.spec.ts:54:1 › the filters drawer (2.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (7.8s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "audio": "11-04/voice/c08.mp3",
+   "duration": 3.715,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-04/run/pass.mp4",
+     "frames": 336,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 47
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-04-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/11-04-html-modals-are-not-dialogs/modals.spec.ts:12:1 › edit inside the modal, then save (2.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/11-04-html-modals-are-not-dialogs/modals.spec.ts:37:1 › a modal on top of a modal (2.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/11-04-html-modals-are-not-dialogs/modals.spec.ts:54:1 › the filters drawer (2.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (7.8s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c09",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/dialogs');\n});\n\ntest('edit inside the modal, then save', async ({ page }) => {\n  // An HTML modal is part of the page: no 'dialog' event.\n  const browserDialogs: string[] = [];\n  page.on('dialog', (dialog) => {\n    browserDialogs.push(dialog.message());\n    return dialog.dismiss();\n  });\n\n  const openModal = page.getByRole('button', {\n    name: 'Open modal',\n  });\n  await openModal.click();\n  await page\n    .getByRole('button', { name: 'Open drawer' })\n    .click({ timeout: 5_000 });\n\n  const modal = page.getByRole('dialog', { name: 'Edit profile' });\n  const name = modal.getByLabel('Display name');\n  await expect(name).toBeFocused();\n  await name.fill('Robin Hale');\n  await modal.getByRole('button', { name: 'Save' }).click();\n\n  await expect(modal).toBeHidden();\n  await expect(page.getByText('Profile saved')).toBeVisible();\n  await expect(openModal).toBeFocused();\n  expect(browserDialogs).toEqual([]);\n});\n\ntest('a modal on top of a modal', async ({ page }) => {\n  await page.getByRole('button', { name: 'Open modal' }).click();\n  const modal = page.getByRole('dialog', { name: 'Edit profile' });\n  await modal\n    .getByRole('button', { name: 'Delete profile' })\n    .click();\n\n  const confirm = page.getByRole('dialog', {\n    name: 'Delete profile?',\n  });\n  await confirm.getByRole('button', { name: 'Delete' }).click();\n\n  await expect(confirm).toBeHidden();\n  await expect(modal).toBeHidden();\n  await expect(page.getByText('Profile deleted')).toBeVisible();\n});\n\ntest('the filters drawer', async ({ page }) => {\n  await page.getByRole('button', { name: 'Open drawer' }).click();\n\n  const drawer = page.getByRole('dialog', { name: 'Filters' });\n  await drawer.getByLabel('Open orders only').check();\n  await drawer\n    .getByRole('button', { name: 'Apply filters' })\n    .click();\n\n  await expect(drawer).toBeHidden();\n  await expect(\n    page.getByText('Filters applied: open orders only'),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    23,
+    26
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "openModal.click()"
+    }
+   ],
+   "audio": "11-04/voice/c09.mp3",
+   "duration": 5.619
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "audio": "11-04/voice/c10.mp3",
+   "duration": 0.557,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-04/run/broken.mp4",
+     "frames": 360,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-04-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/11-04-html-modals-are-not-dialogs/modals.spec.ts:12:1 › edit inside the modal, then save (6.9s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    TimeoutError: locator.click: Timeout 5000ms exceeded.",
+      "tone": "plain"
+     },
+     {
+      "text": "      - attempting click action",
+      "tone": "plain"
+     },
+     {
+      "text": "          - <dialog open=\"\" class=\"dialog\" aria-modal=\"true\" id=\"example-modal\" aria-labelledby=\"example-modal-title\">…</dialog> intercepts pointer events",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 26 |     .click({ timeout: 5_000 });",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt"
+   }
+  },
+  {
+   "id": "c11",
+   "kind": "run",
+   "audio": "11-04/voice/c11.mp3",
+   "duration": 11.471,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-04/run/broken.mp4",
+     "frames": 360,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 28
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-04-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/11-04-html-modals-are-not-dialogs/modals.spec.ts:12:1 › edit inside the modal, then save (6.9s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    TimeoutError: locator.click: Timeout 5000ms exceeded.",
+      "tone": "plain"
+     },
+     {
+      "text": "      - attempting click action",
+      "tone": "plain"
+     },
+     {
+      "text": "          - <dialog open=\"\" class=\"dialog\" aria-modal=\"true\" id=\"example-modal\" aria-labelledby=\"example-modal-title\">…</dialog> intercepts pointer events",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 26 |     .click({ timeout: 5_000 });",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c12",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/dialogs');\n});\n\ntest('edit inside the modal, then save', async ({ page }) => {\n  // An HTML modal is part of the page: no 'dialog' event.\n  const browserDialogs: string[] = [];\n  page.on('dialog', (dialog) => {\n    browserDialogs.push(dialog.message());\n    return dialog.dismiss();\n  });\n\n  const openModal = page.getByRole('button', {\n    name: 'Open modal',\n  });\n  await openModal.click();\n\n  const modal = page.getByRole('dialog', { name: 'Edit profile' });\n  const name = modal.getByLabel('Display name');\n  await expect(name).toBeFocused();\n  await name.fill('Robin Hale');\n  await modal.getByRole('button', { name: 'Save' }).click();\n\n  await expect(modal).toBeHidden();\n  await expect(page.getByText('Profile saved')).toBeVisible();\n  await expect(openModal).toBeFocused();\n  expect(browserDialogs).toEqual([]);\n});\n\ntest('a modal on top of a modal', async ({ page }) => {\n  await page.getByRole('button', { name: 'Open modal' }).click();\n  const modal = page.getByRole('dialog', { name: 'Edit profile' });\n  await modal\n    .getByRole('button', { name: 'Delete profile' })\n    .click();\n\n  const confirm = page.getByRole('dialog', {\n    name: 'Delete profile?',\n  });\n  await confirm.getByRole('button', { name: 'Delete' }).click();\n\n  await expect(confirm).toBeHidden();\n  await expect(modal).toBeHidden();\n  await expect(page.getByText('Profile deleted')).toBeVisible();\n});\n\ntest('the filters drawer', async ({ page }) => {\n  await page.getByRole('button', { name: 'Open drawer' }).click();\n\n  const drawer = page.getByRole('dialog', { name: 'Filters' });\n  await drawer.getByLabel('Open orders only').check();\n  await drawer\n    .getByRole('button', { name: 'Apply filters' })\n    .click();\n\n  await expect(drawer).toBeHidden();\n  await expect(\n    page.getByText('Filters applied: open orders only'),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    23,
+    23
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "openModal.click()"
+    }
+   ],
+   "audio": "11-04/voice/c12.mp3",
+   "duration": 1.347
+  },
+  {
+   "id": "c13",
+   "kind": "remember",
+   "heading": "HTML modals",
+   "points": [
+    "Part of the page, not a browser dialog",
+    "Find them by dialog role and name",
+    "Behind a modal: no clicks",
+    "Check they close"
+   ],
+   "audio": "11-04/voice/c13.mp3",
+   "duration": 10.728
+  }
+ ],
+ "preview": false
+}

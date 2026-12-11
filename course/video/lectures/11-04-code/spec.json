@@ -1,0 +1,182 @@
+{
+ "lecture": "11-04",
+ "title": "HTML modals are not dialogs",
+ "file": "modals.spec.ts",
+ "code_from": "course/lessons/11-04-html-modals-are-not-dialogs/modals.spec.ts",
+ "voice": "lectures/11-04-code/voice",
+ "narration": "lectures/11-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/11-04-code/run/run.mp4",
+   "terminal": "lectures/11-04-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/11-04-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/11-04-code/run/run-broken.mp4",
+   "terminal": "lectures/11-04-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/11-04-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 9,
+     "text": "playground/dialogs",
+     "note": "the dialogs page"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 11,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 15,
+     "text": "page.on('dialog'",
+     "note": "should never fire"
+    },
+    {
+     "line": 23,
+     "text": "openModal.click()"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 24,
+   "showLines": 35,
+   "marks": [
+    {
+     "line": 25,
+     "text": "page.getByRole('dialog', { name: 'Edit profile' })",
+     "note": "a role, not an event"
+    },
+    {
+     "line": 27,
+     "text": "toBeFocused()",
+     "note": "focus moves in"
+    },
+    {
+     "line": 33,
+     "text": "expect(openModal).toBeFocused()"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 35,
+   "showLines": 47,
+   "marks": [
+    {
+     "line": 44,
+     "text": "page.getByRole('dialog', {",
+     "note": "a modal on a modal"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 47,
+   "showLines": 52,
+   "marks": [
+    {
+     "line": 50,
+     "text": "expect(modal).toBeHidden()"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 52,
+   "showLines": 67,
+   "marks": [
+    {
+     "line": 57,
+     "text": "page.getByRole('dialog', { name: 'Filters' })",
+     "note": "a drawer is a dialog too"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/dialogs');\n});\n\ntest('edit inside the modal, then save', async ({ page }) => {\n  // An HTML modal is part of the page: no 'dialog' event.\n  const browserDialogs: string[] = [];\n  page.on('dialog', (dialog) => {\n    browserDialogs.push(dialog.message());\n    return dialog.dismiss();\n  });\n\n  const openModal = page.getByRole('button', {\n    name: 'Open modal',\n  });\n  await openModal.click();\n  await page\n    .getByRole('button', { name: 'Open drawer' })\n    .click({ timeout: 5_000 });\n\n  const modal = page.getByRole('dialog', { name: 'Edit profile' });\n  const name = modal.getByLabel('Display name');\n  await expect(name).toBeFocused();\n  await name.fill('Robin Hale');\n  await modal.getByRole('button', { name: 'Save' }).click();\n\n  await expect(modal).toBeHidden();\n  await expect(page.getByText('Profile saved')).toBeVisible();\n  await expect(openModal).toBeFocused();\n  expect(browserDialogs).toEqual([]);\n});\n\ntest('a modal on top of a modal', async ({ page }) => {\n  await page.getByRole('button', { name: 'Open modal' }).click();\n  const modal = page.getByRole('dialog', { name: 'Edit profile' });\n  await modal\n    .getByRole('button', { name: 'Delete profile' })\n    .click();\n\n  const confirm = page.getByRole('dialog', {\n    name: 'Delete profile?',\n  });\n  await confirm.getByRole('button', { name: 'Delete' }).click();\n\n  await expect(confirm).toBeHidden();\n  await expect(modal).toBeHidden();\n  await expect(page.getByText('Profile deleted')).toBeVisible();\n});\n\ntest('the filters drawer', async ({ page }) => {\n  await page.getByRole('button', { name: 'Open drawer' }).click();\n\n  const drawer = page.getByRole('dialog', { name: 'Filters' });\n  await drawer.getByLabel('Open orders only').check();\n  await drawer\n    .getByRole('button', { name: 'Apply filters' })\n    .click();\n\n  await expect(drawer).toBeHidden();\n  await expect(\n    page.getByText('Filters applied: open orders only'),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    23,
+    26
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "openModal.click()"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c11",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c12",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/dialogs');\n});\n\ntest('edit inside the modal, then save', async ({ page }) => {\n  // An HTML modal is part of the page: no 'dialog' event.\n  const browserDialogs: string[] = [];\n  page.on('dialog', (dialog) => {\n    browserDialogs.push(dialog.message());\n    return dialog.dismiss();\n  });\n\n  const openModal = page.getByRole('button', {\n    name: 'Open modal',\n  });\n  await openModal.click();\n\n  const modal = page.getByRole('dialog', { name: 'Edit profile' });\n  const name = modal.getByLabel('Display name');\n  await expect(name).toBeFocused();\n  await name.fill('Robin Hale');\n  await modal.getByRole('button', { name: 'Save' }).click();\n\n  await expect(modal).toBeHidden();\n  await expect(page.getByText('Profile saved')).toBeVisible();\n  await expect(openModal).toBeFocused();\n  expect(browserDialogs).toEqual([]);\n});\n\ntest('a modal on top of a modal', async ({ page }) => {\n  await page.getByRole('button', { name: 'Open modal' }).click();\n  const modal = page.getByRole('dialog', { name: 'Edit profile' });\n  await modal\n    .getByRole('button', { name: 'Delete profile' })\n    .click();\n\n  const confirm = page.getByRole('dialog', {\n    name: 'Delete profile?',\n  });\n  await confirm.getByRole('button', { name: 'Delete' }).click();\n\n  await expect(confirm).toBeHidden();\n  await expect(modal).toBeHidden();\n  await expect(page.getByText('Profile deleted')).toBeVisible();\n});\n\ntest('the filters drawer', async ({ page }) => {\n  await page.getByRole('button', { name: 'Open drawer' }).click();\n\n  const drawer = page.getByRole('dialog', { name: 'Filters' });\n  await drawer.getByLabel('Open orders only').check();\n  await drawer\n    .getByRole('button', { name: 'Apply filters' })\n    .click();\n\n  await expect(drawer).toBeHidden();\n  await expect(\n    page.getByText('Filters applied: open orders only'),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    23,
+    23
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "openModal.click()"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "kind": "remember",
+   "heading": "HTML modals",
+   "points": [
+    "Part of the page, not a browser dialog",
+    "Find them by dialog role and name",
+    "Behind a modal: no clicks",
+    "Check they close"
+   ]
+  }
+ ]
+}
