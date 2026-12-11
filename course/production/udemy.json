@@ -328,7 +328,10 @@
    "owner_review": "pending"
   },
   "9.3": {
-   "id": 60061305
+   "id": 60061305,
+   "sha256": "5d7dcd10b4d2dac74497f9bd59e81b74e6c1e839d3e0af5b215969ba4a635a7d",
+   "made_with": "CourseSmith explanation (script f8cf5e65-f50d-4a1c-af34-4f01ae9cf40f, motioncraft) + code walk lectures/09-03-code (real pass + real click-before-hydration failure) + closing card, join.py",
+   "owner_review": "pending"
   },
   "9.4": {
    "id": 60061307,
