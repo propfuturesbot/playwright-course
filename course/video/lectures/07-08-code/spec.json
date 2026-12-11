@@ -61,13 +61,11 @@
    "marks": [
     {
      "line": 37,
-     "text": "'aria-sort', 'ascending'",
-     "note": "really sorted"
+     "text": "'aria-sort', 'ascending'"
     },
     {
      "line": 41,
-     "text": "names.nth(1)",
-     "note": "the position is the point"
+     "text": "names.nth(1)"
     }
    ]
   },
@@ -80,18 +78,15 @@
    "marks": [
     {
      "line": 53,
-     "text": ".filter({ hasText: 'Gold' })",
-     "note": "Gold rows"
+     "text": ".filter({ hasText: 'Gold' })"
     },
     {
      "line": 54,
-     "text": ".filter({ hasText: 'Canada' })",
-     "note": "then Canada"
+     "text": ".filter({ hasText: 'Canada' })"
     },
     {
      "line": 59,
-     "text": "await rows.all()",
-     "note": "loop, after the count"
+     "text": "await rows.all()"
     }
    ]
   },
@@ -104,13 +99,11 @@
    "marks": [
     {
      "line": 70,
-     "text": "filter({ hasText: 'Avery Ellery' })",
-     "note": "one row, by name"
+     "text": "filter({ hasText: 'Avery Ellery' })"
     },
     {
      "line": 72,
-     "text": "row.getByRole('checkbox').check()",
-     "note": "tick that row"
+     "text": "row.getByRole('checkbox').check()"
     }
    ]
   },

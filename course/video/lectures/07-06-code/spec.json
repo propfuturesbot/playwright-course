@@ -6,27 +6,109 @@
  "voice": "lectures/07-06-code/voice",
  "narration": "lectures/07-06-code/narration.json",
  "shots": [],
- "runs": {"pass": {"video": "lectures/07-06-code/run/run.mp4", "terminal": "lectures/07-06-code/run/run-terminal.txt",
-   "cmd": "npx playwright test -c course/video/lectures/07-06-code/run/record.config.ts"}},
+ "runs": {
+  "pass": {
+   "video": "lectures/07-06-code/run/run.mp4",
+   "terminal": "lectures/07-06-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/07-06-code/run/record.config.ts"
+  }
+ },
  "steps": [
-  {"id": "c01", "kind": "type", "cps": 30, "typeFrom": 0, "showLines": 15, "marks": [
-    {"line": 9, "text": "getByRole('region', {", "note": "the Shipping region"},
-    {"line": 12, "text": "shipping.getByRole('button', { name: 'Save' })", "note": "Save, inside it"}]},
-  {"id": "c02", "kind": "type", "cps": 30, "typeFrom": 15, "showLines": 29, "marks": [
-    {"line": 24, "text": ".getByRole('button', { name: 'Edit' })", "note": "the Edit button"},
-    {"line": 25, "text": ".within(billing)", "note": "within Billing address"}]},
-  {"id": "c03", "kind": "type", "cps": 30, "typeFrom": 29, "showLines": 42, "marks": [
-    {"line": 35, "text": ".getByRole('listitem')", "note": "a list item"},
-    {"line": 36, "text": ".and(page.getByTestId('product-card-lmp-330'))", "note": "and the lamp's test id"}]},
-  {"id": "c04", "kind": "type", "cps": 30, "typeFrom": 42, "showLines": 58, "marks": [
-    {"line": 55, "text": "waiting.or(arrived)", "note": "either state is fine"},
-    {"line": 57, "text": "expect(arrived).toBeVisible()", "note": "then the real check"}]},
-  {"id": "c05", "kind": "run", "run": "pass"},
-  {"id": "c06", "kind": "run", "run": "pass", "continue": true},
-  {"id": "c07", "kind": "remember", "heading": "Combining locators", "points": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 9,
+     "text": "getByRole('region', {",
+     "note": "the Shipping region"
+    },
+    {
+     "line": 12,
+     "text": "shipping.getByRole('button', { name: 'Save' })",
+     "note": "Save, inside it"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 15,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 24,
+     "text": ".getByRole('button', { name: 'Edit' })",
+     "note": "the Edit button"
+    },
+    {
+     "line": 25,
+     "text": ".within(billing)",
+     "note": "within Billing address"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 29,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 35,
+     "text": ".getByRole('listitem')",
+     "note": "a list item"
+    },
+    {
+     "line": 36,
+     "text": ".and(page.getByTestId('product-card-lmp-330'))",
+     "note": "and the lamp's test id"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 42,
+   "showLines": 58,
+   "marks": [
+    {
+     "line": 55,
+     "text": "waiting.or(arrived)"
+    },
+    {
+     "line": 57,
+     "text": "expect(arrived).toBeVisible()"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Combining locators",
+   "points": [
     "Chain: search inside something",
     "within: the thing, then where it lives",
     "and: both descriptions fit one element",
-    "or: either of two states"]}
+    "or: either of two states"
+   ]
+  }
  ]
 }

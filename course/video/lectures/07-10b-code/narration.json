@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "b01",
+   "text": "Same page, same steps. Instead of following the structure, we find the Billing address region by its role and name, and click the Save button inside it. Shipping works the same way."
+  },
+  {
+   "id": "b02",
+   "text": "The desk lamp is a list item filtered by its text, and its Add to cart button. The fourth View button becomes what it really means: the Closed ticket in Team South's list."
+  },
+  {
+   "id": "b03",
+   "text": "And one honest exception. The plan box has no role, no label and no test id, only a data q a attribute. So the last resort is one short CSS attribute locator, and then a role locator inside it."
+  },
+  {
+   "id": "b04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "b05",
+   "text": "Same result, and now each step says what a user sees."
+  },
+  {
+   "id": "b06",
+   "text": "So: recognize CSS chains, XPath, the legacy text locator, double arrow chaining, nth match and layout selectors, and don't write new ones. Reach for roles, labels and text first, and keep CSS for the rare element that has nothing else. Next, picking locators with the tools."
+  }
+ ]
+}

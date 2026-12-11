@@ -1,0 +1,191 @@
+{
+ "title": "07-10b",
+ "file": "rewritten.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/07-10-css-xpath-and-legacy-selectors-recognize-them-do-not-write-them/rewritten.spec.ts",
+ "code_sha256": "a1142240b917a3787666c161512ba55117f8cf0c5d2d758fc0c72ff65ccc85ba",
+ "code": "import { test, expect } from '@playwright/test';\n\n// The same steps as legacy.spec.ts, as the docs recommend.\ntest('recommended locators on the locators page', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/locators');\n\n  const billing = page.getByRole('region', {\n    name: 'Billing address',\n  });\n  await billing.getByRole('button', { name: 'Save' }).click();\n  await expect(billing).toContainText('Saved billing address');\n\n  const shipping = page.getByRole('region', {\n    name: 'Shipping address',\n  });\n  await shipping.getByRole('button', { name: 'Edit' }).click();\n  await expect(shipping).toContainText('Editing shipping address');\n\n  await page.getByRole('button', { name: 'Send feedback' }).click();\n\n  const lamp = page\n    .getByRole('listitem')\n    .filter({ hasText: 'Desk lamp' });\n  await lamp.getByRole('button', { name: 'Add to cart' }).click();\n  await expect(page.getByText('Cart:')).toHaveText(\n    'Cart: 1 item (Desk lamp)',\n  );\n\n  const south = page.getByRole('list', {\n    name: 'Team South tickets',\n  });\n  await south\n    .getByRole('listitem')\n    .filter({ hasText: 'Closed' })\n    .getByRole('button', { name: 'View' })\n    .click();\n  await expect(\n    page.getByText('Viewing Team South: Closed'),\n  ).toBeVisible();\n\n  // The last resort: the plan box has no role, no label and no\n  // data-testid, only data-qa. One short CSS attribute locator.\n  const teamPlan = page.locator('[data-qa=\"plan-team\"]');\n  await teamPlan\n    .getByRole('button', { name: 'Choose plan' })\n    .click();\n  await expect(page.getByText('Team plan chosen')).toBeVisible();\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 07-10-css-xpath-and-legacy-selectors-recognize-them-do-not-write-them",
+  "          legacy.spec.ts",
+  "          notes.md",
+  "          rewritten.spec.ts",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "b01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 9,
+     "text": "page.getByRole('region'",
+     "note": "the billing section"
+    },
+    {
+     "line": 12,
+     "text": "getByRole('button', { name: 'Save' })",
+     "note": "its Save button"
+    }
+   ],
+   "audio": "07-10b/voice/b01.mp3",
+   "duration": 16.345
+  },
+  {
+   "id": "b02",
+   "kind": "type",
+   "typeFrom": 13,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 25,
+     "text": ".filter({ hasText: 'Desk lamp' })"
+    },
+    {
+     "line": 36,
+     "text": ".filter({ hasText: 'Closed' })"
+    }
+   ],
+   "audio": "07-10b/voice/b02.mp3",
+   "duration": 27.303
+  },
+  {
+   "id": "b03",
+   "kind": "type",
+   "typeFrom": 42,
+   "showLines": 50,
+   "marks": [
+    {
+     "line": 45,
+     "text": "page.locator('[data-qa=\"plan-team\"]')",
+     "note": "last resort: one attribute"
+    }
+   ],
+   "audio": "07-10b/voice/b03.mp3",
+   "duration": 14.071
+  },
+  {
+   "id": "b04",
+   "kind": "run",
+   "audio": "07-10b/voice/b04.mp3",
+   "duration": 0.836,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-10b/run/pass.mp4",
+     "frames": 251,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-10b-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-10-css-xpath-and-legacy-selectors-recognize-them-do-not-write-them/rewritten.spec.ts:4:1 › recommended locators on the locators page (3.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 passed (4.5s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "b05",
+   "kind": "run",
+   "audio": "07-10b/voice/b05.mp3",
+   "duration": 3.111,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-10b/run/pass.mp4",
+     "frames": 251,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 36
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-10b-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-10-css-xpath-and-legacy-selectors-recognize-them-do-not-write-them/rewritten.spec.ts:4:1 › recommended locators on the locators page (3.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 passed (4.5s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "b06",
+   "kind": "remember",
+   "heading": "Legacy selectors",
+   "points": [
+    "Recognize CSS chains and XPath",
+    "text=, >>, nth-match, near: old",
+    "Roles, labels and text first",
+    "CSS only when nothing else exists"
+   ],
+   "audio": "07-10b/voice/b06.mp3",
+   "duration": 16.347
+  }
+ ],
+ "preview": false
+}

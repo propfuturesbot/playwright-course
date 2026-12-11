@@ -1,0 +1,78 @@
+{
+ "lecture": "07-10a",
+ "title": "CSS, XPath and legacy selectors",
+ "file": "legacy.spec.ts",
+ "code_from": "course/lessons/07-10-css-xpath-and-legacy-selectors-recognize-them-do-not-write-them/legacy.spec.ts",
+ "voice": "lectures/07-10a-code/voice",
+ "narration": "lectures/07-10a-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/07-10a-code/run/run.mp4",
+   "terminal": "lectures/07-10a-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/07-10a-code/run/record.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "a01",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 0,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 10,
+     "text": "#billing-title ~ .button-row > button:nth-child(2)",
+     "note": "follows the page structure"
+    }
+   ]
+  },
+  {
+   "id": "a02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 13,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 17,
+     "text": "//h3[text()=\"Shipping address\"]/../div/button[1]",
+     "note": "XPath up and down"
+    }
+   ]
+  },
+  {
+   "id": "a03",
+   "kind": "type",
+   "cps": 34,
+   "typeFrom": 20,
+   "showLines": 38,
+   "marks": [
+    {
+     "line": 23,
+     "text": "text=Send feedback"
+    },
+    {
+     "line": 30,
+     "text": ":nth-match(:text(\"View\"), 4)"
+    },
+    {
+     "line": 35,
+     "text": "button:near(:text(\"Team plan\"))"
+    }
+   ]
+  },
+  {
+   "id": "a04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "a05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  }
+ ]
+}

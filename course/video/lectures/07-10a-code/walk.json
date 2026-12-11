@@ -1,0 +1,177 @@
+{
+ "title": "07-10a",
+ "file": "legacy.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/07-10-css-xpath-and-legacy-selectors-recognize-them-do-not-write-them/legacy.spec.ts",
+ "code_sha256": "d276dac9e51c10177a28fb8447fc63a7f42b5f08f2d7f070380f2af294bcfa7d",
+ "code": "import { test, expect } from '@playwright/test';\n\n// An inherited spec. It passes, but every locator below is a\n// form the docs advise against. Read it; do not copy it.\ntest('legacy selectors on the locators page', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/locators');\n\n  // A CSS chain that follows the page structure.\n  await page\n    .locator('#billing-title ~ .button-row > button:nth-child(2)')\n    .click();\n  await expect(page.locator('text=Saved billing address'))\n    .toBeVisible();\n\n  // XPath.\n  await page\n    .locator('//h3[text()=\"Shipping address\"]/../div/button[1]')\n    .click();\n  await expect(page.locator('text=Editing shipping address'))\n    .toBeVisible();\n\n  // The legacy text= locator.\n  await page.locator('text=Send feedback').click();\n\n  // :has-text() and >> chaining.\n  await page.locator('li:has-text(\"Desk lamp\") >> button').click();\n  await expect(page.locator('text=/Cart: 1 item/')).toBeVisible();\n\n  // :nth-match(), one-based: the fourth View button.\n  await page.locator(':nth-match(:text(\"View\"), 4)').click();\n  await expect(page.locator('text=Viewing Team South: Closed'))\n    .toBeVisible();\n\n  // A layout selector (deprecated).\n  await page.locator('button:near(:text(\"Team plan\"))').click();\n  await expect(page.locator('text=Team plan chosen'))\n    .toBeVisible();\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 07-10-css-xpath-and-legacy-selectors-recognize-them-do-not-write-them",
+  "          legacy.spec.ts",
+  "          notes.md",
+  "          rewritten.spec.ts",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "a01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 10,
+     "text": "#billing-title ~ .button-row > button:nth-child(2)",
+     "note": "follows the page structure"
+    }
+   ],
+   "audio": "07-10a/voice/a01.mp3",
+   "duration": 18.698
+  },
+  {
+   "id": "a02",
+   "kind": "type",
+   "typeFrom": 13,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 17,
+     "text": "//h3[text()=\"Shipping address\"]/../div/button[1]",
+     "note": "XPath up and down"
+    }
+   ],
+   "audio": "07-10a/voice/a02.mp3",
+   "duration": 9.102
+  },
+  {
+   "id": "a03",
+   "kind": "type",
+   "typeFrom": 20,
+   "showLines": 38,
+   "marks": [
+    {
+     "line": 23,
+     "text": "text=Send feedback"
+    },
+    {
+     "line": 30,
+     "text": ":nth-match(:text(\"View\"), 4)"
+    },
+    {
+     "line": 35,
+     "text": "button:near(:text(\"Team plan\"))"
+    }
+   ],
+   "audio": "07-10a/voice/a03.mp3",
+   "duration": 21.174
+  },
+  {
+   "id": "a04",
+   "kind": "run",
+   "audio": "07-10a/voice/a04.mp3",
+   "duration": 0.882,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-10a/run/pass.mp4",
+     "frames": 252,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-10a-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-10-css-xpath-and-legacy-selectors-recognize-them-do-not-write-them/legacy.spec.ts:5:1 › legacy selectors on the locators page (3.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 passed (4.6s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "a05",
+   "kind": "run",
+   "audio": "07-10a/voice/a05.mp3",
+   "duration": 6.084,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-10a/run/pass.mp4",
+     "frames": 252,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 37
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-10a-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-10-css-xpath-and-legacy-selectors-recognize-them-do-not-write-them/legacy.spec.ts:5:1 › legacy selectors on the locators page (3.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 passed (4.6s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  }
+ ],
+ "preview": false
+}

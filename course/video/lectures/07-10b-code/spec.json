@@ -1,0 +1,90 @@
+{
+ "lecture": "07-10b",
+ "title": "CSS, XPath and legacy selectors",
+ "file": "rewritten.spec.ts",
+ "code_from": "course/lessons/07-10-css-xpath-and-legacy-selectors-recognize-them-do-not-write-them/rewritten.spec.ts",
+ "voice": "lectures/07-10b-code/voice",
+ "narration": "lectures/07-10b-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/07-10b-code/run/run.mp4",
+   "terminal": "lectures/07-10b-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/07-10b-code/run/record.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "b01",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 0,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 9,
+     "text": "page.getByRole('region'",
+     "note": "the billing section"
+    },
+    {
+     "line": 12,
+     "text": "getByRole('button', { name: 'Save' })",
+     "note": "its Save button"
+    }
+   ]
+  },
+  {
+   "id": "b02",
+   "kind": "type",
+   "cps": 34,
+   "typeFrom": 13,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 25,
+     "text": ".filter({ hasText: 'Desk lamp' })"
+    },
+    {
+     "line": 36,
+     "text": ".filter({ hasText: 'Closed' })"
+    }
+   ]
+  },
+  {
+   "id": "b03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 42,
+   "showLines": 50,
+   "marks": [
+    {
+     "line": 45,
+     "text": "page.locator('[data-qa=\"plan-team\"]')",
+     "note": "last resort: one attribute"
+    }
+   ]
+  },
+  {
+   "id": "b04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "b05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "b06",
+   "kind": "remember",
+   "heading": "Legacy selectors",
+   "points": [
+    "Recognize CSS chains and XPath",
+    "text=, >>, nth-match, near: old",
+    "Roles, labels and text first",
+    "CSS only when nothing else exists"
+   ]
+  }
+ ]
+}

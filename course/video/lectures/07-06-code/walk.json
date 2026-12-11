@@ -88,13 +88,11 @@
    "marks": [
     {
      "line": 55,
-     "text": "waiting.or(arrived)",
-     "note": "either state is fine"
+     "text": "waiting.or(arrived)"
     },
     {
      "line": 57,
-     "text": "expect(arrived).toBeVisible()",
-     "note": "then the real check"
+     "text": "expect(arrived).toBeVisible()"
     }
    ],
    "audio": "07-06/voice/c04.mp3",

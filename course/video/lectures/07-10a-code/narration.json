@@ -1,0 +1,24 @@
+{
+ "lines": [
+  {
+   "id": "a01",
+   "text": "Here's an inherited test. It passes, but every locator in it is a form the docs advise against. You'll meet these in old projects, so let's learn to recognize them. First, a CSS chain that follows the page's structure: the second button in a row after the billing title. Move one button, and it clicks the wrong thing."
+  },
+  {
+   "id": "a02",
+   "text": "Next, XPath: find the heading, step up to its parent, then down to the first button. Same problem, and XPath doesn't reach inside shadow roots either."
+  },
+  {
+   "id": "a03",
+   "text": "Then the legacy text locator, old style chaining with two arrows, nth match, which counts from one, not zero, and a layout selector, near, which the docs mark as deprecated."
+  },
+  {
+   "id": "a04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "a05",
+   "text": "It passes. That's the trap: a passing test isn't the same as a test that lasts. Now the same steps, rewritten."
+  }
+ ]
+}

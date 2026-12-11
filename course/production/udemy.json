@@ -213,9 +213,10 @@
   },
   "7.6": {
    "id": 60061263,
-   "sha256": "55c319e71080a35e54572e60d587adba70333c4aed7f038180ce81a218811a9c",
+   "sha256": "b8b395e01f1fc712acc5e4f4ebcc3af50331a1644ab9d195a9cb5ecdd3110545",
    "made_with": "CourseSmith explanation (script 274c38f1-638e-4353-bdd1-372aa411a63d) + code walk lectures/07-06-code + closing card, join.py",
-   "owner_review": "pending"
+   "owner_review": "pending",
+   "note": "re-uploaded: crowded code notes in step c04 removed (they covered line 57)"
   },
   "7.7": {
    "id": 60061265,
@@ -225,9 +226,10 @@
   },
   "7.8": {
    "id": 60061267,
-   "sha256": "5b7e30b425bc2915d363ad16ec2aae0dc423d458d28bfbecae166cdadc80d79c",
+   "sha256": "fd5a03af91caf0fa06bbbc67860b14eba2cb1a0cc73d3205996d771952172c39",
    "made_with": "CourseSmith explanation (script 981050a6-6e14-4479-976a-58867de6a3d1) + code walk lectures/07-08-code (real run of 4 table tests) + closing card, join.py",
-   "owner_review": "pending"
+   "owner_review": "pending",
+   "note": "re-uploaded: crowded code notes in steps c03-c05 removed (they covered code)"
   },
   "7.9": {
    "id": 60061269

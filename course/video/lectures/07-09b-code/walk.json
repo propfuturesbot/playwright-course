@@ -30,13 +30,11 @@
    "marks": [
     {
      "line": 15,
-     "text": "getByLabel('Step').fill('3')",
-     "note": "inside an open root"
+     "text": "getByLabel('Step').fill('3')"
     },
     {
      "line": 20,
-     "text": "The page heard: count is 3",
-     "note": "the page heard it"
+     "text": "The page heard: count is 3"
     }
    ],
    "audio": "07-09b/voice/b01.mp3",

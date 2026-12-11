@@ -1,0 +1,7 @@
+npx playwright test -c course/video/lectures/07-10a-code/run/record.config.ts
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › course/lessons/07-10-css-xpath-and-legacy-selectors-recognize-them-do-not-write-them/legacy.spec.ts:5:1 › legacy selectors on the locators page (3.9s)
+
+  1 passed (4.6s)
