@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Two ways to wait for things that aren't a simple element on the page. Every test signs in first."
+  },
+  {
+   "id": "c02",
+   "text": "expect poll takes a function and calls it again and again. Here the function asks Orderly's API for the sales report's status and returns it."
+  },
+  {
+   "id": "c03",
+   "text": "We give it a readable message and a ten second timeout, and the poll keeps going until the status is ready."
+  },
+  {
+   "id": "c04",
+   "text": "toPass is for a whole block of steps. Here: reload the dashboard and check the status badge, with a short timeout inside. If the block fails, toPass runs all of it again, after one second, then every two, for up to fifteen seconds."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run both. The report takes a few seconds to be ready, so this run takes a little while."
+  },
+  {
+   "id": "c06",
+   "text": "Watch the dashboard: the second test reloads it until the badge finally says ready. Both pass, and neither test has a single fixed sleep in it."
+  },
+  {
+   "id": "c07",
+   "text": "Now let's expect a status the API never returns: done, instead of ready."
+  },
+  {
+   "id": "c08",
+   "text": "Run that test."
+  },
+  {
+   "id": "c09",
+   "text": "It keeps asking, again and again, for the full ten seconds. Then it fails, and look at the first line: our own message, the sales report should become ready. Below it, expected done, received ready, and the timeout it ran out of."
+  },
+  {
+   "id": "c10",
+   "text": "Put ready back."
+  },
+  {
+   "id": "c11",
+   "text": "So: expect poll calls a function until its value matches, and toPass retries a whole block until it passes. Give both a timeout and a readable message. Next, expect configure and assertion timeouts."
+  }
+ ]
+}

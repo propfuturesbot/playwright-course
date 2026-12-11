@@ -1,0 +1,158 @@
+{
+ "lecture": "10-06",
+ "title": "expect.poll and toPass",
+ "file": "report-status.spec.ts",
+ "code_from": "course/lessons/10-06-expect-poll-and-topass/report-status.spec.ts",
+ "voice": "lectures/10-06-code/voice",
+ "narration": "lectures/10-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/10-06-code/run/run.mp4",
+   "terminal": "lectures/10-06-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/10-06-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/10-06-code/run/run-broken.mp4",
+   "terminal": "lectures/10-06-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/10-06-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 10,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 15,
+     "text": ".poll(",
+     "note": "ask again and again"
+    },
+    {
+     "line": 17,
+     "text": "page.request.get("
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 22,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 24,
+     "text": "message: 'the sales report should become ready'",
+     "note": "a readable message"
+    },
+    {
+     "line": 28,
+     "text": ".toBe('ready')"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 30,
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 35,
+     "text": "await expect(async () => {",
+     "note": "retry the whole block"
+    },
+    {
+     "line": 40,
+     "text": ".toPass({"
+    },
+    {
+     "line": 41,
+     "text": "intervals: [1_000, 2_000]"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('poll the API until the report is ready', async ({ page }) => {\n  await page.goto('http://localhost:4100/dashboard');\n\n  await expect\n    .poll(\n      async () => {\n        const response = await page.request.get(\n          'http://localhost:4100/api/reports/status',\n        );\n        const body = (await response.json()) as { status: string };\n        return body.status;\n      },\n      {\n        message: 'the sales report should become ready',\n        timeout: 10_000,\n      },\n    )\n    .toBe('done');\n});\n\ntest('reload until the badge says Ready', async ({ page }) => {\n  await page.goto('http://localhost:4100/dashboard');\n  const badge = page.getByTestId('report-status');\n\n  await expect(async () => {\n    await page.reload();\n    await expect(badge).toHaveText('Report status: Ready', {\n      timeout: 500,\n    });\n  }).toPass({\n    intervals: [1_000, 2_000],\n    timeout: 15_000,\n  });\n});\n",
+   "focus": [
+    28,
+    28
+   ],
+   "marks": [
+    {
+     "line": 28,
+     "text": ".toBe('"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c10",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('poll the API until the report is ready', async ({ page }) => {\n  await page.goto('http://localhost:4100/dashboard');\n\n  await expect\n    .poll(\n      async () => {\n        const response = await page.request.get(\n          'http://localhost:4100/api/reports/status',\n        );\n        const body = (await response.json()) as { status: string };\n        return body.status;\n      },\n      {\n        message: 'the sales report should become ready',\n        timeout: 10_000,\n      },\n    )\n    .toBe('ready');\n});\n\ntest('reload until the badge says Ready', async ({ page }) => {\n  await page.goto('http://localhost:4100/dashboard');\n  const badge = page.getByTestId('report-status');\n\n  await expect(async () => {\n    await page.reload();\n    await expect(badge).toHaveText('Report status: Ready', {\n      timeout: 500,\n    });\n  }).toPass({\n    intervals: [1_000, 2_000],\n    timeout: 15_000,\n  });\n});\n",
+   "focus": [
+    28,
+    28
+   ],
+   "marks": [
+    {
+     "line": 28,
+     "text": ".toBe('"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "remember",
+   "heading": "Poll and toPass",
+   "points": [
+    "expect.poll: call until it matches",
+    "toPass: retry a whole block",
+    "Always give a timeout",
+    "A message makes failures readable"
+   ]
+  }
+ ]
+}

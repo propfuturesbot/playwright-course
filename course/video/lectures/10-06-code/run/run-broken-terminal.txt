@@ -1,0 +1,14 @@
+npx playwright test -c course/video/lectures/10-06-code/run/record-broken.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/10-06-expect-poll-and-topass/report-status.spec.ts:11:1 › poll the API until the report is ready (11.2s)
+
+    Error: the sales report should become ready
+    Expected: "done"
+    Received: "ready"
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+    > 28 |     .toBe('done');
+
+  1 failed
