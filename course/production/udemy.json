@@ -302,7 +302,10 @@
    "owner_review": "pending"
   },
   "8.9": {
-   "id": 60061297
+   "id": 60061297,
+   "sha256": "cade13c6db1a74eac93d2fe7758f94a3d0a55fb0ae7262fd91bc057bf1c70f7f",
+   "made_with": "CourseSmith explanation (script 29a77b0b-981d-4407-9f90-039e2ba3c573, motioncraft) + code walk lectures/08-09-code (real pass, real force failure, real misleading dispatchEvent pass) + closing card, join.py",
+   "owner_review": "pending"
   },
   "8.10": {
    "id": 60061299,
