@@ -1,0 +1,9 @@
+npx playwright test -c course/video/lectures/11-02-code/run/record.config.ts
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/11-02-frames-framelocator-nested-frames-and-the-no-selector-form/frames.spec.ts:12:1 › pay inside the payment frame (1.8s)
+  ✓  2 [chromium] › course/lessons/11-02-frames-framelocator-nested-frames-and-the-no-selector-form/frames.spec.ts:27:1 › a button two frames deep (1.3s)
+  ✓  3 [chromium] › course/lessons/11-02-frames-framelocator-nested-frames-and-the-no-selector-form/frames.spec.ts:40:1 › no selector: search every frame (2.4s)
+
+  3 passed (6.2s)

@@ -1,0 +1,52 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Frames: a page inside the page. Every test signs in and opens the frames playground."
+  },
+  {
+   "id": "c02",
+   "text": "The payment form lives in its own frame. frameLocator steps into it, found by its title, and then you find things inside it exactly as usual: the name on card, the Pay button, the status. And the page around the frame hears that the payment was accepted."
+  },
+  {
+   "id": "c03",
+   "text": "Frames can be nested. Chain frameLocator twice: into the outer frame, then the inner one, and click the button two frames deep."
+  },
+  {
+   "id": "c04",
+   "text": "And since Playwright one point six three, frameLocator with no selector at all means any frame on the page. It finds the same inner button without naming either frame."
+  },
+  {
+   "id": "c05",
+   "text": "It even reaches a frame that sits inside a shadow root, the delivery note form, with nothing special."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run all three."
+  },
+  {
+   "id": "c07",
+   "text": "Three passes: one frame, a frame inside a frame, and the no-selector form."
+  },
+  {
+   "id": "c08",
+   "text": "Now the classic slip: look for the name on card field on the page, instead of inside the payment frame."
+  },
+  {
+   "id": "c09",
+   "text": "Run it."
+  },
+  {
+   "id": "c10",
+   "text": "The fill just waits for a Name on card field on the page itself. It never finds one, because that field lives inside the frame, so the test times out. If something visibly on screen can't be found, check whether it's in a frame."
+  },
+  {
+   "id": "c11",
+   "text": "Step back into the frame."
+  },
+  {
+   "id": "c12",
+   "text": "So: use frameLocator to step into a frame, chain it for nested frames, or leave the selector out to search every frame. A page-level locator never looks inside a frame. Next, native dialogs and beforeunload."
+  }
+ ]
+}

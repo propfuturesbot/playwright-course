@@ -1,0 +1,166 @@
+{
+ "lecture": "11-02",
+ "title": "Frames: frameLocator, nested frames and the no-selector form",
+ "file": "frames.spec.ts",
+ "code_from": "course/lessons/11-02-frames-framelocator-nested-frames-and-the-no-selector-form/frames.spec.ts",
+ "voice": "lectures/11-02-code/voice",
+ "narration": "lectures/11-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/11-02-code/run/run.mp4",
+   "terminal": "lectures/11-02-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/11-02-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/11-02-code/run/run-broken.mp4",
+   "terminal": "lectures/11-02-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/11-02-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 9,
+     "text": "playground/frames",
+     "note": "the frames page"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 11,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 13,
+     "text": "page.frameLocator('iframe[title=\"Payment form\"]')",
+     "note": "step into the frame"
+    },
+    {
+     "line": 15,
+     "text": "payment.getByLabel('Name on card')",
+     "note": "then find as usual"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 25,
+   "showLines": 38,
+   "marks": [
+    {
+     "line": 29,
+     "text": ".frameLocator('iframe[title=\"Outer frame\"]')",
+     "note": "the outer frame"
+    },
+    {
+     "line": 30,
+     "text": ".frameLocator('iframe[title=\"Inner frame\"]')",
+     "note": "then the inner one"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 38,
+   "showLines": 50,
+   "marks": [
+    {
+     "line": 42,
+     "text": "page.frameLocator()",
+     "note": "any frame on the page"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 50,
+   "showLines": 57,
+   "marks": [
+    {
+     "line": 52,
+     "text": "anyFrame.getByLabel('Delivery note')",
+     "note": "even in a shadow root"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/frames');\n});\n\ntest('pay inside the payment frame', async ({ page }) => {\n  const payment = page.frameLocator('iframe[title=\"Payment form\"]');\n\n  await page.getByLabel('Name on card').fill('Ada Lane');\n  await payment.getByRole('button', { name: 'Pay' }).click();\n\n  await expect(payment.getByRole('status')).toHaveText(\n    'Payment sent',\n  );\n  // The frame told the page around it.\n  await expect(\n    page.getByText('Payment accepted from Ada Lane'),\n  ).toBeVisible();\n});\n\ntest('a button two frames deep', async ({ page }) => {\n  const inner = page\n    .frameLocator('iframe[title=\"Outer frame\"]')\n    .frameLocator('iframe[title=\"Inner frame\"]');\n\n  await inner\n    .getByRole('button', { name: 'Confirm in inner frame' })\n    .click();\n  await expect(inner.getByRole('status')).toHaveText(\n    'Confirmed 1 time',\n  );\n});\n\ntest('no selector: search every frame', async ({ page }) => {\n  // Since 1.63: no selector means \"any frame on the page\".\n  const anyFrame = page.frameLocator();\n\n  await anyFrame\n    .getByRole('button', { name: 'Confirm in inner frame' })\n    .click();\n  await expect(\n    anyFrame.getByText('Confirmed 1 time'),\n  ).toBeVisible();\n\n  // This frame sits inside a shadow root; no selector needed.\n  await anyFrame.getByLabel('Delivery note').fill('Leave at door');\n  await anyFrame.getByRole('button', { name: 'Save note' }).click();\n  await expect(\n    anyFrame.getByText('Saved note: Leave at door'),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": ".getByLabel('Name on card')"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c11",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/frames');\n});\n\ntest('pay inside the payment frame', async ({ page }) => {\n  const payment = page.frameLocator('iframe[title=\"Payment form\"]');\n\n  await payment.getByLabel('Name on card').fill('Ada Lane');\n  await payment.getByRole('button', { name: 'Pay' }).click();\n\n  await expect(payment.getByRole('status')).toHaveText(\n    'Payment sent',\n  );\n  // The frame told the page around it.\n  await expect(\n    page.getByText('Payment accepted from Ada Lane'),\n  ).toBeVisible();\n});\n\ntest('a button two frames deep', async ({ page }) => {\n  const inner = page\n    .frameLocator('iframe[title=\"Outer frame\"]')\n    .frameLocator('iframe[title=\"Inner frame\"]');\n\n  await inner\n    .getByRole('button', { name: 'Confirm in inner frame' })\n    .click();\n  await expect(inner.getByRole('status')).toHaveText(\n    'Confirmed 1 time',\n  );\n});\n\ntest('no selector: search every frame', async ({ page }) => {\n  // Since 1.63: no selector means \"any frame on the page\".\n  const anyFrame = page.frameLocator();\n\n  await anyFrame\n    .getByRole('button', { name: 'Confirm in inner frame' })\n    .click();\n  await expect(\n    anyFrame.getByText('Confirmed 1 time'),\n  ).toBeVisible();\n\n  // This frame sits inside a shadow root; no selector needed.\n  await anyFrame.getByLabel('Delivery note').fill('Leave at door');\n  await anyFrame.getByRole('button', { name: 'Save note' }).click();\n  await expect(\n    anyFrame.getByText('Saved note: Leave at door'),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": ".getByLabel('Name on card')"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "kind": "remember",
+   "heading": "Frames",
+   "points": [
+    "frameLocator steps into a frame",
+    "Chain it for nested frames",
+    "No selector: every frame",
+    "Page locators don't look inside"
+   ]
+  }
+ ]
+}

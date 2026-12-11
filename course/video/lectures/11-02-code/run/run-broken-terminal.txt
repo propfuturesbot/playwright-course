@@ -1,0 +1,14 @@
+npx playwright test -c course/video/lectures/11-02-code/run/record-broken.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/11-02-frames-framelocator-nested-frames-and-the-no-selector-form/frames.spec.ts:12:1 › pay inside the payment frame (8.7s)
+
+    Test timeout of 8000ms exceeded.
+    Error: locator.fill: Test timeout of 8000ms exceeded.
+      - waiting for getByLabel('Name on card')
+
+      13 |   const payment = page.frameLocator('iframe[title="Payment form"]');
+    > 15 |   await page.getByLabel('Name on card').fill('Ada Lane');
+
+  1 failed
