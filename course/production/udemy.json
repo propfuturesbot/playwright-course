@@ -176,8 +176,10 @@
    "id": 60061255,
    "asset": 78877027,
    "uploaded": "course/video/out/07-02-pilot.mp4",
-   "sha256": "b3218cb965bd8a1fb61c11ccf059c800acdf41434469681339c1da11a7c7ddba",
-   "replace": "voice sounded wrong (eleven_v3 slowed 0.82x); re-voice with ElevenLabs Tej_voice HRs5R8FwJBHvsw52nKMv, eleven_multilingual_v2, CourseSmith settings, no tempo change, then re-upload"
+   "sha256": "201160e3490cc0fa404d4297352a0f6434b09dc6585a33c7b7773746c45076f7",
+   "made_with": "CourseSmith explanation (script 6c2d6135-348d-47be-8977-2dba23691c2e) + code walk re-voiced with Tej_voice (pilots/07-02/voice-tej) + CourseSmith closing card, joined with tools/join.py",
+   "owner_review": "pending",
+   "replaced": "2026-12-11: old wrong-voice upload replaced"
   },
   "7.3": {
    "id": 60061257,

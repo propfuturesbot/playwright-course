@@ -3,7 +3,7 @@
  "title": "getByRole first, and why",
  "file": "get-by-role.spec.ts",
  "code_from": "course/lessons/07-02-getbyrole-first-and-why/get-by-role.spec.ts",
- "voice": "pilots/07-02/voice",
+ "voice": "pilots/07-02/voice-tej",
  "narration": "pilots/07-02/code-narration.json",
  "shots": [],
  "runs": {
@@ -15,43 +15,181 @@
   }
  },
  "steps": [
-  {"id": "c01", "kind": "type", "cps": 30, "typeFrom": 0, "showLines": 5,
-   "marks": [{"line": 4, "text": "'sign in with role locators only'", "note": "nothing but roles"}]},
-  {"id": "c02", "kind": "type", "typeFrom": 5, "showLines": 9,
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 5,
    "marks": [
-    {"line": 9, "text": "'textbox'", "note": "a textbox too"},
-    {"line": 8, "text": "name: 'Email'", "note": "the label the user reads"}
-   ]},
-  {"id": "c03", "kind": "method", "showLines": 9, "focus": [8, 9],
-   "marks": [{"line": 8, "text": "'Email'"}, {"line": 9, "text": "'Password'"}],
+    {
+     "line": 4,
+     "text": "'sign in with role locators only'",
+     "note": "nothing but roles"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 5,
+   "showLines": 9,
+   "marks": [
+    {
+     "line": 9,
+     "text": "'textbox'",
+     "note": "a textbox too"
+    },
+    {
+     "line": 8,
+     "text": "name: 'Email'",
+     "note": "the label the user reads"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 9,
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "'Email'"
+    },
+    {
+     "line": 9,
+     "text": "'Password'"
+    }
+   ],
    "method": {
     "signature": "page.getByRole(role[, options]): Locator",
     "text": "Allows locating elements by their ARIA role, ARIA attributes and accessible name."
-   }},
-  {"id": "c04", "kind": "type", "cps": 30, "typeFrom": 9, "showLines": 12,
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 9,
+   "showLines": 12,
    "marks": [
-    {"line": 12, "text": "'button', { name: 'Sign in' }", "note": "role button, name Sign in"},
-    {"line": 10, "text": "fill"},
-    {"line": 12, "text": "click"}
-   ]},
-  {"id": "c05", "kind": "type", "typeFrom": 12, "showLines": 21,
+    {
+     "line": 12,
+     "text": "'button', { name: 'Sign in' }",
+     "note": "role button, name Sign in"
+    },
+    {
+     "line": 10,
+     "text": "fill"
+    },
+    {
+     "line": 12,
+     "text": "click"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 21,
    "marks": [
-    {"line": 15, "text": "'heading', { name: 'Dashboard' }", "note": "the Dashboard heading"},
-    {"line": 17, "text": "'link', { name: 'Customers' }", "note": "click the Customers link"},
-    {"line": 19, "text": "'heading', { name: 'Customers' }", "note": "the Customers heading"}
-   ]},
-  {"id": "c06", "kind": "type", "typeFrom": 21, "showLines": 35, "cps": 30,
-   "marks": [{"line": 34, "text": "name: 'place order'", "note": "any part, any case"}]},
-  {"id": "c07", "kind": "type", "typeFrom": 35, "showLines": 40,
-   "marks": [{"line": 39, "text": "exact: true", "note": "whole name, same case"}]},
-  {"id": "c08", "kind": "type", "cps": 30, "typeFrom": 40, "showLines": 46,
+    {
+     "line": 15,
+     "text": "'heading', { name: 'Dashboard' }",
+     "note": "the Dashboard heading"
+    },
+    {
+     "line": 17,
+     "text": "'link', { name: 'Customers' }",
+     "note": "click the Customers link"
+    },
+    {
+     "line": 19,
+     "text": "'heading', { name: 'Customers' }",
+     "note": "the Customers heading"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "typeFrom": 21,
+   "showLines": 35,
+   "cps": 30,
    "marks": [
-    {"line": 44, "text": "^", "note": "anchored at the start"},
-    {"line": 44, "text": "$", "note": "anchored at the end"},
-    {"line": 44, "text": "i", "note": "case insensitive"}
-   ]},
-  {"id": "c09", "kind": "run", "run": "pass", "showLines": 46},
-  {"id": "c10", "kind": "run", "run": "pass", "continue": true, "showLines": 46,
-   "zoom": [{"at": 1.2, "rect": [40, 0, 820, 461], "hold": 3.5}]}
+    {
+     "line": 34,
+     "text": "name: 'place order'",
+     "note": "any part, any case"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "type",
+   "typeFrom": 35,
+   "showLines": 40,
+   "marks": [
+    {
+     "line": 39,
+     "text": "exact: true",
+     "note": "whole name, same case"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 40,
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 44,
+     "text": "^",
+     "note": "anchored at the start"
+    },
+    {
+     "line": 44,
+     "text": "$",
+     "note": "anchored at the end"
+    },
+    {
+     "line": 44,
+     "text": "i",
+     "note": "case insensitive"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "pass",
+   "showLines": 46
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "pass",
+   "continue": true,
+   "showLines": 46,
+   "zoom": [
+    {
+     "at": 1.2,
+     "rect": [
+      40,
+      0,
+      820,
+      461
+     ],
+     "hold": 3.5
+    }
+   ]
+  }
  ]
 }
