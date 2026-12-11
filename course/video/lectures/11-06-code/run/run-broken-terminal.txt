@@ -1,0 +1,10 @@
+npx playwright test -c course/video/lectures/11-06-code/run/record-broken.config.ts
+Running 1 test using 1 worker
+  ✘  1 [chromium] › course/lessons/11-06-page-events-on-the-broken-page-console-pageerror-requestfailed/page-events.spec.ts:16:1 › hear what the broken page does (1.8s)
+    Error: expect(received).toEqual(expected) // deep equality
+    +   "Orderly broken page: this console error is intentional.",
+    +   "Orderly broken page: this console warning is intentional.",
+    +   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    +   "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    > 36 |   expect(texts).toEqual([]);
+  1 failed

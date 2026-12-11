@@ -1,0 +1,64 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Page events: listening to what a page does behind the scenes. Every test signs in first."
+  },
+  {
+   "id": "c02",
+   "text": "Orderly has a page that misbehaves on purpose. Before opening it, we start listening: console messages, uncaught page errors, requests that failed, and every response. Listen first, then open the page."
+  },
+  {
+   "id": "c03",
+   "text": "The uncaught error arrives about a second after the page loads, so expect poll waits until there's exactly one, and we check its message."
+  },
+  {
+   "id": "c04",
+   "text": "The console messages include the page's deliberate error and warning."
+  },
+  {
+   "id": "c05",
+   "text": "And notice: a 404 or a 500 is still an answer from the server, so those show up as responses with a bad status, not as failed requests. Failed requests stay empty."
+  },
+  {
+   "id": "c06",
+   "text": "The dashboard, on the other hand, should be quiet: no page errors and no console messages while it loads its report."
+  },
+  {
+   "id": "c07",
+   "text": "page once catches only the first message. And off removes a listener, so this one never hears anything."
+  },
+  {
+   "id": "c08",
+   "text": "You can also ask afterwards: the page keeps what it has seen, so console messages and page errors can be read at the end."
+  },
+  {
+   "id": "c09",
+   "text": "Let's run all three."
+  },
+  {
+   "id": "c10",
+   "text": "Three passes: a noisy page heard clearly, a quiet dashboard, and the once, off and ask-later styles."
+  },
+  {
+   "id": "c11",
+   "text": "Now a tempting rule: this page must have no console messages at all."
+  },
+  {
+   "id": "c12",
+   "text": "Run it."
+  },
+  {
+   "id": "c13",
+   "text": "It fails, and the diff is useful: it lists everything the page logged, including the two failed resource loads. That's a handy way to find out what a page is really printing."
+  },
+  {
+   "id": "c14",
+   "text": "Put the original check back."
+  },
+  {
+   "id": "c15",
+   "text": "So: start listening before you open the page. Console, page error, request failed and response each tell you something different, and a 404 is a response, not a failed request. Use once, off, or ask afterwards. Next, evaluate, and why handles are discouraged."
+  }
+ ]
+}

@@ -1,0 +1,450 @@
+{
+ "title": "11-06",
+ "file": "page-events.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/11-06-page-events-on-the-broken-page-console-pageerror-requestfailed/page-events.spec.ts",
+ "code_sha256": "5c1a0c436454bd4604644725adf010f806e4c509d3cb9a2088cf519012b83581",
+ "code": "import { test, expect } from '@playwright/test';\nimport type {\n  ConsoleMessage,\n  Request,\n  Response,\n} from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('hear what the broken page does', async ({ page }) => {\n  // Listen first, then open the page.\n  const messages: ConsoleMessage[] = [];\n  const pageErrors: Error[] = [];\n  const failed: Request[] = [];\n  const responses: Response[] = [];\n  page.on('console', (message) => messages.push(message));\n  page.on('pageerror', (error) => pageErrors.push(error));\n  page.on('requestfailed', (request) => failed.push(request));\n  page.on('response', (response) => responses.push(response));\n\n  await page.goto('http://localhost:4100/playground/broken');\n\n  // The uncaught error comes one second after load.\n  await expect.poll(() => pageErrors.length).toBe(1);\n  expect(pageErrors[0].message).toBe(\n    'Orderly broken page: this uncaught error is intentional.',\n  );\n\n  const texts = messages.map((message) => message.text());\n  expect(texts).toContain(\n    'Orderly broken page: this console error is intentional.',\n  );\n  expect(texts).toContain(\n    'Orderly broken page: this console warning is intentional.',\n  );\n\n  // A 404 or a 500 is still an answer, so not 'requestfailed'.\n  const bad = responses\n    .filter((response) => response.status() >= 400)\n    .map((response) => response.status());\n  expect(bad.sort()).toEqual([404, 500]);\n  expect(failed).toEqual([]);\n});\n\ntest('the dashboard stays quiet', async ({ page }) => {\n  const heard: string[] = [];\n  page.on('pageerror', (error) => heard.push(error.message));\n  page.on('console', (message) => heard.push(message.text()));\n\n  await page.goto('http://localhost:4100/dashboard');\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible();\n\n  expect(heard).toEqual([]);\n});\n\ntest('once, off, and asking afterwards', async ({ page }) => {\n  const first: string[] = [];\n  page.once('console', (message) => first.push(message.text()));\n\n  const all: string[] = [];\n  const collect = (message: ConsoleMessage) => {\n    all.push(message.text());\n  };\n  page.on('console', collect);\n  page.off('console', collect);\n\n  await page.goto('http://localhost:4100/playground/broken');\n  await expect.poll(() => first).toHaveLength(1);\n  expect(all).toEqual([]);\n\n  // Pull style: ask the page for what it has seen so far.\n  const messages = await page.consoleMessages();\n  expect(messages.length).toBeGreaterThan(0);\n  await expect\n    .poll(async () => (await page.pageErrors()).length)\n    .toBe(1);\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 11-06-page-events-on-the-broken-page-console-pageerror-requestfailed",
+  "          notes.md",
+  "          page-events.spec.ts",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 9,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ],
+   "audio": "11-06/voice/c01.mp3",
+   "duration": 10.714
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 15,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 22,
+     "text": "page.on('console'",
+     "note": "console messages"
+    },
+    {
+     "line": 23,
+     "text": "page.on('pageerror'",
+     "note": "uncaught errors"
+    },
+    {
+     "line": 24,
+     "text": "page.on('requestfailed'"
+    },
+    {
+     "line": 25,
+     "text": "page.on('response'"
+    }
+   ],
+   "audio": "11-06/voice/c02.mp3",
+   "duration": 16.426
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 26,
+   "showLines": 34,
+   "marks": [
+    {
+     "line": 30,
+     "text": "expect.poll(() => pageErrors.length).toBe(1)",
+     "note": "the error comes later"
+    }
+   ],
+   "audio": "11-06/voice/c03.mp3",
+   "duration": 10.243
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 34,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 36,
+     "text": "expect(texts).toContain("
+    }
+   ],
+   "audio": "11-06/voice/c04.mp3",
+   "duration": 9.357
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 42,
+   "showLines": 50,
+   "marks": [
+    {
+     "line": 47,
+     "text": "toEqual([404, 500])",
+     "note": "answers, not failures"
+    },
+    {
+     "line": 48,
+     "text": "expect(failed).toEqual([])"
+    }
+   ],
+   "audio": "11-06/voice/c05.mp3",
+   "duration": 10.217
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "typeFrom": 50,
+   "showLines": 63,
+   "marks": [
+    {
+     "line": 61,
+     "text": "expect(heard).toEqual([])",
+     "note": "a quiet page"
+    }
+   ],
+   "audio": "11-06/voice/c06.mp3",
+   "duration": 14.266
+  },
+  {
+   "id": "c07",
+   "kind": "type",
+   "typeFrom": 63,
+   "showLines": 78,
+   "marks": [
+    {
+     "line": 66,
+     "text": "page.once('console'",
+     "note": "just the first one"
+    },
+    {
+     "line": 73,
+     "text": "page.off('console', collect)"
+    }
+   ],
+   "audio": "11-06/voice/c07.mp3",
+   "duration": 16.009
+  },
+  {
+   "id": "c08",
+   "kind": "type",
+   "typeFrom": 78,
+   "showLines": 85,
+   "marks": [
+    {
+     "line": 80,
+     "text": "page.consoleMessages()",
+     "note": "ask afterwards"
+    }
+   ],
+   "audio": "11-06/voice/c08.mp3",
+   "duration": 9.05
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "audio": "11-06/voice/c09.mp3",
+   "duration": 1.115,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-06/run/pass.mp4",
+     "frames": 264,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-06-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/11-06-page-events-on-the-broken-page-console-pageerror-requestfailed/page-events.spec.ts:16:1 › hear what the broken page does (1.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/11-06-page-events-on-the-broken-page-console-pageerror-requestfailed/page-events.spec.ts:51:1 › the dashboard stays quiet (3.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/11-06-page-events-on-the-broken-page-console-pageerror-requestfailed/page-events.spec.ts:64:1 › once, off, and asking afterwards (1.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (7.9s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "audio": "11-06/voice/c10.mp3",
+   "duration": 6.362,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-06/run/pass.mp4",
+     "frames": 264,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 44
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-06-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/11-06-page-events-on-the-broken-page-console-pageerror-requestfailed/page-events.spec.ts:16:1 › hear what the broken page does (1.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/11-06-page-events-on-the-broken-page-console-pageerror-requestfailed/page-events.spec.ts:51:1 › the dashboard stays quiet (3.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/11-06-page-events-on-the-broken-page-console-pageerror-requestfailed/page-events.spec.ts:64:1 › once, off, and asking afterwards (1.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (7.9s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c11",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport type {\n  ConsoleMessage,\n  Request,\n  Response,\n} from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('hear what the broken page does', async ({ page }) => {\n  // Listen first, then open the page.\n  const messages: ConsoleMessage[] = [];\n  const pageErrors: Error[] = [];\n  const failed: Request[] = [];\n  const responses: Response[] = [];\n  page.on('console', (message) => messages.push(message));\n  page.on('pageerror', (error) => pageErrors.push(error));\n  page.on('requestfailed', (request) => failed.push(request));\n  page.on('response', (response) => responses.push(response));\n\n  await page.goto('http://localhost:4100/playground/broken');\n\n  // The uncaught error comes one second after load.\n  await expect.poll(() => pageErrors.length).toBe(1);\n  expect(pageErrors[0].message).toBe(\n    'Orderly broken page: this uncaught error is intentional.',\n  );\n\n  const texts = messages.map((message) => message.text());\n  expect(texts).toEqual([]);\n  expect(texts).toContain(\n    'Orderly broken page: this console warning is intentional.',\n  );\n\n  // A 404 or a 500 is still an answer, so not 'requestfailed'.\n  const bad = responses\n    .filter((response) => response.status() >= 400)\n    .map((response) => response.status());\n  expect(bad.sort()).toEqual([404, 500]);\n  expect(failed).toEqual([]);\n});\n\ntest('the dashboard stays quiet', async ({ page }) => {\n  const heard: string[] = [];\n  page.on('pageerror', (error) => heard.push(error.message));\n  page.on('console', (message) => heard.push(message.text()));\n\n  await page.goto('http://localhost:4100/dashboard');\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible();\n\n  expect(heard).toEqual([]);\n});\n\ntest('once, off, and asking afterwards', async ({ page }) => {\n  const first: string[] = [];\n  page.once('console', (message) => first.push(message.text()));\n\n  const all: string[] = [];\n  const collect = (message: ConsoleMessage) => {\n    all.push(message.text());\n  };\n  page.on('console', collect);\n  page.off('console', collect);\n\n  await page.goto('http://localhost:4100/playground/broken');\n  await expect.poll(() => first).toHaveLength(1);\n  expect(all).toEqual([]);\n\n  // Pull style: ask the page for what it has seen so far.\n  const messages = await page.consoleMessages();\n  expect(messages.length).toBeGreaterThan(0);\n  await expect\n    .poll(async () => (await page.pageErrors()).length)\n    .toBe(1);\n});\n",
+   "focus": [
+    36,
+    36
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "expect(texts).to"
+    }
+   ],
+   "audio": "11-06/voice/c11.mp3",
+   "duration": 3.855
+  },
+  {
+   "id": "c12",
+   "kind": "run",
+   "audio": "11-06/voice/c12.mp3",
+   "duration": 0.697,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-06/run/broken.mp4",
+     "frames": 222,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-06-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/11-06-page-events-on-the-broken-page-console-pageerror-requestfailed/page-events.spec.ts:16:1 › hear what the broken page does (1.8s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    Error: expect(received).toEqual(expected) // deep equality",
+      "tone": "bad"
+     },
+     {
+      "text": "    +   \"Orderly broken page: this console error is intentional.\",",
+      "tone": "plain"
+     },
+     {
+      "text": "    +   \"Orderly broken page: this console warning is intentional.\",",
+      "tone": "plain"
+     },
+     {
+      "text": "    +   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",",
+      "tone": "plain"
+     },
+     {
+      "text": "    +   \"Failed to load resource: the server responded with a status of 500 (Internal Server Error)\",",
+      "tone": "bad"
+     },
+     {
+      "text": "    > 36 |   expect(texts).toEqual([]);",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt"
+   }
+  },
+  {
+   "id": "c13",
+   "kind": "run",
+   "audio": "11-06/voice/c13.mp3",
+   "duration": 9.288,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-06/run/broken.mp4",
+     "frames": 222,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 32
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-06-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/11-06-page-events-on-the-broken-page-console-pageerror-requestfailed/page-events.spec.ts:16:1 › hear what the broken page does (1.8s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    Error: expect(received).toEqual(expected) // deep equality",
+      "tone": "bad"
+     },
+     {
+      "text": "    +   \"Orderly broken page: this console error is intentional.\",",
+      "tone": "plain"
+     },
+     {
+      "text": "    +   \"Orderly broken page: this console warning is intentional.\",",
+      "tone": "plain"
+     },
+     {
+      "text": "    +   \"Failed to load resource: the server responded with a status of 404 (Not Found)\",",
+      "tone": "plain"
+     },
+     {
+      "text": "    +   \"Failed to load resource: the server responded with a status of 500 (Internal Server Error)\",",
+      "tone": "bad"
+     },
+     {
+      "text": "    > 36 |   expect(texts).toEqual([]);",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c14",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport type {\n  ConsoleMessage,\n  Request,\n  Response,\n} from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('hear what the broken page does', async ({ page }) => {\n  // Listen first, then open the page.\n  const messages: ConsoleMessage[] = [];\n  const pageErrors: Error[] = [];\n  const failed: Request[] = [];\n  const responses: Response[] = [];\n  page.on('console', (message) => messages.push(message));\n  page.on('pageerror', (error) => pageErrors.push(error));\n  page.on('requestfailed', (request) => failed.push(request));\n  page.on('response', (response) => responses.push(response));\n\n  await page.goto('http://localhost:4100/playground/broken');\n\n  // The uncaught error comes one second after load.\n  await expect.poll(() => pageErrors.length).toBe(1);\n  expect(pageErrors[0].message).toBe(\n    'Orderly broken page: this uncaught error is intentional.',\n  );\n\n  const texts = messages.map((message) => message.text());\n  expect(texts).toContain(\n    'Orderly broken page: this console error is intentional.',\n  );\n  expect(texts).toContain(\n    'Orderly broken page: this console warning is intentional.',\n  );\n\n  // A 404 or a 500 is still an answer, so not 'requestfailed'.\n  const bad = responses\n    .filter((response) => response.status() >= 400)\n    .map((response) => response.status());\n  expect(bad.sort()).toEqual([404, 500]);\n  expect(failed).toEqual([]);\n});\n\ntest('the dashboard stays quiet', async ({ page }) => {\n  const heard: string[] = [];\n  page.on('pageerror', (error) => heard.push(error.message));\n  page.on('console', (message) => heard.push(message.text()));\n\n  await page.goto('http://localhost:4100/dashboard');\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible();\n\n  expect(heard).toEqual([]);\n});\n\ntest('once, off, and asking afterwards', async ({ page }) => {\n  const first: string[] = [];\n  page.once('console', (message) => first.push(message.text()));\n\n  const all: string[] = [];\n  const collect = (message: ConsoleMessage) => {\n    all.push(message.text());\n  };\n  page.on('console', collect);\n  page.off('console', collect);\n\n  await page.goto('http://localhost:4100/playground/broken');\n  await expect.poll(() => first).toHaveLength(1);\n  expect(all).toEqual([]);\n\n  // Pull style: ask the page for what it has seen so far.\n  const messages = await page.consoleMessages();\n  expect(messages.length).toBeGreaterThan(0);\n  await expect\n    .poll(async () => (await page.pageErrors()).length)\n    .toBe(1);\n});\n",
+   "focus": [
+    36,
+    38
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "expect(texts).to"
+    }
+   ],
+   "audio": "11-06/voice/c14.mp3",
+   "duration": 1.347
+  },
+  {
+   "id": "c15",
+   "kind": "remember",
+   "heading": "Page events",
+   "points": [
+    "Listen before you open the page",
+    "console, pageerror, requestfailed",
+    "A 404 is a response",
+    "once, off, or ask afterwards"
+   ],
+   "audio": "11-06/voice/c15.mp3",
+   "duration": 16.161
+  }
+ ],
+ "preview": false
+}

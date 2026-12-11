@@ -1,0 +1,218 @@
+{
+ "lecture": "11-06",
+ "title": "Page events on the broken page",
+ "file": "page-events.spec.ts",
+ "code_from": "course/lessons/11-06-page-events-on-the-broken-page-console-pageerror-requestfailed/page-events.spec.ts",
+ "voice": "lectures/11-06-code/voice",
+ "narration": "lectures/11-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/11-06-code/run/run.mp4",
+   "terminal": "lectures/11-06-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/11-06-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/11-06-code/run/run-broken.mp4",
+   "terminal": "lectures/11-06-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/11-06-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 34,
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 9,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 34,
+   "typeFrom": 15,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 22,
+     "text": "page.on('console'",
+     "note": "console messages"
+    },
+    {
+     "line": 23,
+     "text": "page.on('pageerror'",
+     "note": "uncaught errors"
+    },
+    {
+     "line": 24,
+     "text": "page.on('requestfailed'"
+    },
+    {
+     "line": 25,
+     "text": "page.on('response'"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 26,
+   "showLines": 34,
+   "marks": [
+    {
+     "line": 30,
+     "text": "expect.poll(() => pageErrors.length).toBe(1)",
+     "note": "the error comes later"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 34,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 36,
+     "text": "expect(texts).toContain("
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 42,
+   "showLines": 50,
+   "marks": [
+    {
+     "line": 47,
+     "text": "toEqual([404, 500])",
+     "note": "answers, not failures"
+    },
+    {
+     "line": 48,
+     "text": "expect(failed).toEqual([])"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 50,
+   "showLines": 63,
+   "marks": [
+    {
+     "line": 61,
+     "text": "expect(heard).toEqual([])",
+     "note": "a quiet page"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "type",
+   "cps": 34,
+   "typeFrom": 63,
+   "showLines": 78,
+   "marks": [
+    {
+     "line": 66,
+     "text": "page.once('console'",
+     "note": "just the first one"
+    },
+    {
+     "line": 73,
+     "text": "page.off('console', collect)"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 78,
+   "showLines": 85,
+   "marks": [
+    {
+     "line": 80,
+     "text": "page.consoleMessages()",
+     "note": "ask afterwards"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c11",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport type {\n  ConsoleMessage,\n  Request,\n  Response,\n} from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('hear what the broken page does', async ({ page }) => {\n  // Listen first, then open the page.\n  const messages: ConsoleMessage[] = [];\n  const pageErrors: Error[] = [];\n  const failed: Request[] = [];\n  const responses: Response[] = [];\n  page.on('console', (message) => messages.push(message));\n  page.on('pageerror', (error) => pageErrors.push(error));\n  page.on('requestfailed', (request) => failed.push(request));\n  page.on('response', (response) => responses.push(response));\n\n  await page.goto('http://localhost:4100/playground/broken');\n\n  // The uncaught error comes one second after load.\n  await expect.poll(() => pageErrors.length).toBe(1);\n  expect(pageErrors[0].message).toBe(\n    'Orderly broken page: this uncaught error is intentional.',\n  );\n\n  const texts = messages.map((message) => message.text());\n  expect(texts).toEqual([]);\n  expect(texts).toContain(\n    'Orderly broken page: this console warning is intentional.',\n  );\n\n  // A 404 or a 500 is still an answer, so not 'requestfailed'.\n  const bad = responses\n    .filter((response) => response.status() >= 400)\n    .map((response) => response.status());\n  expect(bad.sort()).toEqual([404, 500]);\n  expect(failed).toEqual([]);\n});\n\ntest('the dashboard stays quiet', async ({ page }) => {\n  const heard: string[] = [];\n  page.on('pageerror', (error) => heard.push(error.message));\n  page.on('console', (message) => heard.push(message.text()));\n\n  await page.goto('http://localhost:4100/dashboard');\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible();\n\n  expect(heard).toEqual([]);\n});\n\ntest('once, off, and asking afterwards', async ({ page }) => {\n  const first: string[] = [];\n  page.once('console', (message) => first.push(message.text()));\n\n  const all: string[] = [];\n  const collect = (message: ConsoleMessage) => {\n    all.push(message.text());\n  };\n  page.on('console', collect);\n  page.off('console', collect);\n\n  await page.goto('http://localhost:4100/playground/broken');\n  await expect.poll(() => first).toHaveLength(1);\n  expect(all).toEqual([]);\n\n  // Pull style: ask the page for what it has seen so far.\n  const messages = await page.consoleMessages();\n  expect(messages.length).toBeGreaterThan(0);\n  await expect\n    .poll(async () => (await page.pageErrors()).length)\n    .toBe(1);\n});\n",
+   "focus": [
+    36,
+    36
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "expect(texts).to"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c13",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c14",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport type {\n  ConsoleMessage,\n  Request,\n  Response,\n} from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('hear what the broken page does', async ({ page }) => {\n  // Listen first, then open the page.\n  const messages: ConsoleMessage[] = [];\n  const pageErrors: Error[] = [];\n  const failed: Request[] = [];\n  const responses: Response[] = [];\n  page.on('console', (message) => messages.push(message));\n  page.on('pageerror', (error) => pageErrors.push(error));\n  page.on('requestfailed', (request) => failed.push(request));\n  page.on('response', (response) => responses.push(response));\n\n  await page.goto('http://localhost:4100/playground/broken');\n\n  // The uncaught error comes one second after load.\n  await expect.poll(() => pageErrors.length).toBe(1);\n  expect(pageErrors[0].message).toBe(\n    'Orderly broken page: this uncaught error is intentional.',\n  );\n\n  const texts = messages.map((message) => message.text());\n  expect(texts).toContain(\n    'Orderly broken page: this console error is intentional.',\n  );\n  expect(texts).toContain(\n    'Orderly broken page: this console warning is intentional.',\n  );\n\n  // A 404 or a 500 is still an answer, so not 'requestfailed'.\n  const bad = responses\n    .filter((response) => response.status() >= 400)\n    .map((response) => response.status());\n  expect(bad.sort()).toEqual([404, 500]);\n  expect(failed).toEqual([]);\n});\n\ntest('the dashboard stays quiet', async ({ page }) => {\n  const heard: string[] = [];\n  page.on('pageerror', (error) => heard.push(error.message));\n  page.on('console', (message) => heard.push(message.text()));\n\n  await page.goto('http://localhost:4100/dashboard');\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible();\n\n  expect(heard).toEqual([]);\n});\n\ntest('once, off, and asking afterwards', async ({ page }) => {\n  const first: string[] = [];\n  page.once('console', (message) => first.push(message.text()));\n\n  const all: string[] = [];\n  const collect = (message: ConsoleMessage) => {\n    all.push(message.text());\n  };\n  page.on('console', collect);\n  page.off('console', collect);\n\n  await page.goto('http://localhost:4100/playground/broken');\n  await expect.poll(() => first).toHaveLength(1);\n  expect(all).toEqual([]);\n\n  // Pull style: ask the page for what it has seen so far.\n  const messages = await page.consoleMessages();\n  expect(messages.length).toBeGreaterThan(0);\n  await expect\n    .poll(async () => (await page.pageErrors()).length)\n    .toBe(1);\n});\n",
+   "focus": [
+    36,
+    38
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "expect(texts).to"
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "kind": "remember",
+   "heading": "Page events",
+   "points": [
+    "Listen before you open the page",
+    "console, pageerror, requestfailed",
+    "A 404 is a response",
+    "once, off, or ask afterwards"
+   ]
+  }
+ ]
+}

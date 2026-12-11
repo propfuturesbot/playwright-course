@@ -1,0 +1,9 @@
+npx playwright test -c course/video/lectures/11-06-code/run/record.config.ts
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/11-06-page-events-on-the-broken-page-console-pageerror-requestfailed/page-events.spec.ts:16:1 › hear what the broken page does (1.6s)
+  ✓  2 [chromium] › course/lessons/11-06-page-events-on-the-broken-page-console-pageerror-requestfailed/page-events.spec.ts:51:1 › the dashboard stays quiet (3.5s)
+  ✓  3 [chromium] › course/lessons/11-06-page-events-on-the-broken-page-console-pageerror-requestfailed/page-events.spec.ts:64:1 › once, off, and asking afterwards (1.6s)
+
+  3 passed (7.9s)
