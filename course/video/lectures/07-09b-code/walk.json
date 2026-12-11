@@ -1,0 +1,205 @@
+{
+ "title": "07-09b",
+ "file": "shadow.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/07-09-shadow-dom-and-visible-only-matching/shadow.spec.ts",
+ "code_sha256": "ca147ef839d07c2956cc9b832575bb34910b0f6f6ac75c4e79cc9a3b5d727c85",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/shadow');\n});\n\ntest('an open shadow root needs nothing special', async ({\n  page,\n}) => {\n  await page.getByLabel('Step').fill('3');\n  await page.getByRole('button', { name: 'Add to count' }).click();\n\n  await expect(page.getByText('Count: 3')).toBeVisible();\n  await expect(\n    page.getByText('The page heard: count is 3'),\n  ).toBeVisible();\n});\n\ntest('nested shadow roots: still nothing special', async ({\n  page,\n}) => {\n  await page.getByRole('button', { name: '4 stars' }).click();\n\n  await expect(page.getByText('Rated 4 stars')).toBeVisible();\n});\n\ntest('a closed shadow root cannot be reached', async ({\n  page,\n}) => {\n  // The vault has a \"Reveal code\" button, but its root is closed.\n  await expect(\n    page.getByRole('button', { name: 'Reveal code' }),\n  ).toHaveCount(0);\n  await expect(\n    page.getByText('The page heard nothing yet'),\n  ).toBeVisible();\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 07-09-shadow-dom-and-visible-only-matching",
+  "          locate-only-visible.spec.ts",
+  "          notes.md",
+  "          shadow.spec.ts",
+  "          visible.spec.ts",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "b01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 15,
+     "text": "getByLabel('Step').fill('3')",
+     "note": "inside an open root"
+    },
+    {
+     "line": 20,
+     "text": "The page heard: count is 3",
+     "note": "the page heard it"
+    }
+   ],
+   "audio": "07-09b/voice/b01.mp3",
+   "duration": 22.039
+  },
+  {
+   "id": "b02",
+   "kind": "type",
+   "typeFrom": 22,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 27,
+     "text": "name: '4 stars'",
+     "note": "two shadow roots deep"
+    }
+   ],
+   "audio": "07-09b/voice/b02.mp3",
+   "duration": 8.327
+  },
+  {
+   "id": "b03",
+   "kind": "type",
+   "typeFrom": 30,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 38,
+     "text": "toHaveCount(0)",
+     "note": "closed root: unreachable"
+    }
+   ],
+   "audio": "07-09b/voice/b03.mp3",
+   "duration": 17.043
+  },
+  {
+   "id": "b04",
+   "kind": "run",
+   "audio": "07-09b/voice/b04.mp3",
+   "duration": 1.207,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-09b/run/pass.mp4",
+     "frames": 183,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-09b-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-09-shadow-dom-and-visible-only-matching/shadow.spec.ts:12:1 › an open shadow root needs nothing special (1.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/07-09-shadow-dom-and-visible-only-matching/shadow.spec.ts:24:1 › nested shadow roots: still nothing special (1.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/07-09-shadow-dom-and-visible-only-matching/shadow.spec.ts:32:1 › a closed shadow root cannot be reached (793ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (4.5s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "b05",
+   "kind": "run",
+   "audio": "07-09b/voice/b05.mp3",
+   "duration": 3.204,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-09b/run/pass.mp4",
+     "frames": 183,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 47
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-09b-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-09-shadow-dom-and-visible-only-matching/shadow.spec.ts:12:1 › an open shadow root needs nothing special (1.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/07-09-shadow-dom-and-visible-only-matching/shadow.spec.ts:24:1 › nested shadow roots: still nothing special (1.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/07-09-shadow-dom-and-visible-only-matching/shadow.spec.ts:32:1 › a closed shadow root cannot be reached (793ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (4.5s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "b06",
+   "kind": "remember",
+   "heading": "Shadow DOM and visible",
+   "points": [
+    "visible() skips a hidden copy",
+    "Role locators skip hidden already",
+    "Open shadow roots: nothing special",
+    "Closed roots and XPath: no"
+   ],
+   "audio": "07-09b/voice/b06.mp3",
+   "duration": 16.904
+  }
+ ],
+ "preview": false
+}

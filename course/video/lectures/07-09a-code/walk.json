@@ -1,0 +1,174 @@
+{
+ "title": "07-09a",
+ "file": "visible.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/07-09-shadow-dom-and-visible-only-matching/visible.spec.ts",
+ "code_sha256": "e843a967cd5eed85d2819413368ed6f9e101fdc8eb6ae50621c9dafda2910b25",
+ "code": "import { test, expect } from '@playwright/test';\n\ntest('visible() skips the hidden copy', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/locators');\n\n  const apply = page.getByText('Apply coupon', { exact: true });\n  await expect(apply).toHaveCount(2);\n\n  await apply.visible().click();\n\n  await expect(\n    page.getByText('Coupon applied').visible(),\n  ).toBeVisible();\n});\n\ntest('getByRole skips hidden elements already', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/locators');\n\n  await expect(\n    page.getByRole('button', { name: 'Apply coupon' }),\n  ).toHaveCount(1);\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 07-09-shadow-dom-and-visible-only-matching",
+  "          locate-only-visible.spec.ts",
+  "          notes.md",
+  "          shadow.spec.ts",
+  "          visible.spec.ts",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "a01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 7,
+     "text": "toHaveCount(2)",
+     "note": "two copies, one hidden"
+    },
+    {
+     "line": 9,
+     "text": "apply.visible().click()",
+     "note": "only the visible one"
+    }
+   ],
+   "audio": "07-09a/voice/a01.mp3",
+   "duration": 15.511
+  },
+  {
+   "id": "a02",
+   "kind": "type",
+   "typeFrom": 14,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 22,
+     "text": "page.getByRole('button'",
+     "note": "role skips hidden"
+    },
+    {
+     "line": 23,
+     "text": "toHaveCount(1)",
+     "note": "just one"
+    }
+   ],
+   "audio": "07-09a/voice/a02.mp3",
+   "duration": 9.309
+  },
+  {
+   "id": "a03",
+   "kind": "run",
+   "audio": "07-09a/voice/a03.mp3",
+   "duration": 1.207,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-09a/run/pass.mp4",
+     "frames": 263,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-09a-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-09-shadow-dom-and-visible-only-matching/visible.spec.ts:3:1 › visible() skips the hidden copy (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/07-09-shadow-dom-and-visible-only-matching/visible.spec.ts:16:1 › getByRole skips hidden elements already (696ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (2.6s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "a04",
+   "kind": "run",
+   "audio": "07-09a/voice/a04.mp3",
+   "duration": 1.95,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-09a/run/pass.mp4",
+     "frames": 263,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 47
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-09a-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-09-shadow-dom-and-visible-only-matching/visible.spec.ts:3:1 › visible() skips the hidden copy (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/07-09-shadow-dom-and-visible-only-matching/visible.spec.ts:16:1 › getByRole skips hidden elements already (696ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (2.6s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  }
+ ],
+ "preview": false
+}

@@ -1,0 +1,9 @@
+npx playwright test -c course/video/lectures/07-09b-code/run/record.config.ts
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/07-09-shadow-dom-and-visible-only-matching/shadow.spec.ts:12:1 › an open shadow root needs nothing special (1.8s)
+  ✓  2 [chromium] › course/lessons/07-09-shadow-dom-and-visible-only-matching/shadow.spec.ts:24:1 › nested shadow roots: still nothing special (1.3s)
+  ✓  3 [chromium] › course/lessons/07-09-shadow-dom-and-visible-only-matching/shadow.spec.ts:32:1 › a closed shadow root cannot be reached (793ms)
+
+  3 passed (4.5s)

@@ -1,0 +1,87 @@
+{
+ "lecture": "07-09b",
+ "title": "Shadow DOM and visible-only matching",
+ "file": "shadow.spec.ts",
+ "code_from": "course/lessons/07-09-shadow-dom-and-visible-only-matching/shadow.spec.ts",
+ "voice": "lectures/07-09b-code/voice",
+ "narration": "lectures/07-09b-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/07-09b-code/run/run.mp4",
+   "terminal": "lectures/07-09b-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/07-09b-code/run/record.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "b01",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 0,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 15,
+     "text": "getByLabel('Step').fill('3')",
+     "note": "inside an open root"
+    },
+    {
+     "line": 20,
+     "text": "The page heard: count is 3",
+     "note": "the page heard it"
+    }
+   ]
+  },
+  {
+   "id": "b02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 22,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 27,
+     "text": "name: '4 stars'",
+     "note": "two shadow roots deep"
+    }
+   ]
+  },
+  {
+   "id": "b03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 30,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 38,
+     "text": "toHaveCount(0)",
+     "note": "closed root: unreachable"
+    }
+   ]
+  },
+  {
+   "id": "b04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "b05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "b06",
+   "kind": "remember",
+   "heading": "Shadow DOM and visible",
+   "points": [
+    "visible() skips a hidden copy",
+    "Role locators skip hidden already",
+    "Open shadow roots: nothing special",
+    "Closed roots and XPath: no"
+   ]
+  }
+ ]
+}

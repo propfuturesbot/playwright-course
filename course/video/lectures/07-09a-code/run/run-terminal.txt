@@ -1,0 +1,8 @@
+npx playwright test -c course/video/lectures/07-09a-code/run/record.config.ts
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/07-09-shadow-dom-and-visible-only-matching/visible.spec.ts:3:1 › visible() skips the hidden copy (1.2s)
+  ✓  2 [chromium] › course/lessons/07-09-shadow-dom-and-visible-only-matching/visible.spec.ts:16:1 › getByRole skips hidden elements already (696ms)
+
+  2 passed (2.6s)

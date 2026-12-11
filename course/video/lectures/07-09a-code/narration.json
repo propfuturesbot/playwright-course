@@ -1,0 +1,20 @@
+{
+ "lines": [
+  {
+   "id": "a01",
+   "text": "First, visible matching. On the locators playground there are two Apply coupon buttons, and one of them is hidden. Text locators count both, so the count is two. Add visible, and you get only the one a person can actually see, so the click is never ambiguous."
+  },
+  {
+   "id": "a02",
+   "text": "Role locators already work that way. getByRole leaves out elements that are hidden from the accessibility tree, so here the count is just one."
+  },
+  {
+   "id": "a03",
+   "text": "Let's run these two."
+  },
+  {
+   "id": "a04",
+   "text": "Both pass. Now the shadow DOM file."
+  }
+ ]
+}

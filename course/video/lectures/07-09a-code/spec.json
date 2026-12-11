@@ -1,0 +1,67 @@
+{
+ "lecture": "07-09a",
+ "title": "Shadow DOM and visible-only matching",
+ "file": "visible.spec.ts",
+ "code_from": "course/lessons/07-09-shadow-dom-and-visible-only-matching/visible.spec.ts",
+ "voice": "lectures/07-09a-code/voice",
+ "narration": "lectures/07-09a-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/07-09a-code/run/run.mp4",
+   "terminal": "lectures/07-09a-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/07-09a-code/run/record.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "a01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 7,
+     "text": "toHaveCount(2)",
+     "note": "two copies, one hidden"
+    },
+    {
+     "line": 9,
+     "text": "apply.visible().click()",
+     "note": "only the visible one"
+    }
+   ]
+  },
+  {
+   "id": "a02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 14,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 22,
+     "text": "page.getByRole('button'",
+     "note": "role skips hidden"
+    },
+    {
+     "line": 23,
+     "text": "toHaveCount(1)",
+     "note": "just one"
+    }
+   ]
+  },
+  {
+   "id": "a03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "a04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  }
+ ]
+}

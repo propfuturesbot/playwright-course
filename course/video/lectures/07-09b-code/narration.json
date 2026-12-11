@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "b01",
+   "text": "This file signs in and opens the web components page. The step box and the Add to count button live inside an open shadow root. And look: nothing special. Playwright locators reach into open shadow roots by default, and the page outside hears count is three."
+  },
+  {
+   "id": "b02",
+   "text": "The star buttons sit in a shadow root inside another shadow root. Still nothing special: click four stars, and the rating shows."
+  },
+  {
+   "id": "b03",
+   "text": "The vault is different. Its root is closed, so even though there's a Reveal code button inside, Playwright can't reach it. The count is zero, and that's the honest test: closed shadow roots aren't supported. The other exception from the docs is XPath, which doesn't pierce shadow roots at all."
+  },
+  {
+   "id": "b04",
+   "text": "Let's run all three."
+  },
+  {
+   "id": "b05",
+   "text": "Open, nested and closed: three passes on the real page."
+  },
+  {
+   "id": "b06",
+   "text": "So: use visible when a hidden copy gets in the way, remember role locators skip hidden elements already, and don't worry about open shadow roots. Closed ones are out of reach. Next, CSS, XPath and the old selectors: how to recognize them, and why not to write them."
+  }
+ ]
+}
