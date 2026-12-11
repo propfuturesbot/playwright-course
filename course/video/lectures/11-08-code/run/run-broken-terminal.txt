@@ -1,0 +1,9 @@
+npx playwright test -c course/video/lectures/11-08-code/run/record-broken.config.ts
+Running 1 test using 1 worker
+  ✘  1 [chromium] › course/lessons/11-08-screenshots-and-videos-the-basics/screenshots.spec.ts:15:1 › three kinds of screenshot (5.7s)
+    Error: expect(locator).toBeVisible() failed
+    Locator: getByRole('table', { name: 'Sales by region' })
+    Error: element(s) not found
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    course/video/lectures/11-08-code/run/results-broken/screenshots-three-kinds-of-screenshot-chromium/video.webm
+  1 failed

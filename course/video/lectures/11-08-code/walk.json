@@ -1,0 +1,355 @@
+{
+ "title": "11-08",
+ "file": "screenshots.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/11-08-screenshots-and-videos-the-basics/screenshots.spec.ts",
+ "code_sha256": "8acebebbd08f17fd81ffac44b9a9c02add4f0dad09fee7147d639847c346c450",
+ "code": "import { test, expect } from '@playwright/test';\nimport { stat } from 'node:fs/promises';\nimport { signIn } from '../_shared/sign-in';\n\n// Record every test; keep the video only when the test fails.\ntest.use({ video: 'retain-on-failure' });\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('three kinds of screenshot', async ({ page }, testInfo) => {\n  await page.goto('http://localhost:4100/dashboard');\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible();\n\n  // What is in the window right now.\n  const visible = testInfo.outputPath('dashboard.png');\n  await page.screenshot({ path: visible });\n\n  // The whole page, as if the screen were very tall.\n  const full = testInfo.outputPath('dashboard-full.png');\n  await page.screenshot({ path: full, fullPage: true });\n\n  // One element only.\n  await page.goto('http://localhost:4100/orders/ord_022');\n  const lines = page.getByRole('table', { name: 'Line items' });\n  const summary = testInfo.outputPath('order-lines.png');\n  await lines.screenshot({ path: summary });\n\n  for (const file of [visible, full, summary]) {\n    expect((await stat(file)).size).toBeGreaterThan(0);\n  }\n  await testInfo.attach('order lines', { path: summary });\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 11-08-screenshots-and-videos-the-basics",
+  "          notes.md",
+  "          screenshots.spec.ts",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 6,
+     "text": "video: 'retain-on-failure'",
+     "note": "keep video on failure"
+    }
+   ],
+   "audio": "11-08/voice/c01.mp3",
+   "duration": 14.4
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 14,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 23,
+     "text": "page.screenshot({ path: visible })",
+     "note": "what's in the window"
+    }
+   ],
+   "audio": "11-08/voice/c02.mp3",
+   "duration": 13.673
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 24,
+   "showLines": 34,
+   "marks": [
+    {
+     "line": 27,
+     "text": "fullPage: true",
+     "note": "the whole page"
+    },
+    {
+     "line": 33,
+     "text": "lines.screenshot({ path: summary })",
+     "note": "one element"
+    }
+   ],
+   "audio": "11-08/voice/c03.mp3",
+   "duration": 16.073
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 34,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 36,
+     "text": "toBeGreaterThan(0)"
+    },
+    {
+     "line": 38,
+     "text": "testInfo.attach(",
+     "note": "into the report"
+    }
+   ],
+   "audio": "11-08/voice/c04.mp3",
+   "duration": 7.018
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "audio": "11-08/voice/c05.mp3",
+   "duration": 0.789,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-08/run/pass.mp4",
+     "frames": 270,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-08-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/11-08-screenshots-and-videos-the-basics/screenshots.spec.ts:15:1 › three kinds of screenshot (4.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 passed (4.9s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "11-08/voice/c06.mp3",
+   "duration": 9.195,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-08/run/pass.mp4",
+     "frames": 270,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 35
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-08-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/11-08-screenshots-and-videos-the-basics/screenshots.spec.ts:15:1 › three kinds of screenshot (4.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 passed (4.9s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { stat } from 'node:fs/promises';\nimport { signIn } from '../_shared/sign-in';\n\n// Record every test; keep the video only when the test fails.\ntest.use({ video: 'retain-on-failure' });\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('three kinds of screenshot', async ({ page }, testInfo) => {\n  await page.goto('http://localhost:4100/dashboard');\n  await expect(\n    page.getByRole('table', { name: 'Sales by region' }),\n  ).toBeVisible();\n\n  // What is in the window right now.\n  const visible = testInfo.outputPath('dashboard.png');\n  await page.screenshot({ path: visible });\n\n  // The whole page, as if the screen were very tall.\n  const full = testInfo.outputPath('dashboard-full.png');\n  await page.screenshot({ path: full, fullPage: true });\n\n  // One element only.\n  await page.goto('http://localhost:4100/orders/ord_022');\n  const lines = page.getByRole('table', { name: 'Line items' });\n  const summary = testInfo.outputPath('order-lines.png');\n  await lines.screenshot({ path: summary });\n\n  for (const file of [visible, full, summary]) {\n    expect((await stat(file)).size).toBeGreaterThan(0);\n  }\n  await testInfo.attach('order lines', { path: summary });\n});\n",
+   "focus": [
+    18,
+    18
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "{ name: 'Sales by "
+    }
+   ],
+   "audio": "11-08/voice/c07.mp3",
+   "duration": 4.18
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "audio": "11-08/voice/c08.mp3",
+   "duration": 0.65,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-08/run/broken.mp4",
+     "frames": 284,
+     "vw": 800,
+     "vh": 450,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-08-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/11-08-screenshots-and-videos-the-basics/screenshots.spec.ts:15:1 › three kinds of screenshot (5.7s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    Error: expect(locator).toBeVisible() failed",
+      "tone": "bad"
+     },
+     {
+      "text": "    Locator: getByRole('table', { name: 'Sales by region' })",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: element(s) not found",
+      "tone": "bad"
+     },
+     {
+      "text": "    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────",
+      "tone": "plain"
+     },
+     {
+      "text": "    course/video/lectures/11-08-code/run/results-broken/screenshots-three-kinds-of-screenshot-chromium/video.webm",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt"
+   }
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "audio": "11-08/voice/c09.mp3",
+   "duration": 9.892,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-08/run/broken.mp4",
+     "frames": 284,
+     "vw": 800,
+     "vh": 450,
+     "startFrom": 31
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-08-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/11-08-screenshots-and-videos-the-basics/screenshots.spec.ts:15:1 › three kinds of screenshot (5.7s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    Error: expect(locator).toBeVisible() failed",
+      "tone": "bad"
+     },
+     {
+      "text": "    Locator: getByRole('table', { name: 'Sales by region' })",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: element(s) not found",
+      "tone": "bad"
+     },
+     {
+      "text": "    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────",
+      "tone": "plain"
+     },
+     {
+      "text": "    course/video/lectures/11-08-code/run/results-broken/screenshots-three-kinds-of-screenshot-chromium/video.webm",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c10",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { stat } from 'node:fs/promises';\nimport { signIn } from '../_shared/sign-in';\n\n// Record every test; keep the video only when the test fails.\ntest.use({ video: 'retain-on-failure' });\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('three kinds of screenshot', async ({ page }, testInfo) => {\n  await page.goto('http://localhost:4100/dashboard');\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible();\n\n  // What is in the window right now.\n  const visible = testInfo.outputPath('dashboard.png');\n  await page.screenshot({ path: visible });\n\n  // The whole page, as if the screen were very tall.\n  const full = testInfo.outputPath('dashboard-full.png');\n  await page.screenshot({ path: full, fullPage: true });\n\n  // One element only.\n  await page.goto('http://localhost:4100/orders/ord_022');\n  const lines = page.getByRole('table', { name: 'Line items' });\n  const summary = testInfo.outputPath('order-lines.png');\n  await lines.screenshot({ path: summary });\n\n  for (const file of [visible, full, summary]) {\n    expect((await stat(file)).size).toBeGreaterThan(0);\n  }\n  await testInfo.attach('order lines', { path: summary });\n});\n",
+   "focus": [
+    18,
+    18
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "{ name: 'Sales by "
+    }
+   ],
+   "audio": "11-08/voice/c10.mp3",
+   "duration": 1.254
+  },
+  {
+   "id": "c11",
+   "kind": "remember",
+   "heading": "Screenshots and videos",
+   "points": [
+    "Window, full page, or one element",
+    "Save to the test's own folder",
+    "Attach what matters to the report",
+    "Video: keep it on failure"
+   ],
+   "audio": "11-08/voice/c11.mp3",
+   "duration": 10.588
+  }
+ ],
+ "preview": false
+}

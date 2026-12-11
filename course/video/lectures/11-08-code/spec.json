@@ -1,0 +1,151 @@
+{
+ "lecture": "11-08",
+ "title": "Screenshots and videos: the basics",
+ "file": "screenshots.spec.ts",
+ "code_from": "course/lessons/11-08-screenshots-and-videos-the-basics/screenshots.spec.ts",
+ "voice": "lectures/11-08-code/voice",
+ "narration": "lectures/11-08-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/11-08-code/run/run.mp4",
+   "terminal": "lectures/11-08-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/11-08-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/11-08-code/run/run-broken.mp4",
+   "terminal": "lectures/11-08-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/11-08-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 6,
+     "text": "video: 'retain-on-failure'",
+     "note": "keep video on failure"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 14,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 23,
+     "text": "page.screenshot({ path: visible })",
+     "note": "what's in the window"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 24,
+   "showLines": 34,
+   "marks": [
+    {
+     "line": 27,
+     "text": "fullPage: true",
+     "note": "the whole page"
+    },
+    {
+     "line": 33,
+     "text": "lines.screenshot({ path: summary })",
+     "note": "one element"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 34,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 36,
+     "text": "toBeGreaterThan(0)"
+    },
+    {
+     "line": 38,
+     "text": "testInfo.attach(",
+     "note": "into the report"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { stat } from 'node:fs/promises';\nimport { signIn } from '../_shared/sign-in';\n\n// Record every test; keep the video only when the test fails.\ntest.use({ video: 'retain-on-failure' });\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('three kinds of screenshot', async ({ page }, testInfo) => {\n  await page.goto('http://localhost:4100/dashboard');\n  await expect(\n    page.getByRole('table', { name: 'Sales by region' }),\n  ).toBeVisible();\n\n  // What is in the window right now.\n  const visible = testInfo.outputPath('dashboard.png');\n  await page.screenshot({ path: visible });\n\n  // The whole page, as if the screen were very tall.\n  const full = testInfo.outputPath('dashboard-full.png');\n  await page.screenshot({ path: full, fullPage: true });\n\n  // One element only.\n  await page.goto('http://localhost:4100/orders/ord_022');\n  const lines = page.getByRole('table', { name: 'Line items' });\n  const summary = testInfo.outputPath('order-lines.png');\n  await lines.screenshot({ path: summary });\n\n  for (const file of [visible, full, summary]) {\n    expect((await stat(file)).size).toBeGreaterThan(0);\n  }\n  await testInfo.attach('order lines', { path: summary });\n});\n",
+   "focus": [
+    18,
+    18
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "{ name: 'Sales by "
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c10",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { stat } from 'node:fs/promises';\nimport { signIn } from '../_shared/sign-in';\n\n// Record every test; keep the video only when the test fails.\ntest.use({ video: 'retain-on-failure' });\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('three kinds of screenshot', async ({ page }, testInfo) => {\n  await page.goto('http://localhost:4100/dashboard');\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible();\n\n  // What is in the window right now.\n  const visible = testInfo.outputPath('dashboard.png');\n  await page.screenshot({ path: visible });\n\n  // The whole page, as if the screen were very tall.\n  const full = testInfo.outputPath('dashboard-full.png');\n  await page.screenshot({ path: full, fullPage: true });\n\n  // One element only.\n  await page.goto('http://localhost:4100/orders/ord_022');\n  const lines = page.getByRole('table', { name: 'Line items' });\n  const summary = testInfo.outputPath('order-lines.png');\n  await lines.screenshot({ path: summary });\n\n  for (const file of [visible, full, summary]) {\n    expect((await stat(file)).size).toBeGreaterThan(0);\n  }\n  await testInfo.attach('order lines', { path: summary });\n});\n",
+   "focus": [
+    18,
+    18
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "{ name: 'Sales by "
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "remember",
+   "heading": "Screenshots and videos",
+   "points": [
+    "Window, full page, or one element",
+    "Save to the test's own folder",
+    "Attach what matters to the report",
+    "Video: keep it on failure"
+   ]
+  }
+ ]
+}

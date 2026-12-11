@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Screenshots and videos. This file records a video of every test, but keeps it only when the test fails. That's retain on failure. Then it signs in."
+  },
+  {
+   "id": "c02",
+   "text": "Wait for the sales table, then take the first kind of screenshot: just what's in the browser window right now, saved in the test's own output folder."
+  },
+  {
+   "id": "c03",
+   "text": "Full page captures the whole page, as if the screen were very tall. And a locator can screenshot a single element: here, the line items table of an order."
+  },
+  {
+   "id": "c04",
+   "text": "We check all three files aren't empty, and attach one to the report."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "It passes, so no video was kept. Instead, here are the three real screenshots it saved: the window, the full page, and just the order's line items."
+  },
+  {
+   "id": "c07",
+   "text": "Now let's make it fail: look for a table called sales by region, which doesn't exist."
+  },
+  {
+   "id": "c08",
+   "text": "Run it."
+  },
+  {
+   "id": "c09",
+   "text": "It fails, element not found. And because it failed, the video was kept: the report attaches it, and you can watch exactly what the browser did. That's what you're seeing now."
+  },
+  {
+   "id": "c10",
+   "text": "Put the right name back."
+  },
+  {
+   "id": "c11",
+   "text": "So: page screenshot for the window, full page for everything, and a locator screenshot for one element. Record videos, but keep them only on failure. Next, the interview corner for this section."
+  }
+ ]
+}
