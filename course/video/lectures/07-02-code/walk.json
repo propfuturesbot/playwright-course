@@ -53,7 +53,7 @@
     }
    ],
    "audio": "07-02/voice/c02.mp3",
-   "duration": 15.394
+   "duration": 11.889
   },
   {
    "id": "c03",
@@ -78,7 +78,7 @@
     "text": "Allows locating elements by their ARIA role, ARIA attributes and accessible name."
    },
    "audio": "07-02/voice/c03.mp3",
-   "duration": 13.937
+   "duration": 10.449
   },
   {
    "id": "c04",
@@ -101,7 +101,7 @@
     }
    ],
    "audio": "07-02/voice/c04.mp3",
-   "duration": 6.517
+   "duration": 5.927
   },
   {
    "id": "c05",
@@ -126,7 +126,7 @@
     }
    ],
    "audio": "07-02/voice/c05.mp3",
-   "duration": 14.527
+   "duration": 14.164
   },
   {
    "id": "c06",
@@ -141,7 +141,7 @@
     }
    ],
    "audio": "07-02/voice/c06.mp3",
-   "duration": 17.939
+   "duration": 14.145
   },
   {
    "id": "c07",
@@ -156,7 +156,7 @@
     }
    ],
    "audio": "07-02/voice/c07.mp3",
-   "duration": 10.227
+   "duration": 8.164
   },
   {
    "id": "c08",
@@ -181,14 +181,14 @@
     }
    ],
    "audio": "07-02/voice/c08.mp3",
-   "duration": 8.275
+   "duration": 6.291
   },
   {
    "id": "c09",
    "kind": "run",
    "showLines": 46,
    "audio": "07-02/voice/c09.mp3",
-   "duration": 2.713,
+   "duration": 2.136,
    "shots": [
     {
      "label": "BROWSER",
@@ -255,7 +255,7 @@
     }
    ],
    "audio": "07-02/voice/c10.mp3",
-   "duration": 9.835,
+   "duration": 7.709,
    "shots": [
     {
      "label": "BROWSER",
@@ -263,7 +263,7 @@
      "frames": 132,
      "vw": 1280,
      "vh": 720,
-     "startFrom": 92
+     "startFrom": 75
     }
    ],
    "run": {
