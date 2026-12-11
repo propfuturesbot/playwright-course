@@ -1,0 +1,209 @@
+{
+ "title": "06-02",
+ "file": "todo.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/06-02-your-first-test-on-demo-playwright-dev-todomvc/todo.spec.ts",
+ "code_sha256": "e6a8d1ddbca8c0fecb4c1b4c8b133707e6dcae3911e8a9d8f8b7c25bda04264b",
+ "code": "import { test, expect } from '@playwright/test';\n\ntest('add a to-do item', { tag: '@external' }, async ({ page }) => {\n  // Go: open the page.\n  await page.goto('https://demo.playwright.dev/todomvc');\n\n  // Do: type a to-do and press Enter.\n  const newTodo = page.getByRole('textbox', {\n    name: 'What needs to be done?',\n  });\n  await newTodo.fill('Buy milk');\n  await newTodo.press('Enter');\n\n  // Check: the item is in the list, and the counter agrees.\n  await expect(page.getByText('Buy milk')).toBeVisible();\n  await expect(page.getByTestId('todo-count')).toHaveText(\n    '1 item left',\n  );\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 06-02-your-first-test-on-demo-playwright-dev-todomvc",
+  "          notes.md",
+  "          todo.spec.ts",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 5,
+   "marks": [
+    {
+     "line": 3,
+     "text": "'add a to-do item'",
+     "note": "say what it checks"
+    },
+    {
+     "line": 5,
+     "text": "page.goto",
+     "note": "Go: open the page"
+    }
+   ],
+   "audio": "06-02/voice/c01.mp3",
+   "duration": 11.709
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 5,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 8,
+     "text": "getByRole('textbox'",
+     "note": "the new to-do box"
+    },
+    {
+     "line": 9,
+     "text": "'What needs to be done?'",
+     "note": "its accessible name"
+    },
+    {
+     "line": 11,
+     "text": "fill('Buy milk')",
+     "note": "Do: fill the box"
+    },
+    {
+     "line": 12,
+     "text": "press('Enter')"
+    }
+   ],
+   "audio": "06-02/voice/c02.mp3",
+   "duration": 11.935
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 15,
+     "text": "toBeVisible()",
+     "note": "Check: wait until visible"
+    },
+    {
+     "line": 16,
+     "text": "getByTestId('todo-count')",
+     "note": "the counter"
+    },
+    {
+     "line": 17,
+     "text": "'1 item left'"
+    }
+   ],
+   "audio": "06-02/voice/c03.mp3",
+   "duration": 12.036
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "audio": "06-02/voice/c04.mp3",
+   "duration": 1.858,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "06-02/run/pass.mp4",
+     "frames": 93,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/06-02-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/06-02-your-first-test-on-demo-playwright-dev-todomvc/todo.spec.ts:3:1 › add a to-do item @external (2.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 passed (2.3s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "audio": "06-02/voice/c05.mp3",
+   "duration": 5.573,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "06-02/run/pass.mp4",
+     "frames": 93,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 67
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/06-02-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/06-02-your-first-test-on-demo-playwright-dev-todomvc/todo.spec.ts:3:1 › add a to-do item @external (2.0s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 passed (2.3s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Go, do, check",
+   "points": [
+    "Go: open the page",
+    "Do: act like a user, by role and name",
+    "Check: web-first assertions that wait"
+   ],
+   "audio": "06-02/voice/c06.mp3",
+   "duration": 6.177
+  }
+ ],
+ "preview": false
+}

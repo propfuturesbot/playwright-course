@@ -4,26 +4,8 @@ Running 1 test using 1 worker
 
   ✘  1 [chromium] › course/lessons/06-03-the-same-test-idea-on-orderly/customers.spec.ts:3:1 › a seeded customer is in the table (629ms)
 
-  1) [chromium] › course/lessons/06-03-the-same-test-idea-on-orderly/customers.spec.ts:3:1 › a seeded customer is in the table 
-
     Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:4100/login
-    Call log:
       - navigating to "http://localhost:4100/login", waiting until "load"
-
-      3 | test('a seeded customer is in the table', async ({ page }) => {
-      4 |   // Sign in. Every Orderly test will need these steps.
-    > 5 |   await page.goto('http://localhost:4100/login');
-        |              ^
-      6 |   await page.getByLabel('Email').fill('admin@orderly.test');
-      7 |   await page.getByLabel('Password').fill('orderly123');
-      8 |   await page.getByRole('button', { name: 'Sign in' }).click();
-        at course/lessons/06-03-the-same-test-idea-on-orderly/customers.spec.ts:5:14
-
-    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
-    course/video/lectures/06-03-code/run/results-stopped/customers-a-seeded-customer-is-in-the-table-chromium/video.webm
-    ────────────────────────────────────────────────────────────────────────────────────────────────
-
-    Error Context: course/video/lectures/06-03-code/run/results-stopped/customers-a-seeded-customer-is-in-the-table-chromium/error-context.md
 
   1 failed
     [chromium] › course/lessons/06-03-the-same-test-idea-on-orderly/customers.spec.ts:3:1 › a seeded customer is in the table 

@@ -1,0 +1,337 @@
+{
+ "title": "06-03",
+ "file": "customers.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/06-03-the-same-test-idea-on-orderly/customers.spec.ts",
+ "code_sha256": "59e80c584388bbe4706e08d1624b884782d85e1134e9a9e33ab344dd053ce13c",
+ "code": "import { test, expect } from '@playwright/test';\n\ntest('a seeded customer is in the table', async ({ page }) => {\n  // Sign in. Every Orderly test will need these steps.\n  await page.goto('http://localhost:4100/login');\n  await page.getByLabel('Email').fill('admin@orderly.test');\n  await page.getByLabel('Password').fill('orderly123');\n  await page.getByRole('button', { name: 'Sign in' }).click();\n  await expect(\n    page.getByRole('heading', { name: 'Dashboard' }),\n  ).toBeVisible();\n\n  // Open the customers page from the main menu.\n  await page.getByRole('link', { name: 'Customers' }).click();\n\n  // The seed data always has this customer.\n  const table = page.getByRole('table', { name: 'Customers' });\n  await expect(\n    table.getByRole('link', { name: 'Avery Abbot' }),\n  ).toBeVisible();\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 06-03-the-same-test-idea-on-orderly",
+  "          customers.spec.ts",
+  "          no-web-server.config.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 3,
+   "marks": [
+    {
+     "line": 3,
+     "text": "'a seeded customer is in the table'",
+     "note": "what we expect"
+    }
+   ],
+   "audio": "06-03/voice/c01.mp3",
+   "duration": 6.964
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 3,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 5,
+     "text": "http://localhost:4100/login",
+     "note": "Orderly must be running"
+    },
+    {
+     "line": 6,
+     "text": "getByLabel('Email')",
+     "note": "by its label"
+    },
+    {
+     "line": 8,
+     "text": "getByRole('button', { name: 'Sign in' })"
+    },
+    {
+     "line": 10,
+     "text": "'Dashboard'",
+     "note": "proof we got in"
+    }
+   ],
+   "audio": "06-03/voice/c02.mp3",
+   "duration": 21.2
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 11,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 14,
+     "text": "getByRole('link', { name: 'Customers' })"
+    },
+    {
+     "line": 17,
+     "text": "getByRole('table', { name: 'Customers' })",
+     "note": "the table, by name"
+    },
+    {
+     "line": 19,
+     "text": "'Avery Abbot'",
+     "note": "always in the seed data"
+    }
+   ],
+   "audio": "06-03/voice/c03.mp3",
+   "duration": 17.982
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "audio": "06-03/voice/c04.mp3",
+   "duration": 2.229,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "06-03/run/pass.mp4",
+     "frames": 101,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/06-03-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/06-03-the-same-test-idea-on-orderly/customers.spec.ts:3:1 › a seeded customer is in the table (2.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 passed (3.5s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "audio": "06-03/voice/c05.mp3",
+   "duration": 5.851,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "06-03/run/pass.mp4",
+     "frames": 101,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 78
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/06-03-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/06-03-the-same-test-idea-on-orderly/customers.spec.ts:3:1 › a seeded customer is in the table (2.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 passed (3.5s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "06-03/voice/c06.mp3",
+   "duration": 2.833,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "06-03/run/stopped.mp4",
+     "frames": 360,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/06-03-code/run/record-stopped.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/06-03-the-same-test-idea-on-orderly/customers.spec.ts:3:1 › a seeded customer is in the table (629ms)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:4100/login",
+      "tone": "bad"
+     },
+     {
+      "text": "      - navigating to \"http://localhost:4100/login\", waiting until \"load\"",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "    [chromium] › course/lessons/06-03-the-same-test-idea-on-orderly/customers.spec.ts:3:1 › a seeded customer is in the table",
+      "tone": "plain"
+     }
+    ],
+    "pending": "run-stopped-terminal.txt"
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "audio": "06-03/voice/c07.mp3",
+   "duration": 8.081,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "06-03/run/stopped.mp4",
+     "frames": 360,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 96
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/06-03-code/run/record-stopped.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/06-03-the-same-test-idea-on-orderly/customers.spec.ts:3:1 › a seeded customer is in the table (629ms)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:4100/login",
+      "tone": "bad"
+     },
+     {
+      "text": "      - navigating to \"http://localhost:4100/login\", waiting until \"load\"",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "    [chromium] › course/lessons/06-03-the-same-test-idea-on-orderly/customers.spec.ts:3:1 › a seeded customer is in the table",
+      "tone": "plain"
+     }
+    ],
+    "pending": "run-stopped-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "From a demo page to a real app",
+   "points": [
+    "The app has to be running",
+    "Sign in before anything else",
+    "Fixed seed data keeps checks stable",
+    "Connection refused: start the app first"
+   ],
+   "audio": "06-03/voice/c08.mp3",
+   "duration": 10.728
+  }
+ ],
+ "preview": false
+}
