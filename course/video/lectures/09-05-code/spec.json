@@ -1,0 +1,150 @@
+{
+ "lecture": "09-05",
+ "title": "Why waitForTimeout is the wrong tool, and what to use",
+ "file": "no-sleeps.spec.ts",
+ "code_from": "course/lessons/09-05-why-waitfortimeout-is-the-wrong-tool-and-what-to-use/no-sleeps.spec.ts",
+ "voice": "lectures/09-05-code/voice",
+ "narration": "lectures/09-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/09-05-code/run/run.mp4",
+   "terminal": "lectures/09-05-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/09-05-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/09-05-code/run/run-broken.mp4",
+   "terminal": "lectures/09-05-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/09-05-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 10,
+   "showLines": 18,
+   "marks": [
+    {
+     "line": 15,
+     "text": "setItem('orderly.delay', '1000')",
+     "note": "every API call slower"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 18,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 24,
+     "text": "toBeVisible({ timeout: 10_000 })",
+     "note": "up to ten seconds"
+    },
+    {
+     "line": 25,
+     "text": "getByTestId('report-status')"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 29,
+   "showLines": 45,
+   "marks": [
+    {
+     "line": 34,
+     "text": ".poll(",
+     "note": "ask until it matches"
+    },
+    {
+     "line": 44,
+     "text": ".toBe('ready')"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the slow dashboard, made even slower', async ({ page }) => {\n  // Orderly's switch: every API call of the app now takes one\n  // second longer. The test does not change.\n  await page.addInitScript(() => {\n    window.localStorage.setItem('orderly.delay', '1000');\n  });\n  await page.goto('http://localhost:4100/dashboard');\n\n  await expect(\n    page.getByRole('progressbar', { name: 'Loading sales report' }),\n  ).toBeVisible();\n  await page.waitForTimeout(3000);\n  const table = page.getByRole('table', { name: 'Sales by category' });\n  expect(await table.isVisible()).toBe(true);\n  await expect(page.getByTestId('report-status')).toHaveText(\n    'Report status: Ready',\n    { timeout: 10_000 },\n  );\n});\n\ntest('expect.poll for a value that changes', async ({ page }) => {\n  // The report status says \"running\" for about 4 seconds.\n  await expect\n    .poll(\n      async () => {\n        const response = await page.request.get(\n          'http://localhost:4100/api/reports/status',\n        );\n        const body = await response.json();\n        return body.status;\n      },\n      { timeout: 10_000 },\n    )\n    .toBe('ready');\n});\n",
+   "focus": [
+    22,
+    24
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "await"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the slow dashboard, made even slower', async ({ page }) => {\n  // Orderly's switch: every API call of the app now takes one\n  // second longer. The test does not change.\n  await page.addInitScript(() => {\n    window.localStorage.setItem('orderly.delay', '1000');\n  });\n  await page.goto('http://localhost:4100/dashboard');\n\n  await expect(\n    page.getByRole('progressbar', { name: 'Loading sales report' }),\n  ).toBeVisible();\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible({ timeout: 10_000 });\n  await expect(page.getByTestId('report-status')).toHaveText(\n    'Report status: Ready',\n    { timeout: 10_000 },\n  );\n});\n\ntest('expect.poll for a value that changes', async ({ page }) => {\n  // The report status says \"running\" for about 4 seconds.\n  await expect\n    .poll(\n      async () => {\n        const response = await page.request.get(\n          'http://localhost:4100/api/reports/status',\n        );\n        const body = await response.json();\n        return body.status;\n      },\n      { timeout: 10_000 },\n    )\n    .toBe('ready');\n});\n",
+   "focus": [
+    22,
+    24
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "await"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c11",
+   "kind": "remember",
+   "heading": "No sleeps",
+   "points": [
+    "A sleep guesses",
+    "An assertion checks",
+    "Longer timeout for slow pages",
+    "expect.poll for asked-for values"
+   ]
+  }
+ ]
+}

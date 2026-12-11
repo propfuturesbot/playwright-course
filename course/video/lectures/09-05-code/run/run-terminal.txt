@@ -1,0 +1,8 @@
+npx playwright test -c course/video/lectures/09-05-code/run/record.config.ts
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/09-05-why-waitfortimeout-is-the-wrong-tool-and-what-to-use/no-sleeps.spec.ts:11:1 › the slow dashboard, made even slower (6.7s)
+  ✓  2 [chromium] › course/lessons/09-05-why-waitfortimeout-is-the-wrong-tool-and-what-to-use/no-sleeps.spec.ts:31:1 › expect.poll for a value that changes (5.3s)
+
+  2 passed (13.1s)

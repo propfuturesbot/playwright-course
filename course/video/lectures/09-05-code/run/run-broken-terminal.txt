@@ -1,0 +1,15 @@
+npx playwright test -c course/video/lectures/09-05-code/run/record-broken.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/09-05-why-waitfortimeout-is-the-wrong-tool-and-what-to-use/no-sleeps.spec.ts:11:1 › the slow dashboard, made even slower (4.5s)
+
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: true
+    Received: false
+
+      22 |   await page.waitForTimeout(3000);
+      23 |   const table = page.getByRole('table', { name: 'Sales by category' });
+    > 24 |   expect(await table.isVisible()).toBe(true);
+
+  1 failed

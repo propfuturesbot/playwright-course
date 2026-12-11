@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "No sleeps. Every test signs in first."
+  },
+  {
+   "id": "c02",
+   "text": "Orderly has a switch that makes every API call one second slower. We turn it on before the page loads, so the dashboard is slower than usual. The test itself doesn't change."
+  },
+  {
+   "id": "c03",
+   "text": "We wait for the sales table with an assertion, and give it up to ten seconds. It checks again and again, and moves on the moment the table appears, whether that takes one second or eight."
+  },
+  {
+   "id": "c04",
+   "text": "And when the thing you're waiting for isn't on screen, like a report status from the API, expect poll asks again and again until the answer is ready, or the timeout runs out."
+  },
+  {
+   "id": "c05",
+   "text": "Now the version you'll see in old tests: sleep three seconds, then check once. This course's lint rules ban it, so it only exists for this demo."
+  },
+  {
+   "id": "c06",
+   "text": "Run it."
+  },
+  {
+   "id": "c07",
+   "text": "It fails. Expected true, received false. Three seconds would be enough on a normal day, but not with the slower API. The sleep guessed. The assertion checks."
+  },
+  {
+   "id": "c08",
+   "text": "Put the assertion back."
+  },
+  {
+   "id": "c09",
+   "text": "And run both tests. The dashboard is slow on purpose, so this takes a little while, and that's fine: the test waits exactly as long as the page needs, and not a moment longer."
+  },
+  {
+   "id": "c10",
+   "text": "Two passes: the slow dashboard, and the report status polled until it was ready."
+  },
+  {
+   "id": "c11",
+   "text": "So: never sleep for a fixed time. Assert on what you're waiting for, give it a longer timeout if the page is slow, and use expect poll for values you have to ask for. Next, the interview corner for auto-waiting."
+  }
+ ]
+}

@@ -1,0 +1,410 @@
+{
+ "title": "09-05",
+ "file": "no-sleeps.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/09-05-why-waitfortimeout-is-the-wrong-tool-and-what-to-use/no-sleeps.spec.ts",
+ "code_sha256": "1fe8ad2045b0c1361bdabb6e01abbf57dced8cca4e3435058998f3b198c9a824",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the slow dashboard, made even slower', async ({ page }) => {\n  // Orderly's switch: every API call of the app now takes one\n  // second longer. The test does not change.\n  await page.addInitScript(() => {\n    window.localStorage.setItem('orderly.delay', '1000');\n  });\n  await page.goto('http://localhost:4100/dashboard');\n\n  await expect(\n    page.getByRole('progressbar', { name: 'Loading sales report' }),\n  ).toBeVisible();\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible({ timeout: 10_000 });\n  await expect(page.getByTestId('report-status')).toHaveText(\n    'Report status: Ready',\n    { timeout: 10_000 },\n  );\n});\n\ntest('expect.poll for a value that changes', async ({ page }) => {\n  // The report status says \"running\" for about 4 seconds.\n  await expect\n    .poll(\n      async () => {\n        const response = await page.request.get(\n          'http://localhost:4100/api/reports/status',\n        );\n        const body = await response.json();\n        return body.status;\n      },\n      { timeout: 10_000 },\n    )\n    .toBe('ready');\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 09-05-why-waitfortimeout-is-the-wrong-tool-and-what-to-use",
+  "          no-sleeps.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ],
+   "audio": "09-05/voice/c01.mp3",
+   "duration": 9.055
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 18,
+   "marks": [
+    {
+     "line": 15,
+     "text": "setItem('orderly.delay', '1000')",
+     "note": "every API call slower"
+    }
+   ],
+   "audio": "09-05/voice/c02.mp3",
+   "duration": 12.764
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 18,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 24,
+     "text": "toBeVisible({ timeout: 10_000 })",
+     "note": "up to ten seconds"
+    },
+    {
+     "line": 25,
+     "text": "getByTestId('report-status')"
+    }
+   ],
+   "audio": "09-05/voice/c03.mp3",
+   "duration": 13.2
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 29,
+   "showLines": 45,
+   "marks": [
+    {
+     "line": 34,
+     "text": ".poll(",
+     "note": "ask until it matches"
+    },
+    {
+     "line": 44,
+     "text": ".toBe('ready')"
+    }
+   ],
+   "audio": "09-05/voice/c04.mp3",
+   "duration": 15.255
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the slow dashboard, made even slower', async ({ page }) => {\n  // Orderly's switch: every API call of the app now takes one\n  // second longer. The test does not change.\n  await page.addInitScript(() => {\n    window.localStorage.setItem('orderly.delay', '1000');\n  });\n  await page.goto('http://localhost:4100/dashboard');\n\n  await expect(\n    page.getByRole('progressbar', { name: 'Loading sales report' }),\n  ).toBeVisible();\n  await page.waitForTimeout(3000);\n  const table = page.getByRole('table', { name: 'Sales by category' });\n  expect(await table.isVisible()).toBe(true);\n  await expect(page.getByTestId('report-status')).toHaveText(\n    'Report status: Ready',\n    { timeout: 10_000 },\n  );\n});\n\ntest('expect.poll for a value that changes', async ({ page }) => {\n  // The report status says \"running\" for about 4 seconds.\n  await expect\n    .poll(\n      async () => {\n        const response = await page.request.get(\n          'http://localhost:4100/api/reports/status',\n        );\n        const body = await response.json();\n        return body.status;\n      },\n      { timeout: 10_000 },\n    )\n    .toBe('ready');\n});\n",
+   "focus": [
+    22,
+    24
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "await"
+    }
+   ],
+   "audio": "09-05/voice/c05.mp3",
+   "duration": 8.499
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "09-05/voice/c06.mp3",
+   "duration": 0.743,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "09-05/run/broken.mp4",
+     "frames": 251,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/09-05-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/09-05-why-waitfortimeout-is-the-wrong-tool-and-what-to-use/no-sleeps.spec.ts:11:1 › the slow dashboard, made even slower (4.5s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: expect(received).toBe(expected) // Object.is equality",
+      "tone": "bad"
+     },
+     {
+      "text": "    Expected: true",
+      "tone": "plain"
+     },
+     {
+      "text": "    Received: false",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "      22 |   await page.waitForTimeout(3000);",
+      "tone": "plain"
+     },
+     {
+      "text": "      23 |   const table = page.getByRole('table', { name: 'Sales by category' });",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 24 |   expect(await table.isVisible()).toBe(true);",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt"
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "audio": "09-05/voice/c07.mp3",
+   "duration": 8.499,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "09-05/run/broken.mp4",
+     "frames": 251,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 33
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/09-05-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/09-05-why-waitfortimeout-is-the-wrong-tool-and-what-to-use/no-sleeps.spec.ts:11:1 › the slow dashboard, made even slower (4.5s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: expect(received).toBe(expected) // Object.is equality",
+      "tone": "bad"
+     },
+     {
+      "text": "    Expected: true",
+      "tone": "plain"
+     },
+     {
+      "text": "    Received: false",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "      22 |   await page.waitForTimeout(3000);",
+      "tone": "plain"
+     },
+     {
+      "text": "      23 |   const table = page.getByRole('table', { name: 'Sales by category' });",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 24 |   expect(await table.isVisible()).toBe(true);",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the slow dashboard, made even slower', async ({ page }) => {\n  // Orderly's switch: every API call of the app now takes one\n  // second longer. The test does not change.\n  await page.addInitScript(() => {\n    window.localStorage.setItem('orderly.delay', '1000');\n  });\n  await page.goto('http://localhost:4100/dashboard');\n\n  await expect(\n    page.getByRole('progressbar', { name: 'Loading sales report' }),\n  ).toBeVisible();\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible({ timeout: 10_000 });\n  await expect(page.getByTestId('report-status')).toHaveText(\n    'Report status: Ready',\n    { timeout: 10_000 },\n  );\n});\n\ntest('expect.poll for a value that changes', async ({ page }) => {\n  // The report status says \"running\" for about 4 seconds.\n  await expect\n    .poll(\n      async () => {\n        const response = await page.request.get(\n          'http://localhost:4100/api/reports/status',\n        );\n        const body = await response.json();\n        return body.status;\n      },\n      { timeout: 10_000 },\n    )\n    .toBe('ready');\n});\n",
+   "focus": [
+    22,
+    24
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": "await"
+    }
+   ],
+   "audio": "09-05/voice/c08.mp3",
+   "duration": 1.207
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "audio": "09-05/voice/c09.mp3",
+   "duration": 9.149,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "09-05/run/pass.mp4",
+     "frames": 444,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/09-05-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/09-05-why-waitfortimeout-is-the-wrong-tool-and-what-to-use/no-sleeps.spec.ts:11:1 › the slow dashboard, made even slower (6.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/09-05-why-waitfortimeout-is-the-wrong-tool-and-what-to-use/no-sleeps.spec.ts:31:1 › expect.poll for a value that changes (5.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (13.1s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "audio": "09-05/voice/c10.mp3",
+   "duration": 4.319,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "09-05/run/pass.mp4",
+     "frames": 444,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 285
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/09-05-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/09-05-why-waitfortimeout-is-the-wrong-tool-and-what-to-use/no-sleeps.spec.ts:11:1 › the slow dashboard, made even slower (6.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/09-05-why-waitfortimeout-is-the-wrong-tool-and-what-to-use/no-sleeps.spec.ts:31:1 › expect.poll for a value that changes (5.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (13.1s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c11",
+   "kind": "remember",
+   "heading": "No sleeps",
+   "points": [
+    "A sleep guesses",
+    "An assertion checks",
+    "Longer timeout for slow pages",
+    "expect.poll for asked-for values"
+   ],
+   "audio": "09-05/voice/c11.mp3",
+   "duration": 11.61
+  }
+ ],
+ "preview": false
+}
