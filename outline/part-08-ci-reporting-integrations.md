@@ -12,6 +12,7 @@ The learner goes from "tests run on my laptop" to a workflow that starts Orderly
 - **Demo:** none
 - **Interview questions:** 1) What problem does CI solve that running tests locally does not? 2) What is a runner, and what is on it when a job starts? 3) Why does a clean machine find bugs your laptop hides?
 - **Sketchboard:** 1) A laptop with a green tick next to a clean rented kitchen with a red cross, same recipe card in both. 2) Arrow chain: push, runner starts, install, start app, run tests, report, runner thrown away.
+- **3D scene (Three.js):** A code push lights a beacon, a fresh machine labelled "runner" rises from the ground, runs the tests and sinks away, leaving a result flag behind.
 - **Docs:** https://playwright.dev/docs/ci-intro · https://docs.github.com/en/actions/reference/runners/github-hosted-runners
 
 #### 36.2 Workflow anatomy: the official workflow line by line
@@ -23,6 +24,7 @@ The learner goes from "tests run on my laptop" to a workflow that starts Orderly
 - **Demo:** Browser: the Actions tab showing the run and each step's log · IDE: the workflow file narrated top to bottom · Run: a push that turns the run green.
 - **Interview questions:** 1) What are a trigger, a job and a step? 2) Why `npm ci` and not `npm install` in CI? 3) What does `--with-deps` add to `npx playwright install`?
 - **Sketchboard:** 1) Three nested boxes labeled "when", "job", "steps". 2) A checklist on a door with six ticked lines.
+- **3D scene (Three.js):** A workflow drawn as a track of stations labelled "get the code", "install", "browsers", "test" and "upload", with a cart rolling through each station in turn.
 - **Docs:** https://playwright.dev/docs/ci-intro · https://playwright.dev/docs/ci
 - **VERIFY:** The docs samples use `actions/checkout@v6`, `actions/setup-node@v6`, `actions/upload-artifact@v5`; the research file found newer majors released (checkout v7, setup-node v7, upload-artifact v7). Decide which to pin and run it once. Node must be 22, 24 or 26.
 
@@ -35,6 +37,7 @@ The learner goes from "tests run on my laptop" to a workflow that starts Orderly
 - **Demo:** Browser: Orderly's health endpoint answering · IDE: the `webServer` block and `baseURL` in the config · Run: the CI log showing the server start, then the tests; then a run with a wrong `url` that fails after the `timeout`.
 - **Interview questions:** 1) How does Playwright decide the server is ready? 2) Why is `reuseExistingServer` true locally and false in CI? 3) What does `wait` add on top of `url`?
 - **Sketchboard:** 1) A kitchen with a light bulb; a waiter waiting at the door until it glows. 2) Timeline: start app, ask "ready?", ready, tests, stop app.
+- **3D scene (Three.js):** On a runner machine an app block labelled "Orderly" starts and its light turns green. Only then does the test block begin sending packets to it.
 - **Docs:** https://playwright.dev/docs/test-webserver
 
 #### 36.4 Artifacts: getting the report and traces out of the runner
@@ -46,6 +49,7 @@ The learner goes from "tests run on my laptop" to a workflow that starts Orderly
 - **Demo:** Browser: the run page, the artifact download, then the served report and trace · IDE: the upload step and the `trace` and `retries` lines · Run: `show-report` on the downloaded zip.
 - **Interview questions:** 1) Why does the upload step need a condition? 2) Why can you not just double-click the downloaded report's file to see traces? 3) With `on-first-retry`, which attempt has a trace?
 - **Sketchboard:** 1) A box labeled "report" being carried out of a building that is about to be demolished. 2) Three attempts in a row, a camera only over the second.
+- **3D scene (Three.js):** A runner machine finishes and starts to vanish, but a crane first lifts out boxes labelled "report" and "traces" onto a shelf labelled "artifacts".
 - **Docs:** https://playwright.dev/docs/ci-intro · https://playwright.dev/docs/trace-viewer-intro · https://playwright.dev/docs/test-cli
 
 #### 36.5 The `github` reporter and its matrix caveat
@@ -68,6 +72,7 @@ The learner goes from "tests run on my laptop" to a workflow that starts Orderly
 - **Demo:** Browser: the run log with no browser download · IDE: the `container` block next to the version in `package.json` · Run: a green run, then the mismatch failure.
 - **Interview questions:** 1) What is in the Playwright image and what is not? 2) What happens when image tag and package version differ? 3) Why do the docs advise against caching browsers?
 - **Sketchboard:** 1) Two puzzle pieces labeled "image" and "package" that only fit with the same number. 2) Two equal-length bars: "download" and "restore from cache".
+- **3D scene (Three.js):** A sealed container block with a version badge slides onto a runner already holding its browsers, beside a second runner that must fetch each browser one by one.
 - **Docs:** https://playwright.dev/docs/ci · https://playwright.dev/docs/docker
 - **VERIFY:** The docs page still printed `v1.64.1-noble`; the research file saw `v1.66.0-noble` on MCR. Pull that tag and run once. Re-read docs for 1.66.
 
@@ -118,6 +123,7 @@ The learner splits the Orderly suite across machines, merges the results into on
 - **Demo:** none
 - **Interview questions:** 1) What is a worker in Playwright? 2) What is a shard? 3) When does adding workers make a run slower or flakier?
 - **Sketchboard:** 1) One kitchen crowded with cooks bumping elbows. 2) Four kitchens side by side with one cook each, the order tickets split between them.
+- **3D scene (Three.js):** One machine with four worker lanes, then a row of four machines each with its own lanes. Labels "workers inside one machine" and "shards across machines".
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/test-sharding · https://playwright.dev/docs/ci
 
 #### 37.2 `--shard` and how balancing works
@@ -129,6 +135,7 @@ The learner splits the Orderly suite across machines, merges the results into on
 - **Demo:** Browser: the customers table the big spec covers · IDE: `fullyParallel` in the config · Run: `--shard` with `--list` four times, before and after.
 - **Interview questions:** 1) What does `--shard=2/4` mean? 2) How does `fullyParallel` change shard balance? 3) Why keep spec files small and even when not fully parallel?
 - **Sketchboard:** 1) A dealer handing single cards to four players. 2) The same dealer handing sealed packs of different sizes.
+- **3D scene (Three.js):** A long stack of test cards is cut into four piles labelled "shard 1 of 4" to "shard 4 of 4", and the piles shift cards to even out their heights.
 - **Docs:** https://playwright.dev/docs/test-sharding · https://playwright.dev/docs/test-parallel
 
 #### 37.3 Matrix sharding in GitHub Actions, and `--pass-with-no-tests`
@@ -140,6 +147,7 @@ The learner splits the Orderly suite across machines, merges the results into on
 - **Demo:** Browser: four jobs running side by side in the Actions tab · IDE: the `strategy` block and the test step · Run: the green matrix, then the "No tests found" run and its fix.
 - **Interview questions:** 1) Why set `fail-fast: false` for shards? 2) What changed for sharded runs with zero matching tests? 3) Why must each matrix job's artifact name be unique?
 - **Sketchboard:** 1) One form going into a copier, four identical jobs coming out with numbers 1 to 4. 2) Four lanes, one red, the other three still running.
+- **3D scene (Three.js):** One workflow beacon fans out into a grid of runner machines, each labelled with its shard number, all running at once and sending back a result flag.
 - **Docs:** https://playwright.dev/docs/test-sharding · https://playwright.dev/docs/release-notes (1.65)
 
 #### 37.4 The `blob` reporter and `merge-reports`
@@ -151,6 +159,7 @@ The learner splits the Orderly suite across machines, merges the results into on
 - **Demo:** Browser: the merged report with tests from all shards · IDE: the reporter line and the merge job · Run: the merge job log, then `show-report` on the result.
 - **Interview questions:** 1) Why not use the `html` reporter in each shard? 2) What does the merge job need from the shard jobs? 3) What happens to old files in the blob output folder?
 - **Sketchboard:** 1) Four people handing notebooks to an editor who holds one bound book. 2) Arrows from four boxes into one box labeled "one report".
+- **3D scene (Three.js):** Small result packets labelled "blob" fly in from each shard machine and merge into one large block labelled "merged report".
 - **Docs:** https://playwright.dev/docs/test-sharding · https://playwright.dev/docs/test-reporters
 
 #### 37.5 Workers, runner size and cost
@@ -162,6 +171,7 @@ The learner splits the Orderly suite across machines, merges the results into on
 - **Demo:** Browser: run durations in the Actions tab · IDE: `workers: process.env.CI ? 1 : undefined` and its variants · Run: the four timed runs in a small table.
 - **Interview questions:** 1) What is the difference between wall time and billed minutes? 2) Why do the docs suggest one worker on CI? 3) How would you pick workers for a 2-CPU runner?
 - **Sketchboard:** 1) One bus versus four taxis with a clock and a price tag under each. 2) A dial labeled "workers" with a red zone past the number of chairs at the table.
+- **3D scene (Three.js):** A dial sets machine size and worker count while one meter shows run time falling and a coin stack labelled "cost" rising, until a balanced point glows.
 - **Docs:** https://playwright.dev/docs/ci · https://docs.github.com/en/actions/reference/runners/github-hosted-runners · https://docs.github.com/en/billing/concepts/product-billing/github-actions
 - **VERIFY:** Timings come from real runs logged for the course; say them only after measuring. Re-check GitHub's per-minute rates on recording day.
 
@@ -174,6 +184,7 @@ The learner splits the Orderly suite across machines, merges the results into on
 - **Demo:** Browser: the Speedboard tab and the Perfetto UI · IDE: adding `perfetto` with `--add-reporter` · Run: a run that writes `test-results/perfetto.json`.
 - **Interview questions:** 1) How do you find the slowest tests in a suite? 2) What does a lane-per-worker timeline show that a list does not? 3) What is the difference between `--add-reporter` and `--reporter`?
 - **Sketchboard:** 1) Runners on a track, each with a stopwatch above. 2) Horizontal lanes with blocks of different lengths and one long block circled.
+- **3D scene (Three.js):** A wide timeline with one lane per worker, each filled with bars for tests. Idle gaps glow amber and the longest bar is highlighted as "slowest".
 - **Docs:** https://playwright.dev/docs/test-reporters · https://playwright.dev/docs/release-notes (1.57, 1.58, 1.63)
 
 #### 37.7 Publishing the merged report to GitHub Pages
@@ -185,6 +196,7 @@ The learner splits the Orderly suite across machines, merges the results into on
 - **Demo:** Browser: the published report URL, trace opening from it · IDE: the deploy job · Run: the workflow run ending with the Pages link.
 - **Interview questions:** 1) Where would you host a test report so the team can open it? 2) What is the risk of publishing a report publicly? 3) Why does the deploy job need extra permissions?
 - **Sketchboard:** 1) A notice board with one sheet pinned, people reading it. 2) An envelope with a zip icon crossed out.
+- **3D scene (Three.js):** A merged report block rises from the runner and lands on a public shelf labelled "pages site", where small figures walk up and open it.
 - **Docs:** https://playwright.dev/docs/ci-intro · https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
 - **VERIFY:** Pages action versions (docs show `configure-pages` v5, `upload-pages-artifact` v4, `deploy-pages` v4; newer majors exist). Pages on a private repo may need a paid GitHub plan: unverified. Reports can contain secrets (36.7).
 
@@ -197,6 +209,7 @@ The learner splits the Orderly suite across machines, merges the results into on
 - **Demo:** none
 - **Interview questions:** 1) Workers versus shards: what is the difference? 2) How does Playwright balance shards? 3) How do you get one report from many shards? 4) A shard has no tests and the build fails: why? 5) How do you decide the number of workers on CI? 6) Sharding made the run faster; did it make it cheaper?
 - **Sketchboard:** 1) Kitchens-and-cooks drawing again with question marks. 2) A scale with a clock on one side and coins on the other.
+- **3D scene (Three.js):** Recap: lanes, shards, merging and publishing assemble into one moving diagram, each part lighting up as its interview question is named.
 - **Docs:** https://playwright.dev/docs/test-sharding · https://playwright.dev/docs/test-parallel
 
 ### Section 38: Red builds: finding and fixing failures  (9 lectures, about 59 min)
@@ -211,6 +224,7 @@ The learner gets a method for a failed CI run: sort it, read the trace, fix the 
 - **Demo:** none
 - **Interview questions:** 1) A test fails in CI: what do you do first? 2) How do you tell a flaky test from an app bug? 3) Why is "just re-run it" a bad habit?
 - **Sketchboard:** 1) A door with four signs: "app", "test", "flaky", "environment", and a person sorting envelopes into them. 2) A re-run button with a blindfold on it.
+- **3D scene (Three.js):** A red build flag drops into a sorter with four chutes labelled "app bug", "test bug", "flaky" and "environment" and slides down the right one.
 - **Docs:** https://playwright.dev/docs/test-retries · https://playwright.dev/docs/best-practices
 
 #### 38.2 Downloading and reading a CI trace
@@ -222,6 +236,7 @@ The learner gets a method for a failed CI run: sort it, read the trace, fix the 
 - **Demo:** Browser: the red run, the artifact, then the trace viewer tabs · IDE: the failing test beside the Source tab · Run: `show-report`, then `show-trace` on the zip, and trace.playwright.dev by drag and drop.
 - **Interview questions:** 1) What is in a Playwright trace? 2) Which three places can you open a trace? 3) Why not record a trace for every test all the time?
 - **Sketchboard:** 1) A film strip with a magnifying glass on one frame. 2) A final scoreboard next to a full replay screen with a play icon.
+- **3D scene (Three.js):** A trace cassette is lifted from a remote runner machine down to a local desk, where it unrolls into a timeline with a red marker at the failing step.
 - **Docs:** https://playwright.dev/docs/trace-viewer · https://playwright.dev/docs/trace-viewer-intro · https://playwright.dev/docs/best-practices
 
 #### 38.3 Run less, learn sooner: `--last-failed` and `--only-changed`
@@ -257,6 +272,7 @@ The learner gets a method for a failed CI run: sort it, read the trace, fix the 
 - **Demo:** Browser: each failure's trace · IDE: the before and after of each test · Run: the three red runs and their green re-runs.
 - **Interview questions:** 1) Name three reasons a test passes locally and fails in CI. 2) Why is a fixed wait the wrong fix for timing? 3) How do you keep parallel tests from stepping on each other's data?
 - **Sketchboard:** 1) A dancer alone in a room, then the same dancer on a packed floor. 2) Two hands reaching for the same folder.
+- **3D scene (Three.js):** A laptop block and a runner machine run the same test card side by side. Dials labelled "speed", "data" and "parallel lanes" read differently, and the card turns red only on the runner.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/best-practices · https://playwright.dev/docs/ci
 
 #### 38.6 Passes locally, fails in CI (2): viewport, fonts, time zone
@@ -381,6 +397,7 @@ The learner picks the right built-in reporter for each audience and writes their
 - **Demo:** Browser: the HTML report · IDE: the `reporter` line changing · Run: the same run five times with five reporters.
 - **Interview questions:** 1) Which reporters are built in? 2) Which is the default locally and on CI? 3) When would you choose `failures` over `list`?
 - **Sketchboard:** 1) One match, three outputs: a radio, a scoreboard, a newspaper. 2) A map with three areas: "for people", "for logs", "for tools".
+- **3D scene (Three.js):** Results flow into a hub and out through several nozzles, each shaping them differently: a list of rows labelled "list", a web page labelled "HTML", a stack of sheets labelled "JUnit".
 - **Docs:** https://playwright.dev/docs/test-reporters
 
 #### 40.2 Several reporters at once, `--add-reporter`, and `onlyFailures`
@@ -415,6 +432,7 @@ The learner picks the right built-in reporter for each audience and writes their
 - **Demo:** Browser: the HTML report beside our summary · IDE: the reporter class, method by method · Run: a run with one failure and one flaky test.
 - **Interview questions:** 1) Which methods does a custom reporter implement? 2) What is the difference between `TestCase` and `TestResult`? 3) Why put this logic in a reporter and not in `afterEach`?
 - **Sketchboard:** 1) A scorekeeper in the stands with a notebook, players on the field. 2) A timeline with four flags: "run starts", "test starts", "test ends", "run ends".
+- **3D scene (Three.js):** Result events leave the runner as a stream of cards labelled "begin", "test start", "test end" and "end", and a custom block catches each card and builds its own summary.
 - **Docs:** https://playwright.dev/docs/test-reporters · https://playwright.dev/docs/api/class-reporter · https://playwright.dev/docs/api/class-testcase · https://playwright.dev/docs/api/class-testresult
 - **VERIFY:** The API class pages were indexed, not read end to end; confirm each method signature used against the installed types.
 
@@ -598,6 +616,7 @@ The learner runs the Orderly suite on BrowserStack's browsers and real mobile de
 - **Demo:** none
 - **Interview questions:** 1) Playwright bundles three browsers: why would anyone pay for a grid? 2) What is the difference between emulating a phone and using a real one? 3) Which tests would you send to a grid?
 - **Sketchboard:** 1) A home toolbox next to a rented crane with a day ticket. 2) A drawing of a phone outline labeled "pretend" beside a real phone in a hand labeled "real".
+- **3D scene (Three.js):** A local machine with three browsers grows into a cloud grid of many device blocks in different shapes and sizes, each lighting up as tests are sent to it.
 - **Docs:** https://www.browserstack.com/docs/automate/playwright/overview
 
 #### 43.2 The SDK and `browserstack.yml`: first run and the dashboard
@@ -621,6 +640,7 @@ The learner runs the Orderly suite on BrowserStack's browsers and real mobile de
 - **Demo:** Browser: the dashboard video showing local Orderly inside a remote browser · IDE: the one yml line and the unchanged config · Run: a run without the tunnel failing to load, then with it.
 - **Interview questions:** 1) How does a cloud browser reach an app on localhost? 2) What are the risks of a tunnel into your network? 3) Where does the tunnel start in a CI run?
 - **Sketchboard:** 1) A cloud with a browser icon, a laptop, and a tube connecting them. 2) The same picture with a wall and no tube, the browser showing a blank page.
+- **3D scene (Three.js):** A secure tunnel labelled "Local" stretches from a cloud grid to a laptop block running the app, and packets travel through it to reach the app privately.
 - **Docs:** https://www.browserstack.com/docs/automate/playwright/getting-started/nodejs
 - **VERIFY:** Paid after trial. Whether `localhost` works as the address on every platform, including mobile devices, through the tunnel: run and note.
 
@@ -633,6 +653,7 @@ The learner runs the Orderly suite on BrowserStack's browsers and real mobile de
 - **Demo:** Browser: the device session video in the dashboard · IDE: a `platforms` entry with `deviceName` · Run: the run with sessions running or queued.
 - **Interview questions:** 1) What does a real device find that emulation does not? 2) What is a parallel session on a cloud grid? 3) How do workers, shards and vendor parallels relate?
 - **Sketchboard:** 1) A flight simulator pod beside a real small aircraft. 2) Three cars waiting at one toll booth.
+- **3D scene (Three.js):** Test cards fan out to a wall of real phones and tablets in the cloud, many sessions lighting up at once, each screen blank or showing one app icon.
 - **Docs:** https://www.browserstack.com/docs/automate/playwright/browsers-and-os
 - **VERIFY:** Paid after trial. iOS Safari through Playwright is listed but its exact mechanics are unverified: run on a real iPhone before promising it. How many parallels the trial gives and the yml key that sets parallels are not in the research file.
 
@@ -671,6 +692,7 @@ The learner runs Orderly on Sauce Labs and sees how its model differs from Brows
 - **Demo:** Browser: the Sauce test result page · IDE: the config file narrated key by key · Run: `saucectl run` in the terminal.
 - **Interview questions:** 1) How does `saucectl` differ from connecting to a remote browser? 2) What does that mean for your Playwright version? 3) What is in a `saucectl` suite?
 - **Sketchboard:** 1) A recipe box being mailed to a distant kitchen. 2) Two pictures: a long cable to a far browser, versus a parcel travelling.
+- **3D scene (Three.js):** A box of tests is packed and shipped into a cloud building labelled "Sauce Labs", where the tests run inside, and only the results fly back out.
 - **Docs:** https://docs.saucelabs.com/web-apps/automated-testing/playwright/quickstart/ · https://docs.saucelabs.com/web-apps/automated-testing/playwright/yaml/
 - **VERIFY:** Paid after trial; trial is 60 minutes, record in one take. The course config targets 1.66 and Sauce's table stopped at 1.63.0: confirm which Orderly tests run on that version, and whether a separate config is needed.
 
@@ -683,6 +705,7 @@ The learner runs Orderly on Sauce Labs and sees how its model differs from Brows
 - **Demo:** Browser: the Sauce result page with the tunnel in use · IDE: the `tunnel` and `artifacts` blocks, the workflow step · Run: tunnel start, `saucectl run`, downloaded files.
 - **Interview questions:** 1) Why is a tunnel needed even though tests run "in the cloud"? 2) How do you get reports back from Sauce? 3) How would you run this from CI?
 - **Sketchboard:** 1) Two kitchens far apart with a hatch and a conveyor between them. 2) An envelope of photos travelling back.
+- **3D scene (Three.js):** A tunnel labelled "Sauce Connect" links the cloud building to the local app, and a result box travels back to the laptop along a separate path.
 - **Docs:** https://docs.saucelabs.com/web-apps/automated-testing/playwright/yaml/ · https://github.com/saucelabs/saucectl-run-action
 - **VERIFY:** Paid after trial. How to install and start Sauce Connect is not in the research file: read Sauce's docs and run it. How Orderly is started in this model (the app must be running on your side of the tunnel).
 
@@ -707,6 +730,7 @@ The learner runs Orderly on Sauce Labs and sees how its model differs from Brows
 - **Demo:** none
 - **Interview questions:** 1) Compare two cloud grids you know. 2) When would you self-host browsers? 3) What happened to Microsoft Playwright Testing?
 - **Sketchboard:** 1) Four vehicles in a row with a small price tag and a steering wheel icon showing who drives. 2) A table of four rows and four columns with ticks and crosses, labels in plain words.
+- **3D scene (Three.js):** Four platforms on a turntable labelled "BrowserStack", "Sauce Labs", "Playwright Workspaces" and "self-hosted", each holding plain cards for "cost", "control" and "speed".
 - **Docs:** https://www.browserstack.com/docs/automate/playwright/overview · https://docs.saucelabs.com/web-apps/automated-testing/playwright/ · https://learn.microsoft.com/en-us/azure/app-testing/playwright-workspaces/overview-what-is-microsoft-playwright-workspaces · https://playwright.dev/docs/docker
 - **VERIFY:** Playwright Workspaces was read from docs only, not run: either run a short trial session or say "not run in this course". Its supported Playwright versions are not in the research file.
 

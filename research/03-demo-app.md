@@ -247,7 +247,7 @@ Suggested domain: a small **team workspace / back-office app** ("orders, custome
 | OpenAPI 3.1 document at `/api/openapi.json` plus Swagger UI | API testing, schema validation, typed clients generated from the spec |
 | REST with pagination, sorting, filtering, ETag / `If-Match`, 409 and 422 errors, idempotency key | `APIRequestContext`, negative tests, custom matchers |
 | Small GraphQL endpoint over the same data | GraphQL requests, mocking by operation name |
-| Fault and delay switches per workspace (e.g. header `x-demo-delay: 2000`, `x-demo-fail: 500`), accepted only on `/api` | Auto-waiting, retries, `expect.poll`, `toPass`, flaky-test triage |
+| Fault and delay switches per workspace (e.g. header `x-orderly-delay: 2000`, `x-orderly-fail: 500`), accepted only on `/api` | Auto-waiting, retries, `expect.poll`, `toPass`, flaky-test triage |
 | Deterministic seed (fixed IDs, names, dates) and a "freeze server time" test switch | Stable assertions, visual tests, clock |
 | `data-testid` on some elements only, good ARIA on most, and one deliberately bad page | Locator strategy, `getByRole` first, `getByTestId` as fallback |
 | Version endpoint and a feature flag that changes one page | Projects per environment, tags, `test.skip` conditions |

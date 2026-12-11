@@ -24,6 +24,7 @@ The learner gets a plain-words picture of what a coding agent is, what it reads 
 - **Demo:** none
 - **Interview questions:** 1) What is "context" and why is it limited? 2) What is an MCP server, in one sentence? 3) Why do rule files matter more than a long prompt?
 - **Sketchboard:** 1) A small desk holding three things: a handbook, the current task note, a toolbox; a big shelf behind it out of reach. 2) Boxes and arrows: agent in the middle, arrows to "browser", "tickets", "repository".
+- **3D scene (Three.js):** An agent block at the centre: cards labelled "context" feed in, a book labelled "rules" sits beside it, and arms labelled "tools" reach out through a socket labelled "MCP".
 - **Docs:** https://playwright.dev/mcp/introduction , https://code.claude.com/docs/en/memory , https://agents.md/
 
 #### 46.3 What AI is good and bad at in testing, and the risks
@@ -60,6 +61,7 @@ The learner installs Playwright MCP, understands how an agent reads a page throu
 - **Demo:** none
 - **Interview questions:** 1) What does Playwright MCP give an agent? 2) Why snapshots and not screenshots? 3) Is Playwright MCP a security boundary?
 - **Sketchboard:** 1) A circle of four arrows: go to page, read page, act, read again. 2) A waiter reading a numbered menu to a customer who answers with a number.
+- **3D scene (Three.js):** An agent block plugs through a socket labelled "MCP" into a Playwright box that drives a browser block, and plain requests and results flow back and forth.
 - **Docs:** https://playwright.dev/mcp/introduction , https://playwright.dev/docs/getting-started-mcp , https://github.com/microsoft/playwright-mcp
 
 #### 47.2 Installing Playwright MCP in VS Code and Claude Code
@@ -83,6 +85,7 @@ The learner installs Playwright MCP, understands how an agent reads a page throu
 - **Demo:** Browser: customers table, then the canvas chart · IDE: the snapshot text beside the page, a `browser_find` result, the stale-ref error · Run: the agent session with snapshot mode, then one with `--caps=vision`
 - **Interview questions:** 1) What is a ref and how long is it valid? 2) Can a ref go into a test file? Why not? 3) When would you turn on vision mode?
 - **Sketchboard:** 1) A cloakroom with numbered tickets on coats; one ticket crossed out after the coats are moved. 2) Two paths: "read the list" (short, cheap) and "look at the photo" (long, costly).
+- **3D scene (Three.js):** A page dissolves into a tree of nodes, each tagged with a small number badge labelled "ref". The agent points at one badge and the matching button glows.
 - **Docs:** https://playwright.dev/mcp/snapshots , https://playwright.dev/mcp/vision-mode
 - **VERIFY:** narration is adjusted to the real session. The MCP page says every node gets a ref; the CLI page says only interactive ones. Show what the pinned version does.
 
@@ -95,6 +98,7 @@ The learner installs Playwright MCP, understands how an agent reads a page throu
 - **Demo:** Browser: Orderly dashboard with the exchange-rate widget · IDE: the server config with `--caps=network,storage`, and the list of groups: core, `network`, `storage`, `testing`, `vision`, `pdf`, `devtools`, `config` · Run: the agent calling `browser_route`, then `browser_network_requests`
 - **Interview questions:** 1) Which tool groups are on by default? 2) Why not enable every capability? 3) Which group has `browser_verify_text_visible` and `browser_generate_locator`?
 - **Sketchboard:** 1) A toolbox: open top tray labelled "always", seven drawers with small locks and plain labels.
+- **3D scene (Three.js):** A cabinet of tool drawers labelled "core", "tabs", "network" and more slide open or stay locked as switches on a board labelled "capabilities" flip.
 - **Docs:** https://playwright.dev/mcp/capabilities , https://playwright.dev/mcp/tools/network-mocking , https://playwright.dev/mcp/tools/assertions
 - **VERIFY:** narration is adjusted to the real session. The README option row lists only three `--caps` values while the docs list seven; check against the pinned version's help output.
 
@@ -107,6 +111,7 @@ The learner installs Playwright MCP, understands how an agent reads a page throu
 - **Demo:** Browser: two agent browsers on Orderly, one per role · IDE: configs with `--isolated` and `--storage-state`, and one with `--extension` · Run: both sessions working; then the start-up failure when two share the persistent profile
 - **Interview questions:** 1) What are the three profile modes? 2) Why does a second agent fail on the default profile? 3) What is lost when an `--isolated` headless browser is closed for being idle?
 - **Sketchboard:** 1) Three objects side by side: a locker with a name tag, a paper cup, an unlocked desk with a "borrowed" tag.
+- **3D scene (Three.js):** Four glass rooms labelled "persistent", "isolated", "saved state" and "extension". Some keep their furniture between visits, others reset to empty.
 - **Docs:** https://playwright.dev/mcp/configuration/user-profile , https://playwright.dev/mcp/configuration/browser-extension , https://playwright.dev/docs/getting-started-mcp
 - **VERIFY:** narration is adjusted to the real session. Sources disagree on the profile directory name (`ms-playwright-mcp` vs `ms-playwright`); do not name the path unless checked on disk.
 
@@ -119,6 +124,7 @@ The learner installs Playwright MCP, understands how an agent reads a page throu
 - **Demo:** none
 - **Interview questions:** 1) Why is `browser_run_code_unsafe` dangerous? 2) Does `--allowed-origins` make an agent safe? 3) What would you never let an agent's browser be logged in to?
 - **Sketchboard:** 1) A door with a "staff only" sign and no lock, a person walking straight through. 2) A checklist drawn as four shields: own app only, test accounts, secrets file, a person watching.
+- **3D scene (Three.js):** An agent arm reaches into a glass room, a tool labelled "unsafe tool" glows red, and the fence around the room flickers under a label reading "not a security boundary".
 - **Docs:** https://playwright.dev/mcp/tools/code-execution , https://playwright.dev/mcp/configuration/options , https://github.com/microsoft/playwright-mcp (Security section)
 
 #### 47.7 Exploring Orderly with an agent: from a walk to a scenario list
@@ -203,6 +209,7 @@ The learner sets up `playwright-cli` with its skills and uses it for what the do
 - **Demo:** none
 - **Interview questions:** 1) Name two differences in defaults between Playwright MCP and `playwright-cli`. 2) Which has capability gating? 3) Which would you give a coding agent that writes tests all day, and why?
 - **Sketchboard:** 1) A tour bus and a bicycle at a fork in the road, each road with a plain label. 2) A two-column card with four rows of ticks and crosses.
+- **3D scene (Three.js):** Two paths run from an agent block to a browser: a wide pipe labelled "MCP" carrying big page pictures and a thin path labelled "CLI" carrying short notes, with a load meter on each.
 - **Docs:** https://playwright.dev/docs/getting-started-cli , https://playwright.dev/mcp/introduction , research/01 section 7.1 Slice D
 
 #### 48.6 Interview corner: Playwright CLI and skills
@@ -228,6 +235,7 @@ The learner sets up Playwright's three test agents and runs each one against Ord
 - **Demo:** Browser: none needed; the docs page beside the terminal · IDE: `init-agents --help` with its `--loop` choices, then the generated agent definitions, MCP file, specs folder and seed test · Run: the command output for `--loop=claude` and `--loop=vscode`
 - **Interview questions:** 1) What does `init-agents` generate? 2) Which MCP server do the test agents use? 3) What does the VS Code loop need to work?
 - **Sketchboard:** 1) Three temps at a door, each holding a job card: "plans", "writes", "repairs".
+- **3D scene (Three.js):** Three robot stations on a conveyor labelled "planner", "generator" and "healer", with the cards each station passes to the next.
 - **Docs:** https://playwright.dev/docs/test-agents , research/04 section 7 (local run on playwright@1.66.0)
 - **VERIFY:** The docs list four loops, the 1.66.0 binary six; re-read docs for 1.66 and show `--help` on camera. The docs label a `--loop=vscode` snippet as Claude Code; do not repeat it.
 
@@ -252,6 +260,7 @@ The learner sets up Playwright's three test agents and runs each one against Ord
 - **Demo:** Browser: the planner's browser walking the customers pages · IDE: the saved plan with its overview, numbered scenarios, steps and expected results; a person deleting two weak scenarios · Run: the planner session in the agent panel
 - **Interview questions:** 1) What does the planner take as input? 2) What is in a plan and where is it saved? 3) Why review the plan before generating tests?
 - **Sketchboard:** 1) An architect's drawing on a table, a person rubbing out one room with an eraser.
+- **3D scene (Three.js):** A request card enters the planner station, which explores a browser block and sends out a neat stack of scenario cards labelled "plan".
 - **Docs:** https://playwright.dev/docs/test-agents
 - **VERIFY:** narration is adjusted to the real session. The docs show prompt examples as screenshots only, so prompt wording comes from our own run.
 
@@ -264,6 +273,7 @@ The learner sets up Playwright's three test agents and runs each one against Ord
 - **Demo:** Browser: the generator performing the steps on Orderly · IDE: a generated file with its spec and seed header comments and step comments; the same test reshaped into our layers · Run: the generated tests' first real run, pass or fail as it happens
 - **Interview questions:** 1) How does the generator check its locators? 2) How do you trace a generated test back to its plan? 3) What do you review in a generated test?
 - **Sketchboard:** 1) A builder with a drawing in one hand, and a "site rules" board on the wall behind.
+- **3D scene (Three.js):** The plan stack enters the generator station, which turns each scenario card into a test block and runs it against the browser until it lights green.
 - **Docs:** https://playwright.dev/docs/test-agents
 - **VERIFY:** narration is adjusted to the real session. Never promise what the generated code looks like.
 
@@ -276,6 +286,7 @@ The learner sets up Playwright's three test agents and runs each one against Ord
 - **Demo:** Browser: the healer replaying on Orderly, normal build then buggy build · IDE: the diff the healer proposes in each case · Run: red run, healer session, final run; the skipped test shown in the report
 - **Interview questions:** 1) What does the healer do when it believes the app is broken? 2) Why is auto-healing risky? 3) Which healer changes would you reject?
 - **Sketchboard:** 1) A dashboard warning light, one hand repairing the engine, another hand unscrewing the bulb. 2) A fork: "test was wrong, repair" and "app is wrong, report".
+- **3D scene (Three.js):** A red test block reaches the healer station, which inspects the browser and swaps one part, then sends it on green or stamps it "skipped, app broken".
 - **Docs:** https://playwright.dev/docs/test-agents
 - **VERIFY:** narration is adjusted to the real session. The healer may fix, skip or stop; script all three outcomes as possible.
 
@@ -314,6 +325,7 @@ This is the core of the part. The learner writes the project handbook (`AGENTS.m
 - **Demo:** none
 - **Interview questions:** 1) What is `AGENTS.md` and which tools read it? 2) How do `CLAUDE.md` and `AGENTS.md` relate in one repo? 3) Why not put the rules in the prompt?
 - **Sketchboard:** 1) A building-site gate with a rules board, workers walking past it. 2) One handbook with arrows to three different helpers.
+- **3D scene (Three.js):** A handbook block sits on top of a stack labelled "repo". Every agent that enters reads its plain section cards first, labelled "rules", "layers" and "how to run".
 - **Docs:** https://agents.md/ , https://code.claude.com/docs/en/memory , https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
 
 #### 50.2 Writing the handbook: what belongs in it and what does not
@@ -337,6 +349,7 @@ This is the core of the part. The learner writes the project handbook (`AGENTS.m
 - **Demo:** Browser: none needed · IDE: `.claude/skills/<name>/SKILL.md` built up: frontmatter, steps, the "where it goes" table, the finish report; `allowed-tools` and `disable-model-invocation` named as options · Run: the agent picking the skill from the description, then invoked as `/name`
 - **Interview questions:** 1) What is the difference between a rule file and a skill? 2) What does the `description` in a skill do? 3) What makes a skill's last step useful?
 - **Sketchboard:** 1) A recipe box with labelled cards, one card pulled out next to a wall poster of kitchen rules.
+- **3D scene (Three.js):** A recipe card unfolds into stacked steps labelled "when to use", "steps" and "checks", and an agent block follows it one step at a time.
 - **Docs:** https://code.claude.com/docs/en/skills ; mobilewright-course `.claude/skills/write-test/SKILL.md`
 - **VERIFY:** narration is adjusted to the real session.
 
@@ -397,6 +410,7 @@ This is the core of the part. The learner writes the project handbook (`AGENTS.m
 - **Demo:** Browser: Orderly's customers page as each test runs · IDE: the two diffs side by side: where the locators went, where the data came from, any fixed waits · Run: the check command and the test run on both branches, real results
 - **Interview questions:** 1) How would you show a manager that rule files are worth the effort? 2) What typical mistakes does an agent make without project rules? 3) What did the rules not fix?
 - **Sketchboard:** 1) Two cooks, two plates: one neat, one messy; a rules poster behind only one cook.
+- **3D scene (Three.js):** Two agent blocks build the same test side by side. Without the handbook one builds a wobbly tower. With the handbook the other builds a tower that fits the framework floors.
 - **Docs:** https://code.claude.com/docs/en/memory , https://code.claude.com/docs/en/skills
 - **VERIFY:** narration is adjusted to the real session. Both runs are recorded as they happen; if the no-rules run is fine, the lecture says so.
 

@@ -10,6 +10,8 @@ Research behind it: [PHASE-1-RESEARCH-REPORT.md](PHASE-1-RESEARCH-REPORT.md). Fo
 - 281 demo lectures (browser + IDE + real run), 60 concept lectures, 61 interview lectures.
 - Every lecture has: goal, why, a real example, one analogy, the demo, 2 or 3 interview questions, and 1 or 2
   sketchboard images. Every section ends with an "Interview corner" lecture.
+- 122 lectures also carry a 3D scene (Three.js) for architecture and flow concepts; plan in
+  [course/production/THREEJS-PLAN.md](course/production/THREEJS-PLAN.md).
 - 183 lectures carry a `VERIFY:` line: something that must be checked against the docs, the built app or a real run
   before that lecture is scripted. Most exist because the app is not built yet, because 1.66 features are not on
   playwright.dev yet, or because a paid tool has to be run for real.
@@ -114,6 +116,17 @@ Research behind it: [PHASE-1-RESEARCH-REPORT.md](PHASE-1-RESEARCH-REPORT.md). Fo
 - Before any upload: OCR every film (one frame every 2 seconds), compare on-screen IDE code with the repo, run
   type-check and tests on the rendered commit, and watch the first three films end to end before bulk production.
 - A `docs/VERIFIED.md` log records every real run a lecture relies on.
+
+**Three.js scenes.** 122 lectures carry a `3D scene (Three.js)` line for architecture and flow concepts (the runner,
+workers and shards, the browser-server-driver protocol, the trace timeline, a request's journey, CI fan-out, context
+isolation). They are not made inside CourseSmith, whose scene code may import only from `remotion` and
+`@remotion/shapes`. They are built in the course's own Remotion project (`course/video`) with `@remotion/three`
+(React Three Fiber), or rendered from a Three.js page we control, and joined to the lecture film like the IDE segments.
+They are built once as reusable kits (see `course/production/THREEJS-PLAN.md`) and come in addition to the 1 or 2
+sketchboard images. Two rules: (1) a Three.js scene carries zero readable code or code-like text, every word on screen
+is a plain-English label we write, and real code appears only in IDE segments rendered from repo files; (2) if an
+AI-drawn cartoon scene ever shows code, it is replaced with a MotionCraft or Three.js scene or a real code segment,
+never retried as a cartoon. The pre-upload OCR scan covers the Three.js segments like every other frame of the film.
 
 ## Order of work after approval
 

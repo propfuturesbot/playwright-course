@@ -47,6 +47,21 @@ Extra targets, one or two lectures each: `demo.playwright.dev/todomvc` (first te
   plain-English labels. NEVER code, commands, file names, terminal or editor content; any screen in a drawing is blank
   or shows one icon.
 
+## Three.js scenes
+
+The owner asked for Three.js "to create really cool animations" in architecture and concept scenes. A lecture gets a
+`3D scene (Three.js)` line only where 3D genuinely helps: a system, a flow, parallelism, time, layers, fan-out,
+isolation. It comes in addition to the 1 or 2 sketchboard images, never instead of them. Describe objects and motion
+(boxes, lanes, packets, timelines, stacked layers, a fan of machines) in under 40 words. Scenes are built from the
+reusable kits in `course/production/THREEJS-PLAN.md`.
+
+1. **Zero code.** A Three.js scene carries no readable code or code-like text: no braces, arrows, semicolons, `$`,
+   `npx`, file names, or method names in code form. Every word on screen is a plain-English label we write. Real code
+   appears only in IDE segments rendered from repo files.
+2. **Cartoons that show code are replaced, not retried.** If an AI-drawn CourseSmith sketchboard or stick-figure scene
+   ever shows code, it is replaced with a MotionCraft or Three.js scene or a real code segment, never regenerated as a
+   cartoon.
+
 ## Lecture types
 
 - `concept`: CourseSmith film only (sketchboard + MotionCraft + MathMotion scenes). No code on screen.
@@ -66,6 +81,7 @@ Extra targets, one or two lectures each: `demo.playwright.dev/todomvc` (first te
 - **Demo:** Browser: ... · IDE: ... · Run: ...   (concept and interview lectures write "none")
 - **Interview questions:** 1) ... 2) ... 3) ...
 - **Sketchboard:** 1) ... 2) ...   (one or two; drawings only, no code)
+- **3D scene (Three.js):** optional; one sentence: what the scene shows and how it moves, plain-word labels in quotes
 - **Docs:** the playwright.dev URL(s) or other source the lecture is built on
 - **VERIFY:** only if something must be checked before scripting; otherwise omit this line
 ```

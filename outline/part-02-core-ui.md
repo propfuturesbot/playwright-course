@@ -267,6 +267,7 @@ This section explains what Playwright waits for before every action, so the lear
 - **Demo:** none
 - **Interview questions:** 1) What are the actionability checks? 2) Is an element with `opacity:0` visible to Playwright? 3) What does "stable" mean exactly? 4) What is the Not Inert check?
 - **Sketchboard:** 1) Six gates in a row with plain labels "can be seen", "stopped moving", "nothing in the way", "switched on", "can be typed in", "not frozen". 2) A button under a sliding toast with a "wait" hand.
+- **3D scene (Three.js):** A ball labelled "click" rolls along a track through six check gates, among them "visible", "stable" and "enabled", and each gate glows green before the ball may pass.
 - **Docs:** https://playwright.dev/docs/actionability · https://playwright.dev/docs/release-notes (1.65)
 
 #### 9.2 Which action waits for what, and reading a timeout
@@ -278,6 +279,7 @@ This section explains what Playwright waits for before every action, so the lear
 - **Demo:** Browser: Orderly form and toasts · IDE: three short tests · Run: `--debug` to see the Inspector's actionability logs, then the failed run's call log.
 - **Interview questions:** 1) Which checks does `fill()` run that `click()` does not? 2) Which actions run no checks? 3) How do you find out why an action timed out?
 - **Sketchboard:** 1) A grid of actions against six tick columns drawn as doors with different numbers of locks.
+- **3D scene (Three.js):** On a timeline an action block stretches while a countdown ring shrinks above it. When the ring empties the block turns red and a flag labelled "timeout" rises at that moment.
 - **Docs:** https://playwright.dev/docs/actionability · https://playwright.dev/docs/debug
 - **VERIFY:** Whether Orderly will have an `inert` region to demonstrate on (app not built yet).
 
@@ -290,6 +292,7 @@ This section explains what Playwright waits for before every action, so the lear
 - **Demo:** Browser: login flow, then DevTools "Slow 3G" to show hydration · IDE: test with no load waits · Run: UI mode timeline.
 - **Interview questions:** 1) Why is there no "wait for page load" step in Playwright tests? 2) What does `page.goto()` wait for? 3) What is a hydration bug and who should fix it?
 - **Sketchboard:** 1) A shopper waiting at one shelf while the rest of the shop is still being stocked. 2) A button drawn as a cardboard cut-out before the real one is plugged in.
+- **3D scene (Three.js):** A page block builds up floor by floor along a timeline, the floors labelled "address changed", "content shown" and "ready to use", and a marker waits at "ready to use" instead of a fixed point.
 - **Docs:** https://playwright.dev/docs/navigations
 - **VERIFY:** Orderly needs a page with slow hydration for this demo; not in the app checklist yet.
 
@@ -302,6 +305,7 @@ This section explains what Playwright waits for before every action, so the lear
 - **Demo:** Browser: slow dashboard with skeletons and spinner · IDE: the wrong order, then the right order · Run: real hang and timeout, then green in UI mode with the Network tab.
 - **Interview questions:** 1) What is the correct pattern for `waitForResponse`? 2) Why must the wait start before the click? 3) When should you assert on the UI instead of the network?
 - **Sketchboard:** 1) Two timelines: "ring, then go to the door" missing the courier, "stand at the door, then ring" catching the parcel.
+- **3D scene (Three.js):** Two timelines side by side. In one a listener arrives after the reply packet has passed and misses it. In the other a listener labelled "waiting" is placed first and catches the packet labelled "reply".
 - **Docs:** https://playwright.dev/docs/network · https://playwright.dev/docs/events
 - **VERIFY:** Endpoint path of the Orderly report call (not defined in the research file).
 
@@ -309,11 +313,12 @@ This section explains what Playwright waits for before every action, so the lear
 - **Type:** demo · **Length:** 6 min
 - **Goal:** Replace every fixed sleep with a condition-based wait.
 - **Why:** `page.waitForTimeout` sits in the Deprecated section of the Page API. A fixed sleep is either too short (flaky on a slow CI machine) or too long (slow every run), and it never says what it was waiting for. Web-first assertions, `waitForURL`, `waitForResponse` and `expect.poll` wait for the thing itself.
-- **Real example:** Orderly slow dashboard: a test full of sleeps for the spinner, the polling status badge and the optimistic update. We remove each sleep, use the `x-demo-delay` switch to make the API slower, and the test still passes.
+- **Real example:** Orderly slow dashboard: a test full of sleeps for the spinner, the polling status badge and the optimistic update. We remove each sleep, use the `x-orderly-delay` switch to make the API slower, and the test still passes.
 - **Analogy:** Boiling an egg by watching the timer versus cooking pasta by tasting it: one guesses, one checks.
 - **Demo:** Browser: slow dashboard · IDE: sleep version, then condition version · Run: both under added delay; the sleep version fails for real, timings compared in the report.
 - **Interview questions:** 1) Why are hard waits bad? 2) What do you use instead of `waitForTimeout`? 3) How do you wait for a value that changes by polling?
 - **Sketchboard:** 1) Person A staring at a wall clock, person B looking at the pot. 2) A bar chart of "time wasted" versus "time needed" in plain blocks.
+- **3D scene (Three.js):** Two bars race. A fixed bar labelled "sleep" always runs its full length, sometimes too short and red. A bar labelled "wait for condition" ends the instant a light labelled "ready" turns on.
 - **Docs:** https://playwright.dev/docs/api/class-page (Deprecated section) · https://playwright.dev/docs/actionability · https://playwright.dev/docs/test-assertions
 - **VERIFY:** Read the exact wording under `page.waitForTimeout` on the API page (research lists it as Deprecated; the text was not captured).
 
@@ -340,6 +345,7 @@ This section shows how to check results so that tests are both strict and stable
 - **Demo:** none
 - **Interview questions:** 1) What is a web-first assertion? 2) What is the default assertion timeout and where is it set? 3) Why must retrying assertions be awaited?
 - **Sketchboard:** 1) Two cooks: one watching the oven window, one glancing once and walking away. 2) Two boxes: "checks again and again until true" and "checks once".
+- **3D scene (Three.js):** A check block pulses along a timeline, retrying until a page block changes to match and the check turns green. A second check fires once, misses and stays red. Labels "retrying" and "one shot".
 - **Docs:** https://playwright.dev/docs/test-assertions
 
 #### 10.2 The common locator assertions

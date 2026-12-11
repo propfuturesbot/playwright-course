@@ -177,6 +177,7 @@ The learner understands fixtures well enough to write their own, which is the ba
 - **Demo:** none
 - **Interview questions:** 1) Name three advantages of fixtures over hooks. 2) What does "on demand" mean for a fixture? 3) When is a hook still fine?
 - **Sketchboard:** 1) A table where everyone gets the same set menu, next to a table where each person has only the plates they ordered.
+- **3D scene (Three.js):** A test block rides a conveyor. Tools labelled "page", "user" and "data" lower into place before it runs and lift away after, while a tangled pile labelled "shared hooks" fades out.
 - **Docs:** https://playwright.dev/docs/test-fixtures
 
 #### 15.2 The built-in fixtures
@@ -199,6 +200,7 @@ The learner understands fixtures well enough to write their own, which is the ba
 - **Demo:** Browser: customers table · IDE: `base.extend`, the fixture function, a log line before and after `use` · Run: output order proving setup, test, teardown.
 - **Interview questions:** 1) What happens at `await use(value)`? 2) Where does fixture teardown code go? 3) Why import `test` from your own fixtures file?
 - **Sketchboard:** 1) Three panels: waiter brings plate, waiter waits while guest eats, waiter clears table, labelled Setup, Test runs, Teardown.
+- **3D scene (Three.js):** A timeline split into bands labelled "setup", "test" and "teardown". A fixture block hands a glowing object across to the test band and takes it back at the end.
 - **Docs:** https://playwright.dev/docs/test-fixtures
 
 #### 15.4 Setup and teardown order
@@ -210,6 +212,7 @@ The learner understands fixtures well enough to write their own, which is the ba
 - **Demo:** Browser: customers page · IDE: three chained fixtures and one hook · Run: terminal log read top to bottom against the rules.
 - **Interview questions:** 1) If fixture A depends on fixture B, which is torn down first? 2) What does "lazy" mean for non-automatic fixtures? 3) When is a worker-scoped fixture torn down?
 - **Sketchboard:** 1) A person putting on socks, shoes, coat, then the reverse order in a second row.
+- **3D scene (Three.js):** Nested rings labelled "worker fixture", "test fixture" and "test" open from the outside in along a timeline, then close in reverse order, showing setup going in and teardown coming out.
 - **Docs:** https://playwright.dev/docs/test-fixtures
 
 #### 15.5 Worker-scoped fixtures
@@ -221,6 +224,7 @@ The learner understands fixtures well enough to write their own, which is the ba
 - **Demo:** Browser: two Orderly workspaces side by side · IDE: the worker fixture and its types · Run: two workers, each test logging its workspace name.
 - **Interview questions:** 1) What is the difference between test scope and worker scope? 2) How do you give each worker its own data? 3) Can a worker-scoped fixture depend on `page`?
 - **Sketchboard:** 1) Three checkout lanes, each with its own till and its own queue of customers.
+- **3D scene (Three.js):** Four worker lanes run side by side. One block labelled "worker fixture" sits at the start of each lane and serves every test that passes, while small per-test blocks appear and vanish.
 - **Docs:** https://playwright.dev/docs/test-fixtures · https://playwright.dev/docs/api/class-workerinfo
 - **VERIFY:** The research file shows a worker fixture depending on `browser`; it does not state the rule that worker fixtures cannot use test-scoped fixtures. Confirm before using question 3.
 
@@ -233,6 +237,7 @@ The learner understands fixtures well enough to write their own, which is the ba
 - **Demo:** Browser: the broken page with console errors · IDE: the auto fixture with `testInfo.outputPath` and an attachment · Run: a passing test with no attachment, a failing one with the log attached.
 - **Interview questions:** 1) How do you run setup for every test without a hook in every file? 2) When do automatic worker fixtures run relative to `beforeAll`? 3) Why attach logs only on failure?
 - **Sketchboard:** 1) A kitchen with a smoke detector on the ceiling, quiet over one pan and ringing over a burning one.
+- **3D scene (Three.js):** Every test block that rolls onto the stage passes under an arch labelled "automatic fixture", which stamps it with a glow whether or not the test asked for it.
 - **Docs:** https://playwright.dev/docs/test-fixtures
 
 #### 15.7 Option fixtures and overriding built-ins
@@ -266,6 +271,7 @@ The learner understands fixtures well enough to write their own, which is the ba
 - **Demo:** Browser: customers and orders pages · IDE: two fixture modules, `mergeTests`, the page object constructor · Run: a test that asks for one fixture from each module.
 - **Interview questions:** 1) How do you combine fixtures from several modules? 2) Why provide page objects as fixtures? 3) Why can a page object written in an older style break on Playwright 1.65?
 - **Sketchboard:** 1) Two small Lego boxes poured together into one finished model.
+- **3D scene (Three.js):** Two stacks of tool trays labelled "pages" and "data" slide together and lock into one stack labelled "merged fixtures", then a test block draws tools from it.
 - **Docs:** https://playwright.dev/docs/test-fixtures · https://playwright.dev/docs/pom · https://playwright.dev/docs/test-typescript
 
 #### 15.10 Interview corner: Fixtures
@@ -291,6 +297,7 @@ The learner runs one suite under many configurations without copying tests. By t
 - **Demo:** none
 - **Interview questions:** 1) What is a project in Playwright Test? 2) Name four things a project can override. 3) How many times does a test run if three projects match it?
 - **Sketchboard:** 1) One script page with three arrows to three different stages.
+- **3D scene (Three.js):** One set of test blocks is copied onto three platforms, each wearing a settings badge labelled "desktop", "mobile" or "dark mode", and all three platforms run together.
 - **Docs:** https://playwright.dev/docs/test-projects · https://playwright.dev/docs/api/class-testproject
 
 #### 16.2 Cross-browser runs: Chromium, Firefox, WebKit
@@ -302,6 +309,7 @@ The learner runs one suite under many configurations without copying tests. By t
 - **Demo:** Browser: the date picker in three engines side by side · IDE: the `projects` array · Run: terminal summary per project and the report filter.
 - **Interview questions:** 1) How do you run tests only on Firefox? 2) Can Playwright drive the installed Safari? 3) Why must browsers be reinstalled after a Playwright update?
 - **Sketchboard:** 1) One key and three locks labelled with the three engine names.
+- **3D scene (Three.js):** One stack of tests fans out into three browser blocks labelled "Chromium", "Firefox" and "WebKit", each lighting green or red on its own as results stream back.
 - **Docs:** https://playwright.dev/docs/test-projects · https://playwright.dev/docs/browsers
 
 #### 16.3 Branded channels, Chrome for Testing and the headless shell
@@ -325,6 +333,7 @@ The learner runs one suite under many configurations without copying tests. By t
 - **Demo:** Browser: Orderly in desktop and phone layout · IDE: two mobile projects and a `viewport` override · Run: UI mode with the mobile projects and a touch-only action.
 - **Interview questions:** 1) What does a device descriptor set? 2) Is mobile emulation the same as a real device? 3) Why must `viewport` come after the spread device?
 - **Sketchboard:** 1) A pilot in a flight simulator cabin with a blank screen. 2) One page drawn wide with a sidebar and narrow with a menu button.
+- **3D scene (Three.js):** A desktop-sized glass box shrinks and turns into a phone-sized box as badges labelled "small screen", "touch" and "sharp pixels" snap onto it, and the page inside reflows to fit.
 - **Docs:** https://playwright.dev/docs/emulation · https://playwright.dev/docs/test-projects
 
 #### 16.5 Locale, time zone, geolocation, permissions and colour scheme
@@ -347,6 +356,7 @@ The learner runs one suite under many configurations without copying tests. By t
 - **Demo:** Browser: the seeded Orderly data · IDE: setup, dependent and teardown projects · Run: report with the setup test listed first, then the failed-setup run.
 - **Interview questions:** 1) What happens to dependent projects when a setup project fails? 2) When does a teardown project run? 3) Give two things a setup project can do that `globalSetup` cannot.
 - **Sketchboard:** 1) A relay race with three runners: Setup hands a baton to Tests, who hands it to Cleanup.
+- **3D scene (Three.js):** A chain of platforms: "setup" must turn green before the main "tests" platforms light up, and "teardown" glows last. A red setup stops the whole chain.
 - **Docs:** https://playwright.dev/docs/test-projects · https://playwright.dev/docs/test-global-setup-teardown
 
 #### 16.7 `default: false`, `--project` and environments as projects
@@ -384,6 +394,7 @@ The learner can explain what runs at the same time as what, and keep parallel te
 - **Demo:** none
 - **Interview questions:** 1) What is a browser context? 2) What is isolated per context? 3) Why is a new context better than clearing cookies in `afterEach`?
 - **Sketchboard:** 1) A row of identical clean hotel rooms, one guest per room, inside one building labelled Browser.
+- **3D scene (Three.js):** One large browser block opens into several sealed glass rooms labelled "context", each with its own cookie jar and storage shelf. A cookie dropped in one room never appears in another.
 - **Docs:** https://playwright.dev/docs/browser-contexts
 
 #### 17.2 Workers are operating-system processes
@@ -395,6 +406,7 @@ The learner can explain what runs at the same time as what, and keep parallel te
 - **Demo:** none
 - **Interview questions:** 1) What is a worker? 2) Can two workers share an in-memory variable? 3) What is the default number of workers?
 - **Sketchboard:** 1) Three separate kitchen buildings, each with a cook and its own fridge note, no doors between them.
+- **3D scene (Three.js):** A machine block splits into four separate towers labelled "worker 1" to "worker 4", each with its own browser inside, and test cards drop into whichever tower is free.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/test-retries
 
 #### 17.3 Files in parallel, tests in order, and `fullyParallel`
@@ -406,6 +418,7 @@ The learner can explain what runs at the same time as what, and keep parallel te
 - **Demo:** Browser: customers table · IDE: `fullyParallel` in the config and per project · Run: the two runs with duration and worker index side by side.
 - **Interview questions:** 1) What runs in parallel by default? 2) What changes with `fullyParallel: true`? 3) What happens to `beforeAll` when tests in a file run in parallel?
 - **Sketchboard:** 1) Left: families each queueing at their own till. Right: single shoppers spread over all tills.
+- **3D scene (Three.js):** Files are dealt as card stacks into worker lanes and run in order inside each stack. Then a switch labelled "fully parallel" flips and single cards scatter across all lanes.
 - **Docs:** https://playwright.dev/docs/test-parallel
 
 #### 17.4 `test.describe.configure` modes, and why serial is not recommended
@@ -417,6 +430,7 @@ The learner can explain what runs at the same time as what, and keep parallel te
 - **Demo:** Browser: customer form · IDE: the serial group, then the independent version · Run: report with skipped followers, then all independent results.
 - **Interview questions:** 1) What does serial mode do when a test fails? 2) Why is serial mode discouraged? 3) How do you opt one file out of `fullyParallel`?
 - **Sketchboard:** 1) A dark string of fairy lights with one broken bulb, above a row of separate lamps with one off and the rest on.
+- **3D scene (Three.js):** Three lanes show three modes: "default" with cards in order, "parallel" with cards spread out, and "serial", where one red card stops the rest of its chain.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/test-retries · https://playwright.dev/docs/api/class-test
 
 #### 17.5 Test locks and `-exclusive-`
@@ -428,6 +442,7 @@ The learner can explain what runs at the same time as what, and keep parallel te
 - **Demo:** Browser: the settings page changed by two tests · IDE: lock on a test, on a describe, exclusive lock · Run: failing collision first, then the locked run timeline in the report.
 - **Interview questions:** 1) Two tests share one resource. How do you keep the suite parallel? 2) What does the `'-exclusive-'` lock do? 3) Why is a lock better than `workers: 1`?
 - **Sketchboard:** 1) An open office with one meeting room and one key on a hook; two people wait, the rest work.
+- **3D scene (Three.js):** Several worker lanes reach for one shared block labelled "exclusive". A lock closes on it while one lane uses it and the others queue, then opens for the next lane.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/release-notes
 - **VERIFY:** The docs note that in default and serial modes a lock declared on any test is held for the whole file; show this in a real run. `testInfo.locks` is 1.66: re-read docs for 1.66 before mentioning it.
 
@@ -440,6 +455,7 @@ The learner can explain what runs at the same time as what, and keep parallel te
 - **Demo:** Browser: two workspaces, one per worker · IDE: the fixture using `parallelIndex` · Run: shuffled run with the seed, repeat with the same seed, then a `-x` run.
 - **Interview questions:** 1) What is the difference between `workerIndex` and `parallelIndex`? 2) How do you prove your tests do not depend on order? 3) What does `maxFailures` do?
 - **Sketchboard:** 1) A wall of numbered lockers, one swimmer per locker. 2) A deck of cards being shuffled with a number tag on the deck.
+- **3D scene (Three.js):** Worker lanes carry number badges and each picks the data crate with its own number. A shuffle swaps card order, and a counter labelled "max failures" stops the run early.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/test-cli
 
 #### 17.7 Interview corner: Isolation, parallelism and locks
@@ -451,6 +467,7 @@ The learner can explain what runs at the same time as what, and keep parallel te
 - **Demo:** none
 - **Interview questions:** 1) Explain workers, contexts and pages and how they relate. 2) Your tests pass alone and fail together. Where do you look? 3) Serial mode, `workers: 1` or a lock: which and why?
 - **Sketchboard:** 1) A shared kitchen with labelled shelves per person and one shared oven with a sign-up sheet.
+- **3D scene (Three.js):** Recap: glass rooms labelled "contexts", worker towers and parallel lanes rotate into one combined view, each part lighting up as its interview question is named.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/browser-contexts
 
 ### Section 18: Timeouts, retries and flaky tests  (8 lectures, about 44 min)
@@ -465,6 +482,7 @@ The learner knows every timeout by name and treats a flaky test as a bug with a 
 - **Demo:** none
 - **Interview questions:** 1) What are the default test and expect timeouts? 2) What is the default action timeout in the test runner? 3) What does the test timeout include?
 - **Sketchboard:** 1) Nested clocks: a big one labelled Whole run, inside it Test, inside it Assertion, with two faint clocks labelled Action and Navigation marked "off by default".
+- **3D scene (Three.js):** Nested bars on a timeline labelled "whole run", "one test", "one action" and "one assertion", each shorter bar inside the longer one, with a red marker where one runs out.
 - **Docs:** https://playwright.dev/docs/test-timeouts
 
 #### 18.2 `test.setTimeout`, `test.slow` and timeouts for hooks and fixtures
@@ -487,6 +505,7 @@ The learner knows every timeout by name and treats a flaky test as a bug with a 
 - **Demo:** none
 - **Interview questions:** 1) What happens to the worker when a test fails? 2) Are retries on by default? 3) Why does `beforeAll` run again after a failure?
 - **Sketchboard:** 1) A timeline: worker one runs two tests, stops at a red cross, worker two starts with the same test and continues.
+- **3D scene (Three.js):** A worker tower runs a test card that turns red. The tower collapses, a fresh tower rises in its place, and the same card runs again under a label reading "retry".
 - **Docs:** https://playwright.dev/docs/test-retries
 
 #### 18.4 Passed, flaky, failed: reading retry results
@@ -498,6 +517,7 @@ The learner knows every timeout by name and treats a flaky test as a bug with a 
 - **Demo:** Browser: the disappearing toast · IDE: retries at three levels, `testInfo.retry` · Run: HTML report with the flaky label and both attempts with their traces.
 - **Interview questions:** 1) Define passed, flaky and failed. 2) How do you set retries for one group only? 3) How does a test know it is running as a retry?
 - **Sketchboard:** 1) Three exam papers: a tick, a cross followed by a tick, and three crosses, labelled Passed, Flaky, Failed.
+- **3D scene (Three.js):** Three test cards travel a timeline: one green at first try labelled "passed", one red then green labelled "flaky", one red on every try labelled "failed".
 - **Docs:** https://playwright.dev/docs/test-retries
 
 #### 18.5 `retryStrategy` and conditional retry rules
@@ -527,11 +547,12 @@ The learner knows every timeout by name and treats a flaky test as a bug with a 
 - **Type:** demo · **Length:** 7 min
 - **Goal:** Follow a fixed method: reproduce, read the trace of the failing attempt, widen the race, name the cause, fix, prove.
 - **Why:** Adding a wait or a retry is the tempting fix and leaves the race in place. Slowing the app down on purpose turns "sometimes" into "always", and then the cause is visible.
-- **Real example:** An Orderly test that asserts right after saving an order. We use Orderly's planned delay and fault switches (for example the `x-demo-delay` and `x-demo-fail` headers, accepted only on `/api`) to make the failure constant, read the trace, replace the fixed assumption with a web-first assertion, then run with `--repeat-each` again and compare with the baseline.
+- **Real example:** An Orderly test that asserts right after saving an order. We use Orderly's planned delay and fault switches (for example the `x-orderly-delay` and `x-orderly-fail` headers, accepted only on `/api`) to make the failure constant, read the trace, replace the fixed assumption with a web-first assertion, then run with `--repeat-each` again and compare with the baseline.
 - **Analogy:** Finding a leak by raising the water pressure until the drip becomes a jet.
 - **Demo:** Browser: order saved slowly, toast late · IDE: the switch turned on for one test, then the fix · Run: trace of the failing attempt, then the repeated run with zero failures.
 - **Interview questions:** 1) Walk me through how you debug a flaky test. 2) Why is a hard wait not a fix? 3) How do you prove a flaky test is fixed?
 - **Sketchboard:** 1) A plumber turning up a pressure valve and a thin drip becoming a clear jet from one joint. 2) Six stepping stones labelled Reproduce, Trace, Widen, Name, Fix, Prove.
+- **3D scene (Three.js):** A green run and a red run of the same test lie as two stacked timelines. A magnifier slides along both until the first point where they differ glows amber.
 - **Docs:** https://playwright.dev/docs/test-retries · https://playwright.dev/docs/test-timeouts · https://playwright.dev/docs/test-cli · research/03-demo-app.md section 7.1
 - **VERIFY:** Orderly does not exist yet. Confirm the final names and behaviour of the delay and fault switches and how a test turns them on (the research file gives the headers as examples only).
 
@@ -617,6 +638,7 @@ The learner logs in once and reuses the session safely across a parallel suite. 
 - **Demo:** none
 - **Interview questions:** 1) What is `storageState`? 2) Why not log in through the UI in every test? 3) Does reusing state break test isolation?
 - **Sketchboard:** 1) A festival gate with one long queue, and people with wristbands walking straight in through a side entrance.
+- **3D scene (Three.js):** A key card labelled "saved login" is made once at a desk, copied, and slid into many sealed glass rooms, each door opening already signed in.
 - **Docs:** https://playwright.dev/docs/auth
 
 #### 20.2 The setup project, and why not `globalSetup`
@@ -628,6 +650,7 @@ The learner logs in once and reuses the session safely across a parallel suite. 
 - **Demo:** Browser: one login, then tests starting on the signed-in dashboard · IDE: the setup file and the config · Run: report with the setup test first and its trace, then UI mode filters.
 - **Interview questions:** 1) How do you share a login across tests in Playwright? 2) What does a setup project give you that `globalSetup` does not? 3) Why might tests fail as logged out in UI mode?
 - **Sketchboard:** 1) An early worker unlocking an office door, colleagues walking in behind without stopping.
+- **3D scene (Three.js):** A small platform labelled "setup" runs first and produces a key card. A bridge then extends to the platforms labelled "tests", which light up only after the card arrives.
 - **Docs:** https://playwright.dev/docs/auth · https://playwright.dev/docs/test-global-setup-teardown
 
 #### 20.3 One account per worker
@@ -639,6 +662,7 @@ The learner logs in once and reuses the session safely across a parallel suite. 
 - **Demo:** Browser: two workers signed in as two different users · IDE: the fixtures file with the worker fixture and the override · Run: parallel run with the user name logged per worker.
 - **Interview questions:** 1) When is one shared account not enough? 2) How do you give each worker a different account? 3) Why create the login page with `storageState: undefined`?
 - **Sketchboard:** 1) Three tills, three cashiers, each with a different name badge.
+- **3D scene (Three.js):** Four worker lanes each receive a different key card labelled "account 1" to "account 4", so no two lanes ever share an account.
 - **Docs:** https://playwright.dev/docs/auth · https://playwright.dev/docs/test-parallel
 
 #### 20.4 Log in through the API
@@ -650,6 +674,7 @@ The learner logs in once and reuses the session safely across a parallel suite. 
 - **Demo:** Browser: tests starting signed in, no login page ever shown · IDE: the API setup test next to the UI one · Run: duration of both setups compared in the report.
 - **Interview questions:** 1) How can an API call log a browser in? 2) Why is API login better for setup? 3) Do you still need a UI login test?
 - **Sketchboard:** 1) A building with a long queue at the front door and one person swiping a badge at a side door.
+- **3D scene (Three.js):** A packet labelled "login" travels straight to a server tower and returns a key card, while a long winding path through the login page stays greyed out beside it.
 - **Docs:** https://playwright.dev/docs/auth · https://playwright.dev/docs/api-testing
 
 #### 20.5 Multiple roles, and two roles in one test
@@ -661,6 +686,7 @@ The learner logs in once and reuses the session safely across a parallel suite. 
 - **Demo:** Browser: admin and viewer windows side by side · IDE: role state files, two contexts, then the fixtures · Run: trace with two pages in one test.
 - **Interview questions:** 1) How do you test with several user roles? 2) How do you test an interaction between two users in one test? 3) Why two contexts and not two pages in one context?
 - **Sketchboard:** 1) Two phones side by side with different avatars, a message arrow going from one to the other.
+- **3D scene (Three.js):** Two glass rooms side by side labelled "admin" and "viewer", each with its own key card. An action in the admin room makes a change appear in the viewer room.
 - **Docs:** https://playwright.dev/docs/auth · https://playwright.dev/docs/browser-contexts
 
 #### 20.6 Session storage, IndexedDB, opting out, and keeping auth files out of git

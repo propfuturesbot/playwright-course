@@ -85,6 +85,7 @@ The learner gets the web background every later lecture leans on: how a page is 
 - **Demo:** none
 - **Interview questions:** 1) What is the DOM and how is it different from the HTML source? 2) Why can an element exist in the DOM and still not be visible? 3) Why might an element not be there right after the page loads?
 - **Sketchboard:** 1) A figure in three layers: skeleton, clothes, muscles. 2) A tree of boxes growing from one root box labeled page.
+- **3D scene (Three.js):** Three glass layers labelled "structure", "style" and "behaviour" float apart, then slide together into one lit page as a beam labelled "browser" passes through them.
 - **Docs:** https://developer.mozilla.org/en-US/docs/Learn_web_development (general web background) · https://playwright.dev/docs/writing-tests
 
 #### 2.2 The accessibility tree and why Playwright locators lean on it
@@ -96,6 +97,7 @@ The learner gets the web background every later lecture leans on: how a page is 
 - **Demo:** none
 - **Interview questions:** 1) What is the accessibility tree? 2) Why does Playwright recommend role locators before CSS or XPath? 3) What does a role locator tell you about the app's accessibility when it cannot find an element?
 - **Sketchboard:** 1) Two trees side by side: a big messy one labeled everything on the page, a small tidy one labeled what a user perceives. 2) A shopper asking for the cashier.
+- **3D scene (Three.js):** A page lifts away to reveal a tree of glowing nodes labelled "button", "heading" and "link", and a small probe labelled "finder" travels the branches to one node.
 - **Docs:** https://playwright.dev/docs/locators · https://playwright.dev/docs/best-practices · https://playwright.dev/docs/aria-snapshots
 
 #### 2.3 HTTP basics: requests, responses, status codes and headers
@@ -107,6 +109,7 @@ The learner gets the web background every later lecture leans on: how a page is 
 - **Demo:** none
 - **Interview questions:** 1) What are the parts of an HTTP request and of a response? 2) What do the status code families 2xx, 4xx and 5xx mean? 3) How is a cookie session different from a bearer token?
 - **Sketchboard:** 1) Two envelopes crossing between a laptop with a blank screen and a server box, one labeled request, one labeled response. 2) Three traffic lights labeled worked, your mistake, server's mistake.
+- **3D scene (Three.js):** A packet labelled "request" flies from a laptop block to a server tower, gets a stamp reading "200 OK", and returns as a packet labelled "response" with a side tag reading "headers".
 - **Docs:** https://developer.mozilla.org/en-US/docs/Web/HTTP · research/03-demo-app.md section 7.1
 
 #### 2.4 UI, API and end-to-end tests, and the test pyramid
@@ -118,6 +121,7 @@ The learner gets the web background every later lecture leans on: how a page is 
 - **Demo:** none
 - **Interview questions:** 1) What is the test pyramid and why is it a pyramid? 2) When would you choose an API test over a UI test? 3) What does an end-to-end test prove that the lower levels cannot?
 - **Sketchboard:** 1) A pyramid with three bands: many small fast checks at the bottom, few slow whole-journey checks at the top. 2) A mechanic with a part on a bench, a car on a lift, a car on the road.
+- **3D scene (Three.js):** A pyramid builds from the bottom: a wide base of small blocks labelled "unit", a middle band "API", a thin glowing tip "end to end", while the camera circles and a meter labelled "cost" rises toward the tip.
 - **Docs:** https://playwright.dev/docs/best-practices · https://playwright.dev/docs/api-testing · https://martinfowler.com/bliki/TestPyramid.html
 - **VERIFY:** The pyramid is not in the research files; confirm the source article before scripting.
 
@@ -130,6 +134,7 @@ The learner gets the web background every later lecture leans on: how a page is 
 - **Demo:** none
 - **Interview questions:** 1) What is the difference between Playwright Test and Playwright Library? 2) Which browsers does Playwright drive, and can it drive branded Firefox or Safari? 3) What does the test runner give you that the library alone does not?
 - **Sketchboard:** 1) A bare engine next to a complete car. 2) One remote control with three buttons pointing at three browser windows, each blank with one icon.
+- **3D scene (Three.js):** Three stacked platforms labelled "test runner", "library" and "browsers" light up in turn, and glowing wires run from the library down to three browser blocks labelled "Chromium", "Firefox" and "WebKit".
 - **Docs:** https://playwright.dev/docs/library · https://playwright.dev/docs/browsers · https://playwright.dev/docs/languages · https://playwright.dev/docs/release-notes
 - **VERIFY:** The Browsers page still says "open source Chromium builds" while the 1.57 notes say Chrome for Testing. Re-read both before scripting the wording.
 
@@ -142,6 +147,7 @@ The learner gets the web background every later lecture leans on: how a page is 
 - **Demo:** none
 - **Interview questions:** 1) What does auto-waiting change about how you write a test? 2) Why does a fresh browser context per test help parallel runs? 3) What would you say to a team asking why they should move to Playwright?
 - **Sketchboard:** 1) Three cars, each with the driver in a different position. 2) A table of plain ticks under headings waits, isolation, one install.
+- **3D scene (Three.js):** Split view: on one side a control box stands outside the browser block and sends packets along a wire labelled "protocol", on the other a small box sits inside the browser. Labels "outside" and "inside".
 - **Docs:** https://playwright.dev/docs/actionability · https://playwright.dev/docs/browser-contexts · https://playwright.dev/docs/library · https://playwright.dev/docs/protractor
 - **VERIFY:** The research files hold no facts about how Selenium or Cypress work inside. Every statement about them must be sourced from their own official docs before scripting; statements about Playwright come from the pages above.
 
@@ -363,7 +369,7 @@ The learner gets to know the app as a user and as a tester: its pages, roles, pr
 - **Type:** demo · **Length:** 5 min
 - **Goal:** The learner can switch on the buggy build and the delay and fault switches, and knows what each is for in later sections.
 - **Why:** A test suite that has never seen a bug proves nothing, and a fast local app hides timing problems. Real apps do not offer safe ways to break them, so ours does.
-- **Real example:** Planned: the same Orderly page in the normal build and with `?build=buggy` (10 to 15 planted defects), then an API call slowed with `x-demo-delay` and failed with `x-demo-fail`.
+- **Real example:** Planned: the same Orderly page in the normal build and with `?build=buggy` (10 to 15 planted defects), then an API call slowed with `x-orderly-delay` and failed with `x-orderly-fail`.
 - **Analogy:** A flight simulator: you can order an engine failure on purpose and practice safely.
 - **Demo:** Browser: a page in both builds, then the slow dashboard under a delay · IDE: the switches' notes in the repo · Run: the Section 1 preview test run against the buggy build, failing for real.
 - **Interview questions:** 1) How do you prove that a test can actually fail? 2) Why is a deliberately slow or failing backend useful for automation? 3) What is the risk of fault switches in an app, and how would you limit it?

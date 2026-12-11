@@ -12,6 +12,7 @@ The learner sees every request the page makes, waits on the right one, and repla
 - **Demo:** Browser: sort the customers table, then open the broken page · IDE: `page.on('request')`, `page.on('response')` and `page.on('requestfailed')` listeners that collect URL, method and status, plus `page.requests()` · Run: terminal output, then the Network tab of the trace.
 - **Interview questions:** 1) How do you listen to network traffic in Playwright? 2) Which event tells you a request failed? 3) Where can you see the same traffic after a run without adding listeners?
 - **Sketchboard:** 1) A post room clerk writing outgoing and incoming letters in a logbook. 2) Boxes "page", "listener", "server" with arrows for request and response.
+- **3D scene (Three.js):** Packets stream between a browser block and a server tower along a glowing road, and a watchtower beside the road labels each passing packet "request" or "response".
 - **Docs:** https://playwright.dev/docs/network · https://playwright.dev/docs/api/class-request · https://playwright.dev/docs/api/class-response
 
 #### 21.2 `waitForResponse` without races
@@ -34,17 +35,19 @@ The learner sees every request the page makes, waits on the right one, and repla
 - **Demo:** Browser: the widget shows a changing rate, then the fixed one · IDE: `page.route` with `route.fulfill({ json })`, then `status` and `body`; move the rule to `context.route` for the new tab · Run: UI mode with the Network tab showing the fulfilled request.
 - **Interview questions:** 1) What is the difference between `page.route` and `context.route`? 2) Why register a route before navigation? 3) What can `route.fulfill` set?
 - **Sketchboard:** 1) A stand-in answering a phone while the real person is away. 2) Boxes: page, route handler, server, with the arrow stopping at the handler.
+- **3D scene (Three.js):** A packet leaving the browser meets a checkpoint labelled "route", which sends back a ready-made reply box labelled "fake data" before the packet ever reaches the server.
 - **Docs:** https://playwright.dev/docs/mock · https://playwright.dev/docs/network · https://playwright.dev/docs/api/class-route
 
 #### 21.4 `route.continue`, `route.abort` and `route.fallback`
 - **Type:** demo · **Length:** 6 min
 - **Goal:** Let a request through with changes, block it, or pass it to another handler.
 - **Why:** Not every case needs a fake answer. Sometimes you only add a header, or drop requests that add noise.
-- **Real example:** Block Orderly's analytics beacon and all images with `route.abort()`; add the `x-demo-delay` header with `route.continue({ headers })` to make one API call slow.
+- **Real example:** Block Orderly's analytics beacon and all images with `route.abort()`; add the `x-orderly-delay` header with `route.continue({ headers })` to make one API call slow.
 - **Analogy:** A gatekeeper can wave a car through, put a sticker on it first, or turn it away.
 - **Demo:** Browser: page with and without images, then a visible spinner on the delayed call · IDE: `route.abort()` by `route.request().resourceType() === 'image'`, `route.continue({ headers })`, and a second handler that uses `route.fallback()` · Run: trace Network tab showing aborted and modified requests.
 - **Interview questions:** 1) When do you use `abort` and when `fulfill`? 2) What can `route.continue` change? 3) Why is a `cookie` header passed to `route.continue()` ignored?
 - **Sketchboard:** 1) Gatekeeper with three signs: go, go with sticker, stop. 2) A request passing two gates in a row.
+- **3D scene (Three.js):** At the checkpoint the road splits three ways: on to the server labelled "continue", into a wall labelled "abort", and to the next checkpoint labelled "fallback".
 - **Docs:** https://playwright.dev/docs/network · https://playwright.dev/docs/api/class-route
 - **VERIFY:** The research file lists `route.fallback` but does not describe handler order or its options. Read the Route API page before scripting that part.
 
@@ -57,6 +60,7 @@ The learner sees every request the page makes, waits on the right one, and repla
 - **Demo:** Browser: the widget in its normal state, then the forced state · IDE: `const response = await route.fetch()`, read `response.json()`, edit, `route.fulfill({ response, json })`; then the `body` plus `headers` variant · Run: UI mode, comparing the original and delivered body.
 - **Interview questions:** 1) How do you modify a response instead of replacing it? 2) Why pass `response` into `route.fulfill`? 3) What is the risk of fully hand-written mock data?
 - **Sketchboard:** 1) A clerk editing one line of a real letter before delivery. 2) Arrows: page to handler, handler to server and back, handler to page.
+- **3D scene (Three.js):** A real reply packet comes back from the server, stops at the checkpoint, has one compartment swapped for a new one labelled "changed", and travels on to the browser.
 - **Docs:** https://playwright.dev/docs/mock · https://playwright.dev/docs/network
 
 #### 21.6 Why did my route not fire? Globs, hidden headers and service workers
@@ -68,6 +72,7 @@ The learner sees every request the page makes, waits on the right one, and repla
 - **Demo:** Browser: the service worker page ignoring the mock · IDE: fix a glob (`*` stops at `/`, `**` matches anything, `?` is only a literal question mark, the glob must match the whole URL), switch to a RegExp, then set `serviceWorkers: 'block'`; note `Cookie` and `Host` are not reliable in `request.headers()` and redirects call the handler once · Run: failing then passing run in UI mode.
 - **Interview questions:** 1) What does `?` mean in a Playwright URL glob? 2) Why can a service worker hide requests from `page.route()`? 3) Which request headers can a route handler not override?
 - **Sketchboard:** 1) A neighbour taking a letter before it reaches the filter. 2) Three glob shapes drawn as nets with different hole sizes.
+- **3D scene (Three.js):** A packet slips past the checkpoint on a side road labelled "service worker" while a sign that does not match swings by. Then the road is closed and the packet is caught.
 - **Docs:** https://playwright.dev/docs/network · https://playwright.dev/docs/service-workers
 
 #### 21.7 HAR: record real traffic and replay it
@@ -79,6 +84,7 @@ The learner sees every request the page makes, waits on the right one, and repla
 - **Demo:** Browser: widgets loading live, then from the recording · IDE: `page.routeFromHAR` with `url` and `update: true`, then `update: false`; edit a payload file; show `tracing.startHar()` and `tracing.stopHar()` as the newer recording API · Run: a replay run, then an unmatched request being aborted.
 - **Interview questions:** 1) How does replay decide which HAR entry answers a request? 2) What happens to a request with no match? 3) Why commit the HAR files?
 - **Sketchboard:** 1) A tape recorder between a person and a telephone. 2) Two lanes: "record run" to the server, "replay run" to the tape.
+- **3D scene (Three.js):** A recorder block captures a stream of real packets into a cassette labelled "recording", then plays them back to the browser while the server tower stays dark.
 - **Docs:** https://playwright.dev/docs/mock · https://playwright.dev/docs/api/class-tracing · https://playwright.dev/docs/release-notes
 - **VERIFY:** The record sample on the mock page did not convert in the research file, and the options of `tracing.startHar()` are not inventoried. Read both before scripting.
 
@@ -91,6 +97,7 @@ The learner sees every request the page makes, waits on the right one, and repla
 - **Demo:** Browser: the order feed filling with test orders · IDE: `page.routeWebSocket` with `ws.onMessage` and `ws.send`; then `ws.connectToServer()` and change one message on the way through; `page.on('websocket')` with `framereceived` for watching only · Run: UI mode, feed rows asserted with web-first assertions.
 - **Interview questions:** 1) How do you mock a WebSocket in Playwright? 2) What does `connectToServer` change? 3) How do you only observe frames without mocking?
 - **Sketchboard:** 1) A radio with a cassette plugged in place of the antenna. 2) A page, a stand-in box in the middle and a server, with arrows both ways.
+- **3D scene (Three.js):** An open pipe labelled "live connection" joins browser and server, with message bubbles flowing both ways, then a stand-in block labelled "mock server" takes the tower's place.
 - **Docs:** https://playwright.dev/docs/mock · https://playwright.dev/docs/api/class-websocketroute · https://playwright.dev/docs/network
 
 #### 21.9 When to mock and when not to
@@ -138,6 +145,7 @@ The learner controls what the page believes about time, location, permissions, c
 - **Demo:** Browser: countdown ticking, then jumping · IDE: `page.clock.install({ time })`, `pauseAt`, `fastForward('30:00')` for the sign-out dialog, `runFor` to tick the countdown, `resume()`; note `setSystemTime` is for advanced cases only · Run: UI mode, test finishing in seconds.
 - **Interview questions:** 1) What is the difference between `fastForward` and `runFor`? 2) Why must `install` come first? 3) Which page functions does the clock replace?
 - **Sketchboard:** 1) A laptop lid closing at noon and opening at half past. 2) A film strip with every frame shown next to a strip with a jump.
+- **3D scene (Three.js):** A clock hovers over a timeline. A hand drags time forward, freezes it at a marker labelled "paused", then fast-forwards while timers on the page flip over.
 - **Docs:** https://playwright.dev/docs/clock · https://playwright.dev/docs/api/class-clock
 
 #### 22.3 Page scripts: `addInitScript`, mocking browser APIs, `exposeFunction`
@@ -198,6 +206,7 @@ The learner compares pages by pixels and by accessibility tree, and keeps the ba
 - **Demo:** Browser: the gallery page · IDE: `await expect(page).toHaveScreenshot()`, then a named one and a locator screenshot; move the mouse away with `page.mouse.move(-1, -1)` to avoid hover effects · Run: first run writes the reference and reports it, second run passes; open the `-snapshots` folder; then `?bug=1` fails with the diff in the HTML report.
 - **Interview questions:** 1) What happens the first time `toHaveScreenshot` runs? 2) Where are golden files stored and how are they named? 3) How does Playwright know the page is stable before comparing?
 - **Sketchboard:** 1) Two photos side by side with one difference circled. 2) Flow: take picture, compare with stored picture, pass or show the difference.
+- **3D scene (Three.js):** Two translucent page plates labelled "baseline" and "now" slide on top of each other, the differing pixels glow red, and a counter tallies them.
 - **Docs:** https://playwright.dev/docs/test-snapshots
 
 #### 23.2 Baselines per platform: why CI and Docker must match
@@ -209,6 +218,7 @@ The learner compares pages by pixels and by accessibility tree, and keeps the ba
 - **Demo:** Browser: the gallery · IDE: read the auto name (name, browser or project, platform), show `snapshotPathTemplate`, and generate baselines inside the Playwright Docker image with the tag that matches the installed `@playwright/test` · Run: missing-baseline failure on the other platform, then a green run in the container.
 - **Interview questions:** 1) Why do visual tests pass locally and fail in CI? 2) How do teams keep baselines consistent? 3) What is in a snapshot file name?
 - **Sketchboard:** 1) Two printers producing slightly different copies of one picture. 2) One container box used by both "developer" and "CI".
+- **3D scene (Three.js):** Three baseline plates labelled "Mac", "Windows" and "Linux" show slightly different fonts, then a container block labelled "same machine" turns out one matching plate for every run.
 - **Docs:** https://playwright.dev/docs/test-snapshots · https://playwright.dev/docs/docker · https://playwright.dev/docs/best-practices
 
 #### 23.3 Tuning the comparison: `maxDiffPixels`, `threshold`, `stylePath`, masking
@@ -244,6 +254,7 @@ The learner compares pages by pixels and by accessibility tree, and keeps the ba
 - **Demo:** Browser: the form · IDE: `expect(locator).toMatchAriaSnapshot` with `- role "name" [attribute=value]` nodes, a partial template that omits children, a regex name such as `/Customers \d+/`, a `/url` on a link; show it is case-sensitive and order-sensitive · Run: codegen "Assert snapshot" to generate one, then a failing diff in UI mode.
 - **Interview questions:** 1) What is an aria snapshot? 2) How is it different from a screenshot test? 3) Does the template have to list every node?
 - **Sketchboard:** 1) A book open at its table of contents. 2) A page drawn as a tree of labelled boxes.
+- **3D scene (Three.js):** A page peels away to show its accessibility tree as glowing nodes, which flattens into an outline card labelled "expected tree", and the two are laid together for comparison.
 - **Docs:** https://playwright.dev/docs/aria-snapshots
 
 #### 23.6 Aria snapshots: strict matching, files and updates
@@ -436,6 +447,7 @@ The learner who has never called an API learns what a request and a response are
 - **Demo:** none
 - **Interview questions:** 1) What is a REST API? 2) What is the difference between PUT and PATCH? 3) Which methods should be safe to repeat?
 - **Sketchboard:** 1) A waiter carrying an order between a table and a kitchen door. 2) One "customers" box with five arrows labelled read, create, replace, change, remove.
+- **3D scene (Three.js):** A client block sends packets labelled "get", "post", "put" and "delete" to a server tower, each a different colour, and each returns with a different kind of reply box.
 - **Docs:** research/03-demo-app.md section 7.1 · https://playwright.dev/docs/api-testing
 
 #### 26.2 Status codes, headers and JSON
@@ -447,6 +459,7 @@ The learner who has never called an API learns what a request and a response are
 - **Demo:** none
 - **Interview questions:** 1) What do the 2xx, 3xx, 4xx and 5xx families mean? 2) What is the difference between 401 and 403? 3) What does the content type header tell the client?
 - **Sketchboard:** 1) An envelope with a stamp, a label and a letter half pulled out. 2) Four buckets for the status families with a face on each.
+- **3D scene (Three.js):** A reply packet opens like a parcel: a top label shows a status number, a side panel holds "headers", and inside sits a neat stack of data blocks labelled "body".
 - **Docs:** research/03-demo-app.md section 7.1 · https://playwright.dev/docs/api/class-apiresponse
 
 #### 26.3 How APIs know who you are: auth schemes
@@ -458,6 +471,7 @@ The learner who has never called an API learns what a request and a response are
 - **Demo:** none
 - **Interview questions:** 1) How does cookie auth differ from token auth? 2) Where is a bearer token sent? 3) Why should tokens never be committed to the repository?
 - **Sketchboard:** 1) A wristband on one arm and a ticket in the other hand. 2) A request drawn as an envelope with the token on the label and the cookie tucked inside.
+- **3D scene (Three.js):** A server tower has three doors labelled "key", "token" and "cookie". Packets with the matching badge pass through, and one without a badge bounces back stamped "denied".
 - **Docs:** research/03-demo-app.md section 7.1 · https://playwright.dev/docs/auth
 
 #### 26.4 Reading Orderly's OpenAPI page, and what an API test proves
@@ -469,6 +483,7 @@ The learner who has never called an API learns what a request and a response are
 - **Demo:** Browser: Swagger UI, open one endpoint, try it · IDE: the same call as a first small test with the `request` fixture, shown as a preview of the next section · Run: terminal, the test finishing in milliseconds with no browser window.
 - **Interview questions:** 1) What is an OpenAPI document used for in testing? 2) Name two things an API test can prove that a UI test cannot. 3) Why do API tests run faster?
 - **Sketchboard:** 1) A menu with dishes and small notes beside each. 2) Two paths to the same kitchen: a long one through the dining room, a short one through the service door.
+- **3D scene (Three.js):** A large map labelled "API description" hovers above the server tower, showing a road to each resource. A packet follows one road and a check mark appears beside it.
 - **Docs:** research/03-demo-app.md section 7.1 · https://playwright.dev/docs/api-testing
 
 #### 26.5 Interview corner: APIs and HTTP
@@ -494,6 +509,7 @@ The learner uses Playwright's own HTTP client for every kind of request and asse
 - **Demo:** Browser: the health endpoint in a tab, to compare · IDE: `use: { baseURL, extraHTTPHeaders }` in config, a test with `request.get`, then `test.use` to change a header for one file · Run: terminal run with no browser; open the trace of the API call.
 - **Interview questions:** 1) What is `APIRequestContext`? 2) Where do you set a token so every request carries it? 3) Does the `request` fixture need a browser?
 - **Sketchboard:** 1) A stack of envelopes with the address and signature already printed. 2) Test box calling a server box directly, with a greyed-out browser box to the side.
+- **3D scene (Three.js):** A client block with an address sign and a badge labelled "shared headers" sends packets to the server tower, each packet carrying the badge automatically.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/api/class-apirequestcontext
 
 #### 27.2 Every verb and body: `data`, `form`, `multipart`, `params`
@@ -529,6 +545,7 @@ The learner uses Playwright's own HTTP client for every kind of request and asse
 - **Demo:** Browser: signed-in Orderly · IDE: the same GET through `page.request`, then through `request.newContext({ baseURL })` created in the test, then `dispose()` · Run: two different statuses side by side in UI mode.
 - **Interview questions:** 1) What is the difference between `page.request` and the `request` fixture? 2) When do you want an isolated context? 3) Why call `dispose()`?
 - **Sketchboard:** 1) Two people at a door, one holding a flatmate's keys, one with empty pockets. 2) Browser context and API context drawn with a shared cookie jar, next to a separate jar.
+- **3D scene (Three.js):** Two client blocks: one sits inside a browser's glass room and shares its cookie jar, the other stands in its own sealed box with an empty jar. Labels "shared" and "isolated".
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/api/class-apirequest
 
 #### 27.5 Cookies on a request context
@@ -547,11 +564,12 @@ The learner uses Playwright's own HTTP client for every kind of request and asse
 - **Type:** demo · **Length:** 5 min
 - **Goal:** Read how long a request took and where the time went.
 - **Why:** A "slow endpoint" complaint needs a number. Wrapping calls in your own stopwatch measures your test code as well; `apiResponse.timing()` reports the request itself.
-- **Real example:** An Orderly API call made slow with the `x-demo-delay` header, compared with the normal call.
+- **Real example:** An Orderly API call made slow with the `x-orderly-delay` header, compared with the normal call.
 - **Analogy:** It is a parcel tracking page that shows each stage of the journey.
-- **Demo:** Browser: the slow dashboard, as the user-facing side of a slow call · IDE: call the endpoint with and without `x-demo-delay`, read `response.timing()`, attach it to the report, and show `serverAddr()` and `securityDetails()` · Run: HTML report with the attached timings.
+- **Demo:** Browser: the slow dashboard, as the user-facing side of a slow call · IDE: call the endpoint with and without `x-orderly-delay`, read `response.timing()`, attach it to the report, and show `serverAddr()` and `securityDetails()` · Run: HTML report with the attached timings.
 - **Interview questions:** 1) How do you measure an API response time in Playwright? 2) Why is a functional test suite not a load test? 3) What would you assert about timing, if anything?
 - **Sketchboard:** 1) A parcel tracking line with stages and times. 2) A stopwatch next to a request arrow split into segments.
+- **3D scene (Three.js):** A packet's trip is drawn as a road in segments labelled "lookup", "connect", "secure", "wait" and "download", with a stopwatch above each segment showing its share of the time.
 - **Docs:** https://playwright.dev/docs/api/class-apiresponse · https://playwright.dev/docs/release-notes
 - **VERIFY:** The research file has no detail on the fields `timing()` returns, and does not contain `failOnStatusCode`, `maxRedirects` or a per-request `timeout`. Read the API pages; include those three options only if confirmed.
 
@@ -564,6 +582,7 @@ The learner uses Playwright's own HTTP client for every kind of request and asse
 - **Demo:** Browser: none opens, which is the point · IDE: a project with `name`, `testDir` or `testMatch`, and `use` with `baseURL` and `extraHTTPHeaders`; explain that fixtures are created lazily, so a test asking only for `request` does not ask for a page · Run: `npx playwright test --project=api`, then the HTML report listing both project kinds.
 - **Interview questions:** 1) How do you organise UI and API tests in one Playwright repository? 2) Why does an API test not launch a browser? 3) How do you run only the API tests in CI?
 - **Sketchboard:** 1) A supermarket with one express lane. 2) Config box with three project boxes, one without a browser icon.
+- **3D scene (Three.js):** A run platform splits in two: browser blocks on one side, and a lean platform labelled "API only" with no browser, whose packets go straight to the server and finish first.
 - **Docs:** https://playwright.dev/docs/test-projects · https://playwright.dev/docs/api-testing · https://playwright.dev/docs/library
 - **VERIFY:** Confirm on a real run that the API project launches no browser process.
 
@@ -700,6 +719,7 @@ The learner combines both layers in one test: fast setup by API, real checks in 
 - **Demo:** Browser: the table with the seeded row, no form filling · IDE: a fixture that uses `request` to create the data, the test with `page` that filters the table and asserts the row, cleanup after `use` · Run: UI mode, the API step and UI steps on one timeline.
 - **Interview questions:** 1) Why set up test data through the API? 2) When should a test still use the UI to create data? 3) Where does the setup code belong?
 - **Sketchboard:** 1) Stagehands arranging furniture behind a closed curtain. 2) API arrow filling a database box, then a browser reading from it.
+- **3D scene (Three.js):** A packet labelled "create" shoots straight into the server tower, then a browser block opens and the new record slides into view on its page.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/test-fixtures
 
 #### 29.2 Act in the UI, assert by API: the audit log
@@ -711,6 +731,7 @@ The learner combines both layers in one test: fast setup by API, real checks in 
 - **Demo:** Browser: edit and save, toast appears · IDE: after the UI step, call the API through `page.request` and assert the stored record and the audit entry; wrap the read in `expect.poll` in case the entry arrives late · Run: UI mode, then the same check failing against the buggy build.
 - **Interview questions:** 1) Why verify a UI action through the API? 2) When would you use `expect.poll` here? 3) Why can `page.request` call the API without a separate login?
 - **Sketchboard:** 1) A shopper comparing a receipt with a bank statement. 2) Browser arrow to server, then a second arrow from test to server asking "what did you store?".
+- **3D scene (Three.js):** A hand presses a button inside the browser block, a packet flows to the server, and a second packet labelled "check" reads the "audit log" shelf, which shows the new entry.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/test-assertions
 - **VERIFY:** How the audit log is exposed by API, and which planted defect of the buggy build fits, come from the app once built.
 
@@ -723,6 +744,7 @@ The learner combines both layers in one test: fast setup by API, real checks in 
 - **Demo:** Browser: tests opening straight on the dashboard · IDE: a setup test using `request.post` with `form`, `request.storageState({ path })` under `playwright/.auth`, the project with `storageState` and `dependencies: ['setup']`, the folder in `.gitignore` · Run: HTML report with the setup project listed first.
 - **Interview questions:** 1) How do you avoid logging in through the UI in every test? 2) Why a setup project and not `globalSetup`? 3) Why must the state file stay out of the repository?
 - **Sketchboard:** 1) A visitor with a wristband walking past several doors. 2) Setup box producing a "state" card handed to three browser boxes.
+- **3D scene (Three.js):** A packet labelled "login" brings back a key card from the server, the card is carried into a browser's glass room, and the room's door opens already signed in.
 - **Docs:** https://playwright.dev/docs/auth · https://playwright.dev/docs/api-testing
 
 #### 29.4 Mocking by GraphQL operation
@@ -746,6 +768,7 @@ The learner combines both layers in one test: fast setup by API, real checks in 
 - **Demo:** Browser: one UI validation test running · IDE: the two spec files side by side, same rules, different level · Run: both projects, then the HTML report's Speedboard tab to compare durations; say the measured numbers from this run only.
 - **Interview questions:** 1) What is the test pyramid? 2) How do you decide whether a check is a UI or an API test? 3) What must still be tested through the UI?
 - **Sketchboard:** 1) A light bulb on a tester next to a whole car on a road. 2) A pyramid with three plain-word layers and a clock beside each.
+- **3D scene (Three.js):** Two tracks race to the same check: a long one through the browser block and a short direct one to the server, with a timer above each showing the difference.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/test-reporters · https://playwright.dev/docs/best-practices
 - **VERIFY:** No timing figures exist yet. Every number spoken must come from a logged real run of these two files.
 

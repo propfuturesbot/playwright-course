@@ -12,6 +12,7 @@ The learner can name every component that takes part in a test run and say what 
 - **Demo:** none
 - **Interview questions:** 1) What are the main components involved when a Playwright test runs? 2) What is the difference between Playwright Library and Playwright Test? 3) Which part of the run is a separate OS process?
 - **Sketchboard:** 1) The map: boxes for runner, workers, browser and reporters joined by arrows, plain labels. 2) The restaurant with a manager, three kitchens and a waiter.
+- **3D scene (Three.js):** A map of a whole run: a runner block, worker towers, a box labelled "Playwright server" and browser blocks, joined by glowing wires that carry packets while the camera orbits.
 - **Docs:** https://playwright.dev/docs/library · https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/test-retries
 - **VERIFY:** The research file supports only: workers are OS processes, each with its own browser; Library versus Test. The client/server split, the driver, and whether the server runs inside the worker process or as its own process are not in it. Read the microsoft/playwright repository (client, server and test-runner source and its docs) and capture a real process listing during a run in the repo before drawing any box beyond runner, worker and browser.
 
@@ -24,6 +25,7 @@ The learner can name every component that takes part in a test run and say what 
 - **Demo:** Browser: none needed, nothing launches yet · IDE: the config with `testDir`, `testMatch`, `projects` and `dependencies` · Run: `npx playwright test --list`, then the same with `--project`.
 - **Interview questions:** 1) What does `--list` do and when do you use it? 2) Does Playwright type-check your TypeScript before running? 3) How do project dependencies change what runs first?
 - **Sketchboard:** 1) A funnel: files go in, a list of tests times projects comes out. 2) A timetable grid with classes and rooms.
+- **3D scene (Three.js):** A start button drops into the runner, which reads a settings card, scans a shelf of files, and lays out a long row of test cards labelled "test list".
 - **Docs:** https://playwright.dev/docs/test-configuration · https://playwright.dev/docs/test-projects · https://playwright.dev/docs/test-typescript · https://playwright.dev/docs/test-cli
 - **VERIFY:** The exact order of config load, `globalSetup`, `webServer` start and test collection, and which process imports the test files, are not in the research file. Read the runner source in microsoft/playwright and confirm with a real run that logs each stage.
 
@@ -36,6 +38,7 @@ The learner can name every component that takes part in a test run and say what 
 - **Demo:** Browser: two headed browsers side by side · IDE: `workers`, `fullyParallel`, `testInfo.workerIndex` and `testInfo.parallelIndex` printed from a test · Run: the `perfetto` reporter timeline with a lane per worker.
 - **Interview questions:** 1) What is a worker in Playwright Test? 2) What is the difference between `workerIndex` and `parallelIndex`? 3) Why can two tests in different files not share a variable?
 - **Sketchboard:** 1) A queue manager handing groups of tests to three tills. 2) Two lanes on a timeline with test blocks.
+- **3D scene (Three.js):** A scheduler block deals test cards into worker towers like a card dealer. When a tower finishes it raises a flag labelled "free" and receives the next card.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/test-reporters
 - **VERIFY:** How the runner groups tests, sends them to a worker and decides when a worker is reused or replaced (beyond "after a failure") is not in the research file. Read the dispatcher and worker source in microsoft/playwright and capture a real run log in the repo.
 
@@ -48,6 +51,7 @@ The learner can name every component that takes part in a test run and say what 
 - **Demo:** Browser: the orders page during the body · IDE: a fixture file with a worker-scoped and a test-scoped fixture, and the hooks · Run: UI Mode steps showing the order, and the fixture a test did not ask for never starting.
 - **Interview questions:** 1) In what order do fixtures and hooks run? 2) What does the test timeout include? 3) What does "fixtures are lazy" mean?
 - **Sketchboard:** 1) A timeline with nested brackets: worker, test, body. 2) Boarding checks, flight, landing checks.
+- **3D scene (Three.js):** One test card travels a timeline through bands labelled "fixtures", "hooks", "body" and "teardown", picking up tools at the start and handing them back at the end.
 - **Docs:** https://playwright.dev/docs/test-fixtures · https://playwright.dev/docs/test-timeouts
 
 #### 30.5 Browser, context, page, frame: the object model
@@ -59,6 +63,7 @@ The learner can name every component that takes part in a test run and say what 
 - **Demo:** Browser: two windows with different signed-in users · IDE: a test that uses the `browser` fixture to open two contexts and reads `page.frames()` · Run: the trace showing two pages in one test.
 - **Interview questions:** 1) How does Playwright isolate tests from each other? 2) What is the difference between a browser and a browser context? 3) Where do cookies live: browser, context or page?
 - **Sketchboard:** 1) Nested boxes: building, flats, rooms, a window. 2) Two flats with different name plates on the doors.
+- **3D scene (Three.js):** Nested glass boxes: a "browser" box holds "context" rooms, each room holds "page" panes, each page holds smaller "frame" panes, and the camera dives in layer by layer.
 - **Docs:** https://playwright.dev/docs/browser-contexts · https://playwright.dev/docs/pages · https://playwright.dev/docs/frames
 
 #### 30.6 What happens on `page.click()`
@@ -70,6 +75,7 @@ The learner can name every component that takes part in a test run and say what 
 - **Demo:** none
 - **Interview questions:** 1) What does Playwright check before it clicks? 2) Where does auto-waiting happen? 3) Why does a locator not go stale?
 - **Sketchboard:** 1) Four boxes in a row with one arrow out and one arrow back, and a small loop of checks at the browser end. 2) A customer on the phone, an assistant at a shelf.
+- **3D scene (Three.js):** A packet labelled "click" leaves the test block, crosses a wire labelled "protocol" to the Playwright server, passes check gates, lands as a dot on a button in the browser, and a reply returns.
 - **Docs:** https://playwright.dev/docs/actionability · https://playwright.dev/docs/locators · https://playwright.dev/docs/browsers
 - **VERIFY:** The research file supports the six actionability checks, strictness, locators re-resolving on each use, and that Firefox and WebKit builds rely on patches. It does not describe the client/server split, the transport (pipe or WebSocket), CDP as the Chromium protocol, or in which component the checks and retries run. Read the microsoft/playwright repository source and docs, and back each hop with the captured `DEBUG=pw:api` and `DEBUG=pw:protocol` log from 30.7. Script nothing from memory.
 
@@ -82,6 +88,7 @@ The learner can name every component that takes part in a test run and say what 
 - **Demo:** Browser: the customers page, one click · IDE: the log file committed in the repo, opened beside the test · Run: `DEBUG=pw:api npx playwright test` on one test, then the same call log inside the trace.
 - **Interview questions:** 1) How do you see what Playwright did under the hood for one action? 2) What does the call log in an error message tell you? 3) What is `DEBUG=pw:api` for?
 - **Sketchboard:** 1) A parcel route with five depots and a scan mark at each. 2) The 30.6 row of boxes with a highlighter over one hop.
+- **3D scene (Three.js):** The same journey replayed slowly from a captured log: each hop between "test", "server" and "browser" lights a numbered marker on a timeline below.
 - **Docs:** https://playwright.dev/docs/debug · https://playwright.dev/docs/ci
 - **VERIFY:** `DEBUG=pw:api` and `DEBUG=pw:browser` are in the research file; `DEBUG=pw:protocol` is not. Confirm the channel name and log format in the microsoft/playwright source, capture the real log on 1.66 into the repo, and label hops only as the log shows them.
 
@@ -94,6 +101,7 @@ The learner can name every component that takes part in a test run and say what 
 - **Demo:** Browser: stays closed for the API test, opens for the UI test · IDE: the two tests side by side · Run: both with API logs on, durations compared in the report.
 - **Interview questions:** 1) Does a Playwright API test start a browser? 2) What is the difference between `page.request` and the `request` fixture? 3) Why prepare test data through the API?
 - **Sketchboard:** 1) Two routes on the map: a short one that skips the browser, a long one through it. 2) A phone line straight to the kitchen.
+- **3D scene (Three.js):** A test block sends a packet through a Playwright box straight to a server tower, while the browser blocks stay dark under a label reading "not needed".
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/api/class-apirequestcontext
 - **VERIFY:** The research file states requests are sent from Node.js without a page and that non-auto fixtures are lazy. Confirm on a real run (process list plus `DEBUG=pw:browser`) that no browser starts when only `request` is used, and read the microsoft/playwright source for whether these calls pass through the same client/server channel as browser calls.
 
@@ -106,6 +114,7 @@ The learner can name every component that takes part in a test run and say what 
 - **Demo:** Browser: the failing step · IDE: the `use` block and a tiny reporter with `onTestEnd` and `onEnd` · Run: the folders after the run, then `npx playwright show-report`.
 - **Interview questions:** 1) Where does Playwright store traces and videos? 2) When is a video file written? 3) What is the difference between an artifact and a report?
 - **Sketchboard:** 1) The map with a camera at the browser and a notebook at the runner. 2) Cameras during a match, a writer after it.
+- **3D scene (Three.js):** Recorders labelled "trace", "video" and "screenshot" clip onto a browser block, and as the run ends their outputs flow down into one shelf labelled "report".
 - **Docs:** https://playwright.dev/docs/test-use-options · https://playwright.dev/docs/videos · https://playwright.dev/docs/test-reporters · https://playwright.dev/docs/api/class-reporter
 - **VERIFY:** Which process records the trace and screenshot, and which process runs reporters, is not stated in the research file. Read the tracing and reporter source in microsoft/playwright and confirm with a real run before placing them on the map.
 
@@ -118,6 +127,7 @@ The learner can name every component that takes part in a test run and say what 
 - **Demo:** Browser: the browser closing and a new one opening · IDE: the file with the logging `beforeAll` and `testInfo.retry` · Run: terminal showing two worker indexes and the hook running twice; result marked flaky on retry.
 - **Interview questions:** 1) What happens to the worker when a test fails? 2) Can `beforeAll` run more than once? 3) What do "passed", "flaky" and "failed" mean?
 - **Sketchboard:** 1) A worker box crossed out, a fresh one beside it taking the remaining tests. 2) A lab bench being replaced.
+- **3D scene (Three.js):** A worker tower runs a red test card and shuts down. Its remaining cards pass to a new tower that rises beside it, labelled "fresh worker".
 - **Docs:** https://playwright.dev/docs/test-retries · https://playwright.dev/docs/test-parallel
 - **VERIFY:** re-read docs for 1.66: `retryStrategy: 'deferred'` and conditional `retries` rules came from the GitHub release only. Confirm how each strategy changes where the retry runs before mentioning them.
 
@@ -130,6 +140,7 @@ The learner can name every component that takes part in a test run and say what 
 - **Demo:** Browser: none on the laptop, it runs in the container · IDE: the Docker command and `PW_TEST_CONNECT_WS_ENDPOINT` · Run: the test passing against the remote browser; two shard runs and `npx playwright merge-reports`.
 - **Interview questions:** 1) How do you run tests against a browser on another machine? 2) What is the difference between `connect` and `connectOverCDP`? 3) How does sharding differ from workers?
 - **Sketchboard:** 1) The map with the browser box moved across a dotted line to another machine. 2) Three copies of the map, one per shard, feeding one report.
+- **3D scene (Three.js):** The whole run map stretches: worker towers move onto distant machines labelled "shard", browser blocks move into a remote cloud, and glowing wires still link them all.
 - **Docs:** https://playwright.dev/docs/docker · https://playwright.dev/docs/api/class-browsertype · https://playwright.dev/docs/test-sharding
 - **VERIFY:** The research file supports `run-server`, `PW_TEST_CONNECT_WS_ENDPOINT`, the version-match rule and that `connectOverCDP()` uses the Chrome DevTools Protocol. The fidelity difference between `connect` and `connectOverCDP`, `launchServer` details and how each cloud grid connects must be read from the BrowserType API page, the microsoft/playwright source and `research/04-integrations.md` sections 3 and 4. Also re-read docs for 1.66 (`launchOptions`, `allowedHosts`, new `connectOverCDP()` URLs).
 
@@ -142,6 +153,7 @@ The learner can name every component that takes part in a test run and say what 
 - **Demo:** none
 - **Interview questions:** 1) Walk me through what happens from `npx playwright test` to the report. 2) What happens when you call `page.click()`? 3) How is an API test executed differently from a UI test?
 - **Sketchboard:** 1) The full map again with numbered stops, one per question. 2) A person pointing the way on a street corner.
+- **3D scene (Three.js):** Recap: runner, workers, server and browsers assemble piece by piece into the full stack, each piece lighting up as its interview question is named.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/test-retries · https://playwright.dev/docs/api-testing
 - **VERIFY:** Every answer card must use only what 30.1 to 30.11 verified against the microsoft/playwright source and the captured logs.
 
@@ -168,6 +180,7 @@ The learner gets one repeatable method for any failing test and learns to read a
 - **Demo:** Browser: none needed · IDE: the `trace` option in `use`, and the object form with `snapshots` · Run: `--trace` on the command line, then the output folder per mode.
 - **Interview questions:** 1) Which trace mode do you use on CI and why? 2) Why is `trace: 'on'` discouraged? 3) What does `'on-first-retry'` record when retries are off?
 - **Sketchboard:** 1) Seven switches on a panel, grouped as always, on failure, on retry. 2) A dashcam with three settings.
+- **3D scene (Three.js):** A row of switches with plain mode names such as "always", "never" and "first retry" turns a recorder on or off above a row of test runs.
 - **Docs:** https://playwright.dev/docs/test-use-options · https://playwright.dev/docs/trace-viewer · https://playwright.dev/docs/api/class-testoptions
 - **VERIFY:** The research file lists the seven modes but not the per-mode table (what is recorded and kept with `retries: 2`). Copy that table from the test-use-options page and confirm each row with a real run.
 
@@ -180,6 +193,7 @@ The learner gets one repeatable method for any failing test and learns to read a
 - **Demo:** Browser: the trace viewer itself, panel by panel · IDE: the test line highlighted from Source · Run: double-click an action to filter console and network to its time range.
 - **Interview questions:** 1) What does a Playwright trace contain? 2) What is the difference between the Before, Action and After snapshots? 3) How do you find the network call an action caused?
 - **Sketchboard:** 1) A dashboard with labeled dials: actions, snapshots, network, console, source. 2) A flight recorder box with three tapes.
+- **3D scene (Three.js):** A long timeline of actions with film-strip frames above and a network lane below. One action opens a side panel showing "before" and "after" frames.
 - **Docs:** https://playwright.dev/docs/trace-viewer · https://playwright.dev/docs/test-ui-mode · https://playwright.dev/docs/release-notes
 - **VERIFY:** The "Display Aria" mode and `snapshots: { dom, aria, screen }` are in the 1.63 release notes only, and "Blink" mode is 1.66 from the GitHub release. Re-read docs for 1.66 and confirm both in the real viewer.
 
@@ -192,6 +206,7 @@ The learner gets one repeatable method for any failing test and learns to read a
 - **Demo:** Browser: the report's trace icon, then trace.playwright.dev with the file dropped in · IDE: none · Run: `npx playwright show-report` and `npx playwright show-trace` on the zip.
 - **Interview questions:** 1) How do you open a trace from a CI run? 2) Does trace.playwright.dev upload your trace? 3) Why should you be careful sharing traces?
 - **Sketchboard:** 1) One sealed envelope and three doors to open it. 2) A cinema, a sofa and a phone.
+- **3D scene (Three.js):** A trace cassette travels three paths, from the report page, from a local player and into a browser tab, and each path ends at the same timeline view.
 - **Docs:** https://playwright.dev/docs/trace-viewer · https://playwright.dev/docs/trace-viewer-intro · https://playwright.dev/docs/ci-intro
 
 #### 31.5 Lab 1: a bad locator and a strictness violation
@@ -226,6 +241,7 @@ The learner gets one repeatable method for any failing test and learns to read a
 - **Demo:** Browser: Network panel with the failed call; the snapshot with the wrong date · IDE: fixes with `page.clock.setFixedTime()` and a per-worker workspace · Run: red runs, then green on several workers.
 - **Interview questions:** 1) How do you tell an app failure from a test failure? 2) How do you make a date-dependent test stable? 3) What causes failures only in parallel runs?
 - **Sketchboard:** 1) Three envelopes: one torn, one with a calendar, one pulled by two hands. 2) One mailbox with two keys.
+- **3D scene (Three.js):** Three stacked timelines: one with a missing network packet, one whose clock jumps, one where two lanes grab the same data crate. A red marker shows each fault.
 - **Docs:** https://playwright.dev/docs/clock · https://playwright.dev/docs/network · https://playwright.dev/docs/test-parallel
 
 #### 31.8 Traces and debugging for agents: `--debug=cli` and `npx playwright trace`
@@ -237,6 +253,7 @@ The learner gets one repeatable method for any failing test and learns to read a
 - **Demo:** Browser: none · IDE: the failing test · Run: the test paused with `--debug=cli` and its attach message, then `npx playwright trace` listing the actions of the lab trace.
 - **Interview questions:** 1) How can an AI agent debug a Playwright test? 2) What does `--debug=cli` do differently from `--debug`? 3) Why give an agent the trace and not only the error?
 - **Sketchboard:** 1) A robot reading a printed logbook while a person watches a screen showing one icon. 2) A commentator reading a match report.
+- **3D scene (Three.js):** A robot reads a trace timeline frame by frame, pulling out plain cards labelled "step", "error" and "snapshot" and stacking them for a human reviewer.
 - **Docs:** https://playwright.dev/docs/release-notes · https://playwright.dev/docs/test-cli · https://playwright.dev/agent-cli/introduction
 - **VERIFY:** `npx playwright trace open|actions|action|snapshot|close` appears only in the 1.59 release notes. Confirm the exact subcommands and output on 1.66 with a real run before recording.
 
@@ -276,6 +293,7 @@ The learner can explain what makes a test framework last for years and draw its 
 - **Demo:** none
 - **Interview questions:** 1) What layers does your framework have? 2) Where do assertions belong and why? 3) What is the job of a fixture in a framework?
 - **Sketchboard:** 1) A stack of labeled layers with one short rule beside each. 2) A hospital floor plan with four departments.
+- **3D scene (Three.js):** A tall stack of glass floors labelled "tests", "flows", "pages", "components" and "clients" assembles from bottom to top, each floor with one rule card floating beside it.
 - **Docs:** https://playwright.dev/docs/pom · https://playwright.dev/docs/test-fixtures · mobilewright-course `docs/ARCHITECTURE.md`
 
 #### 32.3 Dependency direction: who may import whom
@@ -287,6 +305,7 @@ The learner can explain what makes a test framework last for years and draw its 
 - **Demo:** none
 - **Interview questions:** 1) How do you stop a framework turning into spaghetti? 2) What is a circular dependency and why does it hurt? 3) Why should tests import from one place?
 - **Sketchboard:** 1) The layer stack with arrows pointing only downward and one upward arrow crossed out. 2) A hillside stream.
+- **3D scene (Three.js):** The same floor stack with arrows that only point downward. An upward arrow tries to form, turns red and shatters under a label reading "not allowed".
 - **Docs:** mobilewright-course `docs/ARCHITECTURE.md` ("The import rule") · https://playwright.dev/docs/test-fixtures
 
 #### 32.4 Page objects, component objects, tasks and helper functions: honest trade-offs
@@ -298,6 +317,7 @@ The learner can explain what makes a test framework last for years and draw its 
 - **Demo:** none
 - **Interview questions:** 1) What is the Page Object Model and what are its limits? 2) Page object or component object: how do you decide? 3) What is the Screenplay pattern and when would you not use it?
 - **Sketchboard:** 1) Four columns with a strength and a weakness under each. 2) Three kinds of furniture in three rooms.
+- **3D scene (Three.js):** Four building blocks labelled "page object", "component", "task" and "helper" turn on a turntable, each showing its strengths on one face and its costs on another.
 - **Docs:** https://playwright.dev/docs/pom · mobilewright-course `docs/ARCHITECTURE.md` ("Five ways to organise")
 
 #### 32.5 What goes wrong in real frameworks
@@ -357,6 +377,7 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Demo:** Browser: none · IDE: the base client using `request.newContext()` with `baseURL` and `extraHTTPHeaders` · Run: an API test passing, with the calls visible in the trace.
 - **Interview questions:** 1) How do you structure API calls in a framework? 2) What is `APIRequestContext`? 3) Should the client throw on a 4xx?
 - **Sketchboard:** 1) A switchboard with one operator and many lines. 2) A box labeled client between tests and the server.
+- **3D scene (Three.js):** A base client block wraps every outgoing packet in the same envelope labelled "address, sign-in and logging" before it travels to the server tower.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/api/class-apirequestcontext
 
 #### 33.3 Resource clients typed from OpenAPI
@@ -425,6 +446,7 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Demo:** Browser: the test running · IDE: three fixture modules and the merge file that re-exports `test` and `expect` · Run: UI Mode showing only the requested fixtures being set up.
 - **Interview questions:** 1) Why use fixtures and not `beforeEach`? 2) What does `mergeTests` do? 3) What does it mean that fixtures are created on demand?
 - **Sketchboard:** 1) A fuse box with labeled circuits leading to rooms. 2) Three small boxes merging into one.
+- **3D scene (Three.js):** Tool trays labelled "pages", "clients", "data" and "sign-in" slide in from the sides and lock into one wiring board that feeds a test block.
 - **Docs:** https://playwright.dev/docs/test-fixtures · https://playwright.dev/docs/test-assertions
 
 #### 33.9 A workspace per worker and auth per role
@@ -436,6 +458,7 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Demo:** Browser: admin and viewer side by side · IDE: the worker fixture with `{ scope: 'worker' }` and `parallelIndex`, and the role fixtures writing state under `playwright/.auth` · Run: a parallel run, green, with no shared data.
 - **Interview questions:** 1) How do you isolate test data in parallel runs? 2) Test-scoped or worker-scoped fixture: how do you choose? 3) How do you test several roles without logging in each time?
 - **Sketchboard:** 1) Four kitchens, one cook each, a cloth on every counter. 2) Three key cards in different colors.
+- **3D scene (Three.js):** Each worker lane gets its own walled garden labelled "workspace" and key cards labelled "admin", "manager" and "viewer", with no paths between the gardens.
 - **Docs:** https://playwright.dev/docs/test-fixtures · https://playwright.dev/docs/auth · https://playwright.dev/docs/test-parallel
 - **VERIFY:** Orderly's sign-up endpoint path and token response are not in the research file. Take them from the built app's OpenAPI document.
 
