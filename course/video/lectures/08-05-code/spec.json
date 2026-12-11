@@ -1,0 +1,111 @@
+{
+ "lecture": "08-05",
+ "title": "Hover, context menus and tooltips",
+ "file": "hover.spec.ts",
+ "code_from": "course/lessons/08-05-hover-context-menus-and-tooltips/hover.spec.ts",
+ "voice": "lectures/08-05-code/voice",
+ "narration": "lectures/08-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/08-05-code/run/run.mp4",
+   "terminal": "lectures/08-05-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/08-05-code/run/record.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 10,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 14,
+     "text": "getByRole('button', { name: 'Reports' }).hover()",
+     "note": "hover opens it"
+    },
+    {
+     "line": 15,
+     "text": "getByRole('menu', { name: 'Reports' })",
+     "note": "the menu, by role"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 23,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 28,
+     "text": ".hover()",
+     "note": "hover the button"
+    },
+    {
+     "line": 30,
+     "text": "getByRole('tooltip')",
+     "note": "the tooltip, by role"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 33,
+   "showLines": 47,
+   "marks": [
+    {
+     "line": 40,
+     "text": ".click({ button: 'right' })",
+     "note": "a right-click"
+    },
+    {
+     "line": 42,
+     "text": "name: 'Duplicate'",
+     "note": "pick Duplicate"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Hover and menus",
+   "points": [
+    "hover() opens menus and tooltips",
+    "Find the menu by its role",
+    "Tooltips have a role too",
+    "Right-click for context menus"
+   ]
+  }
+ ]
+}

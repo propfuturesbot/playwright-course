@@ -1,0 +1,9 @@
+npx playwright test -c course/video/lectures/08-05-code/run/record.config.ts
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/08-05-hover-context-menus-and-tooltips/hover.spec.ts:11:1 › hover opens a menu, then pick from it (1.9s)
+  ✓  2 [chromium] › course/lessons/08-05-hover-context-menus-and-tooltips/hover.spec.ts:25:1 › a tooltip appears on hover (1.2s)
+  ✓  3 [chromium] › course/lessons/08-05-hover-context-menus-and-tooltips/hover.spec.ts:35:1 › a right-click opens the context menu (1.8s)
+
+  3 passed (5.6s)

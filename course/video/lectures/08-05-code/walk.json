@@ -1,0 +1,228 @@
+{
+ "title": "08-05",
+ "file": "hover.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/08-05-hover-context-menus-and-tooltips/hover.spec.ts",
+ "code_sha256": "df4a45faedd7fa0342b2f19d1b742c20efcf4d59484bc4768872d73f970566f1",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('hover opens a menu, then pick from it', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/mouse');\n\n  await page.getByRole('button', { name: 'Reports' }).hover();\n  const menu = page.getByRole('menu', { name: 'Reports' });\n  await menu\n    .getByRole('menuitem', { name: 'Stock levels' })\n    .click();\n\n  await expect(\n    page.getByText('Opened report: Stock levels'),\n  ).toBeVisible();\n});\n\ntest('a tooltip appears on hover', async ({ page }) => {\n  await page.goto('http://localhost:4100/customers/cus_001');\n\n  await page.getByRole('button', { name: 'Copy email' }).hover();\n\n  await expect(page.getByRole('tooltip')).toHaveText(\n    'Copy the email address to the clipboard',\n  );\n});\n\ntest('a right-click opens the context menu', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/mouse');\n\n  await page\n    .getByText('Right-click the file')\n    .click({ button: 'right' });\n  const menu = page.getByRole('menu', { name: 'File actions' });\n  await menu.getByRole('menuitem', { name: 'Duplicate' }).click();\n\n  await expect(\n    page.getByText('Last action: Duplicate'),\n  ).toBeVisible();\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 08-05-hover-context-menus-and-tooltips",
+  "          hover.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ],
+   "audio": "08-05/voice/c01.mp3",
+   "duration": 9.055
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 14,
+     "text": "getByRole('button', { name: 'Reports' }).hover()",
+     "note": "hover opens it"
+    },
+    {
+     "line": 15,
+     "text": "getByRole('menu', { name: 'Reports' })",
+     "note": "the menu, by role"
+    }
+   ],
+   "audio": "08-05/voice/c02.mp3",
+   "duration": 16.182
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 23,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 28,
+     "text": ".hover()",
+     "note": "hover the button"
+    },
+    {
+     "line": 30,
+     "text": "getByRole('tooltip')",
+     "note": "the tooltip, by role"
+    }
+   ],
+   "audio": "08-05/voice/c03.mp3",
+   "duration": 11.6
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 33,
+   "showLines": 47,
+   "marks": [
+    {
+     "line": 40,
+     "text": ".click({ button: 'right' })",
+     "note": "a right-click"
+    },
+    {
+     "line": 42,
+     "text": "name: 'Duplicate'",
+     "note": "pick Duplicate"
+    }
+   ],
+   "audio": "08-05/voice/c04.mp3",
+   "duration": 16.509
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "audio": "08-05/voice/c05.mp3",
+   "duration": 2.74,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "08-05/run/pass.mp4",
+     "frames": 258,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/08-05-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/08-05-hover-context-menus-and-tooltips/hover.spec.ts:11:1 › hover opens a menu, then pick from it (1.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/08-05-hover-context-menus-and-tooltips/hover.spec.ts:25:1 › a tooltip appears on hover (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/08-05-hover-context-menus-and-tooltips/hover.spec.ts:35:1 › a right-click opens the context menu (1.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (5.6s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "08-05/voice/c06.mp3",
+   "duration": 3.344,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "08-05/run/pass.mp4",
+     "frames": 258,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 93
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/08-05-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/08-05-hover-context-menus-and-tooltips/hover.spec.ts:11:1 › hover opens a menu, then pick from it (1.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/08-05-hover-context-menus-and-tooltips/hover.spec.ts:25:1 › a tooltip appears on hover (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/08-05-hover-context-menus-and-tooltips/hover.spec.ts:35:1 › a right-click opens the context menu (1.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (5.6s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Hover and menus",
+   "points": [
+    "hover() opens menus and tooltips",
+    "Find the menu by its role",
+    "Tooltips have a role too",
+    "Right-click for context menus"
+   ],
+   "audio": "08-05/voice/c07.mp3",
+   "duration": 8.916
+  }
+ ],
+ "preview": false
+}

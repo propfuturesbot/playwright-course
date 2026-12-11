@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Hover, menus and tooltips. Every test signs in first."
+  },
+  {
+   "id": "c02",
+   "text": "On the mouse playground, the Reports button opens its menu when you hover over it. So hover, then find the menu by its role and name, and click Stock levels inside it. Like click, hover waits until the button is ready first."
+  },
+  {
+   "id": "c03",
+   "text": "A tooltip is the same idea. Hover over the Copy email button on a customer's page, and check the tooltip by its role, with the exact text a user reads."
+  },
+  {
+   "id": "c04",
+   "text": "And a context menu opens with a right-click: click with button right, find the File actions menu, and pick Duplicate."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run all three, and watch the mouse do the work."
+  },
+  {
+   "id": "c06",
+   "text": "Three passes: a hover menu, a tooltip, and a context menu."
+  },
+  {
+   "id": "c07",
+   "text": "So: hover to open menus and tooltips, find the menu or tooltip by its role, and use a right-click for context menus. Next, drag and drop."
+  }
+ ]
+}
