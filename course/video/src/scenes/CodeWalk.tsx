@@ -69,7 +69,18 @@ const OVER = { x: 1890 - 1040, y: 16, w: 1040 };
 const BESIDE = { x: IDE_X + IDE_W_BESIDE + 20, w: 1920 - (IDE_X + IDE_W_BESIDE + 20) - 20 };
 const BROWSER_BAR = 46;
 
+// Run stage (VISUAL-PLAN.md 1b): the browser recording at its real size (1280x720 fits exactly) with the terminal below.
+const STAGE_TOP = 20;
+const STAGE_TERM_H = 262;
+const STAGE_TERM_FONT = 20;
+// Stepping (kind "step"): the IDE and the browser side by side, both fully visible.
+const STEP_IDE_MIN = 900;
+const STEP_IDE_MAX = 1240;
+
 export type Mark = { line: number; text: string; note?: string; nth?: number };
+/** A camera move on the browser recording: zoom in to `rect` (recording pixels: x, y, w, h) at `at` seconds into the
+ *  step, hold `hold` seconds, zoom back out to the full browser. `ease` = seconds for each move. */
+export type Zoom = { at: number; rect: [number, number, number, number]; hold?: number; ease?: number };
 /** A picture beside or over the editor. label BROWSER = the browser panel; any other label (REPORT,
  *  DOCS, TRACE ...) = a large window over the editor. `pending` = not captured yet. */
 export type Shot = {
@@ -80,6 +91,9 @@ export type Shot = {
   pending?: string; // file name that is still to be captured
   startFrom?: number; // video frame this step starts at (a run that continues across steps)
   frames?: number; // video length in frames: the last frame is held after it ends
+  freeze?: boolean; // hold the frame at startFrom (a paused step) instead of playing
+  vw?: number; // recording size in pixels (for the frame's aspect and the zoom rects)
+  vh?: number;
 };
 export type TermLine = { text: string; tone?: 'ok' | 'bad' | 'plain' };
 
@@ -87,7 +101,9 @@ export type WalkStep = {
   id: string;
   audio?: string; // narration clip in public/; absent = silent (layout preview)
   duration: number; // seconds
-  kind: 'type' | 'explain' | 'method' | 'run' | 'edit' | 'remember' | 'outro';
+  /** run = full browser at real size + terminal; step = IDE (focus line lit) and browser side by side. */
+  kind: 'type' | 'explain' | 'method' | 'run' | 'step' | 'edit' | 'remember' | 'outro';
+  zoom?: Zoom[]; // run / step: camera moves on the browser recording
   showLines?: number; // lines of the file visible after this step
   typeFrom?: number; // 0-based line where typing starts (kind: type)
   focus?: [number, number]; // 1-based lines to light up
@@ -127,8 +143,40 @@ type Layout = { ideW: number; explW: number; beside: boolean };
 /** Beside layout only when a browser still is shown outside runs; otherwise the editor gets the full width. */
 export const layoutOf = (w: Walk): Layout => {
   const beside =
-    (w.shots ?? []).some(isBrowser) || w.steps.some((s) => s.kind !== 'run' && (s.shots ?? []).some(isBrowser));
+    (w.shots ?? []).some(isBrowser) || w.steps.some((s) => s.kind !== 'run' && s.kind !== 'step' && (s.shots ?? []).some(isBrowser));
   return beside ? { ideW: IDE_W_BESIDE, explW: 0, beside } : { ideW: IDE_W_FULL, explW: EXPL_W_FULL, beside };
+};
+
+/** Side-by-side layout for "step" steps: the IDE just wide enough for the longest line at the smallest readable
+ *  font (never narrower than STEP_IDE_MIN), the browser takes the rest. */
+export const stepLayout = (w: Walk) => {
+  const versions = [w.code, ...w.steps.map((s) => s.code).filter(Boolean)] as string[];
+  const longest = Math.max(...versions.flatMap((c) => c.split('\n').map((l) => l.length)));
+  const ideW = Math.max(STEP_IDE_MIN, Math.min(STEP_IDE_MAX, Math.ceil(longest * CHAR * MIN_FONT) + ACT_W + GUTTER + 48));
+  const font = Math.floor(Math.min(MAX_FONT, (ideW - ACT_W - GUTTER - 40) / (longest * CHAR)));
+  if (font < MIN_FONT) throw new Error(`Code too wide for the side-by-side step layout (${font}px).`);
+  return { ideW, font };
+};
+
+/** Camera transform for the zoom keys at frame f (inside a box of w x h showing a vw x vh recording). */
+const zoomAt = (zooms: Zoom[] | undefined, f: number, fps: number, w: number, h: number, vw: number, vh: number) => {
+  for (const z of zooms ?? []) {
+    const ease = (z.ease ?? 0.6) * fps;
+    const a = z.at * fps;
+    const b = a + ease + (z.hold ?? 2) * fps;
+    if (f < a || f > b + ease) continue;
+    const p = f < a + ease ? interpolate(f, [a, a + ease], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) })
+      : f <= b ? 1 : interpolate(f, [b, b + ease], [1, 0], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+    const [rx, ry, rw, rh] = z.rect;
+    const target = Math.min(vw / rw, vh / rh); // the whole rect stays in view
+    const k = 1 + (target - 1) * p;
+    const cx = ((rx + rw / 2) / vw) * w;
+    const cy = ((ry + rh / 2) / vh) * h;
+    const tx = Math.min(0, Math.max(w - w * k, w / 2 - cx * k));
+    const ty = Math.min(0, Math.max(h - h * k, h / 2 - cy * k));
+    return { k, tx, ty };
+  }
+  return { k: 1, tx: 0, ty: 0 };
 };
 
 /** Font size that fits every version of the file across the editor. */
@@ -308,7 +356,7 @@ const Media: React.FC<{ shot: Shot; fit: 'contain' | 'cover' }> = ({ shot, fit }
     const start = shot.startFrom ?? 0;
     const last = shot.frames ? Math.max(0, shot.frames - 1 - start) : Infinity;
     return (
-      <Freeze frame={Number.isFinite(last) ? last : 0} active={f >= last}>
+      <Freeze frame={shot.freeze ? 0 : Number.isFinite(last) ? last : 0} active={shot.freeze || f >= last}>
         <OffthreadVideo src={staticFile(shot.video)} startFrom={start} muted style={{ width: '100%', height: '100%', objectFit: fit }} />
       </Freeze>
     );
@@ -317,9 +365,13 @@ const Media: React.FC<{ shot: Shot; fit: 'contain' | 'cover' }> = ({ shot, fit }
   return null;
 };
 
-const BrowserFrame: React.FC<{ shot: Shot; x: number; y: number; w: number; h: number; pulse: number; z: number }> = ({ shot, x, y, w, h, pulse, z }) => {
+const BrowserFrame: React.FC<{ shot: Shot; x: number; y: number; w: number; h: number; pulse: number; z: number; zoom?: Zoom[]; still?: boolean }> = ({
+  shot, x, y, w, h, pulse, z, zoom, still,
+}) => {
   const f = useCurrentFrame();
-  const s = interpolate(f, [0, 14], [0, 1], { ...clamp, easing: ease });
+  const { fps } = useVideoConfig();
+  const s = still ? 1 : interpolate(f, [0, 14], [0, 1], { ...clamp, easing: ease });
+  const cam = zoomAt(zoom, f, fps, w, h - BROWSER_BAR, shot.vw ?? 1280, shot.vh ?? 720);
   return (
     <div
       style={{
@@ -337,8 +389,10 @@ const BrowserFrame: React.FC<{ shot: Shot; x: number; y: number; w: number; h: n
           {shot.url ?? (isBrowser(shot) ? '' : shot.label)}
         </span>
       </div>
-      <div style={{ position: 'absolute', top: BROWSER_BAR, left: 0, right: 0, bottom: 0, background: '#FFFFFF' }}>
-        <Media shot={shot} fit="contain" />
+      <div style={{ position: 'absolute', top: BROWSER_BAR, left: 0, right: 0, bottom: 0, background: '#FFFFFF', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', inset: 0, transformOrigin: '0 0', transform: `translate(${cam.tx}px, ${cam.ty}px) scale(${cam.k})` }}>
+          <Media shot={shot} fit="contain" />
+        </div>
       </div>
     </div>
   );
@@ -384,36 +438,40 @@ const Outro: React.FC<{ step: WalkStep }> = ({ step }) => {
 };
 
 /** The terminal: real output wraps (never cropped) and, like a real terminal, scrolls to keep the newest lines. */
-const Terminal: React.FC<{ run: NonNullable<WalkStep['run']>; width: number; up: number; durationInFrames: number }> = ({ run, width, up, durationInFrames }) => {
+const Terminal: React.FC<{ run: NonNullable<WalkStep['run']>; width: number; up: number; durationInFrames: number; height?: number; font?: number; header?: boolean }> = ({
+  run, width, up, durationInFrames, height = TERM_H, font = TERM_FONT, header = true,
+}) => {
   const f = useCurrentFrame();
-  const rowH = 34;
-  const perRow = Math.floor((width - 40) / (TERM_FONT * CHAR)) - 10; // slack for wrapping at spaces
-  const rowsFit = Math.floor((TERM_H - 52) / rowH);
+  const rowH = Math.round(font * 1.55);
+  const perRow = Math.floor((width - 40) / (font * CHAR)) - 10; // slack for wrapping at spaces
+  const rowsFit = Math.floor((height - (header ? 52 : 16)) / rowH);
   const lines = run.terminal ?? [];
   const shown = lines
     .map((l, i) => {
       const at = run.continued ? 0 : 18 + i * Math.max(10, Math.floor((durationInFrames * 0.75) / Math.max(1, lines.length)));
       if (f < at) return null;
       const text = i === 0 && !run.continued ? l.text.slice(0, Math.round(interpolate(f, [at, at + 22], [0, l.text.length], clamp))) : l.text;
-      return { ...l, text, rows: Math.max(1, Math.ceil(l.text.length / perRow)) };
+      return { ...l, text, rows: l.text ? Math.ceil(l.text.length / perRow) : 0.5 }; // blank lines take half a row
     })
     .filter(Boolean) as (TermLine & { rows: number })[];
   // Drop the oldest lines until the newest fit.
   let rows = shown.reduce((n, l) => n + l.rows, 0);
   while (rows > rowsFit && shown.length > 1) rows -= shown.shift()!.rows;
   return (
-    <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: TERM_H * up, background: '#181818', borderTop: `1px solid ${VS.edge}`, overflow: 'hidden', zIndex: 7 }}>
-      <div style={{ display: 'flex', gap: 26, padding: '10px 20px', fontFamily: VS.ui, fontSize: 18, color: VS.dim, letterSpacing: 1 }}>
-        <span>PROBLEMS</span>
-        <span>OUTPUT</span>
-        <span style={{ color: '#E7E7E7', borderBottom: '1px solid #E7E7E7' }}>TERMINAL</span>
-      </div>
-      <div style={{ padding: '4px 20px', fontFamily: VS.font, fontSize: TERM_FONT, lineHeight: `${rowH}px` }}>
+    <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: height * up, background: '#181818', borderTop: `1px solid ${VS.edge}`, overflow: 'hidden', zIndex: 7 }}>
+      {header ? (
+        <div style={{ display: 'flex', gap: 26, padding: '10px 20px', fontFamily: VS.ui, fontSize: 18, color: VS.dim, letterSpacing: 1 }}>
+          <span>PROBLEMS</span>
+          <span>OUTPUT</span>
+          <span style={{ color: '#E7E7E7', borderBottom: '1px solid #E7E7E7' }}>TERMINAL</span>
+        </div>
+      ) : null}
+      <div style={{ padding: header ? '4px 20px' : '10px 20px', fontFamily: VS.font, fontSize: font, lineHeight: `${rowH}px` }}>
         {run.terminal === null ? (
           <div style={{ fontFamily: VS.ui, color: VS.dim, fontSize: 24, marginTop: 30 }}>Terminal output pending: captured later from a real run{run.pending ? ` (${run.pending})` : ''}</div>
         ) : (
           shown.map((l, i) => (
-            <div key={i} style={{ color: l.tone === 'ok' ? VS.ok : l.tone === 'bad' ? VS.bad : '#E7E7E7', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+            <div key={i} style={{ color: l.tone === 'ok' ? VS.ok : l.tone === 'bad' ? VS.bad : '#E7E7E7', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', height: l.text ? undefined : rowH / 2 }}>
               {l.text || ' '}
             </div>
           ))
@@ -423,22 +481,51 @@ const Terminal: React.FC<{ run: NonNullable<WalkStep['run']>; width: number; up:
   );
 };
 
+/** A test run (VISUAL-PLAN.md 1b): the whole browser recording at its real size, uncropped, with the terminal of
+ *  the same run below it. Zoom keys move the camera on the recording and always return to the full browser. */
+const RunStage: React.FC<{ step: WalkStep; shots: Shot[]; durationInFrames: number }> = ({ step, shots, durationInFrames }) => {
+  const f = useCurrentFrame();
+  const browser = shots.find(isBrowser);
+  const continued = !!step.run?.continued;
+  const vw = browser?.vw ?? 1280;
+  const vh = browser?.vh ?? 720;
+  const termTop = 1080 - 18 - STAGE_TERM_H;
+  const maxH = termTop - 14 - STAGE_TOP - BROWSER_BAR;
+  const scale = Math.min(1, maxH / vh, 1860 / vw); // never larger than real size, never cropped
+  const w = Math.round(vw * scale);
+  const h = BROWSER_BAR + Math.round(vh * scale);
+  const up = continued ? 1 : interpolate(f, [0, 14], [0, 1], { ...clamp, easing: ease });
+  return (
+    <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 30%, #1A1F26 0%, #0E0F12 80%)' }}>
+      {browser ? <BrowserFrame shot={browser} x={Math.round((1920 - w) / 2)} y={STAGE_TOP} w={w} h={h} pulse={0} z={10} zoom={step.zoom} still={continued} /> : null}
+      <div style={{ position: 'absolute', left: IDE_X, top: termTop, width: IDE_W_FULL, height: STAGE_TERM_H, borderRadius: 10, overflow: 'hidden', border: `1px solid ${VS.edge}`, background: '#181818', boxShadow: '0 20px 60px rgba(0,0,0,0.6)', opacity: up }}>
+        {step.run ? <Terminal run={step.run} width={IDE_W_FULL} up={1} durationInFrames={durationInFrames} height={STAGE_TERM_H} font={STAGE_TERM_FONT} header={false} /> : null}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 const StepView: React.FC<{ walk: Walk; step: WalkStep; prevShown: number; code: string; font: number; shots: Shot[]; scrollFrom: number; scrollTo: number }> = ({
   walk,
   step,
   prevShown,
   code,
-  font,
+  font: baseFont,
   shots,
   scrollFrom,
   scrollTo,
 }) => {
+  let font = baseFont;
   const f = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   if (step.kind === 'remember') return <Remember step={step} durationInFrames={durationInFrames} />;
   if (step.kind === 'outro') return <Outro step={step} />;
+  if (step.kind === 'run') return <RunStage step={step} shots={shots} durationInFrames={durationInFrames} />;
 
-  const { ideW, explW, beside } = layoutOf(walk);
+  const stepping = step.kind === 'step';
+  const sl = stepping ? stepLayout(walk) : null;
+  const { ideW, explW, beside } = sl ? { ideW: sl.ideW, explW: 0, beside: true } : layoutOf(walk);
+  if (sl) font = sl.font;
   const lines = code.split('\n');
   const shownLines = step.showLines ?? lines.length;
   const upto = (n: number) => lines.slice(0, n).join('\n').length;
@@ -451,10 +538,10 @@ const StepView: React.FC<{ walk: Walk; step: WalkStep; prevShown: number; code: 
   const typed = step.kind === 'type' ? Math.round(interpolate(f, [8, typeEnd], [start, end], clamp)) : end;
   const typing = step.kind === 'type' && typed < end;
 
-  const explaining = step.kind === 'explain' || step.kind === 'method' || step.kind === 'edit';
+  const explaining = step.kind === 'explain' || step.kind === 'method' || step.kind === 'edit' || stepping;
   const focus = explaining ? step.focus : undefined;
   const glow = interpolate(f, [4, 18], [0, 1], clamp);
-  const running = step.kind === 'run';
+  const running: boolean = false; // runs have their own stage (RunStage)
   const termUp = running ? (step.run?.continued ? 1 : interpolate(f, [0, 16], [0, 1], { ...clamp, easing: ease })) : 0;
   const line = lineH(font);
   const showMarks = step.marks && step.marks.length && !typing;
@@ -462,7 +549,7 @@ const StepView: React.FC<{ walk: Walk; step: WalkStep; prevShown: number; code: 
 
   const browser = shots.find(isBrowser);
   const win = shots.find((s) => !isBrowser(s));
-  const pulse = running ? 0.5 + 0.5 * Math.sin(f / 8) : 0;
+  const pulse = 0;
   const tree = walk.tree;
 
   return (
@@ -549,7 +636,14 @@ const StepView: React.FC<{ walk: Walk; step: WalkStep; prevShown: number; code: 
         </div>
       </div>
 
-      {browser
+      {browser && stepping
+        ? (() => {
+          const bx = IDE_X + ideW + 20;
+          const bw = 1920 - bx - 30;
+          const bh = BROWSER_BAR + Math.round((bw * (browser.vh ?? 720)) / (browser.vw ?? 1280));
+          return <BrowserFrame shot={browser} x={bx} y={Math.round((1080 - bh) / 2)} w={bw} h={bh} pulse={0} z={10} zoom={step.zoom} still={step.run?.continued} />;
+        })()
+        : browser
         ? beside
           ? (
             <BrowserFrame shot={browser} x={BESIDE.x} y={IDE_Y + 140} w={BESIDE.w} h={BROWSER_BAR + Math.round((BESIDE.w * 10) / 16)} pulse={pulse} z={10} />
@@ -590,7 +684,12 @@ export const CodeWalk: React.FC<{ walk: Walk }> = ({ walk }) => {
           : s.kind === 'run' ? [Math.max(1, (s.showLines ?? total) - cap + 1), s.showLines ?? total]
           : null;
         const from0 = scroll;
-        if (s.kind === 'run') {
+        if (s.kind === 'step') {
+          // Side-by-side layout has its own font: keep the lit lines in view, a few lines of context above.
+          const sc = capacity(stepLayout(walk).font, false);
+          const [a, b] = want ?? [1, s.showLines ?? total];
+          scroll = Math.max(0, b - sc + 1, a - 4);
+        } else if (s.kind === 'run') {
           scroll = Math.max(0, (s.showLines ?? total) - cap); // the last line sits fully above the terminal
         } else if (s.kind !== 'remember' && s.kind !== 'outro' && want) {
           const notes = (s.marks ?? []).filter((m) => m.note).length;
@@ -599,7 +698,7 @@ export const CodeWalk: React.FC<{ walk: Walk }> = ({ walk }) => {
           else if (want[1] > scroll + room) scroll = Math.max(0, Math.min(want[0] - 2, want[1] - room));
         }
         scroll = Math.max(0, Math.min(scroll, Math.max(0, total - 3)));
-        if (s.shots && s.kind !== 'run') shots = s.shots; // stills persist; run recordings do not
+        if (s.shots && s.kind !== 'run' && s.kind !== 'step') shots = s.shots; // stills persist; run recordings do not
         const el = (
           <Sequence key={s.id} from={from} durationInFrames={len} name={s.id}>
             <StepView walk={walk} step={s} prevShown={prev} code={code} font={font} shots={stepShots} scrollFrom={from0} scrollTo={scroll} />

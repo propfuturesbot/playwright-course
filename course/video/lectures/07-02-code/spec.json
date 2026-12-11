@@ -51,6 +51,7 @@
     {"line": 44, "text": "i", "note": "case insensitive"}
    ]},
   {"id": "c09", "kind": "run", "run": "pass", "showLines": 46},
-  {"id": "c10", "kind": "run", "run": "pass", "continue": true, "showLines": 46}
+  {"id": "c10", "kind": "run", "run": "pass", "continue": true, "showLines": 46,
+   "zoom": [{"at": 1.2, "rect": [40, 0, 820, 461], "hold": 3.5}]}
  ]
 }

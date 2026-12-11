@@ -53,7 +53,7 @@
     }
    ],
    "audio": "07-02/voice/c02.mp3",
-   "duration": 15.985
+   "duration": 15.394
   },
   {
    "id": "c03",
@@ -194,6 +194,8 @@
      "label": "BROWSER",
      "video": "07-02/run/pass.mp4",
      "frames": 132,
+     "vw": 1280,
+     "vh": 720,
      "startFrom": 0
     }
    ],
@@ -239,6 +241,18 @@
    "id": "c10",
    "kind": "run",
    "showLines": 46,
+   "zoom": [
+    {
+     "at": 1.2,
+     "rect": [
+      40,
+      0,
+      820,
+      461
+     ],
+     "hold": 3.5
+    }
+   ],
    "audio": "07-02/voice/c10.mp3",
    "duration": 9.835,
    "shots": [
@@ -246,6 +260,8 @@
      "label": "BROWSER",
      "video": "07-02/run/pass.mp4",
      "frames": 132,
+     "vw": 1280,
+     "vh": 720,
      "startFrom": 92
     }
    ],

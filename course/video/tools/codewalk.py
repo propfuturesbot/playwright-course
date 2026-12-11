@@ -17,7 +17,13 @@ Input: lectures/<id>-code/spec.json:
   narration   optional narration json ({"lines": [{"id", "text"}]}): every step id must be in it
   shots       default stills beside the editor ([] = the editor gets the full width)
   runs        {name: {video, terminal, cmd}}: the real capture of a run (paths from course/video)
-  steps       type / explain / method / edit / run / remember / outro (see src/scenes/CodeWalk.tsx)
+  steps       type / explain / method / edit / run / step / remember / outro (see src/scenes/CodeWalk.tsx)
+              run:  {"kind": "run", "run": "<name>", "continue": true?, "zoom": [...]?}
+                    the whole browser recording at real size (never cropped) with the terminal below (VISUAL-PLAN 1b)
+              step: {"kind": "step", "run": "<name>", "focus": [a, b], "at": <s into the recording>?, "freeze": true?,
+                     "zoom": [...]?}  the IDE with the current line lit and the browser beside it, both fully visible
+              zoom: [{"at": <s into the step>, "rect": [x, y, w, h] in recording pixels, "hold": 2, "ease": 0.6}]
+                    a camera move: full browser -> zoom in to rect -> hold -> back out to the full browser
 
 Timing: each step lasts its clip plus a short pause (GAP in CodeWalk.tsx); a typing step is stretched if its
 text cannot type in the first 55% of the step at the course pace (`cps`, default 20; see build()).
@@ -45,6 +51,30 @@ def duration(p: Path) -> float:
 
 def frames_of(p: Path) -> int:
     return int(math.floor(duration(p) * FPS))
+
+
+def size_of(p: Path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(p)],
+                         capture_output=True, text=True, check=True).stdout.strip().split(",")
+    return int(out[0]), int(out[1])
+
+
+def check_zoom(sid, step, shot, d):
+    """Zoom keys: inside the recording, inside the step, one at a time."""
+    vw, vh = shot.get("vw", 1280), shot.get("vh", 720)
+    end = -1.0
+    for z in step.get("zoom", []):
+        x, y, w, h = z["rect"]
+        if not (0 <= x and 0 <= y and w > 0 and h > 0 and x + w <= vw and y + h <= vh):
+            die(f"{sid}: zoom rect {z['rect']} is outside the {vw}x{vh} recording")
+        if min(vw / w, vh / h) > 4:
+            die(f"{sid}: zoom rect {z['rect']} is too small (more than 4x); zoom to the element with some page around it")
+        e = z.get("ease", 0.6)
+        if z["at"] < end:
+            die(f"{sid}: zoom at {z['at']} s starts before the previous zoom is back out ({end:.2f} s)")
+        end = z["at"] + 2 * e + z.get("hold", 2)
+        if end > d + GAP + 1e-6:
+            die(f"{sid}: zoom at {z['at']} s ends at {end:.2f} s, after the step ({d:.2f} s): the camera must be back on the full browser")
 
 
 def step_frames(d: float) -> int:
@@ -128,7 +158,8 @@ def build(lid: str, preview: bool) -> dict:
             dst = pub / "run" / f"{name}{vid.suffix}"
             dst.parent.mkdir(exist_ok=True)
             shutil.copyfile(vid, dst)
-            entry["shot"].update(video=f"{lid}/run/{dst.name}", frames=frames_of(vid))
+            vw, vh = size_of(vid)
+            entry["shot"].update(video=f"{lid}/run/{dst.name}", frames=frames_of(vid), vw=vw, vh=vh)
         else:
             entry["shot"]["pending"] = Path(r["video"]).name
             pending.append(r["video"])
@@ -174,17 +205,31 @@ def build(lid: str, preview: bool) -> dict:
         if s.get("showLines"):
             shown = s["showLines"]
         st["duration"] = round(d, 3)
-        if s["kind"] == "run":
-            r = runs.get(s["run"]) or die(f"{sid}: no runs entry {s['run']!r}")
+        if s["kind"] in ("run", "step"):
+            # run: the full browser at real size with the terminal.  step: the IDE (focus = current line) and the
+            # browser side by side; `at` = seconds into the recording, `freeze` = hold that frame (a paused test).
+            r = runs.get(s.get("run", "")) or die(f"{sid}: no runs entry {s.get('run')!r}")
+            if s["kind"] == "step" and "focus" not in s:
+                die(f"{sid}: a step needs focus [first, last] = the line(s) being executed")
             shot = dict(r["shot"])
-            start = run_pos.get(s["run"], 0) if s.get("continue") else 0
+            if "at" in s:
+                start = round(s["at"] * FPS)
+            else:
+                start = run_pos.get(s["run"], 0) if s.get("continue") else 0
             if "video" in shot:
+                if start >= shot["frames"]:
+                    die(f"{sid}: starts at frame {start}, after the recording ends ({shot['frames']} frames)")
                 shot["startFrom"] = start
+                if s.get("freeze"):
+                    shot["freeze"] = True
+            check_zoom(sid, s, shot, d)
             st["shots"] = [shot]
             st["run"] = {"terminal": r["terminal"], "pending": r["pending"]}
             if s.get("continue"):
                 st["run"]["continued"] = True
-            run_pos[s["run"]] = start + step_frames(d)
+            run_pos[s["run"]] = start + (0 if s.get("freeze") else step_frames(d))
+        elif s.get("zoom"):
+            die(f"{sid}: zoom keys only work on run and step steps (the browser recording)")
         steps.append(st)
 
     pkg = json.loads((ROOT / "package.json").read_text())

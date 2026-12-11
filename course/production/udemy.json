@@ -130,7 +130,8 @@
    "id": 60061255,
    "asset": 78877027,
    "uploaded": "course/video/out/07-02-pilot.mp4",
-   "sha256": "b3218cb965bd8a1fb61c11ccf059c800acdf41434469681339c1da11a7c7ddba"
+   "sha256": "b3218cb965bd8a1fb61c11ccf059c800acdf41434469681339c1da11a7c7ddba",
+   "replace": "wrong voice (ElevenLabs pilot voice); re-voice with Fish TEJ-VOICE a929fe0d902d4146a828861a11faece5 and re-upload"
   },
   "7.3": {
    "id": 60061257
@@ -1212,5 +1213,6 @@
   "54.8": {
    "id": 60062003
   }
- }
+ },
+ "price": "$49.99 (tier 9, Deals Program backup price)"
 }
