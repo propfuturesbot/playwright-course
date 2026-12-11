@@ -12,7 +12,9 @@ const BANNED = [
   ['waitForTimeout', /waitForTimeout/],
   ['.only', /\.only\b/],
   ['page.$', /page\.\$/],
-  ['.type(', /\.type\(/],
+  // locator.type('text') is deprecated; dialog.type() and
+  // consoleMessage.type() take no argument and stay allowed.
+  ['.type(text)', /\.type\(\s*[^)\s]/],
 ];
 const SECTIONS = [
   '## What it demonstrates',

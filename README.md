@@ -51,6 +51,7 @@ Firefox and WebKit are configured as projects but are not part of the default ru
 | `docs/CODE-ON-SCREEN-RULES.md` | The rules for anything shown on screen |
 | `outline/`, `OUTLINE.md`, `research/` | The course outline and the research behind it |
 | `.github/workflows/ci.yml` | The CI workflow |
+| `.claude/skills/impeccable/` | The Impeccable design skill (Apache 2.0, licence in that folder), used to design Orderly's UI with an AI agent |
 
 ## Test data
 

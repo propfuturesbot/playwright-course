@@ -32,6 +32,22 @@ otherwise.
 | 2026-12-10 | 6.7 `beforeAll` per worker | `npx playwright test before-all.spec.ts`, then with `--workers=1` | 2 workers: hook line twice; 1 worker: once |
 | 2026-12-10 | 6.7 deliberate failure (edit the title, on a temporary copy) | `npx playwright test <copy> --workers=1` | 1 failed, 1 passed; the `beforeAll` line twice (new worker after the failure) |
 | 2026-12-11 | GitHub Actions workflow, first runs (ubuntu-latest) | push to `main` (commits `9cf9f43`, `9239e53`) | runs 48677968899 and 48677978803: success; Orderly API tests pass, `npm run check` passes, 14 passed (8.0s). Annotation: `actions/upload-artifact@v5` targets Node.js 20, forced onto Node.js 24 |
+| 2026-12-10 | Sections 7 to 9 lesson specs, each file on its own (Orderly already running on port 4100, reused) | `npx playwright test <file>` for each of the 27 spec files in `course/lessons/07-*`, `08-*`, `09-*` | all passed; per-file counts in each lecture's `notes.md` |
+| 2026-12-10 | Sections 7 to 9 lesson specs, twice in a row | `npx playwright test course/lessons/07- course/lessons/08- course/lessons/09-` | 68 passed (9.0s), then 68 passed (9.0s) |
+| 2026-12-10 | Sections 7 to 9 deliberate failures (edits on temporary copies, deleted afterwards) | `npx playwright test <copies>` | 7.5, 7.7 (two edits), 8.2, 8.3, 8.4, 8.9 (`force`), 9.2 (two edits), 9.3, 9.5 failed as pasted in their `notes.md`; 8.9 `dispatchEvent` edit passed (false green); 8.6 `dragTo` on the Priorities list passed |
+| 2026-12-10 | 9.4 wrong-order `waitForResponse` (click, then wait), on a temporary copy | `npx playwright test <copy> -g "start, act"`, 1 run, then `--repeat-each=2`, then `--repeat-each=10` | 13 runs: 3 hung until the 30 s test timeout, 10 passed (a race) |
+| 2026-12-10 | 7.11 picked locators | `page.pickLocator()` in a scratch script, pointer clicked on each element of `/customers` | `getByRole('button', { name: 'Export CSV' })`, `getByRole('cell', { name: 'Copperline Works' }).first()` |
+| 2026-12-10 | 7.9 `locateOnlyVisible` (1.66) with `test.use` | `npx playwright test locate-only-visible.spec.ts` | 1 passed: the text locator found 1 of 2 "Apply coupon" buttons |
+| 2026-12-10 | Sections 10 to 12 lesson specs, twice in a row (Orderly already running on port 4100, reused) | `npx playwright test course/lessons/10- course/lessons/11- course/lessons/12-` | 51 passed (8.4s), then 51 passed (8.8s) |
+| 2026-12-10 | Type-check, lint, lesson format with sections 7 to 12 present | `npm run check` | exit 0, no lint warnings; checker: 51 lectures follow the format |
+| 2026-12-10 | 10.7 the whole-run expect timeout | `npx playwright test -c course/lessons/10-07-expect-configure-and-assertion-timeouts/ten-second-expect.config.ts` | 2 passed |
+| 2026-12-10 | 10.7 report badge with the plain 5 s expect, on a temporary copy | `npx playwright test <copy> -g slowExpect --repeat-each=6` | 6 passed, about 4.5 s each |
+| 2026-12-10 | 10.4 committed spec repeated | `npx playwright test disappearing.spec.ts --repeat-each=5` | 10 passed (6.3s) |
+| 2026-12-10 | Sections 10 to 12 deliberate failures (edits on temporary copies outside the repository, deleted afterwards) | `npx playwright test -c <scratch config> <copy>` | 10.2, 10.3 (5 of 5), 10.4 (toast 5 of 5, spinner 10 of 10), 10.5, 10.6, 10.7, 10.8, 10.9 (two edits), 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7 (two edits), 11.8 (video kept), 12.4 failed as pasted in their `notes.md` |
+| 2026-12-10 | Things that did not fail (temporary copies) | same | 11.1 click first, then `context.waitForEvent('page')`: 10 of 10 passed; 11.7 `page.$('h1')` without a reload: 10 of 10 passed; 12.3 `page.pause()` in a headless run without `--debug`: 1 passed, the pause did nothing |
+| 2026-12-10 | 12.3 lint on an added `page.pause()` (file not changed, text piped in) | `npx eslint --stdin --stdin-filename <spec>` | `playwright/no-page-pause` warning |
+| 2026-12-10 | 12.5 verbose API log | `DEBUG=pw:api npx playwright test course/lessons/12-05-pwdebug-console-and-debug-pw-api` | 1 passed; `pw:api` lines for every call, including request and response headers with the session cookie |
+| 2026-12-10 | 12.1 codegen flags on 1.66.0 | `npx playwright codegen --help` | flag list pasted in 12.1 `notes.md`; the viewport flag is `--viewport-size` |
 
 ## Not run yet
 
