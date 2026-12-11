@@ -1,0 +1,263 @@
+{
+ "title": "07-05",
+ "file": "filter.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/07-05-filtering-locators-with-filter/filter.spec.ts",
+ "code_sha256": "0f49f7ee6040426fc067505db0418a4a81a3eb9c49d719bd0f3b6a2c08c6b857",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest('filter the rows of the customers table', async ({\n  page,\n}) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/customers');\n\n  const table = page.getByRole('table', { name: 'Customers' });\n  // Data rows have a row header (the name). The header row\n  // has column headers only, so has: leaves it out.\n  const rows = table.getByRole('row').filter({\n    has: page.getByRole('rowheader'),\n  });\n  await expect(rows).toHaveCount(10);\n\n  const avery = rows.filter({ hasText: 'Avery Abbot' });\n  await expect(avery).toHaveCount(1);\n  await expect(avery).toContainText('Bluefern Supply');\n\n  const gold = rows.filter({ hasText: 'Gold' });\n  await expect(gold).toHaveCount(2);\n\n  const notStandard = rows.filter({ hasNotText: 'Standard' });\n  await expect(notStandard).toHaveCount(2);\n\n  const others = rows.filter({\n    hasNot: page.getByRole('link', { name: 'Avery Abbot' }),\n  });\n  await expect(others).toHaveCount(9);\n});\n\ntest('filter by visibility', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/locators');\n\n  // One copy is visible, one sits in a hidden container.\n  const apply = page.getByText('Apply coupon', { exact: true });\n  await expect(apply).toHaveCount(2);\n  await expect(apply.filter({ visible: false })).toHaveCount(1);\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 07-05-filtering-locators-with-filter",
+  "          filter.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 2,
+     "text": "signIn",
+     "note": "a shared sign-in helper"
+    },
+    {
+     "line": 11,
+     "text": "http://localhost:4100/customers",
+     "note": "straight to Customers"
+    }
+   ],
+   "audio": "07-05/voice/c01.mp3",
+   "duration": 17.709
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 11,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 16,
+     "text": "getByRole('row')",
+     "note": "every row"
+    },
+    {
+     "line": 17,
+     "text": "has: page.getByRole('rowheader')",
+     "note": "only the data rows"
+    },
+    {
+     "line": 19,
+     "text": "toHaveCount(10)",
+     "note": "ten customers"
+    }
+   ],
+   "audio": "07-05/voice/c02.mp3",
+   "duration": 17.491
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 19,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 21,
+     "text": "hasText: 'Avery Abbot'",
+     "note": "rows with this text"
+    },
+    {
+     "line": 23,
+     "text": "toContainText('Bluefern Supply')"
+    }
+   ],
+   "audio": "07-05/voice/c03.mp3",
+   "duration": 9.036
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 23,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 25,
+     "text": "hasText: 'Gold'",
+     "note": "the Gold customers"
+    },
+    {
+     "line": 28,
+     "text": "hasNotText: 'Standard'",
+     "note": "drop the Standard tier"
+    }
+   ],
+   "audio": "07-05/voice/c04.mp3",
+   "duration": 11.382
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 29,
+   "showLines": 35,
+   "marks": [
+    {
+     "line": 32,
+     "text": "hasNot: page.getByRole('link', { name: 'Avery Abbot' })",
+     "note": "rows without this link"
+    }
+   ],
+   "audio": "07-05/voice/c05.mp3",
+   "duration": 14.025
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "typeFrom": 35,
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 41,
+     "text": "getByText('Apply coupon', { exact: true })"
+    },
+    {
+     "line": 43,
+     "text": "filter({ visible: false })",
+     "note": "only the hidden copy"
+    }
+   ],
+   "audio": "07-05/voice/c06.mp3",
+   "duration": 13.382
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "audio": "07-05/voice/c07.mp3",
+   "duration": 1.347,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-05/run/pass.mp4",
+     "frames": 87,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-05-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-05-filtering-locators-with-filter/filter.spec.ts:4:1 › filter the rows of the customers table (764ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/07-05-filtering-locators-with-filter/filter.spec.ts:37:1 › filter by visibility (775ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (2.2s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "audio": "07-05/voice/c08.mp3",
+   "duration": 2.786,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-05/run/pass.mp4",
+     "frames": 87,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 51
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-05-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-05-filtering-locators-with-filter/filter.spec.ts:4:1 › filter the rows of the customers table (764ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/07-05-filtering-locators-with-filter/filter.spec.ts:37:1 › filter by visibility (775ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (2.2s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "filter(), in plain words",
+   "points": [
+    "hasText and hasNotText: by text",
+    "has and hasNot: by an element inside",
+    "visible: shown or hidden",
+    "Inner locators match inside each row"
+   ],
+   "audio": "07-05/voice/c09.mp3",
+   "duration": 10.031
+  }
+ ],
+ "preview": false
+}

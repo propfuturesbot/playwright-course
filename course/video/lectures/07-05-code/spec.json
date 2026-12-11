@@ -1,0 +1,38 @@
+{
+ "lecture": "07-05",
+ "title": "Filtering locators with filter()",
+ "file": "filter.spec.ts",
+ "code_from": "course/lessons/07-05-filtering-locators-with-filter/filter.spec.ts",
+ "voice": "lectures/07-05-code/voice",
+ "narration": "lectures/07-05-code/narration.json",
+ "shots": [],
+ "runs": {"pass": {"video": "lectures/07-05-code/run/run.mp4", "terminal": "lectures/07-05-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/07-05-code/run/record.config.ts"}},
+ "steps": [
+  {"id": "c01", "kind": "type", "typeFrom": 0, "showLines": 11, "marks": [
+    {"line": 2, "text": "signIn", "note": "a shared sign-in helper"},
+    {"line": 11, "text": "http://localhost:4100/customers", "note": "straight to Customers"}]},
+  {"id": "c02", "kind": "type", "typeFrom": 11, "showLines": 19, "marks": [
+    {"line": 16, "text": "getByRole('row')", "note": "every row"},
+    {"line": 17, "text": "has: page.getByRole('rowheader')", "note": "only the data rows"},
+    {"line": 19, "text": "toHaveCount(10)", "note": "ten customers"}]},
+  {"id": "c03", "kind": "type", "typeFrom": 19, "showLines": 23, "marks": [
+    {"line": 21, "text": "hasText: 'Avery Abbot'", "note": "rows with this text"},
+    {"line": 23, "text": "toContainText('Bluefern Supply')"}]},
+  {"id": "c04", "kind": "type", "typeFrom": 23, "showLines": 29, "marks": [
+    {"line": 25, "text": "hasText: 'Gold'", "note": "the Gold customers"},
+    {"line": 28, "text": "hasNotText: 'Standard'", "note": "drop the Standard tier"}]},
+  {"id": "c05", "kind": "type", "cps": 30, "typeFrom": 29, "showLines": 35, "marks": [
+    {"line": 32, "text": "hasNot: page.getByRole('link', { name: 'Avery Abbot' })", "note": "rows without this link"}]},
+  {"id": "c06", "kind": "type", "cps": 30, "typeFrom": 35, "showLines": 44, "marks": [
+    {"line": 41, "text": "getByText('Apply coupon', { exact: true })"},
+    {"line": 43, "text": "filter({ visible: false })", "note": "only the hidden copy"}]},
+  {"id": "c07", "kind": "run", "run": "pass"},
+  {"id": "c08", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c09", "kind": "remember", "heading": "filter(), in plain words", "points": [
+    "hasText and hasNotText: by text",
+    "has and hasNot: by an element inside",
+    "visible: shown or hidden",
+    "Inner locators match inside each row"]}
+ ]
+}

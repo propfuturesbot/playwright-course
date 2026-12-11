@@ -1,0 +1,11 @@
+{"lines": [
+ {"id": "c01", "text": "We sign in with a small shared helper, then go straight to the customers page."},
+ {"id": "c02", "text": "We take every row in the table, then filter them: keep the rows that have a row header. Data rows have one and the header row doesn't, so we're left with the ten customer rows on this page."},
+ {"id": "c03", "text": "hasText keeps the rows that contain some text. There's exactly one row for Avery Abbot, and it mentions Bluefern Supply."},
+ {"id": "c04", "text": "Filters work from the same rows again. hasText Gold keeps the two Gold customers. hasNotText Standard drops every row that says Standard, which also leaves two."},
+ {"id": "c05", "text": "hasNot is the opposite of has: the rows that don't contain Avery Abbot's link. That's nine of the ten. And note what the docs point out: the inner locator is matched inside each row, not across the whole page."},
+ {"id": "c06", "text": "The last option is visible. The playground has two Apply coupon buttons, and one of them is hidden. Filter with visible false, and only the hidden one is left."},
+ {"id": "c07", "text": "Let's run both tests."},
+ {"id": "c08", "text": "Both pass, and every count matches the seed data."},
+ {"id": "c09", "text": "So, filter in plain words: by text with hasText and hasNotText, by something inside with has and hasNot, and by visibility. Next, we'll chain locators together."}
+]}

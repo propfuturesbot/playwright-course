@@ -1,0 +1,8 @@
+npx playwright test -c course/video/lectures/07-05-code/run/record.config.ts
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/07-05-filtering-locators-with-filter/filter.spec.ts:4:1 › filter the rows of the customers table (764ms)
+  ✓  2 [chromium] › course/lessons/07-05-filtering-locators-with-filter/filter.spec.ts:37:1 › filter by visibility (775ms)
+
+  2 passed (2.2s)
