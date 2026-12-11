@@ -1,0 +1,151 @@
+{
+ "lecture": "09-03",
+ "title": "No wait for page load: navigation, waitForURL and hydration",
+ "file": "navigation.spec.ts",
+ "code_from": "course/lessons/09-03-no-wait-for-page-load-navigation-waitforurl-and-hydration/navigation.spec.ts",
+ "voice": "lectures/09-03-code/voice",
+ "narration": "lectures/09-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/09-03-code/run/run.mp4",
+   "terminal": "lectures/09-03-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/09-03-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/09-03-code/run/run-broken.mp4",
+   "terminal": "lectures/09-03-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/09-03-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 8,
+     "text": "page.goto('http://localhost:4100/login')",
+     "note": "waits for the load event"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 12,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 14,
+     "text": "page.waitForURL('**/dashboard')",
+     "note": "wait for the address"
+    },
+    {
+     "line": 16,
+     "text": "toHaveURL(",
+     "note": "or assert it"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 20,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 30,
+     "text": "getByRole('button', { name: 'Subscribe' })",
+     "note": "the Subscribe button"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 31,
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 35,
+     "text": "toHaveAttribute('data-hydrated', 'true')",
+     "note": "the app's ready signal"
+    },
+    {
+     "line": 36,
+     "text": "subscribe.click()"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest('sign in, then wait for the new address', async ({\n  page,\n}) => {\n  // goto waits for the load event. No other \"page loaded\" wait.\n  await page.goto('http://localhost:4100/login');\n  await page.getByLabel('Email').fill('admin@orderly.test');\n  await page.getByLabel('Password').fill('orderly123');\n  await page.getByRole('button', { name: 'Sign in' }).click();\n\n  // An explicit wait for the address...\n  await page.waitForURL('**/dashboard');\n  // ...or an assertion on it, which retries the same way.\n  await expect(page).toHaveURL('http://localhost:4100/dashboard');\n  await expect(\n    page.getByRole('heading', { name: 'Dashboard' }),\n  ).toBeVisible();\n});\n\ntest('a button that ignores clicks until hydrated', async ({\n  page,\n}) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/waiting');\n  const subscribe = page.getByRole('button', { name: 'Subscribe' });\n\n  // A workaround for a hydration bug: wait for the app's own\n  // signal. The real fix belongs in the app: keep the button\n  // disabled until its click handler is attached.\n  await subscribe.click();\n\n  await expect(\n    page.getByText('Subscribed (1 click)'),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    35,
+    35
+   ],
+   "marks": [
+    {
+     "line": 35,
+     "text": "subscribe"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c10",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest('sign in, then wait for the new address', async ({\n  page,\n}) => {\n  // goto waits for the load event. No other \"page loaded\" wait.\n  await page.goto('http://localhost:4100/login');\n  await page.getByLabel('Email').fill('admin@orderly.test');\n  await page.getByLabel('Password').fill('orderly123');\n  await page.getByRole('button', { name: 'Sign in' }).click();\n\n  // An explicit wait for the address...\n  await page.waitForURL('**/dashboard');\n  // ...or an assertion on it, which retries the same way.\n  await expect(page).toHaveURL('http://localhost:4100/dashboard');\n  await expect(\n    page.getByRole('heading', { name: 'Dashboard' }),\n  ).toBeVisible();\n});\n\ntest('a button that ignores clicks until hydrated', async ({\n  page,\n}) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/waiting');\n  const subscribe = page.getByRole('button', { name: 'Subscribe' });\n\n  // A workaround for a hydration bug: wait for the app's own\n  // signal. The real fix belongs in the app: keep the button\n  // disabled until its click handler is attached.\n  await expect(subscribe).toHaveAttribute('data-hydrated', 'true');\n  await subscribe.click();\n\n  await expect(\n    page.getByText('Subscribed (1 click)'),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    35,
+    35
+   ],
+   "marks": [
+    {
+     "line": 35,
+     "text": "subscribe"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "remember",
+   "heading": "Navigation and hydration",
+   "points": [
+    "goto waits for the load event",
+    "waitForURL or toHaveURL",
+    "Hydration bug: wait for ready",
+    "Report it: the fix is in the app"
+   ]
+  }
+ ]
+}

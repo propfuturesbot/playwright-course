@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "There's no separate wait for the page to load. goto already waits for the page's load event. Then we sign in through the form, like a user."
+  },
+  {
+   "id": "c02",
+   "text": "After the click, the app moves to the dashboard. waitForURL waits for that address, and a toHaveURL assertion retries the same way. Either one works; then we check the Dashboard heading."
+  },
+  {
+   "id": "c03",
+   "text": "The second test is about a nastier problem. On the waiting playground there's a Subscribe button that appears right away, but ignores clicks for the first two seconds."
+  },
+  {
+   "id": "c04",
+   "text": "That's a hydration bug: the button is on screen before the code that handles its click is attached. As a workaround, we wait for the app's own ready signal, a data hydrated attribute, and then click. The real fix belongs in the app: keep the button disabled until it works."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run both, and watch the sign-in land on the dashboard."
+  },
+  {
+   "id": "c06",
+   "text": "Two passes: the new address, and a click that waited for the app to be ready."
+  },
+  {
+   "id": "c07",
+   "text": "Now, what happens without that ready check? Let's delete it."
+  },
+  {
+   "id": "c08",
+   "text": "Run that test."
+  },
+  {
+   "id": "c09",
+   "text": "It fails. The button was visible and enabled, so the click went ahead, but nothing was listening yet. Subscribed never appears. Playwright did its checks; the page just wasn't ready behind the scenes."
+  },
+  {
+   "id": "c10",
+   "text": "Put the ready check back."
+  },
+  {
+   "id": "c11",
+   "text": "So: goto already waits for the page to load. After a navigation, wait for the address with waitForURL or toHaveURL. And if a button ignores early clicks, wait for the app's ready signal, and report the bug, because the fix belongs in the app. Next, waiting for the network."
+  }
+ ]
+}

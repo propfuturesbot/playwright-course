@@ -1,0 +1,16 @@
+npx playwright test -c course/video/lectures/09-03-code/run/record-broken.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/09-03-no-wait-for-page-load-navigation-waitforurl-and-hydration/navigation.spec.ts:22:1 › a button that ignores clicks until hydrated (6.5s)
+
+    Error: expect(locator).toBeVisible() failed
+    Locator: getByText('Subscribed (1 click)')
+    Expected: visible
+    Error: element(s) not found
+
+      37 |   await expect(
+      38 |     page.getByText('Subscribed (1 click)'),
+    > 39 |   ).toBeVisible();
+
+  1 failed
