@@ -60,7 +60,9 @@ def size_of(p: Path):
     return int(out[0]), int(out[1])
 
 
-ZOOM_EASE, ZOOM_HOLD = 0.6, 2.5  # slowest allowed camera: 0.6 s in, hold 2.5 s, 0.6 s out
+ZOOM_EASE, ZOOM_HOLD = 0.8, 2.5  # gentle camera: 0.8 s in, hold 2.5 s, 0.8 s out
+MAX_ZOOM = 1.8  # owner, 2026-12-11: go easy on zooming; never closer than 1.8x
+MAX_ZOOMS_PER_STEP = 1
 TYPED = 1.5  # a run step types its command line first (frames 18-40 of the step); zoom only after that
 
 
@@ -69,12 +71,14 @@ def check_zoom(sid, step, shot, d):
     only after the terminal's command line has finished typing."""
     vw, vh = shot.get("vw", 1280), shot.get("vh", 720)
     end = -1.0
+    if len(step.get("zoom", [])) > MAX_ZOOMS_PER_STEP:
+        die(f"{sid}: at most {MAX_ZOOMS_PER_STEP} zoom per step; most steps need none")
     for z in step.get("zoom", []):
         x, y, w, h = z["rect"]
         if not (0 <= x and 0 <= y and w > 0 and h > 0 and x + w <= vw and y + h <= vh):
             die(f"{sid}: zoom rect {z['rect']} is outside the {vw}x{vh} recording")
-        if min(vw / w, vh / h) > 4:
-            die(f"{sid}: zoom rect {z['rect']} is too small (more than 4x); zoom to the element with some page around it")
+        if min(vw / w, vh / h) > MAX_ZOOM:
+            die(f"{sid}: zoom rect {z['rect']} is too close (more than {MAX_ZOOM}x); keep plenty of page around the element")
         e = z.setdefault("ease", ZOOM_EASE)
         z.setdefault("hold", ZOOM_HOLD)
         if e < ZOOM_EASE or z["hold"] < ZOOM_HOLD:

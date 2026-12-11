@@ -134,7 +134,10 @@
    "replace": "voice sounded wrong (eleven_v3 slowed 0.82x); re-voice with ElevenLabs Tej_voice HRs5R8FwJBHvsw52nKMv, eleven_multilingual_v2, CourseSmith settings, no tempo change, then re-upload"
   },
   "7.3": {
-   "id": 60061257
+   "id": 60061257,
+   "uploaded": "s3://course-video-830749667050/lectures/07-03/07-03.mp4",
+   "sha256": "5e98f0afe4102fbdb542c6d4436f550706a91c3ac23d7050b6e675bd02c1ac68",
+   "note": "made before the go-easy-on-zoom rule"
   },
   "7.4": {
    "id": 60061259

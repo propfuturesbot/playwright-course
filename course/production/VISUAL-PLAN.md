@@ -46,6 +46,9 @@ Rules:
 - **A test run:** show the full browser for the whole run, at its real size, with the terminal visible; no crop.
 - **Stepping through a test** (Inspector, `page.pause()`, VS Code debugger, UI mode, trace viewer): the browser and the
   IDE side by side, both fully visible, the current line highlighted in the IDE while the browser shows its effect.
+- Go easy on zooming (owner, after 7.3): the full browser stays on screen most of the time; zoom only when an element
+  would be too small to read, at most once per scene or step, never closer than about 1.8x, slow 0.8 s moves. A
+  highlight box is usually better than a zoom.
 - The zooms are camera moves on the real recording (the code-walk renderer and the full-visual scenes both do them);
   the recording itself is never cropped at capture.
 

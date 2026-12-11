@@ -32,8 +32,13 @@ FRAMING THE BROWSER (VISUAL-PLAN.md 1b, binding)
 - Showing a page or an element: start on the FULL browser window (address bar and the whole page), then zoom in on the element being discussed, hold while it is explained, then zoom back out to the full browser. Never open on a cropped fragment of a page.
 - A test run: the full browser for the whole run, at its real size, with the terminal visible; no crop.
 - Stepping through a test (Inspector, page.pause(), debugger, UI mode, trace viewer): the browser and the IDE side by side, both fully visible.
+- GO EASY ON ZOOMING (owner, 2026-12-11: the zooming looked excessive). Most of the time the full browser stays on
+  screen with no zoom at all. Zoom only when the element would otherwise be too small to read, at most once per scene
+  or code step, never closer than about 1.8x (keep plenty of the page around the element), with slow 0.8 s moves. No
+  zoom-in, zoom-out ping-pong, no camera drift on every sentence, no push-ins on drawn scenes for emphasis. A highlight
+  box or a soft spotlight on the element is usually better than a zoom.
 - Zooms are camera moves on the real capture; the capture itself is never cropped. Capture full windows at 1920x1080 and move the camera in the scene.
-- Zoom speed: each move in or out takes about 0.6 s and every hold lasts at least 2.5 s, so the viewer can read what is shown. In the code segment the tool enforces this (ease >= 0.6, hold >= 2.5) and, on a fresh run step, the first zoom starts at 1.5 s or later, after the terminal's command line has typed.
+- Zoom speed: each move in or out takes about 0.8 s and every hold lasts at least 2.5 s, so the viewer can read what is shown. In the code segment the tool enforces this (ease >= 0.8, hold >= 2.5, at most one zoom per step, at most 1.8x) and, on a fresh run step, the first zoom starts at 1.5 s or later, after the terminal's command line has typed.
 
 THE MACHINE
 - Linux (Ubuntu) worker, no Mac tools (no Apple Vision, no macOS say): use tesseract for OCR and whisper.cpp (the Keyframes folder fetches it) for alignment.
