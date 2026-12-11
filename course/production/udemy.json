@@ -4,7 +4,9 @@
  "status": "draft (never submit for review or publish without the owner)",
  "lectures": {
   "1.1": {
-   "id": 60061161
+   "id": 60061161,
+   "uploaded": "s3://course-video-830749667050/lectures/01-01/",
+   "sha256": "ba64867a8268c502d4557e944b63025fe0fc6b3fbf2ebafc5c4932912f0c9b7e"
   },
   "1.2": {
    "id": 60061171
@@ -25,13 +27,17 @@
    "id": 60061181
   },
   "2.2": {
-   "id": 60061183
+   "id": 60061183,
+   "uploaded": "s3://course-video-830749667050/lectures/02-02/",
+   "sha256": "c6e216759a26398ff1d5ff1d2553cf56ab2aa252b8adf856de1c16337ee4d284"
   },
   "2.3": {
    "id": 60061185
   },
   "2.4": {
-   "id": 60061187
+   "id": 60061187,
+   "uploaded": "s3://course-video-830749667050/lectures/02-04/",
+   "sha256": "f5aada9f916533968b305ef9a302686d20a0bb4b7815596b8ba8f262b62e5e94"
   },
   "2.5": {
    "id": 60061189
