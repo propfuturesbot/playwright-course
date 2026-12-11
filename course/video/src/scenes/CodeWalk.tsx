@@ -74,8 +74,8 @@ const STAGE_TOP = 20;
 const STAGE_TERM_H = 262;
 const STAGE_TERM_FONT = 20;
 // Stepping (kind "step"): the IDE and the browser side by side, both fully visible.
-const STEP_IDE_MIN = 900;
-const STEP_IDE_MAX = 1240;
+const SPLIT_GAP = 20;
+const SPLIT_W = (1920 - 2 * IDE_X - SPLIT_GAP) / 2; // each half: 920 px
 
 export type Mark = { line: number; text: string; note?: string; nth?: number };
 /** A camera move on the browser recording: zoom in to `rect` (recording pixels: x, y, w, h) at `at` seconds into the
@@ -147,15 +147,47 @@ export const layoutOf = (w: Walk): Layout => {
   return beside ? { ideW: IDE_W_BESIDE, explW: 0, beside } : { ideW: IDE_W_FULL, explW: EXPL_W_FULL, beside };
 };
 
-/** Side-by-side layout for "step" steps: the IDE just wide enough for the longest line at the smallest readable
- *  font (never narrower than STEP_IDE_MIN), the browser takes the rest. */
-export const stepLayout = (w: Walk) => {
+/** Half/half split for "step" steps: the font that fits the longest line in the IDE half, never under 22 px;
+ *  lines longer than the pane wrap (soft wrap, like VS Code's word wrap), so nothing is cropped. */
+export const splitLayout = (w: Walk) => {
   const versions = [w.code, ...w.steps.map((s) => s.code).filter(Boolean)] as string[];
   const longest = Math.max(...versions.flatMap((c) => c.split('\n').map((l) => l.length)));
-  const ideW = Math.max(STEP_IDE_MIN, Math.min(STEP_IDE_MAX, Math.ceil(longest * CHAR * MIN_FONT) + ACT_W + GUTTER + 48));
-  const font = Math.floor(Math.min(MAX_FONT, (ideW - ACT_W - GUTTER - 40) / (longest * CHAR)));
-  if (font < MIN_FONT) throw new Error(`Code too wide for the side-by-side step layout (${font}px).`);
-  return { ideW, font };
+  const codeW = SPLIT_W - ACT_W - GUTTER - 40;
+  const font = Math.max(MIN_FONT, Math.floor(Math.min(MAX_FONT, codeW / (longest * CHAR))));
+  return { font, cols: Math.floor(codeW / (font * CHAR)) };
+};
+
+type Tok = { content: string; types: string[] };
+/** Wrap one tokenised line into rows of at most `cols` characters, breaking after a space when one is near. */
+const wrapTokens = (toks: Tok[], cols: number): Tok[][] => {
+  const text = toks.map((t) => t.content).join('');
+  if (text.length <= cols) return [toks];
+  const indent = (text.match(/^ */)?.[0].length ?? 0) + 2;
+  const cuts: number[] = [];
+  let pos = 0;
+  let width = cols;
+  while (text.length - pos > width) {
+    let cut = text.lastIndexOf(' ', pos + width);
+    if (cut <= pos + width * 0.5) cut = pos + width; else cut += 1;
+    cuts.push(cut);
+    pos = cut;
+    width = cols - indent;
+  }
+  const rows: Tok[][] = [];
+  let row: Tok[] = [];
+  let at = 0;
+  const bounds = [...cuts, Infinity];
+  let b = 0;
+  for (const t of toks) {
+    let c = t.content;
+    while (c.length) {
+      const room = bounds[b] - at;
+      if (c.length <= room) { row.push({ ...t, content: c }); at += c.length; c = ''; }
+      else { if (room > 0) row.push({ ...t, content: c.slice(0, room) }); at += room; c = c.slice(room); rows.push(row); row = [{ content: ' '.repeat(indent), types: ['plain'] }]; b++; }
+    }
+  }
+  rows.push(row);
+  return rows;
 };
 
 /** Camera transform for the zoom keys at frame f (inside a box of w x h showing a vw x vh recording). */
@@ -505,6 +537,79 @@ const RunStage: React.FC<{ step: WalkStep; shots: Shot[]; durationInFrames: numb
   );
 };
 
+/** Stepping through a test (VISUAL-PLAN.md 1b): the IDE and the browser side by side, each half the width, both
+ *  fully visible. The current line is lit in the IDE; the browser recording plays (or holds) its effect. */
+const StepSplit: React.FC<{ walk: Walk; step: WalkStep; code: string; shots: Shot[] }> = ({ walk, step, code, shots }) => {
+  const f = useCurrentFrame();
+  const { font, cols } = splitLayout(walk);
+  const line = lineH(font);
+  const browser = shots.find(isBrowser);
+  const [a, b] = step.focus ?? [1, 1];
+  const glow = interpolate(f, [4, 18], [0, 1], clamp);
+  const bodyH = IDE_H - TITLE_H - TAB_H - STATUS_H - 24;
+  const vw = browser?.vw ?? 1280;
+  const vh = browser?.vh ?? 720;
+  const bw = SPLIT_W;
+  const bh = BROWSER_BAR + Math.round((bw * vh) / vw);
+  return (
+    <AbsoluteFill style={{ background: '#111' }}>
+      <div style={{ position: 'absolute', left: IDE_X, top: IDE_Y, width: SPLIT_W, height: IDE_H, background: VS.bg, borderRadius: 12, overflow: 'hidden', border: `1px solid ${VS.edge}`, boxShadow: '0 30px 90px rgba(0,0,0,0.6)' }}>
+        <div style={{ height: TITLE_H, background: VS.bar, display: 'flex', alignItems: 'center', gap: 9, paddingLeft: 16, fontFamily: VS.ui, fontSize: 20, color: VS.dim }}>
+          <span style={{ width: 13, height: 13, borderRadius: 7, background: '#FF5F57' }} />
+          <span style={{ width: 13, height: 13, borderRadius: 7, background: '#FEBC2E' }} />
+          <span style={{ width: 13, height: 13, borderRadius: 7, background: '#28C840' }} />
+          <span style={{ flex: 1, textAlign: 'center', marginRight: 60, whiteSpace: 'nowrap', overflow: 'hidden' }}>{walk.file} — {walk.project}</span>
+        </div>
+        <div style={{ display: 'flex', height: IDE_H - TITLE_H - STATUS_H }}>
+          <div style={{ width: ACT_W, background: VS.bar, flexShrink: 0 }} />
+          <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
+            <div style={{ height: TAB_H, background: VS.tab, display: 'flex', alignItems: 'flex-end' }}>
+              <div style={{ background: VS.bg, padding: '10px 22px', fontFamily: VS.ui, fontSize: 20, color: '#FFFFFF', borderTop: `2px solid ${VS.status}` }}>
+                <span style={{ color: '#3178C6', fontWeight: 700 }}>TS</span>&nbsp;&nbsp;{walk.file}
+              </div>
+            </div>
+            <Highlight theme={themes.vsDark} code={code} language={walk.language ?? 'tsx'}>
+              {({ tokens, getTokenProps }) => {
+                // Rows after soft wrap; scroll so the lit lines sit in view with a little context above.
+                const rows: { n: number; first: boolean; toks: Tok[] }[] = [];
+                tokens.forEach((ln, i) => wrapTokens(ln as Tok[], cols).forEach((r, k) => rows.push({ n: i + 1, first: k === 0, toks: r })));
+                const cap = Math.floor(bodyH / line);
+                const firstRow = rows.findIndex((r) => r.n === a);
+                const lastRow = rows.length - 1 - [...rows].reverse().findIndex((r) => r.n === b);
+                let top = Math.max(0, Math.min(firstRow - 3, rows.length - cap), lastRow - cap + 1);
+                while (top > 0 && !rows[top].first && top > lastRow - cap + 1) top--; // never open on half a wrapped line
+                return (
+                  <div style={{ position: 'absolute', top: TAB_H + 20, left: 0, right: 0, fontFamily: VS.font, fontSize: font, lineHeight: `${line}px`, fontVariantLigatures: 'none', fontFeatureSettings: '"liga" 0, "calt" 0' }}>
+                    {rows.slice(top, top + cap).map((r, i) => {
+                      const lit = r.n >= a && r.n <= b;
+                      return (
+                        <div key={i} style={{ display: 'flex', height: line, background: lit ? `rgba(63,193,176,${0.14 * glow})` : 'transparent', boxShadow: lit ? `inset 4px 0 0 rgba(63,193,176,${glow})` : 'none', opacity: lit ? 1 : 1 - 0.45 * glow }}>
+                          <span style={{ width: GUTTER, textAlign: 'right', paddingRight: 22, color: lit ? '#C6C6C6' : '#6E7681', flexShrink: 0 }}>{r.first ? r.n : ''}</span>
+                          <span style={{ whiteSpace: 'pre', color: '#D4D4D4' }}>
+                            {r.toks.map((t, k) => <span key={k} {...getTokenProps({ token: t })} />)}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              }}
+            </Highlight>
+          </div>
+        </div>
+        <div style={{ height: STATUS_H, background: VS.status, fontFamily: VS.ui, fontSize: 20, color: '#FFF', display: 'flex', alignItems: 'center', gap: 24, paddingLeft: 16 }}>
+          <span>main</span>
+          <span>Ln {a}</span>
+          {walk.status ? <span style={{ marginLeft: 'auto', marginRight: 16 }}>{walk.status}</span> : null}
+        </div>
+      </div>
+      {browser ? (
+        <BrowserFrame shot={browser} x={IDE_X + SPLIT_W + SPLIT_GAP} y={Math.round((1080 - bh) / 2)} w={bw} h={bh} pulse={0} z={10} zoom={step.zoom} still />
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
 const StepView: React.FC<{ walk: Walk; step: WalkStep; prevShown: number; code: string; font: number; shots: Shot[]; scrollFrom: number; scrollTo: number }> = ({
   walk,
   step,
@@ -515,17 +620,15 @@ const StepView: React.FC<{ walk: Walk; step: WalkStep; prevShown: number; code: 
   scrollFrom,
   scrollTo,
 }) => {
-  let font = baseFont;
+  const font = baseFont;
   const f = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   if (step.kind === 'remember') return <Remember step={step} durationInFrames={durationInFrames} />;
   if (step.kind === 'outro') return <Outro step={step} />;
   if (step.kind === 'run') return <RunStage step={step} shots={shots} durationInFrames={durationInFrames} />;
+  if (step.kind === 'step') return <StepSplit walk={walk} step={step} code={code} shots={shots} />;
 
-  const stepping = step.kind === 'step';
-  const sl = stepping ? stepLayout(walk) : null;
-  const { ideW, explW, beside } = sl ? { ideW: sl.ideW, explW: 0, beside: true } : layoutOf(walk);
-  if (sl) font = sl.font;
+  const { ideW, explW, beside } = layoutOf(walk);
   const lines = code.split('\n');
   const shownLines = step.showLines ?? lines.length;
   const upto = (n: number) => lines.slice(0, n).join('\n').length;
@@ -538,7 +641,7 @@ const StepView: React.FC<{ walk: Walk; step: WalkStep; prevShown: number; code: 
   const typed = step.kind === 'type' ? Math.round(interpolate(f, [8, typeEnd], [start, end], clamp)) : end;
   const typing = step.kind === 'type' && typed < end;
 
-  const explaining = step.kind === 'explain' || step.kind === 'method' || step.kind === 'edit' || stepping;
+  const explaining = step.kind === 'explain' || step.kind === 'method' || step.kind === 'edit';
   const focus = explaining ? step.focus : undefined;
   const glow = interpolate(f, [4, 18], [0, 1], clamp);
   const running: boolean = false; // runs have their own stage (RunStage)
@@ -636,14 +739,7 @@ const StepView: React.FC<{ walk: Walk; step: WalkStep; prevShown: number; code: 
         </div>
       </div>
 
-      {browser && stepping
-        ? (() => {
-          const bx = IDE_X + ideW + 20;
-          const bw = 1920 - bx - 30;
-          const bh = BROWSER_BAR + Math.round((bw * (browser.vh ?? 720)) / (browser.vw ?? 1280));
-          return <BrowserFrame shot={browser} x={bx} y={Math.round((1080 - bh) / 2)} w={bw} h={bh} pulse={0} z={10} zoom={step.zoom} still={step.run?.continued} />;
-        })()
-        : browser
+      {browser
         ? beside
           ? (
             <BrowserFrame shot={browser} x={BESIDE.x} y={IDE_Y + 140} w={BESIDE.w} h={BROWSER_BAR + Math.round((BESIDE.w * 10) / 16)} pulse={pulse} z={10} />
@@ -685,10 +781,7 @@ export const CodeWalk: React.FC<{ walk: Walk }> = ({ walk }) => {
           : null;
         const from0 = scroll;
         if (s.kind === 'step') {
-          // Side-by-side layout has its own font: keep the lit lines in view, a few lines of context above.
-          const sc = capacity(stepLayout(walk).font, false);
-          const [a, b] = want ?? [1, s.showLines ?? total];
-          scroll = Math.max(0, b - sc + 1, a - 4);
+          // the split layout scrolls on its own (StepSplit); the editor's scroll is left as it was
         } else if (s.kind === 'run') {
           scroll = Math.max(0, (s.showLines ?? total) - cap); // the last line sits fully above the terminal
         } else if (s.kind !== 'remember' && s.kind !== 'outro' && want) {

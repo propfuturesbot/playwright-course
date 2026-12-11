@@ -22,8 +22,9 @@ Input: lectures/<id>-code/spec.json:
                     the whole browser recording at real size (never cropped) with the terminal below (VISUAL-PLAN 1b)
               step: {"kind": "step", "run": "<name>", "focus": [a, b], "at": <s into the recording>?, "freeze": true?,
                      "zoom": [...]?}  the IDE with the current line lit and the browser beside it, both fully visible
-              zoom: [{"at": <s into the step>, "rect": [x, y, w, h] in recording pixels, "hold": 2, "ease": 0.6}]
-                    a camera move: full browser -> zoom in to rect -> hold -> back out to the full browser
+              zoom: [{"at": <s into the step>, "rect": [x, y, w, h] in recording pixels, "hold": 2.5, "ease": 0.6}]
+                    a camera move: full browser -> zoom in to rect -> hold -> back out to the full browser;
+                    ease >= 0.6 s, hold >= 2.5 s, and on a fresh run step at >= 1.5 s (after the command has typed)
 
 Timing: each step lasts its clip plus a short pause (GAP in CodeWalk.tsx); a typing step is stretched if its
 text cannot type in the first 55% of the step at the course pace (`cps`, default 20; see build()).
@@ -59,8 +60,13 @@ def size_of(p: Path):
     return int(out[0]), int(out[1])
 
 
+ZOOM_EASE, ZOOM_HOLD = 0.6, 2.5  # slowest allowed camera: 0.6 s in, hold 2.5 s, 0.6 s out
+TYPED = 1.5  # a run step types its command line first (frames 18-40 of the step); zoom only after that
+
+
 def check_zoom(sid, step, shot, d):
-    """Zoom keys: inside the recording, inside the step, one at a time."""
+    """Zoom keys: inside the recording, inside the step, one at a time, slow enough to read, and on a fresh run
+    only after the terminal's command line has finished typing."""
     vw, vh = shot.get("vw", 1280), shot.get("vh", 720)
     end = -1.0
     for z in step.get("zoom", []):
@@ -69,10 +75,15 @@ def check_zoom(sid, step, shot, d):
             die(f"{sid}: zoom rect {z['rect']} is outside the {vw}x{vh} recording")
         if min(vw / w, vh / h) > 4:
             die(f"{sid}: zoom rect {z['rect']} is too small (more than 4x); zoom to the element with some page around it")
-        e = z.get("ease", 0.6)
+        e = z.setdefault("ease", ZOOM_EASE)
+        z.setdefault("hold", ZOOM_HOLD)
+        if e < ZOOM_EASE or z["hold"] < ZOOM_HOLD:
+            die(f"{sid}: zoom at {z['at']} s is too fast: ease must be >= {ZOOM_EASE} s and hold >= {ZOOM_HOLD} s")
+        if step["kind"] == "run" and not step.get("continue") and z["at"] < TYPED:
+            die(f"{sid}: zoom at {z['at']} s starts while the command is still typing: start at >= {TYPED} s")
         if z["at"] < end:
             die(f"{sid}: zoom at {z['at']} s starts before the previous zoom is back out ({end:.2f} s)")
-        end = z["at"] + 2 * e + z.get("hold", 2)
+        end = z["at"] + 2 * e + z["hold"]
         if end > d + GAP + 1e-6:
             die(f"{sid}: zoom at {z['at']} s ends at {end:.2f} s, after the step ({d:.2f} s): the camera must be back on the full browser")
 
@@ -211,6 +222,8 @@ def build(lid: str, preview: bool) -> dict:
             r = runs.get(s.get("run", "")) or die(f"{sid}: no runs entry {s.get('run')!r}")
             if s["kind"] == "step" and "focus" not in s:
                 die(f"{sid}: a step needs focus [first, last] = the line(s) being executed")
+            if s["kind"] == "step" and s.get("marks"):
+                die(f"{sid}: a step shows the current line lit (focus), not marks: put marks on a type or explain step")
             shot = dict(r["shot"])
             if "at" in s:
                 start = round(s["at"] * FPS)

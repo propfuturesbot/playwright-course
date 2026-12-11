@@ -72,6 +72,7 @@ class Job:
         self.state = "running"
         self.instance = instance_id()
         self.started = now()
+        self.t0 = time.time()
         self.usage = {}
         self.log_f = None
 
@@ -331,7 +332,34 @@ class Job:
             a = duration(self.out / "part-a.mp4")
             code_span = [round(a, 2), round(a + duration(self.out / "part-c.mp4"), 2)]
         self.checks["code_segment"] = code_span
-        flags, frames = ocr_scan(film, code_span, self.out / "check" / "ocr")
+        # Real captures (docs pages, DevTools, terminals) are shown as they are and are not scanned: Codex lists them
+        # in real-captures.json in its parts' own seconds; here they move into film time.
+        starts = {"A": 0.0, "D": (code_span[1] if code_span else None)}
+        lens = {"A": duration(self.out / "part-a.mp4"), "D": duration(self.out / "part-d.mp4") if code_span else 0}
+        real = []
+        rc = self.out / "real-captures.json"
+        if rc.exists():
+            try:
+                items = json.loads(rc.read_text())
+            except ValueError:
+                items = []
+                self.notes.append("real-captures.json is not valid JSON: nothing was skipped")
+            for it in items if isinstance(items, list) else []:
+                part = str(it.get("part", "A")).upper()
+                try:
+                    a0, b0 = float(it["start"]), float(it["end"])
+                except (KeyError, TypeError, ValueError):
+                    a0 = b0 = -1
+                if starts.get(part) is None or not (0 <= a0 < b0 <= lens[part] + 0.5):
+                    self.notes.append(f"real-captures.json entry ignored (bad part or times): {json.dumps(it)[:160]}")
+                    continue
+                real.append({"start": round(starts[part] + a0, 2), "end": round(starts[part] + b0, 2), "part": part,
+                             "what": it.get("what", ""), "url": it.get("url", "")})
+        else:
+            self.notes.append("no real-captures.json: every frame outside the code segment was scanned")
+        self.checks["real_captures"] = real
+        skips = ([{"start": code_span[0], "end": code_span[1], "what": "code segment"}] if code_span else []) + real
+        flags, frames = ocr_scan(film, skips, self.out / "check" / "ocr")
         self.checks["ocr_frames"] = frames
         self.checks["ocr_flags"] = flags
         self.checks["ocr_ok"] = not flags
@@ -365,7 +393,10 @@ class Job:
             md.append(f"| {k} | {'pass' if self.checks[k] else 'FAIL'} |")
         md += ["", f"Film {self.checks.get('duration')} s, parts {self.checks.get('parts')}, loudness {self.checks.get('lufs')} LUFS, "
                f"code segment {self.checks.get('code_segment')}", "", f"Code check: {self.checks.get('code_check', 'n/a (no lesson code)')}", "",
-               f"OCR: {self.checks.get('ocr_frames')} frames every 2 s outside the code segment, {len(self.checks.get('ocr_flags', []))} flagged"]
+               f"OCR: {self.checks.get('ocr_frames')} frames every 2 s outside the code segment and the real captures, "
+               f"{len(self.checks.get('ocr_flags', []))} flagged"]
+        for r in self.checks.get("real_captures", []):
+            md.append(f"- {r['start']}-{r['end']} s (part {r['part']}): real capture, not scanned: {r['what']} {r['url']}".rstrip())
         for f in self.checks.get("ocr_flags", []):
             md.append(f"- {f['t']} s: `{f['text']}`")
         md += ["", "| Stage | Seconds |", "|---|---:|"] + [f"| {k} | {v:.0f} |" for k, v in self.times.items()]
@@ -378,7 +409,7 @@ class Job:
         o = self.out
         pairs = [(self.film, f"{self.lid}.mp4")]
         pairs += [(p, f"parts/{p.name}") for p in getattr(self, "parts", [])]
-        for name in ("transcript.md", "sources.md", "plan.md", "REPORT.md", "code-narration.json", "codex-final.md", "brief.md"):
+        for name in ("transcript.md", "sources.md", "plan.md", "REPORT.md", "code-narration.json", "codex-final.md", "brief.md", "real-captures.json"):
             pairs.append((o / name, name))
         pairs += [(self.code_dir / "spec.json", "code/spec.json"), (self.code_dir / "walk.json", "code/walk.json"),
                   (o / "run" / "run.mp4", "run/run.mp4"), (o / "run" / "run-terminal.txt", "run/run-terminal.txt"),
@@ -400,7 +431,20 @@ class Job:
         self.procs.append(p)
         return p
 
+    def clean_tmp(self):
+        """Codex leaves hundreds of MB of working files in /tmp: remove this user's entries made during the lecture."""
+        for p in Path("/tmp").iterdir():
+            try:
+                st = p.lstat()
+                if st.st_uid == os.getuid() and st.st_mtime >= self.t0 and not p.name.startswith((".X", "tmux-")):
+                    shutil.rmtree(p) if p.is_dir() and not p.is_symlink() else p.unlink()
+            except OSError:
+                pass
+
     def stop_services(self):
+        # Codex can leave the Keyframes workspace server or a browser running: they must not outlive the lecture.
+        for pat in ("keyframes/scripts/workspace.mjs", "--remote-debugging-pipe", "chrome-headless-shell"):
+            subprocess.run(["pkill", "-u", str(os.getuid()), "-f", pat], capture_output=True)
         for p in reversed(self.procs):
             try:
                 os.killpg(p.pid, signal.SIGTERM)
@@ -474,6 +518,7 @@ class Job:
             aws("s3", "cp", str(self.out / "check" / "report.json"), f"s3://{BUCKET}/lectures/{self.lid}/check/report.json", "--only-show-errors")
             aws("s3", "cp", str(self.out / "check" / "REPORT.md"), f"s3://{BUCKET}/lectures/{self.lid}/check/REPORT.md", "--only-show-errors")
         self.status(final_state, reason)
+        self.clean_tmp()
         self.log(f"lecture {self.lid}: {final_state} {reason}")
         return code if final_state != "done" and code else (0 if final_state == "done" else 1)
 
@@ -650,11 +695,12 @@ def ocr_frame(png: Path):
 
 
 def ocr_scan(film: Path, skip, folder: Path):
-    """One frame every 2 s outside the code segment; flag any code-like text (CODE-ON-SCREEN-RULES.md C1)."""
+    """One frame every 2 s outside the skipped spans (code segment, real captures); flag any code-like text
+    (CODE-ON-SCREEN-RULES.md C1)."""
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
     dur = duration(film)
-    times = [t for t in range(0, int(dur) + 1, 2) if not (skip and skip[0] - 0.5 <= t <= skip[1] + 0.5)]
+    times = [t for t in range(0, int(dur) + 1, 2) if not any(k["start"] - 0.5 <= t <= k["end"] + 0.5 for k in skip)]
     with tempfile.TemporaryDirectory() as tmp:
         def one(t):
             png = Path(tmp) / f"t{t:05d}.png"
@@ -672,7 +718,7 @@ def ocr_scan(film: Path, skip, folder: Path):
                 flags.append({"t": t, "text": l})
     for t in sorted({f["t"] for f in flags}):  # keep the flagged frames for a look
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(t), "-i", str(film), "-frames:v", "1", str(folder / f"flag-{t:05d}s.png")])
-    (folder / "ocr.json").write_text(json.dumps({"skipped_code_segment": skip, "frames": allt, "flags": flags}, indent=1, ensure_ascii=False) + "\n")
+    (folder / "ocr.json").write_text(json.dumps({"skipped": skip, "frames": allt, "flags": flags}, indent=1, ensure_ascii=False) + "\n")
     return flags, len(times)
 
 
