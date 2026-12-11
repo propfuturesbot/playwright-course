@@ -5,5 +5,30 @@
  "topics": 54,
  "lessons": 402,
  "note": "Created through the app's own API (POST /courses, /courses/{id}/topics, /topics/{id}/subtopics) from a signed-in browser tab. Lesson ids are not stored here yet: list them with GET /courses/{id}/topics and each topic's subtopics, keyed by the 'N.M' prefix of the title.",
- "title": "Playwright Test Automation: Basics to Mastery"
+ "title": "Playwright Test Automation: Basics to Mastery",
+ "lesson_ids": {
+  "1.1": "94c038e4-f803-4c58-bbd3-2a1b99e0c9e4",
+  "2.6": "59962620-404f-4d0e-847b-8d061ea47e8d",
+  "2.7": "3222209c-6ccc-460e-b4c5-8506b8298756",
+  "3.1": "31d5a234-69a9-441d-961d-aeafc9f28bbb",
+  "3.2": "e6861cf7-6783-4bdc-98b9-dab357188ee4",
+  "3.3": "65aa33ac-75c0-477d-b210-9796e76de0b4",
+  "3.4": "2c385540-5186-4fde-a70b-b12587a18917",
+  "3.5": "a74e72c0-34cf-46bd-9be7-0726af468c6a",
+  "3.6": "1a5d7930-c4e3-4b0b-937e-f7d3d320315f",
+  "4.1": "adf6ccd5-8c21-4284-8f10-1fa72367dc49",
+  "4.2": "be904260-98d1-41dd-8d89-96e8c36ff11f",
+  "4.3": "fad4b400-a4f5-412f-877c-f6b94754ae1f",
+  "4.4": "842c1e4e-ff37-4d5a-8f98-762963b5d3fd",
+  "4.5": "168109ea-fd2e-443f-b94f-cdeab792c9de",
+  "4.6": "5f96f32d-7574-4775-89c6-5c50949d9be5",
+  "4.7": "7f1d2eac-2fd1-4e39-ac78-ebc3520091f7",
+  "4.8": "98020ef4-cdc0-462a-a343-742b92f48b27",
+  "4.9": "50809c01-aa41-4078-871d-455140734815",
+  "5.1": "441f88cc-bb98-4c4c-b6c4-ef1fd557e9e5",
+  "5.2": "2f8c5aa0-6d6f-406b-ba54-b803d8b96dc2",
+  "5.3": "7283fc16-d8c5-4b8d-b3f7-2b6d15906239",
+  "5.4": "4af3e344-fa82-4692-a5cf-a6421a569b91",
+  "7.2": "98f2322c-8f49-41aa-a060-c06522a38ef2"
+ }
 }
