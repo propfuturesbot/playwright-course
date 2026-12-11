@@ -20,10 +20,14 @@
    "sha256": "3fba9c513dc19ea3cf10c5cfa6740df70550ebdd5ef195238879cd012709b41f"
   },
   "1.5": {
-   "id": 60061177
+   "id": 60061177,
+   "uploaded": "s3://course-video-830749667050/lectures/01-05/",
+   "sha256": "48445044844ada42856d0b32b923924717c01e239f15e2dda9992cb6be74bbb9"
   },
   "1.6": {
-   "id": 60061179
+   "id": 60061179,
+   "uploaded": "s3://course-video-830749667050/lectures/01-06/",
+   "sha256": "663ef041de18d8300f3ac0d480286602e472687d615873d5d4a81ef29c4ddfa1"
   },
   "2.1": {
    "id": 60061181
