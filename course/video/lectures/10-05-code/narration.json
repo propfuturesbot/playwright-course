@@ -1,0 +1,56 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Soft assertions and custom messages. This test saves a change, so it creates its own workspace and signs in as its admin."
+  },
+  {
+   "id": "c02",
+   "text": "It edits a customer: phone, company, tier, status and notes, and saves."
+  },
+  {
+   "id": "c03",
+   "text": "The second argument to expect is a custom message. If this check fails, the report says should confirm the save, instead of only the raw locator."
+  },
+  {
+   "id": "c04",
+   "text": "Now five checks on the details page, each one soft. A failed soft check is recorded, but the test carries on, so one run tells you about every wrong field, not just the first."
+  },
+  {
+   "id": "c05",
+   "text": "After them, one line stops the test if any soft check failed: the list of errors should be empty. No point going on to the next tab with bad data."
+  },
+  {
+   "id": "c06",
+   "text": "And then it moves on to the Orders tab."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "One pass. Every field saved, so none of the soft checks complained."
+  },
+  {
+   "id": "c09",
+   "text": "Now let's make two of them wrong: the company and the tier."
+  },
+  {
+   "id": "c10",
+   "text": "Run it. This one takes a little longer."
+  },
+  {
+   "id": "c11",
+   "text": "Here's why: each failing soft check keeps retrying for its full five seconds before it gives up, and then the test moves on to the next check instead of stopping. So it takes a while. When it finishes, the report lists both: company should be saved, and tier should be saved, each with its custom message and the value it expected. Then the errors check stops the test: two errors, not zero."
+  },
+  {
+   "id": "c12",
+   "text": "Put the right values back."
+  },
+  {
+   "id": "c13",
+   "text": "So: give an assertion a custom message so the report reads like a sentence. Use soft checks when you want every problem from one run, and stop with a check on the errors before going further. Next, expect poll and toPass."
+  }
+ ]
+}

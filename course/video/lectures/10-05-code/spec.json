@@ -1,0 +1,173 @@
+{
+ "lecture": "10-05",
+ "title": "Soft assertions and custom messages",
+ "file": "customer-details.spec.ts",
+ "code_from": "course/lessons/10-05-soft-assertions-and-custom-messages/customer-details.spec.ts",
+ "voice": "lectures/10-05-code/voice",
+ "narration": "lectures/10-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/10-05-code/run/run.mp4",
+   "terminal": "lectures/10-05-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/10-05-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/10-05-code/run/run-broken.mp4",
+   "terminal": "lectures/10-05-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/10-05-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 9,
+     "text": "createWorkspace(request)",
+     "note": "its own workspace"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 11,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 13,
+     "text": "getByLabel('Phone')",
+     "note": "edit five fields"
+    },
+    {
+     "line": 18,
+     "text": "name: 'Save'"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 19,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 23,
+     "text": "'should confirm the save'",
+     "note": "a custom message"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 25,
+   "showLines": 36,
+   "marks": [
+    {
+     "line": 29,
+     "text": ".soft(details, 'phone should be saved')",
+     "note": "a soft check"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 36,
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 45,
+     "text": "expect(test.info().errors).toHaveLength(0)",
+     "note": "stop if any failed"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 46,
+   "showLines": 51,
+   "marks": [
+    {
+     "line": 47,
+     "text": "name: 'Orders'"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\nimport { createWorkspace } from '../_shared/workspace';\n\ntest('an edit shows on the details page', async ({\n  page,\n  request,\n}) => {\n  const users = await createWorkspace(request);\n  await signIn(page, users.admin);\n\n  await page.goto('http://localhost:4100/customers/cus_021/edit');\n  await page.getByLabel('Phone').fill('+44 20 7946 0000');\n  await page.getByLabel('Company').fill('Harbour Lights Ltd');\n  await page.getByLabel('Tier').selectOption('Gold');\n  await page.getByRole('radio', { name: 'Lead' }).check();\n  await page.getByLabel('Notes').fill('Call after 2 pm.');\n  await page.getByRole('button', { name: 'Save' }).click();\n\n  await expect(\n    page.getByRole('status', { name: 'Notifications' })\n      .getByText('Customer saved'),\n    'should confirm the save',\n  ).toBeVisible();\n\n  // Five soft checks: a failure is recorded, the test goes on.\n  const details = page.getByRole('tabpanel', { name: 'Overview' });\n  await expect\n    .soft(details, 'phone should be saved')\n    .toContainText('+44 20 7946 0000');\n  await expect\n    .soft(details, 'company should be saved')\n    .toContainText('Harbour Lights Limited');\n  await expect\n    .soft(details, 'tier should be saved')\n    .toContainText('Platinum');\n  await expect\n    .soft(details, 'status should be saved')\n    .toContainText('Lead');\n  await expect\n    .soft(details, 'notes should be saved')\n    .toContainText('Call after 2 pm.');\n\n  // Stop here if any soft check failed.\n  expect(test.info().errors).toHaveLength(0);\n\n  await page.getByRole('tab', { name: 'Orders' }).click();\n  await expect(\n    page.getByRole('tabpanel', { name: 'Orders' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    33,
+    36
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": ".toContainText('Harbour Lights L"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c11",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c12",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\nimport { createWorkspace } from '../_shared/workspace';\n\ntest('an edit shows on the details page', async ({\n  page,\n  request,\n}) => {\n  const users = await createWorkspace(request);\n  await signIn(page, users.admin);\n\n  await page.goto('http://localhost:4100/customers/cus_021/edit');\n  await page.getByLabel('Phone').fill('+44 20 7946 0000');\n  await page.getByLabel('Company').fill('Harbour Lights Ltd');\n  await page.getByLabel('Tier').selectOption('Gold');\n  await page.getByRole('radio', { name: 'Lead' }).check();\n  await page.getByLabel('Notes').fill('Call after 2 pm.');\n  await page.getByRole('button', { name: 'Save' }).click();\n\n  await expect(\n    page.getByRole('status', { name: 'Notifications' })\n      .getByText('Customer saved'),\n    'should confirm the save',\n  ).toBeVisible();\n\n  // Five soft checks: a failure is recorded, the test goes on.\n  const details = page.getByRole('tabpanel', { name: 'Overview' });\n  await expect\n    .soft(details, 'phone should be saved')\n    .toContainText('+44 20 7946 0000');\n  await expect\n    .soft(details, 'company should be saved')\n    .toContainText('Harbour Lights Ltd');\n  await expect\n    .soft(details, 'tier should be saved')\n    .toContainText('Gold');\n  await expect\n    .soft(details, 'status should be saved')\n    .toContainText('Lead');\n  await expect\n    .soft(details, 'notes should be saved')\n    .toContainText('Call after 2 pm.');\n\n  // Stop here if any soft check failed.\n  expect(test.info().errors).toHaveLength(0);\n\n  await page.getByRole('tab', { name: 'Orders' }).click();\n  await expect(\n    page.getByRole('tabpanel', { name: 'Orders' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    33,
+    36
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": ".toContainText('Harbour Lights L"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "kind": "remember",
+   "heading": "Soft assertions",
+   "points": [
+    "A custom message reads like a sentence",
+    "Soft checks record and carry on",
+    "One run shows every wrong field",
+    "Stop with a check on the errors"
+   ]
+  }
+ ]
+}

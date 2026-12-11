@@ -1,0 +1,12 @@
+npx playwright test -c course/video/lectures/10-05-code/run/record-broken.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/10-05-soft-assertions-and-custom-messages/customer-details.spec.ts:5:1 › an edit shows on the details page (14.6s)
+    Error: company should be saved
+    Expected substring: "Harbour Lights Limited"
+    Error: tier should be saved
+    Expected substring: "Platinum"
+    Error: expect(received).toHaveLength(expected)
+    Received length: 2
+  1 failed
