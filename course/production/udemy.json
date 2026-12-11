@@ -331,7 +331,8 @@
    "id": 60061305,
    "sha256": "5d7dcd10b4d2dac74497f9bd59e81b74e6c1e839d3e0af5b215969ba4a635a7d",
    "made_with": "CourseSmith explanation (script f8cf5e65-f50d-4a1c-af34-4f01ae9cf40f, motioncraft) + code walk lectures/09-03-code (real pass + real click-before-hydration failure) + closing card, join.py",
-   "owner_review": "pending"
+   "owner_review": "pending",
+   "note": "first upload failed Udemy processing; re-uploaded same file"
   },
   "9.4": {
    "id": 60061307,
@@ -399,7 +400,10 @@
    "owner_review": "pending"
   },
   "10.9": {
-   "id": 60061329
+   "id": 60061329,
+   "sha256": "1b42f5088d86d67f9c1a2fd9fb9b651f20a474ce1d4c71534092ca049def9375",
+   "made_with": "CourseSmith explanation (script 2c41284f-d655-41c7-8f8c-a8c7e938907d, motioncraft) + code walks lectures/10-09a-code (matcher) and 10-09b-code (spec, real pass + real failure) + closing card, join.py",
+   "owner_review": "pending"
   },
   "10.10": {
    "id": 60061331,
