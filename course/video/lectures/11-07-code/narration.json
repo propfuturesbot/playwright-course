@@ -1,0 +1,52 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "evaluate runs your own code inside the browser. Every test here signs in and starts on the dashboard."
+  },
+  {
+   "id": "c02",
+   "text": "Use it to read something only the browser knows, like the window's width. The function you pass runs in the page, not in your test."
+  },
+  {
+   "id": "c03",
+   "text": "That matters for variables. The function can't see your test's variables, so you pass them in as an argument: here the key name and a value, which turn on a fault switch Orderly reads from local storage. No user action could set this."
+  },
+  {
+   "id": "c04",
+   "text": "After a reload, the dashboard shows its error state: the sales report failed to load. And evaluate can read the stored value back."
+  },
+  {
+   "id": "c05",
+   "text": "Last, the heading, found with a locator. A locator finds the element again every time you use it, even after a reload."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run all three."
+  },
+  {
+   "id": "c07",
+   "text": "Three passes. Now the old way you'll still see: element handles."
+  },
+  {
+   "id": "c08",
+   "text": "A handle grabs one specific element, right now. We grab the heading, reload, and then read its text."
+  },
+  {
+   "id": "c09",
+   "text": "Run it."
+  },
+  {
+   "id": "c10",
+   "text": "It fails: execution context was destroyed. The handle points at the heading of the page before the reload, which no longer exists. That's why the docs discourage handles: use locators, which find the element fresh."
+  },
+  {
+   "id": "c11",
+   "text": "Back to the locator."
+  },
+  {
+   "id": "c12",
+   "text": "So: use evaluate for things only the browser knows, and pass your values in as arguments. Prefer locators over handles, because a locator finds the element again on every use. Next, screenshots and videos."
+  }
+ ]
+}

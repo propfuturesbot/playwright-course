@@ -1,0 +1,369 @@
+{
+ "title": "11-07",
+ "file": "evaluate.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/11-07-evaluate-and-why-handles-are-discouraged/evaluate.spec.ts",
+ "code_sha256": "88f48b5781f503a50884f3f07a4000abf60813cf2fca57fd90f3b15c8721cf64",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/dashboard');\n});\n\ntest('read a value only the browser knows', async ({ page }) => {\n  const width = await page.evaluate(() => window.innerWidth);\n  expect(width).toBe(1280);\n});\n\ntest('switch on a fault, see the error state', async ({ page }) => {\n  // Orderly sends this header on its own API calls when the\n  // key is in localStorage. No user action can set it.\n  const key = 'orderly.fail';\n  await page.evaluate(\n    ([name, value]) => localStorage.setItem(name, value),\n    [key, '503'],\n  );\n  await page.reload();\n\n  await expect(\n    page.getByRole('alert').filter({ hasText: 'Sales report' }),\n  ).toContainText('Sales report failed to load');\n\n  const stored = await page.evaluate(\n    (name) => localStorage.getItem(name),\n    key,\n  );\n  expect(stored).toBe('503');\n});\n\ntest('read the heading with a locator', async ({ page }) => {\n  // A locator finds the element again on every use.\n  const heading = page.getByRole('heading', { level: 1 });\n  await page.reload();\n  await expect(heading).toHaveText('Dashboard');\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 11-07-evaluate-and-why-handles-are-discouraged",
+  "          evaluate.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 9,
+     "text": "localhost:4100/dashboard",
+     "note": "start on the dashboard"
+    }
+   ],
+   "audio": "11-07/voice/c01.mp3",
+   "duration": 11.018
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 11,
+   "showLines": 16,
+   "marks": [
+    {
+     "line": 13,
+     "text": "page.evaluate(() => window.innerWidth)",
+     "note": "runs in the browser"
+    }
+   ],
+   "audio": "11-07/voice/c02.mp3",
+   "duration": 6.966
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 16,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 22,
+     "text": "([name, value]) => localStorage.setItem(name, value)",
+     "note": "values passed in"
+    },
+    {
+     "line": 23,
+     "text": "[key, '503']"
+    }
+   ],
+   "audio": "11-07/voice/c03.mp3",
+   "duration": 14.35
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 26,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 29,
+     "text": "toContainText('Sales report failed to load')",
+     "note": "the error state"
+    },
+    {
+     "line": 32,
+     "text": "localStorage.getItem(name)"
+    }
+   ],
+   "audio": "11-07/voice/c04.mp3",
+   "duration": 10.255
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 37,
+   "showLines": 43,
+   "marks": [
+    {
+     "line": 40,
+     "text": "page.getByRole('heading', { level: 1 })",
+     "note": "found fresh each time"
+    }
+   ],
+   "audio": "11-07/voice/c05.mp3",
+   "duration": 9.855
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "11-07/voice/c06.mp3",
+   "duration": 1.161,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-07/run/pass.mp4",
+     "frames": 240,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-07-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/11-07-evaluate-and-why-handles-are-discouraged/evaluate.spec.ts:12:1 › read a value only the browser knows (738ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/11-07-evaluate-and-why-handles-are-discouraged/evaluate.spec.ts:17:1 › switch on a fault, see the error state (1.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/11-07-evaluate-and-why-handles-are-discouraged/evaluate.spec.ts:38:1 › read the heading with a locator (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (4.5s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "audio": "11-07/voice/c07.mp3",
+   "duration": 4.087,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-07/run/pass.mp4",
+     "frames": 240,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 46
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-07-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/11-07-evaluate-and-why-handles-are-discouraged/evaluate.spec.ts:12:1 › read a value only the browser knows (738ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/11-07-evaluate-and-why-handles-are-discouraged/evaluate.spec.ts:17:1 › switch on a fault, see the error state (1.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/11-07-evaluate-and-why-handles-are-discouraged/evaluate.spec.ts:38:1 › read the heading with a locator (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (4.5s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/dashboard');\n});\n\ntest('read a value only the browser knows', async ({ page }) => {\n  const width = await page.evaluate(() => window.innerWidth);\n  expect(width).toBe(1280);\n});\n\ntest('switch on a fault, see the error state', async ({ page }) => {\n  // Orderly sends this header on its own API calls when the\n  // key is in localStorage. No user action can set it.\n  const key = 'orderly.fail';\n  await page.evaluate(\n    ([name, value]) => localStorage.setItem(name, value),\n    [key, '503'],\n  );\n  await page.reload();\n\n  await expect(\n    page.getByRole('alert').filter({ hasText: 'Sales report' }),\n  ).toContainText('Sales report failed to load');\n\n  const stored = await page.evaluate(\n    (name) => localStorage.getItem(name),\n    key,\n  );\n  expect(stored).toBe('503');\n});\n\ntest('read the heading with a locator', async ({ page }) => {\n  // A locator finds the element again on every use.\n  const heading = await page.$('h1');\n  await page.reload();\n  expect(await heading?.textContent()).toBe('Dashboard');\n});\n",
+   "focus": [
+    40,
+    42
+   ],
+   "marks": [
+    {
+     "line": 40,
+     "text": "const heading = "
+    }
+   ],
+   "audio": "11-07/voice/c08.mp3",
+   "duration": 5.341
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "audio": "11-07/voice/c09.mp3",
+   "duration": 0.697,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-07/run/broken.mp4",
+     "frames": 182,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-07-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/11-07-evaluate-and-why-handles-are-discouraged/evaluate.spec.ts:38:1 › read the heading with a locator (1.3s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    Error: elementHandle.textContent: Execution context was destroyed, most likely because of a navigation",
+      "tone": "bad"
+     },
+     {
+      "text": "      41 |   await page.reload();",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 42 |   expect(await heading?.textContent()).toBe('Dashboard');",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt"
+   }
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "audio": "11-07/voice/c10.mp3",
+   "duration": 12.121,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-07/run/broken.mp4",
+     "frames": 182,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 32
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-07-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/11-07-evaluate-and-why-handles-are-discouraged/evaluate.spec.ts:38:1 › read the heading with a locator (1.3s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    Error: elementHandle.textContent: Execution context was destroyed, most likely because of a navigation",
+      "tone": "bad"
+     },
+     {
+      "text": "      41 |   await page.reload();",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 42 |   expect(await heading?.textContent()).toBe('Dashboard');",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c11",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/dashboard');\n});\n\ntest('read a value only the browser knows', async ({ page }) => {\n  const width = await page.evaluate(() => window.innerWidth);\n  expect(width).toBe(1280);\n});\n\ntest('switch on a fault, see the error state', async ({ page }) => {\n  // Orderly sends this header on its own API calls when the\n  // key is in localStorage. No user action can set it.\n  const key = 'orderly.fail';\n  await page.evaluate(\n    ([name, value]) => localStorage.setItem(name, value),\n    [key, '503'],\n  );\n  await page.reload();\n\n  await expect(\n    page.getByRole('alert').filter({ hasText: 'Sales report' }),\n  ).toContainText('Sales report failed to load');\n\n  const stored = await page.evaluate(\n    (name) => localStorage.getItem(name),\n    key,\n  );\n  expect(stored).toBe('503');\n});\n\ntest('read the heading with a locator', async ({ page }) => {\n  // A locator finds the element again on every use.\n  const heading = page.getByRole('heading', { level: 1 });\n  await page.reload();\n  await expect(heading).toHaveText('Dashboard');\n});\n",
+   "focus": [
+    40,
+    42
+   ],
+   "marks": [
+    {
+     "line": 40,
+     "text": "const heading = "
+    }
+   ],
+   "audio": "11-07/voice/c11.mp3",
+   "duration": 1.207
+  },
+  {
+   "id": "c12",
+   "kind": "remember",
+   "heading": "evaluate and handles",
+   "points": [
+    "evaluate runs in the browser",
+    "Pass values in as arguments",
+    "Handles go stale",
+    "Prefer locators"
+   ],
+   "audio": "11-07/voice/c12.mp3",
+   "duration": 13.142
+  }
+ ],
+ "preview": false
+}

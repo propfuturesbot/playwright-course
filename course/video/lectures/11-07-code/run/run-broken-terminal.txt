@@ -1,0 +1,7 @@
+npx playwright test -c course/video/lectures/11-07-code/run/record-broken.config.ts
+Running 1 test using 1 worker
+  ✘  1 [chromium] › course/lessons/11-07-evaluate-and-why-handles-are-discouraged/evaluate.spec.ts:38:1 › read the heading with a locator (1.3s)
+    Error: elementHandle.textContent: Execution context was destroyed, most likely because of a navigation
+      41 |   await page.reload();
+    > 42 |   expect(await heading?.textContent()).toBe('Dashboard');
+  1 failed

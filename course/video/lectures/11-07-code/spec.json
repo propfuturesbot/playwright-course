@@ -1,0 +1,164 @@
+{
+ "lecture": "11-07",
+ "title": "evaluate, and why handles are discouraged",
+ "file": "evaluate.spec.ts",
+ "code_from": "course/lessons/11-07-evaluate-and-why-handles-are-discouraged/evaluate.spec.ts",
+ "voice": "lectures/11-07-code/voice",
+ "narration": "lectures/11-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/11-07-code/run/run.mp4",
+   "terminal": "lectures/11-07-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/11-07-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/11-07-code/run/run-broken.mp4",
+   "terminal": "lectures/11-07-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/11-07-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 9,
+     "text": "localhost:4100/dashboard",
+     "note": "start on the dashboard"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 11,
+   "showLines": 16,
+   "marks": [
+    {
+     "line": 13,
+     "text": "page.evaluate(() => window.innerWidth)",
+     "note": "runs in the browser"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 16,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 22,
+     "text": "([name, value]) => localStorage.setItem(name, value)",
+     "note": "values passed in"
+    },
+    {
+     "line": 23,
+     "text": "[key, '503']"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 26,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 29,
+     "text": "toContainText('Sales report failed to load')",
+     "note": "the error state"
+    },
+    {
+     "line": 32,
+     "text": "localStorage.getItem(name)"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 37,
+   "showLines": 43,
+   "marks": [
+    {
+     "line": 40,
+     "text": "page.getByRole('heading', { level: 1 })",
+     "note": "found fresh each time"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/dashboard');\n});\n\ntest('read a value only the browser knows', async ({ page }) => {\n  const width = await page.evaluate(() => window.innerWidth);\n  expect(width).toBe(1280);\n});\n\ntest('switch on a fault, see the error state', async ({ page }) => {\n  // Orderly sends this header on its own API calls when the\n  // key is in localStorage. No user action can set it.\n  const key = 'orderly.fail';\n  await page.evaluate(\n    ([name, value]) => localStorage.setItem(name, value),\n    [key, '503'],\n  );\n  await page.reload();\n\n  await expect(\n    page.getByRole('alert').filter({ hasText: 'Sales report' }),\n  ).toContainText('Sales report failed to load');\n\n  const stored = await page.evaluate(\n    (name) => localStorage.getItem(name),\n    key,\n  );\n  expect(stored).toBe('503');\n});\n\ntest('read the heading with a locator', async ({ page }) => {\n  // A locator finds the element again on every use.\n  const heading = await page.$('h1');\n  await page.reload();\n  expect(await heading?.textContent()).toBe('Dashboard');\n});\n",
+   "focus": [
+    40,
+    42
+   ],
+   "marks": [
+    {
+     "line": 40,
+     "text": "const heading = "
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c11",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/dashboard');\n});\n\ntest('read a value only the browser knows', async ({ page }) => {\n  const width = await page.evaluate(() => window.innerWidth);\n  expect(width).toBe(1280);\n});\n\ntest('switch on a fault, see the error state', async ({ page }) => {\n  // Orderly sends this header on its own API calls when the\n  // key is in localStorage. No user action can set it.\n  const key = 'orderly.fail';\n  await page.evaluate(\n    ([name, value]) => localStorage.setItem(name, value),\n    [key, '503'],\n  );\n  await page.reload();\n\n  await expect(\n    page.getByRole('alert').filter({ hasText: 'Sales report' }),\n  ).toContainText('Sales report failed to load');\n\n  const stored = await page.evaluate(\n    (name) => localStorage.getItem(name),\n    key,\n  );\n  expect(stored).toBe('503');\n});\n\ntest('read the heading with a locator', async ({ page }) => {\n  // A locator finds the element again on every use.\n  const heading = page.getByRole('heading', { level: 1 });\n  await page.reload();\n  await expect(heading).toHaveText('Dashboard');\n});\n",
+   "focus": [
+    40,
+    42
+   ],
+   "marks": [
+    {
+     "line": 40,
+     "text": "const heading = "
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "kind": "remember",
+   "heading": "evaluate and handles",
+   "points": [
+    "evaluate runs in the browser",
+    "Pass values in as arguments",
+    "Handles go stale",
+    "Prefer locators"
+   ]
+  }
+ ]
+}

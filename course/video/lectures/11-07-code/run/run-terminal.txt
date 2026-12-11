@@ -1,0 +1,9 @@
+npx playwright test -c course/video/lectures/11-07-code/run/record.config.ts
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/11-07-evaluate-and-why-handles-are-discouraged/evaluate.spec.ts:12:1 › read a value only the browser knows (738ms)
+  ✓  2 [chromium] › course/lessons/11-07-evaluate-and-why-handles-are-discouraged/evaluate.spec.ts:17:1 › switch on a fault, see the error state (1.4s)
+  ✓  3 [chromium] › course/lessons/11-07-evaluate-and-why-handles-are-discouraged/evaluate.spec.ts:38:1 › read the heading with a locator (1.2s)
+
+  3 passed (4.5s)
