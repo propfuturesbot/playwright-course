@@ -104,6 +104,16 @@ Research behind it: [PHASE-1-RESEARCH-REPORT.md](PHASE-1-RESEARCH-REPORT.md). Fo
    live-coding practice and how to present the framework.
 4. **Udemy extras (later phase):** practice tests built from the same questions.
 
+## Show the real thing, and one story
+
+The owner's rule (2026-12-10): no lecture feels like a presentation. Whenever a lecture talks about something, the
+real thing is on screen: the live DOM and accessibility tree in Chrome DevTools on Orderly, the tool's own website and
+the exact docs page, real Playwright runs, real trace viewer and debugger sessions, real CI pages, and proper Mermaid
+and UML diagrams for framework design that match the repo. MotionCraft, MathMotion and Three.js explain; real
+captures prove. At least half of every demo lecture and a third of every concept lecture is real capture. One story
+runs through the course: the viewer is Orderly's first test engineer, one chapter per part. Every lecture carries a
+`Real on screen` and a `Story beat` line. Full rules: [course/production/VISUAL-PLAN.md](course/production/VISUAL-PLAN.md).
+
 ## Production recipe (carried over from the Mobilewright course, with the new rules)
 
 | Lecture type | How it is made |

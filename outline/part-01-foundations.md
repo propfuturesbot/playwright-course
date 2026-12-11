@@ -13,6 +13,8 @@ The learner sees the finished product before learning any part of it: a UI test,
 - **Interview questions:** 1) What is the difference between a few test scripts and a test framework? 2) Why would a team test both the UI and the API of the same app? 3) What does a framework need besides tests before a team can rely on it?
 - **Sketchboard:** 1) A road with signposts: web basics, first test, framework, CI, AI under rules. 2) A house cut open to show layers labeled tests, helpers, app.
 - **Docs:** https://playwright.dev/docs/intro · research/02-udemy-competitors.md (gap table)
+- **Real on screen:** https://playwright.dev/docs/intro at its opening section for ten seconds, then Orderly signed in, clicking through /dashboard, /customers, /orders and /tasks, then a Mermaid component diagram of the course framework's layers, drawn from the course repo's framework folders and shown beside them in the IDE.
+- **Story beat:** Day one at Orderly: the shop is live, nothing is tested, so the new test engineer first looks at the whole job ahead.
 
 #### 1.2 Preview: one UI test and one API test on Orderly
 - **Type:** demo · **Length:** 5 min
@@ -25,6 +27,8 @@ The learner sees the finished product before learning any part of it: a UI test,
 - **Sketchboard:** 1) A restaurant with a front counter and a kitchen phone, both leading to the same cook.
 - **Docs:** https://playwright.dev/docs/writing-tests · https://playwright.dev/docs/api-testing
 - **VERIFY:** Orderly does not exist yet. Record only after the two test files run green in the repo.
+- **Real on screen:** Orderly /customers in the headed browser while the UI test finds a customer, then the terminal running npx playwright test, then the HTML report listing both tests green, and https://playwright.dev/docs/api-testing at its opening section beside the API test file.
+- **Story beat:** The first morning at Orderly: the new engineer proves both doors into the shop, the customer screen and the API, can be checked.
 
 #### 1.3 Preview: the CI run and the trace
 - **Type:** demo · **Length:** 5 min
@@ -37,6 +41,8 @@ The learner sees the finished product before learning any part of it: a UI test,
 - **Sketchboard:** 1) A plane with a small black box, an arrow to an investigator replaying the flight step by step.
 - **Docs:** https://playwright.dev/docs/ci-intro · https://playwright.dev/docs/trace-viewer-intro · https://playwright.dev/docs/test-webserver
 - **VERIFY:** Needs a real red run from the course repo (run ID logged), not a staged one.
+- **Real on screen:** The real GitHub Actions run page for the course repo with its failed job, log and playwright-report artifact, then npx playwright show-report on the downloaded report with the trace open in the trace viewer, and https://playwright.dev/docs/trace-viewer-intro at its opening section.
+- **Story beat:** A customer says checkout broke last week and nobody knows why, so the engineer shows how a recorded trace would have answered that.
 
 #### 1.4 Preview: an AI agent writes a test under our rules
 - **Type:** demo · **Length:** 5 min
@@ -49,6 +55,8 @@ The learner sees the finished product before learning any part of it: a UI test,
 - **Sketchboard:** 1) A robot at a desk with a handbook open, a human reviewer holding a checklist beside it.
 - **Docs:** https://playwright.dev/docs/test-agents · https://playwright.dev/docs/getting-started-cli · https://playwright.dev/docs/getting-started-mcp
 - **VERIFY:** Decide which path the preview shows: Playwright Test Agents (`npx playwright init-agents --loop=<client>`) or a coding agent with `playwright-cli` and skills, which is where the docs now point coding agents. Where agent definitions are written for Claude Code is UNVERIFIED in the research.
+- **Real on screen:** https://playwright.dev/docs/test-agents or https://playwright.dev/docs/getting-started-cli at its opening section, whichever agent path the preview uses, then the real agent session on Orderly /orders/new as it explores the order form, the repo's rules file and the agent's diff in the IDE, then the new test's run in the terminal.
+- **Story beat:** Orderly's founders ask whether AI could write the missing tests, and the engineer shows it can, only with the team's written rules.
 
 #### 1.5 How to use this course: repo, exercises and who it is for
 - **Type:** concept · **Length:** 4 min
@@ -61,6 +69,8 @@ The learner sees the finished product before learning any part of it: a UI test,
 - **Sketchboard:** 1) Three doors labeled new to testing, knows another tool, knows TypeScript, all joining one corridor. 2) A folder tree drawn as plain boxes: lessons, framework, app.
 - **Docs:** research/03-demo-app.md section 7.3 · docs/CODE-ON-SCREEN-RULES.md
 - **VERIFY:** Repo layout, tag scheme and exercise format are not fixed yet.
+- **Real on screen:** The course repo's real folder tree in VS Code with the lessons, framework and app folders opened, then docs/CODE-ON-SCREEN-RULES.md open in the IDE, then Orderly /login running from that repo in Chrome.
+- **Story beat:** Before any work starts at Orderly, the new engineer sets up the desk: one repo, one running shop, one plan for the weeks ahead.
 
 #### 1.6 Interview corner: what a test framework is and why Playwright
 - **Type:** interview · **Length:** 4 min
@@ -72,6 +82,8 @@ The learner sees the finished product before learning any part of it: a UI test,
 - **Interview questions:** 1) What is the difference between a UI test and an API test? 2) What is a trace and when would you open one? 3) What makes a set of tests a framework?
 - **Sketchboard:** 1) An interviewer and a candidate at a table, five plain cards between them labeled UI, API, CI, trace, rules.
 - **Docs:** https://playwright.dev/docs/intro · https://playwright.dev/docs/best-practices
+- **Real on screen:** Five short clips from this section, each the answer to a card: Orderly /customers under a UI test, the API test in the HTML report, the GitHub Actions run page, the trace viewer, the agent's diff, then https://playwright.dev/docs/best-practices at its opening section.
+- **Story beat:** At the end of day one, Orderly's founder asks the engineer to explain the plan in plain words, interview style.
 
 ### Section 2: Web and test automation from zero  (7 lectures, about 38 min)
 The learner gets the web background every later lecture leans on: how a page is built, how the browser describes it to assistive technology, and how HTTP works. By the end they can say what Playwright is, which browsers it drives, and how its approach differs from other tools.
@@ -87,6 +99,8 @@ The learner gets the web background every later lecture leans on: how a page is 
 - **Sketchboard:** 1) A figure in three layers: skeleton, clothes, muscles. 2) A tree of boxes growing from one root box labeled page.
 - **3D scene (Three.js):** Three glass layers labelled "structure", "style" and "behaviour" float apart, then slide together into one lit page as a beam labelled "browser" passes through them.
 - **Docs:** https://developer.mozilla.org/en-US/docs/Learn_web_development (general web background) · https://playwright.dev/docs/writing-tests
+- **Real on screen:** Orderly /customers in Chrome with DevTools Elements open, one table row selected and highlighted on the page, then View Source beside it showing the rows are missing from the server's HTML, then the Network panel as the customers request arrives and the rows appear.
+- **Story beat:** To find out why checkout broke, the engineer first learns how an Orderly page is really built inside the browser.
 
 #### 2.2 The accessibility tree and why Playwright locators lean on it
 - **Type:** concept · **Length:** 5 min
@@ -99,6 +113,8 @@ The learner gets the web background every later lecture leans on: how a page is 
 - **Sketchboard:** 1) Two trees side by side: a big messy one labeled everything on the page, a small tidy one labeled what a user perceives. 2) A shopper asking for the cashier.
 - **3D scene (Three.js):** A page lifts away to reveal a tree of glowing nodes labelled "button", "heading" and "link", and a small probe labelled "finder" travels the branches to one node.
 - **Docs:** https://playwright.dev/docs/locators · https://playwright.dev/docs/best-practices · https://playwright.dev/docs/aria-snapshots
+- **Real on screen:** Orderly /customers in Chrome with DevTools Elements showing the New customer link selected, then the Accessibility pane with its role and name, then the full accessibility tree view, then https://playwright.dev/docs/locators at its section on locating by role.
+- **Story beat:** Orderly's customer pages will be redesigned soon, so the engineer looks for a way to find buttons that survives a redesign.
 
 #### 2.3 HTTP basics: requests, responses, status codes and headers
 - **Type:** concept · **Length:** 6 min
@@ -111,6 +127,8 @@ The learner gets the web background every later lecture leans on: how a page is 
 - **Sketchboard:** 1) Two envelopes crossing between a laptop with a blank screen and a server box, one labeled request, one labeled response. 2) Three traffic lights labeled worked, your mistake, server's mistake.
 - **3D scene (Three.js):** A packet labelled "request" flies from a laptop block to a server tower, gets a stamp reading "200 OK", and returns as a packet labelled "response" with a side tag reading "headers".
 - **Docs:** https://developer.mozilla.org/en-US/docs/Web/HTTP · research/03-demo-app.md section 7.1
+- **Real on screen:** Orderly /customers in Chrome with DevTools Network open, the customers request selected with its Headers, Response and status, then the Application panel Cookies view showing the orderly_session cookie, then the 422 answer to an invalid create on Orderly's /api/docs page.
+- **Story beat:** The broken checkout could be the page or the server, so the engineer learns to read every request the Orderly shop sends.
 
 #### 2.4 UI, API and end-to-end tests, and the test pyramid
 - **Type:** concept · **Length:** 5 min
@@ -124,6 +142,8 @@ The learner gets the web background every later lecture leans on: how a page is 
 - **3D scene (Three.js):** A pyramid builds from the bottom: a wide base of small blocks labelled "unit", a middle band "API", a thin glowing tip "end to end", while the camera circles and a meter labelled "cost" rises toward the tip.
 - **Docs:** https://playwright.dev/docs/best-practices · https://playwright.dev/docs/api-testing · https://martinfowler.com/bliki/TestPyramid.html
 - **VERIFY:** The pyramid is not in the research files; confirm the source article before scripting.
+- **Real on screen:** Orderly /orders/new in Chrome with DevTools Network showing the one order request the form sends, then https://playwright.dev/docs/api-testing at its opening section, then the pyramid's source article once confirmed, the Docs line's candidate being https://martinfowler.com/bliki/TestPyramid.html.
+- **Story beat:** Orderly cannot afford a slow suite, so the engineer decides which checks on the order form belong at which level.
 
 #### 2.5 What Playwright is: Playwright Test, Playwright Library and the browsers
 - **Type:** concept · **Length:** 6 min
@@ -137,6 +157,8 @@ The learner gets the web background every later lecture leans on: how a page is 
 - **3D scene (Three.js):** Three stacked platforms labelled "test runner", "library" and "browsers" light up in turn, and glowing wires run from the library down to three browser blocks labelled "Chromium", "Firefox" and "WebKit".
 - **Docs:** https://playwright.dev/docs/library · https://playwright.dev/docs/browsers · https://playwright.dev/docs/languages · https://playwright.dev/docs/release-notes
 - **VERIFY:** The Browsers page still says "open source Chromium builds" while the 1.57 notes say Chrome for Testing. Re-read both before scripting the wording.
+- **Real on screen:** https://playwright.dev/docs/library at its section comparing the library with Playwright Test, then https://playwright.dev/docs/browsers at its opening section, then the scaffolded playwright.config.ts in the IDE showing the three browser projects.
+- **Story beat:** Choosing a tool for Orderly, the engineer sorts out what Playwright actually is before installing anything.
 
 #### 2.6 How Playwright's approach differs from Selenium and Cypress
 - **Type:** concept · **Length:** 5 min
@@ -150,6 +172,8 @@ The learner gets the web background every later lecture leans on: how a page is 
 - **3D scene (Three.js):** Split view: on one side a control box stands outside the browser block and sends packets along a wire labelled "protocol", on the other a small box sits inside the browser. Labels "outside" and "inside".
 - **Docs:** https://playwright.dev/docs/actionability · https://playwright.dev/docs/browser-contexts · https://playwright.dev/docs/library · https://playwright.dev/docs/protractor
 - **VERIFY:** The research files hold no facts about how Selenium or Cypress work inside. Every statement about them must be sourced from their own official docs before scripting; statements about Playwright come from the pages above.
+- **Real on screen:** Orderly's dashboard toast appearing late in Chrome with DevTools Network showing the slow request, then https://playwright.dev/docs/actionability at its opening section, then https://playwright.dev/docs/browser-contexts at its opening section.
+- **Story beat:** Orderly's founder asks why not the tool a friend uses, and the engineer explains the choice without knocking the others.
 
 #### 2.7 Interview corner: web and test automation basics
 - **Type:** interview · **Length:** 5 min
@@ -161,6 +185,8 @@ The learner gets the web background every later lecture leans on: how a page is 
 - **Interview questions:** 1) What is the DOM and what is the accessibility tree? 2) What is the test pyramid? 3) What is the difference between Playwright Test and Playwright Library?
 - **Sketchboard:** 1) A stack of question cards, the top one showing a tree, a pyramid and an envelope as small icons.
 - **Docs:** https://playwright.dev/docs/locators · https://playwright.dev/docs/library · https://playwright.dev/docs/best-practices
+- **Real on screen:** Short clips from this section, one per card: DevTools Elements on Orderly /customers, the Accessibility pane on its New customer link, the Network panel with the customers request, then https://playwright.dev/docs/library at its comparison section.
+- **Story beat:** Before writing any Orderly test, the engineer rehearses the web basics that every later bug hunt rests on.
 
 ### Section 3: Setup on Mac and Windows  (6 lectures, about 34 min)
 The learner installs everything the course needs on macOS or Windows, and knows what each generated file is for. By the end Playwright runs its example test, Orderly is running, and there is a no-install path through GitHub Codespaces.
@@ -176,6 +202,8 @@ The learner installs everything the course needs on macOS or Windows, and knows 
 - **Sketchboard:** 1) A Mac and a Windows laptop, blank screens, both plugged into one box labeled Node.js.
 - **Docs:** https://playwright.dev/docs/intro (system requirements)
 - **VERIFY:** The research does not cover how to install Node.js or VS Code (installer or version manager). Pick and test one method per system. Re-read docs for 1.66 system requirements.
+- **Real on screen:** The Node.js and VS Code download pages in a browser, then https://playwright.dev/docs/intro at its system requirements section, then the VS Code terminal on a Mac and on Windows showing the Node.js version check.
+- **Story beat:** The engineer's first Orderly task is a working machine, set up the same way the whole future team will set theirs up.
 
 #### 3.2 `npm init playwright@latest` and every file it creates
 - **Type:** demo · **Length:** 7 min
@@ -188,6 +216,8 @@ The learner installs everything the course needs on macOS or Windows, and knows 
 - **Sketchboard:** 1) An opened flat-pack box with four labeled parts: settings, package list, example test, CI recipe.
 - **Docs:** https://playwright.dev/docs/intro · https://playwright.dev/docs/ci-intro · https://playwright.dev/docs/test-configuration
 - **VERIFY:** Re-read docs for 1.66: prompts and generated file list (the 1.65 intro page lists no `tests-examples` folder).
+- **Real on screen:** The terminal running npm init playwright@latest with its real prompts, then each generated file in the VS Code explorer, then npx playwright test and the HTML report from npx playwright show-report, and https://playwright.dev/docs/intro at its installation section.
+- **Story beat:** The engineer lays the first brick of Orderly's test project and reads every file it creates before trusting it.
 
 #### 3.3 Installing browsers: `npx playwright install` and `--with-deps`
 - **Type:** demo · **Length:** 5 min
@@ -199,6 +229,8 @@ The learner installs everything the course needs on macOS or Windows, and knows 
 - **Interview questions:** 1) Why must you re-run the browser install after updating Playwright? 2) What does `--with-deps` add? 3) How would you install only the one browser a CI job needs?
 - **Sketchboard:** 1) A shelf with three boxes labeled Chromium, Firefox, WebKit, each stamped with the same version tag as the toolbox beside it.
 - **Docs:** https://playwright.dev/docs/browsers · https://playwright.dev/docs/test-cli · https://playwright.dev/docs/best-practices
+- **Real on screen:** https://playwright.dev/docs/browsers at its section on installing browsers, then the terminal running npx playwright install --list and npx playwright install chromium, then the browser cache folder in Finder and in Windows Explorer.
+- **Story beat:** After the first Playwright update at Orderly, the suite cannot find its browsers, and the engineer learns why before it happens on CI.
 
 #### 3.4 The Playwright VS Code extension
 - **Type:** demo · **Length:** 5 min
@@ -210,6 +242,8 @@ The learner installs everything the course needs on macOS or Windows, and knows 
 - **Interview questions:** 1) How do you debug a single Playwright test locally? 2) What does `Show Browser` do in the extension? 3) When would you still use the command line and not the extension?
 - **Sketchboard:** 1) A dashboard with three dials labeled run, debug, pick, in front of a blank windscreen.
 - **Docs:** https://playwright.dev/docs/getting-started-vscode · https://playwright.dev/docs/debug
+- **Real on screen:** https://playwright.dev/docs/getting-started-vscode at its opening section, then VS Code's Testing sidebar running the example test with Show Browser on, then the debugger stopped at a breakpoint with the headed browser beside it.
+- **Story beat:** To move fast on Orderly, the engineer wants one-click runs and breakpoints next to the code, not only the terminal.
 
 #### 3.5 Clone the course repo, start Orderly, or use GitHub Codespaces
 - **Type:** demo · **Length:** 7 min
@@ -222,6 +256,8 @@ The learner installs everything the course needs on macOS or Windows, and knows 
 - **Sketchboard:** 1) A home kitchen and a rented kitchen, the same dish on both counters.
 - **Docs:** https://playwright.dev/docs/test-ui-mode · https://playwright.dev/docs/docker · research/03-demo-app.md sections 1 and 4a · https://docs.github.com/en/billing/concepts/product-billing/github-codespaces
 - **VERIFY:** Orderly's port, start commands and Docker command are not final. The repo's devcontainer (the docs show a noVNC setup for headed browsers) must be built and tested. Confirm the Codespaces free quota (120 core-hours a month on personal accounts) on recording day.
+- **Real on screen:** The terminal starting Orderly from the cloned repo and its health check answer, then Orderly /login in Chrome, then the same repo in a GitHub Codespace browser tab with https://playwright.dev/docs/test-ui-mode at its opening section.
+- **Story beat:** Orderly's shop runs on the engineer's own machine now, and a teammate on a locked laptop can join through a Codespace.
 
 #### 3.6 Interview corner: setup and tooling
 - **Type:** interview · **Length:** 4 min
@@ -233,6 +269,8 @@ The learner installs everything the course needs on macOS or Windows, and knows 
 - **Interview questions:** 1) What does `npm init playwright@latest` generate? 2) Why re-install browsers after every Playwright update? 3) Which Node.js versions are supported, and why does it matter on CI?
 - **Sketchboard:** 1) An open toolbox, each tool with a plain label: runtime, editor, browsers, app.
 - **Docs:** https://playwright.dev/docs/intro · https://playwright.dev/docs/browsers · https://playwright.dev/docs/getting-started-vscode
+- **Real on screen:** Short clips from this section as answers: the generated files in the VS Code explorer, the terminal output of npx playwright install --list, the Testing sidebar run, then https://playwright.dev/docs/intro at its system requirements section.
+- **Story beat:** End of setup week at Orderly: the engineer can explain every tool on the desk, as an interviewer would ask.
 
 ### Section 4: Just enough TypeScript for tests, skippable  (9 lectures, about 51 min)
 The learner gets only the TypeScript that Playwright tests and a framework use, each idea shown inside a test. By the end they can read every line of the course code, and they know the traps: missing `await`, class fields since 1.65, and the fact that Playwright does not type-check.
@@ -247,6 +285,8 @@ The learner gets only the TypeScript that Playwright tests and a framework use, 
 - **Interview questions:** 1) What is the difference between `const` and `let`? 2) What does TypeScript add to JavaScript? 3) What is type inference?
 - **Sketchboard:** 1) A shelf of labeled jars, a hand stopped from pouring the wrong thing into one.
 - **Docs:** https://www.typescriptlang.org/docs/handbook/2/everyday-types.html · https://playwright.dev/docs/test-typescript
+- **Real on screen:** Orderly /customers in Chrome with DevTools Elements on one row's name, status and created date, then the lesson file in VS Code with the deliberate type error underlined, then the tsc error in the terminal.
+- **Story beat:** Orderly's tests will hold real customer values, so the engineer starts by keeping each value in the right labeled jar.
 
 #### 4.2 Functions and arrow functions
 - **Type:** demo · **Length:** 5 min
@@ -258,6 +298,8 @@ The learner gets only the TypeScript that Playwright tests and a framework use, 
 - **Interview questions:** 1) What is an arrow function? 2) What is a callback, and where does a Playwright test use one? 3) Why give a function typed parameters and a return type?
 - **Sketchboard:** 1) A recipe card with an arrow from ingredients to a finished dish. 2) A person handing a sealed note labeled "do this later" to a runner.
 - **Docs:** https://www.typescriptlang.org/docs/handbook/2/functions.html · https://playwright.dev/docs/writing-tests
+- **Real on screen:** Orderly /customers showing the customer the helper named, then the lesson file in VS Code with the named function and the arrow function side by side, then the lesson test's terminal run, and https://www.typescriptlang.org/docs/handbook/2/functions.html at its opening section.
+- **Story beat:** The engineer writes the first small helper for Orderly's tests, a recipe every later test will reuse.
 
 #### 4.3 Objects, arrays and destructuring
 - **Type:** demo · **Length:** 5 min
@@ -269,6 +311,8 @@ The learner gets only the TypeScript that Playwright tests and a framework use, 
 - **Interview questions:** 1) What is destructuring? 2) What does `{ page }` mean in a test's parameters? 3) How do you ask for more than one built-in fixture in a test?
 - **Sketchboard:** 1) A toolbox with named tools, two lifted out by a hand.
 - **Docs:** https://www.typescriptlang.org/docs/handbook/2/objects.html · https://playwright.dev/docs/test-fixtures
+- **Real on screen:** Orderly /customers with DevTools Network showing the customers response as a JSON list of objects, then the lesson file in VS Code with the object, array and the page and request signature, then https://playwright.dev/docs/test-fixtures at its built-in fixtures section.
+- **Story beat:** Orderly's customers arrive as lists of objects, and the engineer learns to pick out exactly the pieces a test needs.
 
 #### 4.4 Promises and async/await: why every Playwright call is awaited
 - **Type:** demo · **Length:** 7 min
@@ -281,6 +325,8 @@ The learner gets only the TypeScript that Playwright tests and a framework use, 
 - **Sketchboard:** 1) A customer holding a buzzer while the kitchen cooks. 2) A relay runner setting off before the baton arrives.
 - **Docs:** https://playwright.dev/docs/writing-tests · https://playwright.dev/docs/best-practices · https://playwright.dev/docs/protractor ("Don't forget to await")
 - **VERIFY:** Capture the exact failure a missing `await` produces from a real run before scripting what the narration says about it.
+- **Real on screen:** Orderly reacting late in the headed browser during the real failing run, then the terminal with the green run and the real failure side by side, then https://playwright.dev/docs/best-practices at its section on linting and floating promises.
+- **Story beat:** A test at Orderly fails somewhere strange, and the engineer finds that one missing await made it rush ahead.
 
 #### 4.5 Modules: import and export
 - **Type:** demo · **Length:** 4 min
@@ -292,6 +338,8 @@ The learner gets only the TypeScript that Playwright tests and a framework use, 
 - **Interview questions:** 1) What is the difference between a named export and a default export? 2) Why keep shared test code in modules and not copy it? 3) What does `import { test, expect } from '@playwright/test'` bring in?
 - **Sketchboard:** 1) One drawer with a single knife, arrows to three cooks who borrow it.
 - **Docs:** https://www.typescriptlang.org/docs/handbook/2/modules.html · https://playwright.dev/docs/writing-tests · https://playwright.dev/docs/pom
+- **Real on screen:** VS Code showing the helper file and the two test files with their imports, with Go to Definition jumping between them, then both tests passing in the terminal, then https://playwright.dev/docs/pom at its opening section.
+- **Story beat:** Orderly's tests start copying each other, so the engineer moves the shared helper into one drawer everyone borrows from.
 
 #### 4.6 Classes, and the 1.65 `useDefineForClassFields` change
 - **Type:** demo · **Length:** 7 min
@@ -303,6 +351,8 @@ The learner gets only the TypeScript that Playwright tests and a framework use, 
 - **Interview questions:** 1) What is a constructor for? 2) Why did some page objects start failing after upgrading to Playwright 1.65? 3) What are the two fixes, and which would you pick?
 - **Sketchboard:** 1) A builder holding a picture frame where no wall stands yet. 2) Two timelines: fields first then constructor, constructor then fields.
 - **Docs:** https://playwright.dev/docs/test-typescript · https://playwright.dev/docs/pom · https://playwright.dev/docs/release-notes (1.65)
+- **Real on screen:** https://playwright.dev/docs/release-notes at the 1.65 entry, then the real failing run in the terminal with its error, then the fixed class driving Orderly /login in the headed browser, and https://playwright.dev/docs/pom at its page object example.
+- **Story beat:** The first Orderly page object breaks after an upgrade, and the engineer learns why the order of construction matters.
 
 #### 4.7 Interfaces, types and generics, as fixtures use them
 - **Type:** demo · **Length:** 6 min
@@ -314,6 +364,8 @@ The learner gets only the TypeScript that Playwright tests and a framework use, 
 - **Interview questions:** 1) What is an interface, and how is it different from a class? 2) What is a generic, in one sentence? 3) What does the type inside `base.extend<...>` tell TypeScript?
 - **Sketchboard:** 1) A paper form with empty named boxes and a stamp that rejects a form with a box missing. 2) A vending machine with a slot labeled "any item of this shape".
 - **Docs:** https://playwright.dev/docs/test-fixtures · https://www.typescriptlang.org/docs/handbook/2/generics.html
+- **Real on screen:** Orderly /customers/1 in Chrome with DevTools Network showing the customer response fields, then the interface beside it in VS Code with the tsc error for the broken object, then https://playwright.dev/docs/test-fixtures at its section on creating a fixture.
+- **Story beat:** Orderly's customer data needs one agreed shape, so the engineer writes it down where TypeScript can hold everyone to it.
 
 #### 4.8 tsconfig, `tsc --noEmit` and ESLint `no-floating-promises`
 - **Type:** demo · **Length:** 7 min
@@ -326,6 +378,8 @@ The learner gets only the TypeScript that Playwright tests and a framework use, 
 - **Sketchboard:** 1) Two inspectors at a conveyor belt, one checking shapes, one checking for loose ends, before a gate labeled browser.
 - **Docs:** https://playwright.dev/docs/test-typescript · https://playwright.dev/docs/best-practices
 - **VERIFY:** The research names the rule but not the typescript-eslint setup. Build and run the ESLint config in the repo first, and copy it from there.
+- **Real on screen:** https://playwright.dev/docs/test-typescript at its section on type checking, then the terminal running npx tsc -p tsconfig.json --noEmit with its real errors and the lint run catching the floating promise, then the green test on Orderly.
+- **Story beat:** Orderly's suite must catch its own mistakes before a browser opens, so the engineer adds two inspectors at the gate.
 
 #### 4.9 Interview corner: TypeScript for testers
 - **Type:** interview · **Length:** 5 min
@@ -337,6 +391,8 @@ The learner gets only the TypeScript that Playwright tests and a framework use, 
 - **Interview questions:** 1) Why is every Playwright call awaited, and what is a floating promise? 2) Does Playwright type-check tests, and how do you add that check? 3) Where should a page object assign its locators, and why?
 - **Sketchboard:** 1) A small phrase book with five tabs: values, functions, promises, classes, shapes.
 - **Docs:** https://playwright.dev/docs/test-typescript · https://playwright.dev/docs/best-practices · https://playwright.dev/docs/pom
+- **Real on screen:** Short clips from this section, one per card: the real failing run with the missing await, the tsc errors in the terminal, the 1.65 entry on https://playwright.dev/docs/release-notes, then https://playwright.dev/docs/pom at its page object example.
+- **Story beat:** The engineer can now read every line of Orderly's test code and explain it the way an interviewer will ask.
 
 ### Section 5: Meet Orderly, the app we test  (4 lectures, about 22 min)
 The learner gets to know the app as a user and as a tester: its pages, roles, private workspace, REST API and the switches built in for teaching. By the end they can sign up, reset their data, read the API's OpenAPI page and turn on the buggy build.
@@ -352,6 +408,8 @@ The learner gets to know the app as a user and as a tester: its pages, roles, pr
 - **Sketchboard:** 1) An office floor plan with rooms labeled customers, orders, products, tasks. 2) Three people with key rings of different sizes.
 - **Docs:** research/03-demo-app.md sections 7.1 and 7.2
 - **VERIFY:** Orderly does not exist yet; page names and role permissions must be taken from the built app.
+- **Real on screen:** Orderly in Chrome signed in as admin, manager and viewer in turn, walking /dashboard, /customers, /orders/new and /tasks, then DevTools Network showing the 403 response a viewer gets for a change, then the app's folder in the IDE.
+- **Story beat:** Day one continues: the engineer walks round the Orderly shop, learning every room and which staff role holds which key.
 
 #### 5.2 Your own workspace, the reset, and the REST API with its OpenAPI page
 - **Type:** demo · **Length:** 7 min
@@ -364,6 +422,8 @@ The learner gets to know the app as a user and as a tester: its pages, roles, pr
 - **Sketchboard:** 1) A row of identical hotel rooms, one per guest, a housekeeper resetting one. 2) A menu card listing dishes, standing for the API's list of endpoints.
 - **Docs:** research/03-demo-app.md section 7.1 · https://playwright.dev/docs/api-testing · https://playwright.dev/docs/best-practices
 - **VERIFY:** Endpoint behavior and the Swagger UI location come from the built app; only `/api/test/reset`, `/api/test/seed`, `/api/test/workspace`, `/api/health`, `/api/auth/login` and `/api/openapi.json` are named in the research.
+- **Real on screen:** Orderly /customers before and after the reset, then Orderly's /api/docs page with the customers endpoint opened and the reset call made from it with its real response, then DevTools Application showing the session cookie for the new workspace.
+- **Story beat:** The engineer gets a private copy of Orderly's shop that can be put back to its first morning state at any time.
 
 #### 5.3 Built to teach: the buggy build, delay and fault switches
 - **Type:** demo · **Length:** 5 min
@@ -376,6 +436,8 @@ The learner gets to know the app as a user and as a tester: its pages, roles, pr
 - **Sketchboard:** 1) A flight simulator cabin with a blank screen and a panel of switches labeled slow, fail, bug.
 - **Docs:** research/03-demo-app.md sections 7.1 and 7.2
 - **VERIFY:** The research gives the header names only as examples ("e.g."). Confirm the final switch names, and that they are accepted only on `/api`, from the built app.
+- **Real on screen:** The same Orderly page in the normal build and with the buggy build switched on, then /dashboard under a delay with DevTools Network showing the slow call, then the Section 1 preview test failing for real in the terminal.
+- **Story beat:** To trust any test of Orderly's checkout, the engineer first breaks the shop on purpose and watches the tests catch it.
 
 #### 5.4 Interview corner: the app under test and test data
 - **Type:** interview · **Length:** 4 min
@@ -387,6 +449,8 @@ The learner gets to know the app as a user and as a tester: its pages, roles, pr
 - **Interview questions:** 1) How do you isolate test data when tests run in parallel? 2) What makes an application easy to test? 3) How would you check that your suite catches real defects?
 - **Sketchboard:** 1) Four cards on a table with small icons: a hotel room, a reset button, a menu card, a switch panel.
 - **Docs:** research/03-demo-app.md section 7 · https://playwright.dev/docs/best-practices
+- **Real on screen:** Short clips from this section, one per card: the per-workspace sign-up on Orderly, the reset call on /api/docs, the buggy build failing the preview test, then https://playwright.dev/docs/best-practices at its section on test isolation.
+- **Story beat:** The engineer can now tell Orderly's founder how the shop's test data stays clean, and say it in an interview too.
 
 ### Section 6: Your first tests  (8 lectures, about 50 min)
 The learner writes and runs real tests, first on a public demo page and then on Orderly, and uses the main tools once each: the command line, the HTML report, UI mode and codegen. By the end they can read a test, run exactly the tests they want, and understand a failure message.
@@ -401,6 +465,8 @@ The learner writes and runs real tests, first on a public demo page and then on 
 - **Interview questions:** 1) What are the building blocks of a Playwright test? 2) What is the `page` fixture and who creates it? 3) How does Playwright keep one test's cookies and storage away from another's?
 - **Sketchboard:** 1) A test drawn as a sandwich: title on top, steps in the middle, check at the bottom. 2) A receptionist handing a key to a clean room.
 - **Docs:** https://playwright.dev/docs/writing-tests · https://playwright.dev/docs/browser-contexts · https://playwright.dev/docs/test-fixtures
+- **Real on screen:** The scaffolded example test in VS Code read line by line, then its headed run in the terminal, then https://playwright.dev/docs/browser-contexts at its opening section beside https://playwright.dev/docs/writing-tests at its first test section.
+- **Story beat:** Before testing Orderly's checkout, the engineer takes one test apart to know every part by name.
 
 #### 6.2 Your first test, on demo.playwright.dev/todomvc
 - **Type:** demo · **Length:** 7 min
@@ -413,6 +479,8 @@ The learner writes and runs real tests, first on a public demo page and then on 
 - **Sketchboard:** 1) An empty car park with a learner car and three cones labeled go, do, check.
 - **Docs:** https://playwright.dev/docs/writing-tests · https://playwright.dev/docs/codegen-intro · https://playwright.dev/docs/best-practices
 - **VERIFY:** The research holds no locators for the TodoMVC page. Take them from the live page (with Pick Locator) and from a green run, not from memory. Third-party page: keep a local fallback.
+- **Real on screen:** https://demo.playwright.dev/todomvc/ in Chrome with DevTools Elements on the new to-do input, then the test written in VS Code, then the terminal running npx playwright test with --headed and then headless, and https://playwright.dev/docs/writing-tests at its first test section.
+- **Story beat:** The engineer writes a first real test on a quiet public page, before taking on the Orderly shop itself.
 
 #### 6.3 The same test idea on Orderly
 - **Type:** demo · **Length:** 6 min
@@ -425,6 +493,8 @@ The learner writes and runs real tests, first on a public demo page and then on 
 - **Sketchboard:** 1) A learner car turning from a car park onto a quiet street with one signpost labeled sign in.
 - **Docs:** https://playwright.dev/docs/writing-tests · https://playwright.dev/docs/locators · research/03-demo-app.md section 7.2
 - **VERIFY:** Orderly does not exist yet; roles, labels and seed names must come from the built app. Do not invent selectors.
+- **Real on screen:** Orderly /login in Chrome with DevTools Elements on the Email field and the Accessibility pane showing its label, then the headed run to /customers, then the terminal with the real failure when the app is stopped.
+- **Story beat:** The first test on Orderly itself: sign in and find a known customer, the shop's first green check.
 
 #### 6.4 Running tests from the command line
 - **Type:** demo · **Length:** 6 min
@@ -437,6 +507,8 @@ The learner writes and runs real tests, first on a public demo page and then on 
 - **Sketchboard:** 1) A remote control with five large buttons labeled all, file, line, watch, browser.
 - **Docs:** https://playwright.dev/docs/running-tests · https://playwright.dev/docs/test-cli · https://playwright.dev/docs/intro
 - **VERIFY:** Re-read docs for 1.66: since 1.64 a project can set `default: false`, so "all projects run by default" depends on the config. Check the scaffolded config before saying it.
+- **Real on screen:** https://playwright.dev/docs/running-tests at its section on running tests from the command line, then each command run in the terminal on Mac and on Windows with its real output, then the projects list in playwright.config.ts in the IDE.
+- **Story beat:** Orderly's tests multiply, so the engineer learns to run exactly the one that matters right now.
 
 #### 6.5 The HTML report and reading a failure message
 - **Type:** demo · **Length:** 7 min
@@ -449,6 +521,8 @@ The learner writes and runs real tests, first on a public demo page and then on 
 - **Sketchboard:** 1) A clipboard chart with three rows: expected, found, where. 2) A calm reader and a panicking one looking at the same red light.
 - **Docs:** https://playwright.dev/docs/running-tests · https://playwright.dev/docs/test-reporters · https://playwright.dev/docs/test-assertions
 - **VERIFY:** The exact wording of the failure comes from the real run; narration about timeouts must match the docs (5 seconds for `expect`, 30 seconds per test).
+- **Real on screen:** The terminal with the real failing run against Orderly's buggy build in the list output, then the HTML report opening on its own with the failed test's steps and error, then https://playwright.dev/docs/test-reporters at its HTML reporter section.
+- **Story beat:** A planted bug in Orderly's buggy build turns the test red, and the engineer reads the failure calmly instead of re-running.
 
 #### 6.6 UI mode and codegen: first look
 - **Type:** demo · **Length:** 7 min
@@ -460,6 +534,8 @@ The learner writes and runs real tests, first on a public demo page and then on 
 - **Interview questions:** 1) What is UI mode and when do you use it? 2) What does codegen generate, and which locators does it prefer? 3) Why not keep recorded tests as they are?
 - **Sketchboard:** 1) A replay screen (blank, one play icon) with a slider under it. 2) A dictation machine printing a draft that a person marks up with a pen.
 - **Docs:** https://playwright.dev/docs/test-ui-mode · https://playwright.dev/docs/codegen-intro · https://playwright.dev/docs/codegen
+- **Real on screen:** UI mode from npx playwright test --ui with the timeline and watch mode, then the codegen browser on https://demo.playwright.dev/todomvc/ with the Playwright Inspector, then Pick Locator on Orderly /customers, and https://playwright.dev/docs/codegen-intro at its opening section.
+- **Story beat:** Hunting checkout bugs at Orderly is faster with a replay screen and a locator picker, so the engineer learns both.
 
 #### 6.7 `test.describe` and hooks: first look
 - **Type:** demo · **Length:** 6 min
@@ -471,6 +547,8 @@ The learner writes and runs real tests, first on a public demo page and then on 
 - **Interview questions:** 1) What is the difference between `beforeEach` and `beforeAll`? 2) Is `beforeAll` guaranteed to run only once per file? 3) What does the docs' advice "a little duplication is OK" mean for hooks?
 - **Sketchboard:** 1) A table being laid before each of three meals, and one dining room built once behind them.
 - **Docs:** https://playwright.dev/docs/writing-tests · https://playwright.dev/docs/test-annotations · https://playwright.dev/docs/best-practices
+- **Real on screen:** The Orderly customers tests in VS Code before and after the hook, then the headed run signing in before each test, then the HTML report showing the describe group title, and https://playwright.dev/docs/best-practices at its section on test isolation.
+- **Story beat:** Every Orderly test now repeats the same sign-in, and the engineer takes the first step toward removing the copies.
 
 #### 6.8 Interview corner: first tests and the basic tools
 - **Type:** interview · **Length:** 5 min
@@ -482,3 +560,5 @@ The learner writes and runs real tests, first on a public demo page and then on 
 - **Interview questions:** 1) Walk me through the parts of a Playwright test. 2) How do you run one test, headed, on one browser? 3) What is the difference between `beforeEach` and `beforeAll`, and what do you do first when a test fails?
 - **Sketchboard:** 1) A learner holding a short checklist with four icons: test, run, report, hook.
 - **Docs:** https://playwright.dev/docs/writing-tests · https://playwright.dev/docs/running-tests · https://playwright.dev/docs/test-ui-mode
+- **Real on screen:** Short clips from this section, one per card: the TodoMVC test in the headed browser, the single-test command in the terminal, the HTML report's failed test against the buggy build, then https://playwright.dev/docs/test-ui-mode at its opening section.
+- **Story beat:** End of day one at Orderly: the shop has its first green tests and the engineer can explain each one.

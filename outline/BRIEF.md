@@ -62,6 +62,13 @@ reusable kits in `course/production/THREEJS-PLAN.md`.
    ever shows code, it is replaced with a MotionCraft or Three.js scene or a real code segment, never regenerated as a
    cartoon.
 
+## Show the real thing (owner's rule, 2026-12-10)
+
+No lecture is a slide presentation. Whenever a lecture talks about something, the real thing is on screen: the DOM in
+Chrome DevTools on the real page, the tool's website and the exact docs page, real runs, the real trace viewer and
+debugger, Mermaid and UML diagrams for framework design that match the real code. One story runs through the whole
+course. Full rules: course/production/VISUAL-PLAN.md.
+
 ## Lecture types
 
 - `concept`: CourseSmith film only (sketchboard + MotionCraft + MathMotion scenes). No code on screen.
@@ -84,6 +91,8 @@ reusable kits in `course/production/THREEJS-PLAN.md`.
 - **3D scene (Three.js):** optional; one sentence: what the scene shows and how it moves, plain-word labels in quotes
 - **Docs:** the playwright.dev URL(s) or other source the lecture is built on
 - **VERIFY:** only if something must be checked before scripting; otherwise omit this line
+- **Real on screen:** the real captures this lecture shows (app page + DevTools panel, exact docs or vendor URL, the run and the screen it produces, or the Mermaid/UML diagram and its source files). Every lecture has one.
+- **Story beat:** one sentence tying the hook to the Orderly story (course/production/VISUAL-PLAN.md section 4).
 ```
 
 Each section starts with:

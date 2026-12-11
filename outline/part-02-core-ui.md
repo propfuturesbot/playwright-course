@@ -13,6 +13,8 @@ This section teaches how to find elements the way a user finds them, and why tha
 - **Interview questions:** 1) What is the difference between a locator and an element handle? 2) Why do Playwright locators not go stale? 3) When does a locator actually search the page?
 - **Sketchboard:** 1) A person holding an address card walking to a street where houses get rebuilt, always arriving at the right door. 2) Two boxes: "photo of the element (can go stale)" versus "description of the element (looked up each time)".
 - **Docs:** https://playwright.dev/docs/locators · https://playwright.dev/docs/handles
+- **Real on screen:** Orderly /customers in Chrome with DevTools Elements open on the Edit button of one row, re-selected after a column sort re-renders the table. Then https://playwright.dev/docs/locators at its opening explanation of locators, and https://playwright.dev/docs/handles at the note on why handles are discouraged.
+- **Story beat:** On the first bug hunt, the customers table re-sorts under your test, and the viewer learns why an address beats a photo of the row.
 
 #### 7.2 `getByRole` first, and why
 - **Type:** demo · **Length:** 6 min
@@ -24,6 +26,8 @@ This section teaches how to find elements the way a user finds them, and why tha
 - **Interview questions:** 1) Why does Playwright recommend `getByRole` first? 2) What does the `name` option match against? 3) Since 1.65, why might hidden text no longer count in an accessible name?
 - **Sketchboard:** 1) A page drawn as labelled boxes "button", "link", "heading", "textbox" with a pointer picking "button named Sign in". 2) A ladder of locator choices with "role" on the top rung.
 - **Docs:** https://playwright.dev/docs/locators · https://playwright.dev/docs/best-practices · https://playwright.dev/docs/release-notes (1.65 accessible-name change)
+- **Real on screen:** Orderly /login with DevTools Elements on the Sign in button and the Accessibility pane showing role button and its name. Then https://playwright.dev/docs/locators at the role locator section, and the UI mode run of the spec, hovering an action to highlight the button.
+- **Story beat:** The bug hunt starts at the Orderly sign-in screen, and the first locator the viewer writes is the one a customer would describe aloud.
 
 #### 7.3 The other built-in locators: text, label, placeholder, alt text, title
 - **Type:** demo · **Length:** 6 min
@@ -35,6 +39,8 @@ This section teaches how to find elements the way a user finds them, and why tha
 - **Interview questions:** 1) When would you use `getByText` rather than `getByRole`? 2) What does `exact: true` change, and what is always normalized? 3) When is `getByPlaceholder` the right choice?
 - **Sketchboard:** 1) A form drawn with arrows from "label", "placeholder", "picture description", "tooltip title" and "visible text" to the matching locator name in plain words.
 - **Docs:** https://playwright.dev/docs/locators
+- **Real on screen:** Orderly /playground/locators with DevTools Elements selecting, in turn, a labelled field, the placeholder-only box, the image with alt text and the titled element, the Accessibility pane showing each name. Then https://playwright.dev/docs/locators at the sections on text, label, placeholder, alt text and title, and the UI mode run.
+- **Story beat:** Hunting through the playground, the viewer finds each tricky widget by whatever a customer can actually see or read on it.
 
 #### 7.4 `getByTestId` and `testIdAttribute`
 - **Type:** demo · **Length:** 5 min
@@ -47,6 +53,8 @@ This section teaches how to find elements the way a user finds them, and why tha
 - **Sketchboard:** 1) A chair with a small sticker underneath, and a person reading the sticker only after failing to describe the chair. 2) Ladder from 7.2 with "test id" on a lower rung.
 - **Docs:** https://playwright.dev/docs/locators
 - **VERIFY:** Which Orderly elements carry `data-testid` (app not built yet); do not invent ids.
+- **Real on screen:** Orderly /playground/locators with DevTools Elements on one of the three product cards that carry a data-testid attribute, beside a card that has none. Then https://playwright.dev/docs/locators at the test id section and its note on changing the attribute, and the terminal run followed by UI mode.
+- **Story beat:** Some playground cards have no name a customer could say, so the bug hunter asks the Orderly developers for a labelled contract instead.
 
 #### 7.5 Filtering locators with `filter`
 - **Type:** demo · **Length:** 6 min
@@ -58,6 +66,8 @@ This section teaches how to find elements the way a user finds them, and why tha
 - **Interview questions:** 1) What is the difference between `hasText` and `has`? 2) What is the inner locator of `has` relative to? 3) How do you match only invisible elements?
 - **Sketchboard:** 1) A funnel: many rows go in, labelled filters "has this text", "does not have this text", "contains this button", one row comes out.
 - **Docs:** https://playwright.dev/docs/locators
+- **Real on screen:** Orderly /customers with DevTools Elements on one table row, its cells and its row buttons expanded in the tree. Then https://playwright.dev/docs/locators at the filtering section, including the note that the inner locator is relative to the outer one, and UI mode showing the highlight shrink to one row.
+- **Story beat:** Sixty customers share identical buttons, so the bug hunter learns to say which customer row is meant, the way support staff would.
 
 #### 7.6 Chaining, `locator.within()`, `and`, `or`
 - **Type:** demo · **Length:** 6 min
@@ -69,6 +79,8 @@ This section teaches how to find elements the way a user finds them, and why tha
 - **Interview questions:** 1) How do you scope a locator to a part of the page? 2) What does `locator.or()` match, and why can it need care with strictness? 3) What does `locator.within(parent)` express?
 - **Sketchboard:** 1) A house floor plan: room box, drawer box inside it, arrow "search only here". 2) Two overlapping circles for "and", two side-by-side circles for "or".
 - **Docs:** https://playwright.dev/docs/locators · https://playwright.dev/docs/release-notes (1.64 `locator.within`)
+- **Real on screen:** Orderly /customers with the edit modal open and DevTools Elements on the dialog node and its Save button, the Accessibility pane showing dialog role and name. Then https://playwright.dev/docs/locators at the chaining and the and/or operator sections, and the 1.64 entry on https://playwright.dev/docs/release-notes, then UI mode.
+- **Story beat:** An Orderly modal floats over the customers table, and the bug hunter scopes every search to the room it belongs in.
 
 #### 7.7 Strictness, and why `first()` and `nth()` are the wrong fix
 - **Type:** demo · **Length:** 6 min
@@ -80,6 +92,8 @@ This section teaches how to find elements the way a user finds them, and why tha
 - **Interview questions:** 1) What is strict mode in Playwright? 2) Which operations are allowed to match many elements? 3) Why is `.first()` a poor fix for a strict mode violation?
 - **Sketchboard:** 1) A waiter facing six identical guests, asking "which one?". 2) Two paths: "pick the first and hope" leading to a wrong plate, "describe the guest" leading to the right one.
 - **Docs:** https://playwright.dev/docs/locators · research/02-udemy-competitors.md (review complaint about `.first()`)
+- **Real on screen:** Orderly /customers with DevTools Elements showing many row Delete buttons in the tree. Then the real red terminal run with the strict mode violation error listing the matches, https://playwright.dev/docs/locators at the strictness section, and the green rerun after scoping by row.
+- **Story beat:** A test nearly deletes the wrong Orderly customer, and the strictness error stops it before any shop data is lost.
 
 #### 7.8 Lists and tables: the Orderly customers table
 - **Type:** demo · **Length:** 7 min
@@ -91,6 +105,8 @@ This section teaches how to find elements the way a user finds them, and why tha
 - **Interview questions:** 1) How do you click a button in a specific table row? 2) How do you assert the text of every item in a list at once? 3) When is `nth()` acceptable?
 - **Sketchboard:** 1) A table grid with one row highlighted by "row that contains this name", then an arrow to the button inside it.
 - **Docs:** https://playwright.dev/docs/locators
+- **Real on screen:** Orderly /customers with DevTools Elements on the table, a th with its aria-sort attribute and the row count text, the Accessibility pane showing the table and rows. Then https://playwright.dev/docs/locators at the lists section, and the UI mode run after sorting, filtering and paging.
+- **Story beat:** The customers table is where Orderly support spends its day, so the bug hunt checks its sorting, filtering and rows properly.
 
 #### 7.9 Shadow DOM and visible-only matching
 - **Type:** demo · **Length:** 6 min
@@ -103,6 +119,8 @@ This section teaches how to find elements the way a user finds them, and why tha
 - **Sketchboard:** 1) Nested glass boxes with a hand reaching through, and one solid locked box. 2) Two identical buttons, one drawn as a ghost, with a pointer choosing the solid one.
 - **Docs:** https://playwright.dev/docs/locators · https://playwright.dev/docs/other-locators · https://github.com/microsoft/playwright/releases/tag/v1.66.0
 - **VERIFY:** re-read docs for 1.66: `testOptions.locateOnlyVisible` (behaviour of `first()`, `last()`, `nth()` and "explicit visibility filters win") is from the GitHub release only.
+- **Real on screen:** Orderly /playground/shadow with DevTools Elements expanding the open shadow roots, the nested roots and the closed root marker. Then https://playwright.dev/docs/locators at the shadow DOM section and https://playwright.dev/docs/other-locators on the visibility topic, then the UI mode run through the shadow roots.
+- **Story beat:** The playground's web components hide their buttons inside shadow roots, and the bug hunter reaches in without special tricks.
 
 #### 7.10 CSS, XPath and legacy selectors: recognize them, do not write them
 - **Type:** demo · **Length:** 6 min
@@ -115,6 +133,8 @@ This section teaches how to find elements the way a user finds them, and why tha
 - **Sketchboard:** 1) An old handwritten letter next to a clean typed note with the same message. 2) A chain of boxes "div inside div inside div" snapping when one box moves.
 - **Docs:** https://playwright.dev/docs/other-locators · https://playwright.dev/docs/locators · https://playwright.dev/docs/release-notes (1.58 removals)
 - **VERIFY:** The "markup change" needs a switch in Orderly (app not built yet).
+- **Real on screen:** https://playwright.dev/docs/other-locators read section by section for CSS, XPath and the legacy forms, the 1.58 removals on https://playwright.dev/docs/release-notes, then Orderly /customers with DevTools Elements showing the deep div chain a legacy CSS selector depends on, and both specs running green.
+- **Story beat:** The bug hunter inherits an old Orderly spec full of brittle selectors and translates it into locators the team can read.
 
 #### 7.11 Picking locators with the tools
 - **Type:** demo · **Length:** 5 min
@@ -126,6 +146,8 @@ This section teaches how to find elements the way a user finds them, and why tha
 - **Interview questions:** 1) Which tools can generate a locator for you? 2) In what order does the generator prefer locator types? 3) Why should you still review a generated locator?
 - **Sketchboard:** 1) A person pointing a magnifying glass at a page element, and a speech bubble with a plain-English description coming out.
 - **Docs:** https://playwright.dev/docs/codegen-intro · https://playwright.dev/docs/running-tests · https://playwright.dev/docs/getting-started-vscode
+- **Real on screen:** Orderly /customers with the codegen Pick Locator overlay on the Export CSV button, the UI mode locator playground showing live matches, and Pick locator in VS Code. Then https://playwright.dev/docs/codegen-intro at the generating locators section and https://playwright.dev/docs/getting-started-vscode at its locator picking part.
+- **Story beat:** Short on time during the bug hunt, the viewer lets the tools suggest locators for Orderly, then edits them with judgement.
 
 #### 7.12 Interview corner: Locators
 - **Type:** interview · **Length:** 6 min
@@ -137,6 +159,8 @@ This section teaches how to find elements the way a user finds them, and why tha
 - **Interview questions:** 1) What is your locator priority and why? 2) Locator versus element handle? 3) What is strictness and how do you fix a violation properly? 4) How do you target one row in a table? 5) How does Playwright treat shadow DOM? 6) Why avoid XPath and CSS chains? 7) What is `locator.visible()` for?
 - **Sketchboard:** 1) A stack of question cards, top card showing a ladder icon. 2) The locator ladder again, each rung in plain words.
 - **Docs:** https://playwright.dev/docs/locators · https://playwright.dev/docs/other-locators · https://playwright.dev/docs/best-practices
+- **Real on screen:** Short clips from the section: DevTools Accessibility pane on the Orderly Sign in button, the strict mode red run on /customers, and Elements expanding a shadow root on /playground/shadow. Docs shown briefly: https://playwright.dev/docs/locators and https://playwright.dev/docs/best-practices at its locator advice.
+- **Story beat:** After a week of bug hunting at Orderly, the viewer can explain every locator choice to the next person who joins.
 
 ### Section 8: Actions  (10 lectures, about 60 min)
 This section covers everything a user does with mouse, keyboard and files. By the end the learner can drive every input on the Orderly order form, the kanban board and the upload page with the right action, and knows why `force` is a warning sign.
@@ -151,6 +175,8 @@ This section covers everything a user does with mouse, keyboard and files. By th
 - **Interview questions:** 1) How do you right-click or shift-click in Playwright? 2) Why use `ControlOrMeta` instead of `Control`? 3) What does Playwright check before it clicks?
 - **Sketchboard:** 1) A hand on a mouse with four labelled arrows: "left", "right", "double", "with a key held".
 - **Docs:** https://playwright.dev/docs/input · https://playwright.dev/docs/actionability
+- **Real on screen:** Orderly /playground/mouse with DevTools Elements on the double-click label and the context menu, then the customers table selection. Then https://playwright.dev/docs/input at the mouse click section, https://playwright.dev/docs/actionability for the checks, and UI mode showing the click point in the snapshot.
+- **Story beat:** Orderly staff right-click, shift-click and double-click all day, so the bug hunt drives the mouse the way they do.
 
 #### 8.2 Typing: `fill`, `pressSequentially`, `press` and shortcuts
 - **Type:** demo · **Length:** 7 min
@@ -163,6 +189,8 @@ This section covers everything a user does with mouse, keyboard and files. By th
 - **Sketchboard:** 1) Two hands: one dropping a whole word into a box, one tapping single letter tiles into a box that shows suggestions. 2) A keyboard with two keys lit and a plus sign between them.
 - **Docs:** https://playwright.dev/docs/input · https://playwright.dev/docs/api/class-locator (Deprecated section)
 - **VERIFY:** Orderly's shortcut keys are not defined yet; read the deprecation text for `locator.type` on the API page before scripting.
+- **Real on screen:** Orderly /orders/new with DevTools Elements on the customer autocomplete input and the listbox it fills, the Network panel showing the search request per keystroke. Then https://playwright.dev/docs/input at the text input and keys sections, and the deprecation entry on https://playwright.dev/docs/api/class-locator.
+- **Story beat:** A customer complained that the order form's autocomplete misbehaves, so the bug hunter types into it like a person, one key at a time.
 
 #### 8.3 Checkboxes, radios and `setChecked`
 - **Type:** demo · **Length:** 5 min
@@ -174,6 +202,8 @@ This section covers everything a user does with mouse, keyboard and files. By th
 - **Interview questions:** 1) Why prefer `check()` over `click()` for a checkbox? 2) When is `setChecked()` handy? 3) Which element kinds does `check()` work with?
 - **Sketchboard:** 1) A light switch with two speech bubbles: "flip it" leading to a confused face, "make sure it is on" leading to a lit bulb.
 - **Docs:** https://playwright.dev/docs/input
+- **Real on screen:** Orderly /orders/new with DevTools Elements on the Gift wrap checkbox and the Priority radio group, the Properties pane showing the checked state, plus the role switch on /playground/inputs. Then https://playwright.dev/docs/input at the checkboxes and radio buttons section, and the UI mode run.
+- **Story beat:** An order shipped without its gift wrap, and the bug hunter checks that Orderly's tick boxes end in the state the customer chose.
 
 #### 8.4 `selectOption` and custom comboboxes
 - **Type:** demo · **Length:** 6 min
@@ -186,6 +216,8 @@ This section covers everything a user does with mouse, keyboard and files. By th
 - **Sketchboard:** 1) A vending machine with numbered buttons next to a market stall with a pointing customer, labelled "native" and "custom".
 - **Docs:** https://playwright.dev/docs/input · https://playwright.dev/docs/locators
 - **VERIFY:** Roles exposed by Orderly's custom combobox (app not built yet).
+- **Real on screen:** Orderly /playground/inputs with DevTools Elements on the native select and its options, then the Country combobox on /customers with the Accessibility pane showing combobox and listbox. Then https://playwright.dev/docs/input at the select options section, and the UI mode run.
+- **Story beat:** The country picker on the customers page is a homemade dropdown, and the bug hunter drives it like a customer instead of forcing it.
 
 #### 8.5 Hover, context menus and tooltips
 - **Type:** demo · **Length:** 5 min
@@ -197,6 +229,8 @@ This section covers everything a user does with mouse, keyboard and files. By th
 - **Interview questions:** 1) How do you test a tooltip? 2) Which actionability checks does `hover()` wait for? 3) Why not click a hidden menu item with `force`?
 - **Sketchboard:** 1) A person stepping near a dark display case that lights up and shows a label.
 - **Docs:** https://playwright.dev/docs/input · https://playwright.dev/docs/actionability
+- **Real on screen:** Orderly /playground/mouse with DevTools Elements watching the tooltip node appear on hover and on focus, and the context menu opened by right click. Then https://playwright.dev/docs/input at the hover section, https://playwright.dev/docs/actionability for which checks hover waits on, and UI mode Before and After snapshots.
+- **Story beat:** Hidden menus in the playground only appear when a pointer arrives, so the bug hunter moves the pointer there first, like a customer.
 
 #### 8.6 Drag and drop: `dragTo`, manual mouse and `locator.drop`
 - **Type:** demo · **Length:** 7 min
@@ -209,6 +243,8 @@ This section covers everything a user does with mouse, keyboard and files. By th
 - **Sketchboard:** 1) A hand moving a sticky note across three columns with numbered steps "press, move, move again, release".
 - **Docs:** https://playwright.dev/docs/input · https://playwright.dev/docs/release-notes (1.60 `locator.drop`, 1.57 `steps` option)
 - **VERIFY:** `locator.drop()` is not on the Actions guide page; read its API reference entry (options `files`, `data`) before scripting.
+- **Real on screen:** Orderly /tasks with DevTools Elements on a draggable card and the column list counts, then the pointer-only Priorities list. Then https://playwright.dev/docs/input at the drag and drop section, the 1.57 and 1.60 entries on https://playwright.dev/docs/release-notes, and UI mode watching the card move.
+- **Story beat:** Orderly's warehouse team moves task cards between columns all day, and the bug hunter checks the board keeps up.
 
 #### 8.7 File upload: `setInputFiles` and the file chooser
 - **Type:** demo · **Length:** 6 min
@@ -220,6 +256,8 @@ This section covers everything a user does with mouse, keyboard and files. By th
 - **Interview questions:** 1) How do you upload a file in Playwright? 2) How do you upload without a file on disk? 3) What if there is no `<input type="file">` until you click?
 - **Sketchboard:** 1) A person handing a paper directly to a clerk, bypassing a queue at a window labelled "file window".
 - **Docs:** https://playwright.dev/docs/input
+- **Real on screen:** Orderly /customers/:id Files tab with DevTools Elements on the multiple file input and the drop zone, the size-limit error appearing after an oversized file. Then https://playwright.dev/docs/input at the upload files section, and the UI mode run showing the attachment list update.
+- **Story beat:** Staff attach delivery notes to Orderly customers, and the bug hunter checks uploads, the size limit and the error customers would see.
 
 #### 8.8 Scrolling and virtualized lists
 - **Type:** demo · **Length:** 6 min
@@ -232,6 +270,8 @@ This section covers everything a user does with mouse, keyboard and files. By th
 - **Sketchboard:** 1) A long scroll behind a small window; only the rows in the window are drawn solid, the rest are dotted outlines.
 - **Docs:** https://playwright.dev/docs/input · https://playwright.dev/docs/release-notes (1.62 `scroll` action option)
 - **VERIFY:** If the `scroll: 'auto' | 'none'` action option is shown, read its API reference entry first (not on the guide page).
+- **Real on screen:** Orderly /playground/waiting with DevTools Elements on the virtualized list showing only a few dozen row nodes out of ten thousand, then new nodes appearing as the infinite feed loads. Then https://playwright.dev/docs/input at the scrolling section, and the UI mode run.
+- **Story beat:** The playground's ten-thousand-row list only draws what is on screen, and the bug hunter learns why a far row cannot be found yet.
 
 #### 8.9 `focus`, `blur`, `dispatchEvent` and the `force` option
 - **Type:** demo · **Length:** 6 min
@@ -243,6 +283,8 @@ This section covers everything a user does with mouse, keyboard and files. By th
 - **Interview questions:** 1) What does `force: true` do? 2) When is `dispatchEvent('click')` different from `click()`? 3) Name a legitimate use of `blur()`.
 - **Sketchboard:** 1) A glass pane between a hand and a button, one hand breaking through, another sliding the pane aside. 2) A warning triangle next to the word "force".
 - **Docs:** https://playwright.dev/docs/input · https://playwright.dev/docs/actionability
+- **Real on screen:** Orderly /playground/waiting with DevTools Elements on the overlay that covers the button for two seconds, then the real red run whose log names the receives-events check. Then https://playwright.dev/docs/actionability at the receives events and force sections, and https://playwright.dev/docs/input at the focus section.
+- **Story beat:** A forced click went green while a real Orderly customer was blocked, and the bug hunter learns to fix the page instead.
 
 #### 8.10 Interview corner: Actions
 - **Type:** interview · **Length:** 6 min
@@ -254,6 +296,8 @@ This section covers everything a user does with mouse, keyboard and files. By th
 - **Interview questions:** 1) `fill` versus `pressSequentially`? 2) Why is `locator.type()` not used? 3) `check()` versus `click()`? 4) How do you handle a custom dropdown? 5) How do you upload files, with and without an input? 6) How do you drag and drop when `dragTo()` is not enough? 7) Why is `force: true` a smell?
 - **Sketchboard:** 1) Question cards fanned out, each with one icon: mouse, keyboard, tick box, paper clip, moving note.
 - **Docs:** https://playwright.dev/docs/input · https://playwright.dev/docs/actionability
+- **Real on screen:** Short clips from the section: the order form autocomplete on /orders/new, a task card dragged on /tasks, the Files tab upload on a customer detail page, and the overlay failure on /playground/waiting. Docs shown briefly: https://playwright.dev/docs/input and https://playwright.dev/docs/actionability.
+- **Story beat:** The bug hunter now drives every Orderly input a customer touches and can explain each choice to the team.
 
 ### Section 9: Auto-waiting and actionability  (6 lectures, about 35 min)
 This section explains what Playwright waits for before every action, so the learner stops adding sleeps. By the end the learner can read a timeout error, name the failed check, and make the Orderly slow dashboard tests pass without a single fixed wait.
@@ -269,6 +313,8 @@ This section explains what Playwright waits for before every action, so the lear
 - **Sketchboard:** 1) Six gates in a row with plain labels "can be seen", "stopped moving", "nothing in the way", "switched on", "can be typed in", "not frozen". 2) A button under a sliding toast with a "wait" hand.
 - **3D scene (Three.js):** A ball labelled "click" rolls along a track through six check gates, among them "visible", "stable" and "enabled", and each gate glows green before the ball may pass.
 - **Docs:** https://playwright.dev/docs/actionability · https://playwright.dev/docs/release-notes (1.65)
+- **Real on screen:** Orderly /playground/waiting with DevTools Elements on the button that becomes enabled after three seconds, watching its disabled attribute disappear, and on the moving element while it settles. Then https://playwright.dev/docs/actionability at the table of checks, including Not Inert, and the 1.65 entry on https://playwright.dev/docs/release-notes.
+- **Story beat:** The bug hunter finds Orderly's first flaky test acted too early, and learns what Playwright already waits for.
 
 #### 9.2 Which action waits for what, and reading a timeout
 - **Type:** demo · **Length:** 6 min
@@ -282,6 +328,8 @@ This section explains what Playwright waits for before every action, so the lear
 - **3D scene (Three.js):** On a timeline an action block stretches while a countdown ring shrinks above it. When the ring empties the block turns red and a flag labelled "timeout" rises at that moment.
 - **Docs:** https://playwright.dev/docs/actionability · https://playwright.dev/docs/debug
 - **VERIFY:** Whether Orderly will have an `inert` region to demonstrate on (app not built yet).
+- **Real on screen:** The Playwright Inspector opened by the debug flag, its log listing the actionability checks while a click on Orderly waits behind a toast. Then the failed run's call log in the terminal, and https://playwright.dev/docs/actionability at the per-action table, with https://playwright.dev/docs/debug at the Inspector section.
+- **Story beat:** An Orderly test timed out with a log nobody had read, and the bug hunter reads which check never passed.
 
 #### 9.3 No "wait for page load": navigation, `waitForURL` and hydration
 - **Type:** demo · **Length:** 6 min
@@ -295,6 +343,8 @@ This section explains what Playwright waits for before every action, so the lear
 - **3D scene (Three.js):** A page block builds up floor by floor along a timeline, the floors labelled "address changed", "content shown" and "ready to use", and a marker waits at "ready to use" instead of a fixed point.
 - **Docs:** https://playwright.dev/docs/navigations
 - **VERIFY:** Orderly needs a page with slow hydration for this demo; not in the app checklist yet.
+- **Real on screen:** Orderly /login redirecting to /dashboard with the DevTools Network panel recording and Slow 3G throttling selected, showing the document and its scripts arriving. Then https://playwright.dev/docs/navigations at the waiting for navigation section, and the UI mode timeline of the test with no load waits.
+- **Story beat:** Orderly feels slow on a weak connection, and the bug hunter waits for the right page instead of a fixed pause.
 
 #### 9.4 Waiting for the network: `waitForResponse` started before the action
 - **Type:** demo · **Length:** 6 min
@@ -308,6 +358,8 @@ This section explains what Playwright waits for before every action, so the lear
 - **3D scene (Three.js):** Two timelines side by side. In one a listener arrives after the reply packet has passed and misses it. In the other a listener labelled "waiting" is placed first and catches the packet labelled "reply".
 - **Docs:** https://playwright.dev/docs/network · https://playwright.dev/docs/events
 - **VERIFY:** Endpoint path of the Orderly report call (not defined in the research file).
+- **Real on screen:** Orderly /dashboard with the DevTools Network panel showing the slow sales report request pending for seconds while the spinner turns. Then https://playwright.dev/docs/network at the waiting for responses topic and https://playwright.dev/docs/events, then the real hanging run and the green UI mode run with its Network tab.
+- **Story beat:** The Orderly dashboard's sales report loads slowly, and the bug hunter catches its reply without racing it.
 
 #### 9.5 Why `waitForTimeout` is the wrong tool, and what to use
 - **Type:** demo · **Length:** 6 min
@@ -321,6 +373,8 @@ This section explains what Playwright waits for before every action, so the lear
 - **3D scene (Three.js):** Two bars race. A fixed bar labelled "sleep" always runs its full length, sometimes too short and red. A bar labelled "wait for condition" ends the instant a light labelled "ready" turns on.
 - **Docs:** https://playwright.dev/docs/api/class-page (Deprecated section) · https://playwright.dev/docs/actionability · https://playwright.dev/docs/test-assertions
 - **VERIFY:** Read the exact wording under `page.waitForTimeout` on the API page (research lists it as Deprecated; the text was not captured).
+- **Real on screen:** The Deprecated section of https://playwright.dev/docs/api/class-page with its waitForTimeout entry, then Orderly /dashboard with the DevTools Network panel showing slowed API calls, and the HTML report comparing the failing sleep version with the passing condition version under added delay.
+- **Story beat:** Orderly's suite was full of sleeps that broke on slow days, and the bug hunter deletes every one of them.
 
 #### 9.6 Interview corner: Auto-waiting and actionability
 - **Type:** interview · **Length:** 5 min
@@ -332,6 +386,8 @@ This section explains what Playwright waits for before every action, so the lear
 - **Interview questions:** 1) What is auto-waiting? 2) Name the six actionability checks. 3) Which actions skip the checks? 4) Why no page-load wait? 5) What is the right `waitForResponse` pattern? 6) Why avoid `waitForTimeout`? 7) Does the test runner have a default action timeout?
 - **Sketchboard:** 1) Question cards with a clock crossed out on the top card. 2) The six gates from 9.1 as a memory aid.
 - **Docs:** https://playwright.dev/docs/actionability · https://playwright.dev/docs/navigations · https://playwright.dev/docs/test-timeouts
+- **Real on screen:** Short clips from the section: the button enabling on /playground/waiting in DevTools Elements, the Inspector actionability log, and the slow report request in the Network panel on /dashboard. Docs shown briefly: https://playwright.dev/docs/actionability and https://playwright.dev/docs/test-timeouts at the defaults table.
+- **Story beat:** The bug hunter can now convince the Orderly team to stop sleeping in tests and explain exactly why.
 
 ### Section 10: Assertions  (10 lectures, about 56 min)
 This section shows how to check results so that tests are both strict and stable. By the end the learner can pick the right assertion for any state on Orderly, knows which ones retry, and can write a first custom matcher.
@@ -347,6 +403,8 @@ This section shows how to check results so that tests are both strict and stable
 - **Sketchboard:** 1) Two cooks: one watching the oven window, one glancing once and walking away. 2) Two boxes: "checks again and again until true" and "checks once".
 - **3D scene (Three.js):** A check block pulses along a timeline, retrying until a page block changes to match and the check turns green. A second check fires once, misses and stays red. Labels "retrying" and "one shot".
 - **Docs:** https://playwright.dev/docs/test-assertions
+- **Real on screen:** Orderly /customers/new with DevTools Elements on the role status toast region, watching the Customer saved toast node appear after the click. Then https://playwright.dev/docs/test-assertions at the auto-retrying and non-retrying assertion tables, and a UI mode run showing the retrying check pass.
+- **Story beat:** The Customer saved toast arrives a moment late, and the bug hunter learns why a one-glance check calls it a bug that is not there.
 
 #### 10.2 The common locator assertions
 - **Type:** demo · **Length:** 7 min
@@ -358,6 +416,8 @@ This section shows how to check results so that tests are both strict and stable
 - **Interview questions:** 1) `toHaveText` versus `toContainText`? 2) How do you assert the number of rows in a table? 3) How do you assert a field shows a validation error?
 - **Sketchboard:** 1) A clipboard checklist with icons: eye, text, number, tick, lock, each being ticked.
 - **Docs:** https://playwright.dev/docs/test-assertions · https://playwright.dev/docs/actionability
+- **Real on screen:** Orderly /signup submitted empty, with DevTools Elements on a field carrying aria-invalid and aria-describedby and the error summary at the top, the Accessibility pane showing the name. Then https://playwright.dev/docs/test-assertions at the list of locator assertions, and a real failure message in UI mode.
+- **Story beat:** Orderly's forms reject bad input, and the bug hunter checks each error message a customer would read, one named check at a time.
 
 #### 10.3 Page assertions and `toBeOK`
 - **Type:** demo · **Length:** 5 min
@@ -369,6 +429,8 @@ This section shows how to check results so that tests are both strict and stable
 - **Interview questions:** 1) How do you assert the current URL? 2) Why prefer `toHaveURL` over comparing `page.url()`? 3) What does `toBeOK()` check?
 - **Sketchboard:** 1) A train arriving at a platform with a station sign; a passenger checks the sign only when the train has stopped.
 - **Docs:** https://playwright.dev/docs/test-assertions
+- **Real on screen:** Orderly /login redirecting to /dashboard with the DevTools Network panel showing the redirect and the address bar change, then /api/health opened in the browser. Then https://playwright.dev/docs/test-assertions at the page assertions and response assertion sections, and the UI mode run.
+- **Story beat:** After sign-in Orderly sometimes landed on the wrong page, so the bug hunter checks where the customer actually ends up.
 
 #### 10.4 Negation and the `expect(await x.isVisible())` anti-pattern
 - **Type:** demo · **Length:** 6 min
@@ -380,6 +442,8 @@ This section shows how to check results so that tests are both strict and stable
 - **Interview questions:** 1) What is wrong with `expect(await locator.isVisible()).toBe(true)`? 2) How do you assert an element is not visible? 3) Does `.not` still retry?
 - **Sketchboard:** 1) A person glancing once at an empty bus stop and leaving, another waiting until the bus arrives.
 - **Docs:** https://playwright.dev/docs/best-practices · https://playwright.dev/docs/test-assertions
+- **Real on screen:** Orderly /playground/dialogs with DevTools Elements watching the toast that vanishes after 1.5 seconds leave the tree. Then https://playwright.dev/docs/best-practices at the web-first assertions advice, and repeated terminal runs showing the flaky manual check beside the stable retried one.
+- **Story beat:** A flaky check about a vanishing toast wasted a morning at Orderly, and the bug hunter replaces it with one that waits.
 
 #### 10.5 Soft assertions and custom messages
 - **Type:** demo · **Length:** 5 min
@@ -391,6 +455,8 @@ This section shows how to check results so that tests are both strict and stable
 - **Interview questions:** 1) What is a soft assertion and when do you use it? 2) How do you stop a test when soft assertions have failed? 3) How do you add a custom message to an assertion?
 - **Sketchboard:** 1) An inspector with a clipboard listing several faults in one walk through a house.
 - **Docs:** https://playwright.dev/docs/test-assertions
+- **Real on screen:** Orderly /customers/:id with DevTools Elements on the details definition list after an edit. Then https://playwright.dev/docs/test-assertions at the soft assertions and custom message sections, and the HTML report listing all the soft failures with their messages in one run.
+- **Story beat:** A customer record showed several wrong fields at once, and the bug hunter reports every fault in one Orderly run.
 
 #### 10.6 `expect.poll` and `toPass`
 - **Type:** demo · **Length:** 7 min
@@ -403,6 +469,8 @@ This section shows how to check results so that tests are both strict and stable
 - **Sketchboard:** 1) A person calling a garage at growing intervals on a timeline. 2) A loop arrow around a block of steps labelled "try again until it works".
 - **Docs:** https://playwright.dev/docs/test-assertions
 - **VERIFY:** Endpoint used for the status poll (not defined in the research file).
+- **Real on screen:** Orderly /dashboard with the DevTools Network panel showing the status poll repeating every second until the badge reads Ready. Then https://playwright.dev/docs/test-assertions at the poll and toPass sections, including the default timeout note, and UI mode showing the repeated attempts.
+- **Story beat:** Orderly's sales report says running, then ready, and the bug hunter keeps asking until it is done.
 
 #### 10.7 `expect.configure` and assertion timeouts
 - **Type:** demo · **Length:** 5 min
@@ -414,6 +482,8 @@ This section shows how to check results so that tests are both strict and stable
 - **Interview questions:** 1) How do you change the timeout of a single assertion? 2) What does `expect.configure` return? 3) Does the test runner set a default action timeout?
 - **Sketchboard:** 1) A race track with one runner given a separate, later finish flag.
 - **Docs:** https://playwright.dev/docs/test-assertions · https://playwright.dev/docs/test-timeouts
+- **Real on screen:** Orderly /dashboard with the DevTools Network panel showing the slow report request timing. Then https://playwright.dev/docs/test-assertions at the configure section and https://playwright.dev/docs/test-timeouts at the timeouts table, and the terminal run showing which checks waited longer.
+- **Story beat:** One slow Orderly report should not slow every check, so the bug hunter gives only that page extra time.
 
 #### 10.8 Value matchers and asymmetric matchers
 - **Type:** demo · **Length:** 5 min
@@ -426,6 +496,8 @@ This section shows how to check results so that tests are both strict and stable
 - **Sketchboard:** 1) A parcel label with two fields circled "must match" and the others greyed "anything is fine".
 - **Docs:** https://playwright.dev/docs/test-assertions
 - **VERIFY:** Customer endpoint path and response shape come from the Orderly OpenAPI document (app not built yet).
+- **Real on screen:** Orderly /customers/:id beside the DevTools Network panel with one customer request selected and its Response tab open. Then https://playwright.dev/docs/test-assertions at the generic and asymmetric matchers section, and a real terminal failure showing the object diff.
+- **Story beat:** The bug hunter checks the customer data behind Orderly's pages, caring only about the fields that matter to the shop.
 
 #### 10.9 Your first custom matcher with `expect.extend`
 - **Type:** demo · **Length:** 5 min
@@ -437,6 +509,8 @@ This section shows how to check results so that tests are both strict and stable
 - **Interview questions:** 1) How do you add a custom matcher in Playwright? 2) What must a matcher return? 3) How does a custom matcher support `.not`?
 - **Sketchboard:** 1) A toolbox with standard tools and one hand-made tool with a name tag being added.
 - **Docs:** https://playwright.dev/docs/test-assertions
+- **Real on screen:** Orderly /orders/new with DevTools Elements on the computed total. Then https://playwright.dev/docs/test-assertions at the custom matchers section and its return shape, and a real failing run showing the custom message, then the green run.
+- **Story beat:** Order totals keep coming up in Orderly bug reports, so the bug hunter gives that check its own name.
 
 #### 10.10 Interview corner: Assertions
 - **Type:** interview · **Length:** 6 min
@@ -448,6 +522,8 @@ This section shows how to check results so that tests are both strict and stable
 - **Interview questions:** 1) What are web-first assertions? 2) Why is `expect(await x.isVisible())` an anti-pattern? 3) Soft versus hard assertions? 4) `expect.poll` versus `toPass`, and their default timeouts? 5) How do you assert something disappears? 6) What does `expect.configure` do? 7) What are asymmetric matchers? 8) How do you write a custom matcher?
 - **Sketchboard:** 1) Question cards with an oven-window icon on top. 2) Two boxes from 10.1 as a recap: "checks again and again" and "checks once".
 - **Docs:** https://playwright.dev/docs/test-assertions · https://playwright.dev/docs/best-practices
+- **Real on screen:** Short clips from the section: the toast appearing in DevTools Elements on /customers/new, the soft failures in the HTML report, and the status poll repeating in the Network panel on /dashboard. Docs shown briefly: https://playwright.dev/docs/test-assertions and https://playwright.dev/docs/best-practices.
+- **Story beat:** The bug hunter can now explain why Orderly's checks are strict but never flaky.
 
 ### Section 11: Pages, frames, tabs, dialogs, downloads and events  (9 lectures, about 53 min)
 This section covers everything that happens outside the single page in front of you: new tabs, iframes, browser dialogs, files and page events. By the end the learner can follow the Orderly invoice into a new tab, fill the embedded payment form, handle dialogs, check a downloaded file and catch errors on the broken page.
@@ -462,6 +538,8 @@ This section covers everything that happens outside the single page in front of 
 - **Interview questions:** 1) How do you handle a new tab in Playwright? 2) What is the difference between the `page` event on the context and the `popup` event on the page? 3) Do you need to switch windows before acting on one?
 - **Sketchboard:** 1) Two browser tabs as two desks, one person able to work at both, with an arrow "new desk appears".
 - **Docs:** https://playwright.dev/docs/pages · https://playwright.dev/docs/events
+- **Real on screen:** Orderly /playground/windows with DevTools Elements on the target blank link, then the window.open help page opening in a second tab. Then https://playwright.dev/docs/pages at the handling new pages and popups sections, and the UI mode run showing both pages.
+- **Story beat:** A customer said the invoice tab opened blank, so the bug hunter follows Orderly into the new tab and checks it.
 
 #### 11.2 Frames: `frameLocator`, nested frames and the no-selector form
 - **Type:** demo · **Length:** 6 min
@@ -474,6 +552,8 @@ This section covers everything that happens outside the single page in front of 
 - **Sketchboard:** 1) A big screen with a small screen inside it and a smaller one inside that, a hand stepping through each frame.
 - **Docs:** https://playwright.dev/docs/frames · https://playwright.dev/docs/release-notes (1.63, 1.64)
 - **VERIFY:** The no-selector `frameLocator()` is in the 1.63 release notes but not on the Frames guide page; read the API reference entry before scripting.
+- **Real on screen:** Orderly /playground/frames with DevTools Elements expanding the payment iframe document, the nested iframe two levels deep and the iframe inside a shadow root, the frame picker in the Console showing each frame. Then https://playwright.dev/docs/frames, and the UI mode run filling the payment form.
+- **Story beat:** The payment form lives inside an iframe, and the bug hunter steps inside it to test the part customers pay through.
 
 #### 11.3 Native dialogs and `beforeunload`
 - **Type:** demo · **Length:** 6 min
@@ -485,6 +565,8 @@ This section covers everything that happens outside the single page in front of 
 - **Interview questions:** 1) What happens to an `alert` if you register no handler? 2) Why must the listener be set before the click? 3) Why can a dialog listener make a test hang?
 - **Sketchboard:** 1) A doorman holding a note "say yes" before a visitor knocks. 2) A doorman who only writes down the question and never answers, with a queue forming.
 - **Docs:** https://playwright.dev/docs/dialogs · https://playwright.dev/docs/events
+- **Real on screen:** Orderly /playground/dialogs with native alert, confirm and prompt shown in Chrome, and DevTools Elements proving they are not in the DOM. Then https://playwright.dev/docs/dialogs at the default dismiss note and the beforeunload section, and the real hanging run with its timeout, then green.
+- **Story beat:** A delete confirmation in Orderly was silently dismissed in tests, and the bug hunter tells the doorman what to answer.
 
 #### 11.4 HTML modals are not dialogs
 - **Type:** demo · **Length:** 5 min
@@ -496,6 +578,8 @@ This section covers everything that happens outside the single page in front of 
 - **Interview questions:** 1) How is an HTML modal different from a JavaScript dialog for a test? 2) How do you scope actions to a modal? 3) What stops Playwright clicking a button behind an overlay?
 - **Sketchboard:** 1) A room with a notice board note and a separate figure knocking on the door, labelled "in the page" and "from the browser".
 - **Docs:** https://playwright.dev/docs/locators · https://playwright.dev/docs/actionability · https://playwright.dev/docs/dialogs
+- **Real on screen:** Orderly /playground/dialogs with DevTools Elements on the HTML modal, the nested modal and the drawer, the Accessibility pane showing role dialog, aria-modal and its name. Then https://playwright.dev/docs/dialogs to show it covers native dialogs only, and the real blocked background click failure in UI mode.
+- **Story beat:** Orderly has both browser dialogs and page modals, and the bug hunter stops confusing the two.
 
 #### 11.5 Downloads: CSV and PDF
 - **Type:** demo · **Length:** 6 min
@@ -508,6 +592,8 @@ This section covers everything that happens outside the single page in front of 
 - **Sketchboard:** 1) A person with open hands ready, a second person throwing a paper file, arrow labelled "ready first, then click".
 - **Docs:** https://playwright.dev/docs/downloads
 - **VERIFY:** Exact file names of Orderly's exports (app not built yet). Reading PDF text needs a library not covered in the research files; keep the PDF check to name and size unless verified.
+- **Real on screen:** Orderly /customers with the Export CSV click and the DevTools Network panel showing the CSV export request and its download headers, then the file opened. Then https://playwright.dev/docs/downloads at its explanation of when files are deleted, and the HTML report with the saved file attached.
+- **Story beat:** Orderly's accountant says the customer export lost rows, so the bug hunter downloads it and compares it with the table.
 
 #### 11.6 Page events on the broken page: console, `pageerror`, `requestfailed`
 - **Type:** demo · **Length:** 6 min
@@ -520,6 +606,8 @@ This section covers everything that happens outside the single page in front of 
 - **Sketchboard:** 1) A tidy room with a smoke detector on the ceiling picking up three kinds of signal: "message", "crash", "failed delivery".
 - **Docs:** https://playwright.dev/docs/events · https://playwright.dev/docs/api/class-page · https://playwright.dev/docs/release-notes (1.56, 1.59)
 - **VERIFY:** `pageerror` and `requestfailed` appear only in the Page API event list in the research; read both API entries before scripting. The CSP violation on the broken page is left out until its event is verified.
+- **Real on screen:** Orderly /playground/broken with the DevTools Console showing the logged error, the warning and the uncaught error, and the Network panel showing the 404 image and the 500 call in red. Then https://playwright.dev/docs/events, the real red run listing the captured errors, and the trace Console tab.
+- **Story beat:** An Orderly page looked fine while its console filled with errors, and the bug hunter makes the test notice what customers never see.
 
 #### 11.7 `evaluate`, and why handles are discouraged
 - **Type:** demo · **Length:** 6 min
@@ -531,6 +619,8 @@ This section covers everything that happens outside the single page in front of 
 - **Interview questions:** 1) When should you use `page.evaluate()`? 2) Why can you not use a test variable directly inside `evaluate`? 3) Why are element handles discouraged?
 - **Sketchboard:** 1) A building with a front door "what users do" and a service door "evaluate", a caretaker at the service door.
 - **Docs:** https://playwright.dev/docs/evaluating · https://playwright.dev/docs/handles
+- **Real on screen:** Orderly /customers with the DevTools Console evaluating a stored value from local storage, and the Application panel showing that key. Then https://playwright.dev/docs/evaluating at the passing arguments example, and https://playwright.dev/docs/handles at its discouraged note, then the UI mode run.
+- **Story beat:** An old Orderly test pretended to be a customer through the service door, and the bug hunter sends it back through the front.
 
 #### 11.8 Screenshots and videos: the basics
 - **Type:** demo · **Length:** 6 min
@@ -543,6 +633,8 @@ This section covers everything that happens outside the single page in front of 
 - **Sketchboard:** 1) A car with a dashcam and two bins: "nothing happened, delete" and "something happened, keep".
 - **Docs:** https://playwright.dev/docs/screenshots · https://playwright.dev/docs/videos · https://playwright.dev/docs/best-practices
 - **VERIFY:** The videos guide lists four modes; confirm all seven on the `testOptions.video` API page. 1.66 `screencast.start({ path: 'video.mp4' })` is left out: re-read docs for 1.66.
+- **Real on screen:** Orderly /dashboard captured as page, full-page and element screenshots, opened from the test output folder. Then https://playwright.dev/docs/screenshots and https://playwright.dev/docs/videos at the video modes, and a failing test's video playing inside the HTML report.
+- **Story beat:** The bug hunter attaches pictures of the broken Orderly dashboard so the developers can see what went wrong.
 
 #### 11.9 Interview corner: Pages, frames, dialogs, downloads and events
 - **Type:** interview · **Length:** 6 min
@@ -554,6 +646,8 @@ This section covers everything that happens outside the single page in front of 
 - **Interview questions:** 1) How do you handle a new tab or popup? 2) How do you work inside an iframe, and a nested one? 3) What happens to an unhandled `alert`? 4) HTML modal versus native dialog? 5) How do you verify a download? 6) How do you catch console errors? 7) When is `evaluate` appropriate? 8) Why not `ElementHandle`?
 - **Sketchboard:** 1) Question cards with icons: two tabs, a frame inside a frame, a doorbell, a falling file, a smoke detector.
 - **Docs:** https://playwright.dev/docs/pages · https://playwright.dev/docs/frames · https://playwright.dev/docs/dialogs · https://playwright.dev/docs/downloads · https://playwright.dev/docs/handles
+- **Real on screen:** Short clips from the section: the second tab on /playground/windows, the iframe tree in DevTools Elements on /playground/frames, a native confirm on /playground/dialogs, and the Console errors on /playground/broken. Docs shown briefly: https://playwright.dev/docs/pages and https://playwright.dev/docs/frames.
+- **Story beat:** Every tab, frame and dialog the bug hunter met at Orderly becomes a short answer the viewer can give in an interview.
 
 ### Section 12: The tools: codegen, UI mode, Inspector, VS Code  (6 lectures, about 35 min)
 This section turns the tools the learner has seen in passing into daily habits. By the end the learner can record a test with emulation and saved sign-in, debug in UI mode, the Inspector and VS Code, and switch on the two debug environment variables.
@@ -569,6 +663,8 @@ This section turns the tools the learner has seen in passing into daily habits. 
 - **Sketchboard:** 1) A person speaking into a dictation machine that prints a draft, then the person correcting it with a pen. 2) A row of masks: phone, dark theme, globe, clock, labelled "record as".
 - **Docs:** https://playwright.dev/docs/codegen · https://playwright.dev/docs/codegen-intro
 - **VERIFY:** The page text says `--viewport` but the example flag is `--viewport-size`; confirm with `npx playwright codegen --help` on 1.66. The storage file must be in `.gitignore`.
+- **Real on screen:** npx playwright codegen on Orderly /customers/new, showing the codegen browser and the Inspector recording actions and the assert visibility, assert text and assert value toolbar buttons. Then https://playwright.dev/docs/codegen at its emulation and preserve authenticated state sections, and the edited test in the terminal.
+- **Story beat:** The bug hunter records the create-customer journey at Orderly as a first draft, then edits it into a test the team would keep.
 
 #### 12.2 UI mode: panels and watch mode
 - **Type:** demo · **Length:** 6 min
@@ -581,6 +677,8 @@ This section turns the tools the learner has seen in passing into daily habits. 
 - **Sketchboard:** 1) A referee at a desk with a replay dial and a timeline strip of small blank frames.
 - **Docs:** https://playwright.dev/docs/test-ui-mode
 - **VERIFY:** `--ui-host` and `--ui-port` are mentioned with the docs' security note only; not demonstrated.
+- **Real on screen:** npx playwright test --ui on the Orderly customers spec: the test list with filters, the timeline, Actions with Before and After, the pop-out DOM snapshot, Pick locator and the Source, Log, Console and Network tabs, then watch mode re-running on save. Plus https://playwright.dev/docs/test-ui-mode.
+- **Story beat:** The bug hunter replays an Orderly test step by step like a video referee, instead of squinting at a fast browser.
 
 #### 12.3 The Inspector and `page.pause()`
 - **Type:** demo · **Length:** 6 min
@@ -592,6 +690,8 @@ This section turns the tools the learner has seen in passing into daily habits. 
 - **Interview questions:** 1) What does `--debug` change about a run? 2) What is `page.pause()` for? 3) How do you debug one test on one browser only?
 - **Sketchboard:** 1) A film strip with a jog wheel and a hand advancing one frame at a time, with a pause sign on one frame.
 - **Docs:** https://playwright.dev/docs/debug · https://playwright.dev/docs/running-tests
+- **Real on screen:** The Playwright Inspector opened by the debug flag on the Orderly order form at /orders/new, stepping over actions, reading the actionability log, editing a locator live and resuming to the pause. Then https://playwright.dev/docs/debug at the Inspector section and https://playwright.dev/docs/running-tests.
+- **Story beat:** An Orderly order form test fails only sometimes, so the bug hunter pauses the live browser and steps through it.
 
 #### 12.4 The VS Code extension: run, debug, pick locator, record at cursor
 - **Type:** demo · **Length:** 6 min
@@ -603,6 +703,8 @@ This section turns the tools the learner has seen in passing into daily habits. 
 - **Interview questions:** 1) How do you debug a Playwright test in VS Code? 2) What does `Record at cursor` do and what does it need? 3) How do you check a locator without running the test?
 - **Sketchboard:** 1) A workbench with tools on hooks labelled "run", "pause and look", "point at it", "record here".
 - **Docs:** https://playwright.dev/docs/getting-started-vscode · https://playwright.dev/docs/debug · https://playwright.dev/docs/codegen
+- **Real on screen:** VS Code with the official Playwright extension on the Orderly customers spec: Testing sidebar, Show Browser highlighting locators on /customers, a breakpoint hit with Debug Test, Record at cursor and Show Trace Viewer. Then https://playwright.dev/docs/getting-started-vscode at its debugging section.
+- **Story beat:** The bug hunter fixes Orderly tests without leaving the editor, with the shop open right beside the code.
 
 #### 12.5 `PWDEBUG=console` and `DEBUG=pw:api`
 - **Type:** demo · **Length:** 5 min
@@ -615,6 +717,8 @@ This section turns the tools the learner has seen in passing into daily habits. 
 - **Sketchboard:** 1) A single machine part on a test bench with a probe. 2) An orange flight-recorder box with a paper tape coming out.
 - **Docs:** https://playwright.dev/docs/debug
 - **VERIFY:** The docs show the Bash form; record the PowerShell form for Windows learners from the same page's tabs before scripting.
+- **Real on screen:** Orderly /customers with the DevTools Console using the playwright object to try a locator, highlighting matches on the page. Then the terminal with the verbose pw:api log of a click that waited, and https://playwright.dev/docs/debug at its browser developer tools and verbose API logs sections.
+- **Story beat:** On a machine with no screen the bug hunter still reads exactly what Playwright did on Orderly.
 
 #### 12.6 Interview corner: The tools
 - **Type:** interview · **Length:** 5 min
@@ -626,3 +730,5 @@ This section turns the tools the learner has seen in passing into daily habits. 
 - **Interview questions:** 1) Walk me through debugging a failing test locally. 2) Codegen: when do you use it and what do you fix afterwards? 3) UI mode versus `--debug`? 4) What is `page.pause()`? 5) How do you get a locator quickly? 6) What do `PWDEBUG=console` and `DEBUG=pw:api` do? 7) Local debugging versus CI debugging: which tools?
 - **Sketchboard:** 1) A mechanic in front of three tools on a wall, choosing one. 2) A simple decision path: "local and quick", "need the live browser", "need breakpoints", "happened on CI".
 - **Docs:** https://playwright.dev/docs/debug · https://playwright.dev/docs/test-ui-mode · https://playwright.dev/docs/codegen · https://playwright.dev/docs/best-practices
+- **Real on screen:** Short clips from the section: the codegen Inspector on /customers/new, the UI mode timeline, a VS Code breakpoint in the customers spec, and the DevTools Console with the playwright object. Docs shown briefly: https://playwright.dev/docs/debug and https://playwright.dev/docs/test-ui-mode.
+- **Story beat:** The first bug hunt ends with a habit: pick the right tool for each Orderly failure, then fix it calmly.

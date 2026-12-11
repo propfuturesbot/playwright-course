@@ -14,6 +14,8 @@ The learner sees every request the page makes, waits on the right one, and repla
 - **Sketchboard:** 1) A post room clerk writing outgoing and incoming letters in a logbook. 2) Boxes "page", "listener", "server" with arrows for request and response.
 - **3D scene (Three.js):** Packets stream between a browser block and a server tower along a glowing road, and a watchtower beside the road labels each passing packet "request" or "response".
 - **Docs:** https://playwright.dev/docs/network · https://playwright.dev/docs/api/class-request · https://playwright.dev/docs/api/class-response
+- **Real on screen:** Orderly /customers in Chrome with DevTools Network panel open while a column header is clicked, showing the GET to /api/customers with its status. Then /playground/broken with the 404 image and 500 API call red in Network. Then https://playwright.dev/docs/network, the part on network events, and the trace viewer Network tab from npx playwright show-trace.
+- **Story beat:** Week one of the widget trouble: before blaming anyone, the new tester learns to see every request Orderly's pages really send.
 
 #### 21.2 `waitForResponse` without races
 - **Type:** demo · **Length:** 6 min
@@ -25,6 +27,8 @@ The learner sees every request the page makes, waits on the right one, and repla
 - **Interview questions:** 1) Why must `waitForResponse` start before the action? 2) What three kinds of matcher does it accept? 3) When is a web-first assertion on the page enough, so you do not need it at all?
 - **Sketchboard:** 1) A person ringing a doorbell while already looking at the door. 2) Timeline with "start waiting", "click", "response arrives".
 - **Docs:** https://playwright.dev/docs/network
+- **Real on screen:** Orderly /dashboard in Chrome with DevTools Network panel showing the slow GET /api/reports/sales pending, then GET /api/reports/status repeating once a second. Then https://playwright.dev/docs/network, the part on waiting for responses. Then UI mode from npx playwright test --ui: the passing run and the wrong-order run failing on its timeline.
+- **Story beat:** The sales dashboard loads slowly and the tests that slept through it kept failing, so the tester learns to wait for the real answer.
 
 #### 21.3 Your first mock: `page.route`, `context.route` and `route.fulfill`
 - **Type:** demo · **Length:** 6 min
@@ -37,6 +41,8 @@ The learner sees every request the page makes, waits on the right one, and repla
 - **Sketchboard:** 1) A stand-in answering a phone while the real person is away. 2) Boxes: page, route handler, server, with the arrow stopping at the handler.
 - **3D scene (Three.js):** A packet leaving the browser meets a checkpoint labelled "route", which sends back a ready-made reply box labelled "fake data" before the packet ever reaches the server.
 - **Docs:** https://playwright.dev/docs/mock · https://playwright.dev/docs/network · https://playwright.dev/docs/api/class-route
+- **Real on screen:** Orderly /dashboard with DevTools Network panel showing GET /api/widgets/rates returning a changing rate. Then https://playwright.dev/docs/mock, the part on mocking API requests, and the Route class page at https://playwright.dev/docs/api/class-route. Then UI mode with the Network tab showing the fulfilled rates request and the fixed value on the widget.
+- **Story beat:** The exchange-rate widget changes every run, so the tester gives it fixed lines to say and Orderly's tests stop failing on someone else's numbers.
 
 #### 21.4 `route.continue`, `route.abort` and `route.fallback`
 - **Type:** demo · **Length:** 6 min
@@ -50,6 +56,8 @@ The learner sees every request the page makes, waits on the right one, and repla
 - **3D scene (Three.js):** At the checkpoint the road splits three ways: on to the server labelled "continue", into a wall labelled "abort", and to the next checkpoint labelled "fallback".
 - **Docs:** https://playwright.dev/docs/network · https://playwright.dev/docs/api/class-route
 - **VERIFY:** The research file lists `route.fallback` but does not describe handler order or its options. Read the Route API page before scripting that part.
+- **Real on screen:** Orderly /dashboard with DevTools Network panel filtered to images, before and after blocking, and the Network panel showing the x-orderly-delay request header on one API call with the page's spinner visible. Then https://playwright.dev/docs/network, the part on modifying requests, and the trace viewer Network tab showing aborted and modified requests.
+- **Story beat:** Images and stray calls add noise to the widget tests, so the tester learns to wave requests through, tag them or turn them away.
 
 #### 21.5 Changing a real response with `route.fetch`
 - **Type:** demo · **Length:** 5 min
@@ -62,6 +70,8 @@ The learner sees every request the page makes, waits on the right one, and repla
 - **Sketchboard:** 1) A clerk editing one line of a real letter before delivery. 2) Arrows: page to handler, handler to server and back, handler to page.
 - **3D scene (Three.js):** A real reply packet comes back from the server, stops at the checkpoint, has one compartment swapped for a new one labelled "changed", and travels on to the browser.
 - **Docs:** https://playwright.dev/docs/mock · https://playwright.dev/docs/network
+- **Real on screen:** Orderly /dashboard with DevTools Network panel, the GET /api/widgets/weather response body in the Preview pane. Then https://playwright.dev/docs/mock, the part on modifying responses. Then UI mode showing the delivered body next to the original and the weather widget in its forced state.
+- **Story beat:** The weather widget's warning state never appears on a sunny day, so the tester changes one field of the real answer to see it.
 
 #### 21.6 Why did my route not fire? Globs, hidden headers and service workers
 - **Type:** demo · **Length:** 7 min
@@ -74,6 +84,8 @@ The learner sees every request the page makes, waits on the right one, and repla
 - **Sketchboard:** 1) A neighbour taking a letter before it reaches the filter. 2) Three glob shapes drawn as nets with different hole sizes.
 - **3D scene (Three.js):** A packet slips past the checkpoint on a side road labelled "service worker" while a sign that does not match swings by. Then the road is closed and the packet is caught.
 - **Docs:** https://playwright.dev/docs/network · https://playwright.dev/docs/service-workers
+- **Real on screen:** Orderly's planned service worker page in Chrome, DevTools Application panel on Service Workers showing the worker activated, then the Network panel marking responses served from the service worker. Then https://playwright.dev/docs/service-workers and https://playwright.dev/docs/network, its part on glob patterns. Then the failing and passing runs in UI mode.
+- **Story beat:** A mock that worked everywhere does nothing on the offline page, and the tester traces it to the service worker answering first.
 
 #### 21.7 HAR: record real traffic and replay it
 - **Type:** demo · **Length:** 6 min
@@ -87,6 +99,8 @@ The learner sees every request the page makes, waits on the right one, and repla
 - **3D scene (Three.js):** A recorder block captures a stream of real packets into a cassette labelled "recording", then plays them back to the browser while the server tower stays dark.
 - **Docs:** https://playwright.dev/docs/mock · https://playwright.dev/docs/api/class-tracing · https://playwright.dev/docs/release-notes
 - **VERIFY:** The record sample on the mock page did not convert in the research file, and the options of `tracing.startHar()` are not inventoried. Read both before scripting.
+- **Real on screen:** Orderly /dashboard with DevTools Network panel showing the live rates and weather calls. Then https://playwright.dev/docs/mock, the part on mocking with HAR files and its replay matching rules. Then the recorded HAR file open in the IDE, and the replay run in the terminal with the widgets filled while the network panel shows no live widget calls.
+- **Story beat:** The widget vendors' answers keep changing, so the tester records them once and the suite rehearses against the tape, even offline.
 
 #### 21.8 WebSocket mocking with `routeWebSocket`
 - **Type:** demo · **Length:** 6 min
@@ -99,6 +113,8 @@ The learner sees every request the page makes, waits on the right one, and repla
 - **Sketchboard:** 1) A radio with a cassette plugged in place of the antenna. 2) A page, a stand-in box in the middle and a server, with arrows both ways.
 - **3D scene (Three.js):** An open pipe labelled "live connection" joins browser and server, with message bubbles flowing both ways, then a stand-in block labelled "mock server" takes the tower's place.
 - **Docs:** https://playwright.dev/docs/mock · https://playwright.dev/docs/api/class-websocketroute · https://playwright.dev/docs/network
+- **Real on screen:** Orderly's planned live dashboard in Chrome with DevTools Network panel filtered to WS, the order feed connection selected and its Messages tab listing frames. Then https://playwright.dev/docs/api/class-websocketroute and https://playwright.dev/docs/mock, its part on WebSockets. Then UI mode with the feed rows asserted.
+- **Story beat:** The live order feed never shows the same orders twice, so the tester feeds it three known orders and finally can assert on it.
 
 #### 21.9 When to mock and when not to
 - **Type:** concept · **Length:** 5 min
@@ -110,6 +126,8 @@ The learner sees every request the page makes, waits on the right one, and repla
 - **Interview questions:** 1) What would you mock in an end-to-end test and what would you never mock? 2) What is the risk of mocking your own backend? 3) When is a HAR recording better than a hand-written mock?
 - **Sketchboard:** 1) A fire drill with a cardboard flame and real exit doors. 2) A line from "all real" to "all fake" with widgets, own API and beacon placed on it.
 - **Docs:** https://playwright.dev/docs/best-practices · https://playwright.dev/docs/mock
+- **Real on screen:** Orderly /dashboard with DevTools Network panel listing its calls, the widget calls to /api/widgets/rates and /api/widgets/weather highlighted beside the own API calls to /api/reports. Then https://playwright.dev/docs/best-practices, the part on avoiding testing third-party dependencies, and https://playwright.dev/docs/mock.
+- **Story beat:** After a week of mocks the team asks what is still real, and the tester draws the line: fake the vendors, never Orderly itself.
 
 #### 21.10 Interview corner: network control
 - **Type:** interview · **Length:** 5 min
@@ -121,6 +139,8 @@ The learner sees every request the page makes, waits on the right one, and repla
 - **Interview questions:** 1) Explain `fulfill`, `continue`, `abort` and `fallback`. 2) `page.route` or `context.route`, and why? 3) How do you avoid a race when waiting for a response? 4) How does HAR replay match requests? 5) How do you mock a WebSocket? 6) Why might a route never fire?
 - **Sketchboard:** 1) Question cards on a table, each with one icon: gate, tape, radio, door. 2) A map of the section as boxes joined by arrows.
 - **Docs:** https://playwright.dev/docs/network · https://playwright.dev/docs/mock
+- **Real on screen:** Short clips from the section answer each card: the DevTools Network panel on Orderly /dashboard, a fulfilled request in the UI mode Network tab, the WebSocket Messages tab on the live dashboard, and the Application panel showing the service worker. Then https://playwright.dev/docs/network and https://playwright.dev/docs/mock on screen.
+- **Story beat:** The widget chapter closes with the tester explaining to a new colleague how Orderly's flaky third-party calls were tamed.
 
 ### Section 22: Time, browser APIs and page scripts  (6 lectures, about 34 min)
 The learner controls what the page believes about time, location, permissions, connectivity and storage. By the end they can test Orderly's session expiry, countdown, warehouse finder and offline banner in seconds and with the same result every run.
@@ -135,6 +155,8 @@ The learner controls what the page believes about time, location, permissions, c
 - **Interview questions:** 1) How do you test date-dependent UI in Playwright? 2) What does `setFixedTime` not freeze? 3) Does the fake clock change the server's time?
 - **Sketchboard:** 1) A wall clock with hands held by a pin while people walk past. 2) Two boxes, "browser clock" faked and "server clock" untouched.
 - **Docs:** https://playwright.dev/docs/clock · https://playwright.dev/docs/emulation
+- **Real on screen:** Orderly /orders in Chrome showing the relative due labels, with DevTools Elements panel selecting one label and its title attribute holding the absolute date. Then https://playwright.dev/docs/clock, the part on fixed time, and https://playwright.dev/docs/emulation, its part on time zones. Then the same test run twice in the terminal with two fixed dates.
+- **Story beat:** A due-date test that passed on Friday fails on Monday, and the tester stops the page's clock so every day looks the same.
 
 #### 22.2 Time travel: `install`, `pauseAt`, `fastForward`, `runFor`
 - **Type:** demo · **Length:** 7 min
@@ -147,6 +169,8 @@ The learner controls what the page believes about time, location, permissions, c
 - **Sketchboard:** 1) A laptop lid closing at noon and opening at half past. 2) A film strip with every frame shown next to a strip with a jump.
 - **3D scene (Three.js):** A clock hovers over a timeline. A hand drags time forward, freezes it at a marker labelled "paused", then fast-forwards while timers on the page flip over.
 - **Docs:** https://playwright.dev/docs/clock · https://playwright.dev/docs/api/class-clock
+- **Real on screen:** https://playwright.dev/docs/clock, the parts on install and on fast-forwarding and running timers, then the Clock class page at https://playwright.dev/docs/api/class-clock. Then UI mode on Orderly's planned session expiry dialog and countdown, the test finishing in seconds with its timeline showing each clock step.
+- **Story beat:** Nobody at Orderly can wait half an hour for a session to expire, so the tester makes the page's time jump instead.
 
 #### 22.3 Page scripts: `addInitScript`, mocking browser APIs, `exposeFunction`
 - **Type:** demo · **Length:** 6 min
@@ -159,6 +183,8 @@ The learner controls what the page believes about time, location, permissions, c
 - **Sketchboard:** 1) A stagehand placing props before the curtain rises. 2) A phone line from a "page" box to a "test" box.
 - **Docs:** https://playwright.dev/docs/mock-browser-apis · https://playwright.dev/docs/evaluating
 - **VERIFY:** The demo app checklist does not say how the cookie banner reacts to `navigator.cookieEnabled`. Confirm the Orderly behaviour, or use the docs' battery example.
+- **Real on screen:** https://playwright.dev/docs/mock-browser-apis and its example of mocking a browser API before the page loads, then https://playwright.dev/docs/evaluating, the part on passing arguments. Then Chrome DevTools Console on an Orderly page reading the mocked value, and UI mode with the collected calls asserted.
+- **Story beat:** Some browser features have no switch in Playwright, so the tester sets the stage before Orderly's scripts even start.
 
 #### 22.4 Permissions, geolocation and offline
 - **Type:** demo · **Length:** 6 min
@@ -170,6 +196,8 @@ The learner controls what the page believes about time, location, permissions, c
 - **Interview questions:** 1) How do you test a feature that needs the user's location? 2) Where can permissions be set? 3) What does offline emulation not cover?
 - **Sketchboard:** 1) A visitor showing a signed pass to a guard. 2) A map pin being moved between two warehouses.
 - **Docs:** https://playwright.dev/docs/emulation · https://playwright.dev/docs/api/class-browsercontext
+- **Real on screen:** Chrome DevTools Sensors panel on an Orderly page to show what a location override is, then the Network conditions offline toggle. Then https://playwright.dev/docs/emulation, its parts on geolocation, permissions and offline. Then UI mode running Orderly's planned nearest warehouse page across two locations and the offline banner.
+- **Story beat:** Customers order from different cities and flaky connections, so the tester moves the browser around the map and cuts its network on purpose.
 
 #### 22.5 Clipboard and web storage: `page.localStorage`, `page.sessionStorage`
 - **Type:** demo · **Length:** 5 min
@@ -182,6 +210,8 @@ The learner controls what the page believes about time, location, permissions, c
 - **Sketchboard:** 1) A person opening a labelled drawer and looking inside. 2) Two drawers, "local" and "session", one emptied when the tab closes.
 - **Docs:** https://playwright.dev/docs/release-notes · https://playwright.dev/docs/api/class-webstorage · https://playwright.dev/docs/auth
 - **VERIFY:** The research file has no clipboard permission names and no clipboard read recipe; `page.localStorage` details come from release notes and the member list only. Read the API pages first.
+- **Real on screen:** Orderly in Chrome with DevTools Application panel open on Local storage and Session storage, keys changing as a preference is set. Then the WebStorage class page at https://playwright.dev/docs/api/class-webstorage and the 1.61 entry on https://playwright.dev/docs/release-notes. Then the headless run in the terminal and the same test in UI mode.
+- **Story beat:** Staff preferences and copied emails live in the browser, not the database, so the tester learns to open those drawers directly.
 
 #### 22.6 Interview corner: time, browser APIs and page scripts
 - **Type:** interview · **Length:** 5 min
@@ -193,6 +223,8 @@ The learner controls what the page believes about time, location, permissions, c
 - **Interview questions:** 1) `setFixedTime` or `install`, and when? 2) How do you test a 30-minute session timeout quickly? 3) How do you mock a browser API that Playwright has no option for? 4) What does `exposeFunction` do? 5) How do you emulate location and offline? 6) How do you read local storage in a test?
 - **Sketchboard:** 1) Question cards with a clock, a stage, a pass and a drawer. 2) One page box surrounded by dials for time, place, permission and network.
 - **Docs:** https://playwright.dev/docs/clock · https://playwright.dev/docs/mock-browser-apis · https://playwright.dev/docs/emulation
+- **Real on screen:** Short clips answer each card: the UI mode timeline of the fast-forwarded session expiry, the DevTools Console showing a mocked browser API value, the Sensors panel with a location override, and the Application panel with Orderly's local storage. Then https://playwright.dev/docs/clock and https://playwright.dev/docs/emulation on screen.
+- **Story beat:** The tester sums up how Orderly's time, location and offline behaviour became testable in seconds instead of hours.
 
 ### Section 23: Visual testing and aria snapshots  (8 lectures, about 48 min)
 The learner compares pages by pixels and by accessibility tree, and keeps the baselines stable across machines. By the end they have visual and aria snapshot tests for Orderly's component gallery and know which checks should not be snapshots at all.
@@ -208,6 +240,8 @@ The learner compares pages by pixels and by accessibility tree, and keeps the ba
 - **Sketchboard:** 1) Two photos side by side with one difference circled. 2) Flow: take picture, compare with stored picture, pass or show the difference.
 - **3D scene (Three.js):** Two translucent page plates labelled "baseline" and "now" slide on top of each other, the differing pixels glow red, and a counter tallies them.
 - **Docs:** https://playwright.dev/docs/test-snapshots
+- **Real on screen:** Orderly's planned visual gallery in Chrome. Then https://playwright.dev/docs/test-snapshots, the part on generating screenshots the first time. Then the terminal showing the first run writing the reference, the snapshots folder in the IDE, and the HTML report from npx playwright show-report with the diff view for the planted bug switch.
+- **Story beat:** A redesign quietly broke a button and no assertion noticed, so the tester starts taking photos of Orderly's components.
 
 #### 23.2 Baselines per platform: why CI and Docker must match
 - **Type:** demo · **Length:** 6 min
@@ -220,6 +254,8 @@ The learner compares pages by pixels and by accessibility tree, and keeps the ba
 - **Sketchboard:** 1) Two printers producing slightly different copies of one picture. 2) One container box used by both "developer" and "CI".
 - **3D scene (Three.js):** Three baseline plates labelled "Mac", "Windows" and "Linux" show slightly different fonts, then a container block labelled "same machine" turns out one matching plate for every run.
 - **Docs:** https://playwright.dev/docs/test-snapshots · https://playwright.dev/docs/docker · https://playwright.dev/docs/best-practices
+- **Real on screen:** https://playwright.dev/docs/test-snapshots, its warning that rendering varies by host, and https://playwright.dev/docs/docker, its part on image tags. Then the IDE snapshots folder showing names with browser and platform, the terminal failing on a missing baseline, and the green run inside the container.
+- **Story beat:** The tester's Mac baselines fail on the team's Linux CI, and the fix is to take every photo in one shared container.
 
 #### 23.3 Tuning the comparison: `maxDiffPixels`, `threshold`, `stylePath`, masking
 - **Type:** demo · **Length:** 6 min
@@ -232,6 +268,8 @@ The learner compares pages by pixels and by accessibility tree, and keeps the ba
 - **Sketchboard:** 1) A photo with tape over a small clock. 2) A dial from "strict" to "lax" with a warning zone.
 - **Docs:** https://playwright.dev/docs/test-snapshots
 - **VERIFY:** The research file names masks only in the demo app table. Confirm the `mask` option and its companions on the API page before scripting.
+- **Real on screen:** Orderly's planned visual gallery in Chrome with DevTools Elements panel selecting the canvas chart and the SVG chart nodes. Then https://playwright.dev/docs/test-snapshots, its part on comparison options. Then terminal runs showing which settings still catch each planted bug switch, and the HTML report's diff view.
+- **Story beat:** The chart on the gallery moves every run, so the tester tapes over it and keeps the rest of Orderly's screenshots strict.
 
 #### 23.4 WebP and the `--update-snapshots` modes
 - **Type:** demo · **Length:** 6 min
@@ -244,6 +282,8 @@ The learner compares pages by pixels and by accessibility tree, and keeps the ba
 - **Sketchboard:** 1) A drawer of passport photos with only two being replaced. 2) Five labelled switches, one per mode.
 - **Docs:** https://playwright.dev/docs/test-snapshots · https://playwright.dev/docs/aria-snapshots · https://playwright.dev/docs/release-notes
 - **VERIFY:** re-read docs for 1.66: the "Blink" expected/actual mode in the HTML report and Trace Viewer, if it is shown.
+- **Real on screen:** https://playwright.dev/docs/test-snapshots, its part on updating screenshots. Then the terminal running each mode, starting with npx playwright test --update-snapshots=missing, the IDE snapshots folder showing which files changed, and the same update triggered from UI mode.
+- **Story beat:** Design ships a new button on purpose, and the tester replaces exactly that photo, not the whole drawer of Orderly baselines.
 
 #### 23.5 Aria snapshots: asserting the accessibility tree
 - **Type:** demo · **Length:** 6 min
@@ -256,6 +296,8 @@ The learner compares pages by pixels and by accessibility tree, and keeps the ba
 - **Sketchboard:** 1) A book open at its table of contents. 2) A page drawn as a tree of labelled boxes.
 - **3D scene (Three.js):** A page peels away to show its accessibility tree as glowing nodes, which flattens into an outline card labelled "expected tree", and the two are laid together for comparison.
 - **Docs:** https://playwright.dev/docs/aria-snapshots
+- **Real on screen:** Orderly /customers/new in Chrome with DevTools Accessibility pane showing roles and names for the form fields, then the full accessibility tree view. Then https://playwright.dev/docs/aria-snapshots, its part on the snapshot template syntax. Then the codegen window generating a snapshot, and a failing diff in UI mode.
+- **Story beat:** Pixel photos break on every font change, so the tester checks the meaning of Orderly's customer form instead of its look.
 
 #### 23.6 Aria snapshots: strict matching, files and updates
 - **Type:** demo · **Length:** 7 min
@@ -268,6 +310,8 @@ The learner compares pages by pixels and by accessibility tree, and keeps the ba
 - **Sketchboard:** 1) Doorman with two guest lists, "at least" and "exactly". 2) One file shared by three browser icons.
 - **Docs:** https://playwright.dev/docs/aria-snapshots · https://playwright.dev/docs/release-notes
 - **VERIFY:** re-read docs for 1.66: aria snapshots now include `[required]` and `<option>` names use `label`. Also confirm the 1.65 unrendered-text change on the guide page.
+- **Real on screen:** Orderly's main navigation in Chrome with DevTools Accessibility tree showing the nav landmark and its links. Then https://playwright.dev/docs/aria-snapshots, its parts on strict matching and snapshot files. Then the IDE showing the snapshot file, and the terminal update run with the source patched.
+- **Story beat:** A feature flag adds a stray link to Orderly's navigation, and only an exact-list snapshot catches it.
 
 #### 23.7 `toMatchSnapshot`, and when snapshot tests help or hurt
 - **Type:** demo · **Length:** 5 min
@@ -279,6 +323,8 @@ The learner compares pages by pixels and by accessibility tree, and keeps the ba
 - **Interview questions:** 1) What is `toMatchSnapshot` for? 2) When would you choose an assertion over a snapshot? 3) What goes wrong when a team approves snapshot updates without reading them?
 - **Sketchboard:** 1) A photocopier copying a page that has a mistake on it. 2) A scale with "fast to write" on one side and "easy to approve blindly" on the other.
 - **Docs:** https://playwright.dev/docs/test-snapshots · https://playwright.dev/docs/aria-snapshots
+- **Real on screen:** Orderly /customers with DevTools Network panel showing the GET /api/customers/export.csv download, then the CSV file opened in the IDE beside its committed snapshot. Then https://playwright.dev/docs/test-snapshots, its part on non-image snapshots. Then the terminal showing the stable pass and the flaky dashboard snapshot beside the stable assertions.
+- **Story beat:** Someone snapshotted the live dashboard and it fails daily, so the tester decides where snapshots help Orderly and where they hurt.
 
 #### 23.8 Interview corner: visual testing and aria snapshots
 - **Type:** interview · **Length:** 6 min
@@ -290,6 +336,8 @@ The learner compares pages by pixels and by accessibility tree, and keeps the ba
 - **Interview questions:** 1) How does `toHaveScreenshot` work on first and later runs? 2) Why do baselines differ between machines and what do you do about it? 3) `threshold` or `maxDiffPixels`? 4) What does `-u` update? 5) Screenshot or aria snapshot, and when? 6) What does `/children: equal` do? 7) When do snapshot tests hurt?
 - **Sketchboard:** 1) Question cards with a camera, a tree and a photocopier. 2) Two columns, "pixels" and "structure", with what each one catches.
 - **Docs:** https://playwright.dev/docs/test-snapshots · https://playwright.dev/docs/aria-snapshots
+- **Real on screen:** Short clips answer each card: the HTML report diff view, the snapshots folder with platform names, the DevTools Accessibility tree on Orderly's navigation and the aria snapshot diff in UI mode. Then https://playwright.dev/docs/test-snapshots and https://playwright.dev/docs/aria-snapshots on screen.
+- **Story beat:** The tester explains to a reviewer why Orderly keeps both pixel photos and structure checks, and when each one lies.
 
 ### Section 24: Accessibility testing  (4 lectures, about 22 min)
 The learner adds automated accessibility scans to the suite and knows their limits. By the end Orderly's pages are scanned through one shared fixture, with known issues handled openly instead of hidden.
@@ -304,6 +352,8 @@ The learner adds automated accessibility scans to the suite and knows their limi
 - **Interview questions:** 1) What kinds of accessibility problems can automation find? 2) What can it not find? 3) Why is `page.accessibility` no longer an answer?
 - **Sketchboard:** 1) A spell checker underlining one word in a letter that makes no sense overall. 2) Two circles: "machine can check" small, "needs a person" large, with an overlap.
 - **Docs:** https://playwright.dev/docs/accessibility-testing · https://playwright.dev/docs/release-notes
+- **Real on screen:** Orderly's planned clean accessibility page and the page with known problems in Chrome, DevTools Accessibility pane on an element with a missing name, then the same element on the clean page. Then https://playwright.dev/docs/accessibility-testing, its opening note on what automated tests can and cannot catch.
+- **Story beat:** A customer using a screen reader cannot finish checkout, and the tester learns what a machine scan could have caught and what it never would.
 
 #### 24.2 Your first scan with `@axe-core/playwright`
 - **Type:** demo · **Length:** 6 min
@@ -315,6 +365,8 @@ The learner adds automated accessibility scans to the suite and knows their limi
 - **Interview questions:** 1) How do you run an accessibility scan in Playwright? 2) Why wait for the page state before `analyze()`? 3) How do you limit a scan to WCAG A and AA rules?
 - **Sketchboard:** 1) An inspector with a clipboard in a doorway. 2) A page going into a scanner and a list coming out.
 - **Docs:** https://playwright.dev/docs/accessibility-testing
+- **Real on screen:** https://playwright.dev/docs/accessibility-testing, its part on scanning a page with Axe. Then Orderly's planned problems page with DevTools Elements panel selecting a flagged node, and the HTML report from npx playwright show-report listing the violation rule ids and targets.
+- **Story beat:** The tester adds Orderly's first accessibility scan, and the page with known problems turns red for the right reasons.
 
 #### 24.3 Scoping, known issues and an accessibility fixture
 - **Type:** demo · **Length:** 6 min
@@ -326,6 +378,8 @@ The learner adds automated accessibility scans to the suite and knows their limi
 - **Interview questions:** 1) How do you deal with a known accessibility issue you cannot fix today? 2) What is the difference between `exclude` and `disableRules`? 3) Why put the Axe configuration in a fixture?
 - **Sketchboard:** 1) A house with one tagged pipe and the alarm still on. 2) One fixture box feeding many test boxes.
 - **Docs:** https://playwright.dev/docs/accessibility-testing · https://playwright.dev/docs/test-fixtures
+- **Real on screen:** Orderly's order form with the HTML dialog open, DevTools Elements panel selecting the dialog node and the Accessibility pane showing its role and label. Then https://playwright.dev/docs/accessibility-testing, its parts on scanning part of a page and handling known issues. Then the HTML report showing the attached results.
+- **Story beat:** One old accessibility issue cannot be fixed this sprint, so the tester tags it openly instead of switching off Orderly's alarm.
 
 #### 24.4 Interview corner: accessibility testing
 - **Type:** interview · **Length:** 5 min
@@ -337,6 +391,8 @@ The learner adds automated accessibility scans to the suite and knows their limi
 - **Interview questions:** 1) How do you add accessibility checks to a Playwright suite? 2) What can an automated scan not tell you? 3) How do you scope a scan and exclude known issues? 4) Why not snapshot all violations? 5) What replaced `page.accessibility`? 6) How do role locators and aria snapshots support accessibility?
 - **Sketchboard:** 1) Question cards with an inspector, a tag and a magnifying glass. 2) A ladder: role locators, aria snapshots, axe scan, manual review.
 - **Docs:** https://playwright.dev/docs/accessibility-testing
+- **Real on screen:** Short clips answer each card: the DevTools Accessibility tree on an Orderly page, the HTML report with Axe violations, the dialog scan's attached results, and https://playwright.dev/docs/accessibility-testing scrolled to its note on manual testing.
+- **Story beat:** The tester tells the team honestly what Orderly's scans prove and what still needs a person with a screen reader.
 
 ### Section 25: Advanced browser features  (8 lectures, about 47 min)
 The learner meets the features that appear in fewer projects but decide whether Playwright fits a product: service workers, extensions, passkeys, component tests, library scripts and recordings. By the end they can use each one from a working example and know which are awareness only.
@@ -351,6 +407,8 @@ The learner meets the features that appear in fewer projects but decide whether 
 - **Interview questions:** 1) How do service workers affect network mocking? 2) How do you tell a response came from a service worker? 3) When would you set `serviceWorkers: 'block'`?
 - **Sketchboard:** 1) A receptionist answering one call from a notebook and forwarding another. 2) Page, service worker and network boxes with two request arrows.
 - **Docs:** https://playwright.dev/docs/service-workers
+- **Real on screen:** Orderly's planned service worker page in Chrome, DevTools Application panel on Service Workers, then the Offline checkbox and a reload served from cache, with the Network panel marking service worker responses. Then https://playwright.dev/docs/service-workers. Then the Chromium project run in UI mode.
+- **Story beat:** Orderly's offline page must keep working when the shop's network drops, so the tester tests the service worker on purpose.
 
 #### 25.2 Testing a Chrome extension
 - **Type:** demo · **Length:** 6 min
@@ -363,6 +421,8 @@ The learner meets the features that appear in fewer projects but decide whether 
 - **Sketchboard:** 1) A car with a roof box on a test track. 2) Browser box holding an "extension" box with popup and worker inside.
 - **Docs:** https://playwright.dev/docs/chrome-extensions
 - **VERIFY:** The sample extension is not in the demo app checklist; it must be added to the course repo plan.
+- **Real on screen:** https://playwright.dev/docs/chrome-extensions, its parts on the persistent context and headless with the chromium channel. Then the headless run in the terminal and the headed run showing the extension popup page, once the sample extension is in the course repo.
+- **Story beat:** The support team builds a small browser helper for Orderly staff, and the tester checks it can be tested like the shop.
 
 #### 25.3 Passkeys and storage state extras
 - **Type:** demo · **Length:** 7 min
@@ -375,6 +435,8 @@ The learner meets the features that appear in fewer projects but decide whether 
 - **Sketchboard:** 1) A locksmith handing over a copied key. 2) A suitcase labelled "state" with compartments: cookies, local storage, IndexedDB, passkeys.
 - **Docs:** https://playwright.dev/docs/auth · https://playwright.dev/docs/api/class-credentials · https://playwright.dev/docs/release-notes
 - **VERIFY:** Orderly's checklist has TOTP but no passkey sign-in; decide the target. `Credentials` method options, `signCount`, `opfs` and `setStorageState` are known from release notes and member lists only.
+- **Real on screen:** https://playwright.dev/docs/auth, its part on storage state, and the Credentials class page at https://playwright.dev/docs/api/class-credentials. Then Chrome DevTools Application panel on Orderly showing Cookies, Local storage and IndexedDB, the parts a saved state can carry. Then the second test starting signed in, in UI mode.
+- **Story beat:** Orderly staff ask for sign-in without passwords, and the tester finds a way to test it without anyone's finger.
 
 #### 25.4 Component testing with the stories model
 - **Type:** demo · **Length:** 7 min
@@ -387,6 +449,8 @@ The learner meets the features that appear in fewer projects but decide whether 
 - **Sketchboard:** 1) A single car part clamped on a workbench. 2) Story, gallery page and test boxes joined by arrows.
 - **Docs:** https://playwright.dev/docs/test-components · https://playwright.dev/docs/release-notes
 - **VERIFY:** Setup starts with `npx playwright init-skills` and a coding agent; record the real setup on the Orderly repo and confirm the gallery contract from the installed skill.
+- **Real on screen:** https://playwright.dev/docs/test-components, its part on stories and the gallery. Then the gallery page in Chrome rendering one combobox story with DevTools Elements panel selecting the combobox node. Then npx playwright test --project=components in the terminal and its result in the HTML report.
+- **Story beat:** The country combobox breaks in many small ways, so the tester tests it alone on a workbench instead of through the whole shop.
 
 #### 25.5 Library mode: Playwright without the test runner
 - **Type:** demo · **Length:** 5 min
@@ -398,6 +462,8 @@ The learner meets the features that appear in fewer projects but decide whether 
 - **Interview questions:** 1) What is the difference between `playwright` and `@playwright/test`? 2) What do you lose in library mode? 3) How do timeouts differ?
 - **Sketchboard:** 1) An engine on a stand beside a complete car. 2) Two columns listing what each package brings, as icons.
 - **Docs:** https://playwright.dev/docs/library
+- **Real on screen:** https://playwright.dev/docs/library, its first script example and the part comparing the library with the test runner. Then the script run with node in the terminal, the headed slowed browser signing in to Orderly, and the saved dashboard screenshot opened from disk.
+- **Story beat:** The manager wants a dashboard picture every morning, a job with no assertions, so the tester uses Playwright without the runner.
 
 #### 25.6 Recordings: `video` options and `page.screencast`
 - **Type:** demo · **Length:** 6 min
@@ -410,6 +476,8 @@ The learner meets the features that appear in fewer projects but decide whether 
 - **Sketchboard:** 1) A flight recorder box next to a film projector. 2) Timeline of a test with a "context closed, video saved" marker.
 - **Docs:** https://playwright.dev/docs/videos · https://playwright.dev/docs/test-use-options · https://playwright.dev/docs/api/class-screencast
 - **VERIFY:** re-read docs for 1.66: `screencast.start({ path: 'video.mp4' })` (Chromium only). Confirm `fps` and `style`, which replaces deprecated `fontSize`, on the API page.
+- **Real on screen:** https://playwright.dev/docs/videos and https://playwright.dev/docs/test-use-options, its part on recording options. Then the test-results folder in the IDE and the recorded video of Orderly's order form played back with action labels shown.
+- **Story beat:** Support wants a short film of the order flow to show customers, so the tester records one, while traces stay for debugging.
 
 #### 25.7 Awareness: WebView2 and Selenium Grid
 - **Type:** concept · **Length:** 5 min
@@ -421,6 +489,8 @@ The learner meets the features that appear in fewer projects but decide whether 
 - **Interview questions:** 1) Can Playwright test a WebView2 application? 2) Can Playwright run on a Selenium Grid, and with which browsers? 3) Why is the Selenium Grid support a risk for a long-term plan?
 - **Sketchboard:** 1) A spare key on a hook by the door. 2) Playwright box linked to a "desktop app window" and a "grid" box, both marked "special case".
 - **Docs:** https://playwright.dev/docs/webview2 · https://playwright.dev/docs/selenium-grid
+- **Real on screen:** https://playwright.dev/docs/webview2, its part on connecting over CDP, and https://playwright.dev/docs/selenium-grid, its notes on which browsers work and its limits. No Orderly capture, the docs pages themselves are the real segment.
+- **Story beat:** A partner asks whether Orderly's tests could run on their old grid, and the tester knows the honest answer and its limits.
 
 #### 25.8 Interview corner: advanced browser features
 - **Type:** interview · **Length:** 5 min
@@ -432,6 +502,8 @@ The learner meets the features that appear in fewer projects but decide whether 
 - **Interview questions:** 1) Which browsers support service worker testing? 2) What is needed to test an extension? 3) How do you automate a passkey login? 4) How does component testing work since 1.62? 5) When would you use library mode? 6) What can and cannot be done with a Selenium Grid?
 - **Sketchboard:** 1) Question cards with a receptionist, a roof box, a key and a workbench. 2) A room plan with the corners highlighted.
 - **Docs:** https://playwright.dev/docs/service-workers · https://playwright.dev/docs/chrome-extensions · https://playwright.dev/docs/test-components
+- **Real on screen:** Short clips answer each card: the DevTools Application panel with Orderly's service worker, the extension popup run, the component gallery story, and the library script's terminal run. Then https://playwright.dev/docs/service-workers and https://playwright.dev/docs/test-components on screen.
+- **Story beat:** The chapter of flaky widgets, offline pages and screenshots closes with the tester able to answer the edge questions about Orderly.
 
 ## Part 5: API testing
 
@@ -449,6 +521,8 @@ The learner who has never called an API learns what a request and a response are
 - **Sketchboard:** 1) A waiter carrying an order between a table and a kitchen door. 2) One "customers" box with five arrows labelled read, create, replace, change, remove.
 - **3D scene (Three.js):** A client block sends packets labelled "get", "post", "put" and "delete" to a server tower, each a different colour, and each returns with a different kind of reply box.
 - **Docs:** research/03-demo-app.md section 7.1 · https://playwright.dev/docs/api-testing
+- **Real on screen:** Orderly /customers in Chrome with DevTools Network panel showing GET /api/customers, then a customer created and the POST appearing, its method and path selected. Then Orderly's API docs page at /api/docs listing the customers operations by method. Then https://playwright.dev/docs/api-testing, its opening part.
+- **Story beat:** The mobile team will call the same backend as the website, so the tester learns what each of Orderly's API methods means.
 
 #### 26.2 Status codes, headers and JSON
 - **Type:** concept · **Length:** 6 min
@@ -461,6 +535,8 @@ The learner who has never called an API learns what a request and a response are
 - **Sketchboard:** 1) An envelope with a stamp, a label and a letter half pulled out. 2) Four buckets for the status families with a face on each.
 - **3D scene (Three.js):** A reply packet opens like a parcel: a top label shows a status number, a side panel holds "headers", and inside sits a neat stack of data blocks labelled "body".
 - **Docs:** research/03-demo-app.md section 7.1 · https://playwright.dev/docs/api/class-apiresponse
+- **Real on screen:** Orderly /customers/new with DevTools Network panel, the POST with a duplicate email selected, Headers tab showing the status and Response tab showing the error JSON. Then GET /api/customers with a single id showing the ETag response header. Then the APIResponse class page at https://playwright.dev/docs/api/class-apiresponse.
+- **Story beat:** The mobile developers ask what every error from Orderly's API means, so the tester reads status, headers and body like a letter.
 
 #### 26.3 How APIs know who you are: auth schemes
 - **Type:** concept · **Length:** 5 min
@@ -473,6 +549,8 @@ The learner who has never called an API learns what a request and a response are
 - **Sketchboard:** 1) A wristband on one arm and a ticket in the other hand. 2) A request drawn as an envelope with the token on the label and the cookie tucked inside.
 - **3D scene (Three.js):** A server tower has three doors labelled "key", "token" and "cookie". Packets with the matching badge pass through, and one without a badge bounces back stamped "denied".
 - **Docs:** research/03-demo-app.md section 7.1 · https://playwright.dev/docs/auth
+- **Real on screen:** Chrome DevTools Application panel on Orderly showing the HttpOnly orderly_session cookie, then the Network panel showing that cookie sent on an API call. Then Orderly's /api/docs page showing its bearer token security scheme. Then https://playwright.dev/docs/auth, its part on authentication with the API.
+- **Story beat:** The mobile app cannot hold a browser cookie, so the tester learns why Orderly's API also accepts a bearer token.
 
 #### 26.4 Reading Orderly's OpenAPI page, and what an API test proves
 - **Type:** demo · **Length:** 6 min
@@ -485,6 +563,8 @@ The learner who has never called an API learns what a request and a response are
 - **Sketchboard:** 1) A menu with dishes and small notes beside each. 2) Two paths to the same kitchen: a long one through the dining room, a short one through the service door.
 - **3D scene (Three.js):** A large map labelled "API description" hovers above the server tower, showing a road to each resource. A packet follows one road and a check mark appears beside it.
 - **Docs:** research/03-demo-app.md section 7.1 · https://playwright.dev/docs/api-testing
+- **Real on screen:** Orderly's API docs page at /api/docs, the customers list endpoint expanded with its parameters and error responses, then tried live with the real response. Then the raw document at /api/openapi.json in the browser. Then the first request test in the terminal, finishing with no browser window.
+- **Story beat:** The mobile team hands over a list of endpoints they depend on, and the tester starts from Orderly's own API contract page.
 
 #### 26.5 Interview corner: APIs and HTTP
 - **Type:** interview · **Length:** 5 min
@@ -496,6 +576,8 @@ The learner who has never called an API learns what a request and a response are
 - **Interview questions:** 1) What is REST? 2) PUT or PATCH? 3) 401 or 403? 4) What is an idempotent request? 5) Cookie or token auth? 6) What is OpenAPI? 7) What does an API test prove that a UI test cannot?
 - **Sketchboard:** 1) Question cards with a waiter, an envelope and a wristband. 2) A request and a response drawn as two envelopes passing each other.
 - **Docs:** https://playwright.dev/docs/api-testing · research/03-demo-app.md section 7.1
+- **Real on screen:** Short clips answer each card: the DevTools Network panel on Orderly /customers with a request's headers and response, the Application panel with the session cookie, and Orderly's /api/docs page with one endpoint expanded. Then https://playwright.dev/docs/api-testing on screen.
+- **Story beat:** Before the mobile launch, the tester can explain Orderly's API in plain words to anyone on the team.
 
 ### Section 27: APIRequestContext in depth  (9 lectures, about 52 min)
 The learner uses Playwright's own HTTP client for every kind of request and assertion. By the end there is a separate API project in the config that starts no browser, and the same skills are tried against a real public API.
@@ -511,6 +593,8 @@ The learner uses Playwright's own HTTP client for every kind of request and asse
 - **Sketchboard:** 1) A stack of envelopes with the address and signature already printed. 2) Test box calling a server box directly, with a greyed-out browser box to the side.
 - **3D scene (Three.js):** A client block with an address sign and a badge labelled "shared headers" sends packets to the server tower, each packet carrying the badge automatically.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/api/class-apirequestcontext
+- **Real on screen:** GET /api/health on Orderly opened in a browser tab, its JSON visible. Then https://playwright.dev/docs/api-testing, its part on configuration for API tests, and the APIRequestContext class page at https://playwright.dev/docs/api/class-apirequestcontext. Then the terminal run with no browser, and the API call's trace opened with npx playwright show-trace.
+- **Story beat:** The mobile team asks for a quick health check of Orderly's API, and the tester's first API test needs no browser at all.
 
 #### 27.2 Every verb and body: `data`, `form`, `multipart`, `params`
 - **Type:** demo · **Length:** 7 min
@@ -523,6 +607,8 @@ The learner uses Playwright's own HTTP client for every kind of request and asse
 - **Sketchboard:** 1) A letter, a paper form and a parcel on a post office counter. 2) One request envelope with slots for address, query, headers and body.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/api/class-apirequestcontext · https://playwright.dev/docs/release-notes
 - **VERIFY:** `multipart` is not in the research file, and `form` appears only on the auth page. Confirm both on the APIRequestContext page. The 1.65 change: string or `URLSearchParams` `params` are appended to an existing query.
+- **Real on screen:** Orderly /customers with DevTools Network panel showing the list request's query string and a create request's JSON payload. Then the APIRequestContext class page at https://playwright.dev/docs/api/class-apirequestcontext, its methods list. Then UI mode with each request's body read in the Network tab.
+- **Story beat:** The mobile app sends forms, JSON and files to Orderly, so the tester practises every kind of request it will send.
 
 #### 27.3 Response assertions, `toBeOK` and typed `request.get<T>()`
 - **Type:** demo · **Length:** 6 min
@@ -535,6 +621,8 @@ The learner uses Playwright's own HTTP client for every kind of request and asse
 - **Sketchboard:** 1) A clerk checking a parcel's label, weight and contents. 2) Three boxes: status, headers, body, each with a tick.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/api/class-apiresponseassertions · https://playwright.dev/docs/api/class-apiresponse
 - **VERIFY:** Typed `request.get<T>()` is in the 1.63 release notes only. Confirm the exact typing and `toBeOK` failure output from a real run.
+- **Real on screen:** The APIResponseAssertions class page at https://playwright.dev/docs/api/class-apiresponseassertions and the APIResponse page at https://playwright.dev/docs/api/class-apiresponse. Then Orderly's customer detail page in the browser for comparison, and the terminal showing a failing assertion with its diff, then green.
+- **Story beat:** The mobile developers need exact fields, not just a success code, so the tester checks every part of Orderly's answer.
 
 #### 27.4 Isolated or shared: two kinds of request context
 - **Type:** demo · **Length:** 6 min
@@ -547,6 +635,8 @@ The learner uses Playwright's own HTTP client for every kind of request and asse
 - **Sketchboard:** 1) Two people at a door, one holding a flatmate's keys, one with empty pockets. 2) Browser context and API context drawn with a shared cookie jar, next to a separate jar.
 - **3D scene (Three.js):** Two client blocks: one sits inside a browser's glass room and shares its cookie jar, the other stands in its own sealed box with an empty jar. Labels "shared" and "isolated".
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/api/class-apirequest
+- **Real on screen:** Orderly signed in, Chrome DevTools Application panel showing the session cookie. Then https://playwright.dev/docs/api-testing, its part on sending API requests from UI tests, and the APIRequest class page at https://playwright.dev/docs/api/class-apirequest. Then UI mode showing the two different statuses side by side.
+- **Story beat:** A test passed in the browser but got refused by the API, and the tester learns which request context carries Orderly's cookies.
 
 #### 27.5 Cookies on a request context
 - **Type:** demo · **Length:** 5 min
@@ -559,6 +649,8 @@ The learner uses Playwright's own HTTP client for every kind of request and asse
 - **Sketchboard:** 1) A hand holding a cloakroom ticket over a bin. 2) A cookie jar with arrows for look, add and empty.
 - **Docs:** https://playwright.dev/docs/api/class-apirequestcontext · https://playwright.dev/docs/release-notes
 - **VERIFY:** re-read docs for 1.66: cookies added with a `url` use the RFC 6265 default path without the final slash. Method signatures are from the member list only.
+- **Real on screen:** Orderly /login signed in with Chrome DevTools Network panel showing POST /api/auth/login and its Set-Cookie header, then the Application panel showing the cookie's flags. Then the APIRequestContext page at https://playwright.dev/docs/api/class-apirequestcontext, its cookie methods, and the terminal run with three statuses.
+- **Story beat:** The mobile team asks what happens when a session is lost, and the tester tears up Orderly's cookie on purpose to find out.
 
 #### 27.6 Timing and connection details: `apiResponse.timing()`
 - **Type:** demo · **Length:** 5 min
@@ -572,6 +664,8 @@ The learner uses Playwright's own HTTP client for every kind of request and asse
 - **3D scene (Three.js):** A packet's trip is drawn as a road in segments labelled "lookup", "connect", "secure", "wait" and "download", with a stopwatch above each segment showing its share of the time.
 - **Docs:** https://playwright.dev/docs/api/class-apiresponse · https://playwright.dev/docs/release-notes
 - **VERIFY:** The research file has no detail on the fields `timing()` returns, and does not contain `failOnStatusCode`, `maxRedirects` or a per-request `timeout`. Read the API pages; include those three options only if confirmed.
+- **Real on screen:** Orderly /dashboard with DevTools Network panel, one API call slowed by the x-orderly-delay header and its Timing tab open. Then the APIResponse class page at https://playwright.dev/docs/api/class-apiresponse, its timing method. Then the HTML report from npx playwright show-report with the timings attached.
+- **Story beat:** The mobile team reports a slow endpoint, and the tester brings a measured number from Orderly's API instead of a feeling.
 
 #### 27.7 A separate API project with no browser
 - **Type:** demo · **Length:** 6 min
@@ -585,6 +679,8 @@ The learner uses Playwright's own HTTP client for every kind of request and asse
 - **3D scene (Three.js):** A run platform splits in two: browser blocks on one side, and a lean platform labelled "API only" with no browser, whose packets go straight to the server and finish first.
 - **Docs:** https://playwright.dev/docs/test-projects · https://playwright.dev/docs/api-testing · https://playwright.dev/docs/library
 - **VERIFY:** Confirm on a real run that the API project launches no browser process.
+- **Real on screen:** https://playwright.dev/docs/test-projects, its part on configuring projects. Then npx playwright test --project=api in the terminal, and the HTML report from npx playwright show-report listing the api project next to the browser projects.
+- **Story beat:** The mobile team wants API feedback in seconds, so the tester gives Orderly's API checks their own express lane.
 
 #### 27.8 A real public API: GitHub REST
 - **Type:** demo · **Length:** 6 min
@@ -597,6 +693,8 @@ The learner uses Playwright's own HTTP client for every kind of request and asse
 - **Sketchboard:** 1) A learner car leaving the practice yard for a real road. 2) Setup, test and cleanup boxes in a row around a "real service" cloud.
 - **Docs:** https://playwright.dev/docs/api-testing · research/03-demo-app.md section 8
 - **VERIFY:** GitHub endpoint paths and current rate limits are not in the research files. Take them from the docs page and GitHub's own documentation. State that the site may change.
+- **Real on screen:** https://playwright.dev/docs/api-testing, its GitHub API example. Then the created item on github.com in the test repository, account details blurred, and the terminal showing the run with the token and the clear failure without it.
+- **Story beat:** Before trusting the suite with the mobile launch, the tester tries it on a real public API that has no reset button.
 
 #### 27.9 Interview corner: APIRequestContext
 - **Type:** interview · **Length:** 6 min
@@ -608,6 +706,8 @@ The learner uses Playwright's own HTTP client for every kind of request and asse
 - **Interview questions:** 1) What is the `request` fixture? 2) `data`, `form` or `multipart`? 3) How do you set a base address and headers for all API tests? 4) `page.request` or an isolated context? 5) How do you assert a response properly? 6) How do you read cookies and timing? 7) How do you run API tests with no browser?
 - **Sketchboard:** 1) An open toolbox with each tool drawn in its slot. 2) Question cards with an envelope, a cookie jar and a stopwatch.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/api/class-apirequestcontext
+- **Real on screen:** Short clips answer each card: the Network panel request payloads on Orderly, the APIRequestContext page at https://playwright.dev/docs/api/class-apirequestcontext, the api project run in the terminal, and the Application panel cookie view. Then https://playwright.dev/docs/api-testing on screen.
+- **Story beat:** The tester can now name every tool in Orderly's API kit when the mobile lead asks how the API is covered.
 
 ### Section 28: Serious API testing  (8 lectures, about 48 min)
 The learner moves from "the endpoint answers" to tests that find real defects: auth, error paths, contracts, lists and data hygiene. By the end Orderly's API has a suite an experienced reviewer would accept.
@@ -623,6 +723,8 @@ The learner moves from "the endpoint answers" to tests that find real defects: a
 - **Sketchboard:** 1) Three badges of different colours at three doors. 2) Three context boxes, each with its own key, pointing at one server.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/auth
 - **VERIFY:** The status code Orderly returns to a viewer for a forbidden action is not in the demo app checklist.
+- **Real on screen:** Orderly signed in as admin, manager and viewer in three windows, DevTools Network panel showing the same request and the viewer's refusal. Then https://playwright.dev/docs/auth, its part on authentication per role, and UI mode with one test title per role.
+- **Story beat:** The mobile app will have staff with different roles, so the tester proves the viewer cannot do what the admin can.
 
 #### 28.2 Negative tests: 409 and 422
 - **Type:** demo · **Length:** 6 min
@@ -635,6 +737,8 @@ The learner moves from "the endpoint answers" to tests that find real defects: a
 - **Sketchboard:** 1) A hand trying several wrong keys in a lock. 2) A gate with arrows bouncing off, each labelled with a plain reason.
 - **Docs:** https://playwright.dev/docs/api-testing · research/03-demo-app.md section 7.1
 - **VERIFY:** Which exact Orderly requests produce 409 and 422, and the error body shape, come from the app once built.
+- **Real on screen:** Orderly /customers/new with the client validation blocking the input, then DevTools Network panel showing the server's refusal body for a duplicate email. Then Orderly's /api/docs page showing the customers create endpoint's error responses. Then UI mode listing each invalid case as its own test.
+- **Story beat:** The mobile app skips the website's form checks, so the tester makes sure Orderly's API refuses bad data on its own.
 
 #### 28.3 Concurrency rules: ETag, If-Match and the idempotency key
 - **Type:** demo · **Length:** 6 min
@@ -647,6 +751,8 @@ The learner moves from "the endpoint answers" to tests that find real defects: a
 - **Sketchboard:** 1) Two people editing the same paper, one holding an old version sticker. 2) A cashier checking a receipt number before charging.
 - **Docs:** research/03-demo-app.md section 7.1 · https://playwright.dev/docs/api/class-apirequestcontext
 - **VERIFY:** Header names for the idempotency key and the status codes for a stale `If-Match` are not in the research file.
+- **Real on screen:** Orderly customer detail with DevTools Network panel showing the ETag response header on the single-customer GET, then an update request with If-Match. Then Orderly's /api/docs page for the customer update endpoint. Then UI mode with headers shown per request.
+- **Story beat:** Mobile clients retry on bad signal, so the tester checks Orderly never doubles an order or overwrites a colleague's edit.
 
 #### 28.4 Schema validation with Zod or ajv
 - **Type:** demo · **Length:** 7 min
@@ -659,6 +765,8 @@ The learner moves from "the endpoint answers" to tests that find real defects: a
 - **Sketchboard:** 1) A customs officer checking each box on a form. 2) A response shape laid over a template with one piece not fitting.
 - **Docs:** research/04-integrations.md section 9 · research/03-demo-app.md section 7.1
 - **VERIFY:** Versions are `zod` 4.6.7 and `ajv` 8.20.0; Zod 3 examples need changes. How `ajv` consumes an OpenAPI 3.1 document is not in the research file; prove it on the real document.
+- **Real on screen:** Orderly's /api/docs page with the customer schema expanded, then the raw /api/openapi.json in the browser. Then the terminal showing a planted contract break failing with the path of the wrong field.
+- **Story beat:** The mobile app crashes if one field is renamed, so the tester checks every Orderly response against the contract.
 
 #### 28.5 Pagination, sorting and filtering
 - **Type:** demo · **Length:** 6 min
@@ -671,6 +779,8 @@ The learner moves from "the endpoint answers" to tests that find real defects: a
 - **Sketchboard:** 1) A phone book with a page being checked for order. 2) A row of page boxes with the last one half full.
 - **Docs:** https://playwright.dev/docs/api-testing · research/03-demo-app.md section 7.1
 - **VERIFY:** Orderly's query parameter names for page, size, sort and filter must come from its OpenAPI document.
+- **Real on screen:** Orderly /customers paging and sorting, DevTools Network panel showing the query string on each GET /api/customers and the total in the response. Then Orderly's /api/docs page with the list parameters. Then UI mode with each edge case as a step.
+- **Story beat:** The mobile app scrolls through every customer page, so the tester checks Orderly's last page, empty filter and sort ties.
 
 #### 28.6 Test data builders with Faker, and cleanup
 - **Type:** demo · **Length:** 6 min
@@ -683,6 +793,8 @@ The learner moves from "the endpoint answers" to tests that find real defects: a
 - **Sketchboard:** 1) A cookie cutter and a tray of identical cookies with different toppings. 2) A fixture drawn as "create", "use", "tidy up".
 - **Docs:** research/04-integrations.md section 9 · research/03-demo-app.md section 7.1 · https://playwright.dev/docs/test-fixtures
 - **VERIFY:** `@faker-js/faker` is 10.6.0; confirm its seeding call. Testcontainers (12.2.2, in `globalSetup` or a worker fixture, needs Docker on the runner) is a one-sentence mention for teams with a real database.
+- **Real on screen:** Orderly /customers showing generated customers appearing, then Orderly's /api/docs page for the test reset endpoint. Then https://playwright.dev/docs/test-fixtures, its part on creating a fixture. Then a parallel run in the terminal finishing with no collisions.
+- **Story beat:** The mobile team's tests and ours share Orderly workspaces, so the tester builds fresh data per test and cleans up after it.
 
 #### 28.7 GraphQL requests
 - **Type:** demo · **Length:** 5 min
@@ -695,6 +807,8 @@ The learner moves from "the endpoint answers" to tests that find real defects: a
 - **Sketchboard:** 1) A set-meal board next to a blank order slip. 2) Many REST doors on one side, a single GraphQL door on the other.
 - **Docs:** https://playwright.dev/docs/api-testing · research/03-demo-app.md section 7.1
 - **VERIFY:** Orderly's GraphQL path, schema and error behaviour come from the app once built.
+- **Real on screen:** Orderly's planned GraphQL endpoint called from the page, DevTools Network panel showing the single POST with its query in the Payload tab and an errors part in the response. Then https://playwright.dev/docs/api-testing. Then UI mode showing the request body.
+- **Story beat:** The mobile team prefers GraphQL, so the tester learns that a success code from Orderly can still hide a failed query.
 
 #### 28.8 Interview corner: serious API testing
 - **Type:** interview · **Length:** 6 min
@@ -706,6 +820,8 @@ The learner moves from "the endpoint answers" to tests that find real defects: a
 - **Interview questions:** 1) How do you test permissions through the API? 2) Give three negative tests for a create endpoint. 3) What does an idempotency key protect against? 4) How do you validate a response schema? 5) How do you test pagination and sorting? 6) What is your test data and cleanup strategy? 7) What is special about asserting GraphQL responses?
 - **Sketchboard:** 1) Question cards with badges, a lock, a receipt and a customs form. 2) A checklist drawn as seven ticked boxes with icons.
 - **Docs:** https://playwright.dev/docs/api-testing · research/03-demo-app.md section 7.1
+- **Real on screen:** Short clips answer each card: the viewer's refusal in the Network panel, the ETag header on Orderly's customer GET, the schema on the /api/docs page, and the UI mode list of negative cases. Then https://playwright.dev/docs/api-testing on screen.
+- **Story beat:** The mobile lead reviews the API suite, and the tester explains why it finds real defects, not only answers.
 
 ### Section 29: UI and API together  (6 lectures, about 35 min)
 The learner combines both layers in one test: fast setup by API, real checks in the UI, and API checks behind UI actions. By the end they can choose the cheapest level for any check and show the time saved with real numbers.
@@ -721,6 +837,8 @@ The learner combines both layers in one test: fast setup by API, real checks in 
 - **Sketchboard:** 1) Stagehands arranging furniture behind a closed curtain. 2) API arrow filling a database box, then a browser reading from it.
 - **3D scene (Three.js):** A packet labelled "create" shoots straight into the server tower, then a browser block opens and the new record slides into view on its page.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/test-fixtures
+- **Real on screen:** Orderly /customers showing the API-created row, DevTools Network panel showing only the list request and no form submission. Then https://playwright.dev/docs/api-testing, its part on preparing server state. Then UI mode with the API step and UI steps on one timeline.
+- **Story beat:** The mobile launch needs faster tests, so the tester creates Orderly data by API and keeps the browser for what users see.
 
 #### 29.2 Act in the UI, assert by API: the audit log
 - **Type:** demo · **Length:** 6 min
@@ -734,6 +852,8 @@ The learner combines both layers in one test: fast setup by API, real checks in 
 - **3D scene (Three.js):** A hand presses a button inside the browser block, a packet flows to the server, and a second packet labelled "check" reads the "audit log" shelf, which shows the new entry.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/test-assertions
 - **VERIFY:** How the audit log is exposed by API, and which planted defect of the buggy build fits, come from the app once built.
+- **Real on screen:** Orderly /customers/:id/edit saved with the toast visible, DevTools Network panel showing the PUT and its response. Then https://playwright.dev/docs/api-testing, its part on validating postconditions, and https://playwright.dev/docs/test-assertions, its part on polling assertions. Then UI mode with the stored record checked.
+- **Story beat:** A toast said saved, but the mobile app saw old data, so the tester checks what Orderly's server really stored.
 
 #### 29.3 Log in by API, reuse the session in the browser
 - **Type:** demo · **Length:** 6 min
@@ -746,6 +866,8 @@ The learner combines both layers in one test: fast setup by API, real checks in 
 - **Sketchboard:** 1) A visitor with a wristband walking past several doors. 2) Setup box producing a "state" card handed to three browser boxes.
 - **3D scene (Three.js):** A packet labelled "login" brings back a key card from the server, the card is carried into a browser's glass room, and the room's door opens already signed in.
 - **Docs:** https://playwright.dev/docs/auth · https://playwright.dev/docs/api-testing
+- **Real on screen:** https://playwright.dev/docs/auth, its part on authenticating with an API request in a setup project. Then Chrome DevTools Application panel showing the Orderly session cookie, and the HTML report from npx playwright show-report with the setup project listed first and tests opening straight on /dashboard.
+- **Story beat:** The login page is shared by web and mobile staff, so the tester signs in once by API and lets every browser test start inside.
 
 #### 29.4 Mocking by GraphQL operation
 - **Type:** demo · **Length:** 6 min
@@ -758,6 +880,8 @@ The learner combines both layers in one test: fast setup by API, real checks in 
 - **Sketchboard:** 1) A clerk at one desk sorting letters by subject line. 2) One door with many letters going in and one being swapped.
 - **Docs:** https://playwright.dev/docs/mock · https://playwright.dev/docs/api/class-request · https://playwright.dev/docs/api/class-route
 - **VERIFY:** Which Orderly page uses GraphQL, and its operation names, are not in the demo app checklist. `route.fallback` details as in 21.4.
+- **Real on screen:** Orderly's planned GraphQL page with DevTools Network panel showing several POSTs to one address, each Payload naming a different operation. Then https://playwright.dev/docs/mock and the Request class page at https://playwright.dev/docs/api/class-request. Then UI mode with one fulfilled and several real requests.
+- **Story beat:** The mobile team needs the empty-list screen checked, so the tester fakes one GraphQL query and leaves the rest of Orderly real.
 
 #### 29.5 Choosing the level for a check, with a real speed comparison
 - **Type:** demo · **Length:** 6 min
@@ -771,6 +895,8 @@ The learner combines both layers in one test: fast setup by API, real checks in 
 - **3D scene (Three.js):** Two tracks race to the same check: a long one through the browser block and a short direct one to the server, with a timer above each showing the difference.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/test-reporters · https://playwright.dev/docs/best-practices
 - **VERIFY:** No timing figures exist yet. Every number spoken must come from a logged real run of these two files.
+- **Real on screen:** https://playwright.dev/docs/test-reporters, its part on the HTML reporter. Then both projects run in the terminal, and the HTML report from npx playwright show-report with its Speedboard tab comparing durations, numbers read only from that logged run.
+- **Story beat:** Before the mobile launch the tester shows the team measured proof that most Orderly rule checks belong at the API level.
 
 #### 29.6 Interview corner: UI and API together
 - **Type:** interview · **Length:** 5 min
@@ -782,3 +908,5 @@ The learner combines both layers in one test: fast setup by API, real checks in 
 - **Interview questions:** 1) How do you combine API and UI in one test? 2) Why verify a UI action through the API? 3) How is an API login reused in the browser? 4) How do you mock one GraphQL operation? 5) How do you choose the level for a check? 6) How would you speed up a slow end-to-end suite?
 - **Sketchboard:** 1) Question cards with a stage crew, a bank statement, a wristband and a pyramid. 2) Browser and API boxes with arrows both ways around one server.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/auth · https://playwright.dev/docs/mock
+- **Real on screen:** Short clips answer each card: the UI mode timeline with API setup and UI steps, the setup project in the HTML report, the GraphQL operation in the DevTools Payload tab, and the Speedboard comparison. Then https://playwright.dev/docs/api-testing and https://playwright.dev/docs/auth on screen.
+- **Story beat:** The API is tested, the mobile app ships, and the tester can tell the story of mixing UI and API checks at Orderly.

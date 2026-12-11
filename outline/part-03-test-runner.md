@@ -13,6 +13,8 @@ The learner reads and writes `playwright.config.ts` with confidence and knows wh
 - **Interview questions:** 1) What is the difference between a top-level option and a `use` option? 2) Why does the basic config set `globalTimeout`? 3) What does `workers: '50%'` mean?
 - **Sketchboard:** 1) A race organiser holding a rule sheet next to a runner holding a kit bag, labelled "how the run behaves" and "what each test gets".
 - **Docs:** https://playwright.dev/docs/test-configuration
+- **Real on screen:** The Configuration page at https://playwright.dev/docs/test-configuration, scrolled to its basic configuration example and the note that runner options stay out of use. Then Orderly /login opened through baseURL in a headed run, and the terminal run followed by the HTML report from npx playwright show-report.
+- **Story beat:** Day one of the growing suite: before Orderly's tests can scale, the team needs one config everyone reads the same way.
 
 #### 13.2 Which files are tests: `testDir`, `testMatch`, `testIgnore`
 - **Type:** demo · **Length:** 4 min
@@ -24,6 +26,8 @@ The learner reads and writes `playwright.config.ts` with confidence and knows wh
 - **Interview questions:** 1) Which file names does Playwright treat as tests by default? 2) How do you exclude a folder from the run? 3) How do you see which tests would run without running them?
 - **Sketchboard:** 1) A sieve over a pile of papers: papers with a "test" stamp fall through to the runner, the rest stay behind.
 - **Docs:** https://playwright.dev/docs/test-configuration · https://playwright.dev/docs/test-cli
+- **Real on screen:** The Configuration page at https://playwright.dev/docs/test-configuration, section on filtering tests (testDir, testMatch, testIgnore), and the --list flag on https://playwright.dev/docs/test-cli. Then the terminal output of npx playwright test --list before and after testIgnore, showing the work-in-progress folder dropping out.
+- **Story beat:** Half-finished specs keep sneaking into Orderly's runs, so the team decides exactly which files count as tests.
 
 #### 13.3 A tour of the `use` options
 - **Type:** concept · **Length:** 6 min
@@ -35,6 +39,8 @@ The learner reads and writes `playwright.config.ts` with confidence and knows wh
 - **Interview questions:** 1) What are the default values of `actionTimeout` and `navigationTimeout`? 2) How many modes do `trace` and `video` have, and name three? 3) Does a context you create with `browser.newContext()` inherit the `use` options?
 - **Sketchboard:** 1) A five-drawer toolbox labelled Basic, Emulation, Network, Recording, Other. 2) Seven small lamps in a row for the recording modes, some lit only after a failure or a retry.
 - **Docs:** https://playwright.dev/docs/test-use-options · https://playwright.dev/docs/api/class-testoptions
+- **Real on screen:** The Test use options page at https://playwright.dev/docs/test-use-options, scrolled through its groups (basic, emulation, network, recording, other), then the TestOptions list at https://playwright.dev/docs/api/class-testoptions. One real capture of Orderly /customers with DevTools Network panel open, showing extraHTTPHeaders on the request headers.
+- **Story beat:** Every Orderly test now needs the same equipment, so the team learns which drawer of use options holds each piece.
 
 #### 13.4 Three scopes: global, project and `test.use`
 - **Type:** demo · **Length:** 5 min
@@ -47,6 +53,8 @@ The learner reads and writes `playwright.config.ts` with confidence and knows wh
 - **Sketchboard:** 1) Three nested boxes: Company, Team, One person, with an arrow showing the innermost one wins.
 - **Docs:** https://playwright.dev/docs/test-use-options
 - **VERIFY:** The research file lists the scopes as global, per-project and per-file/describe; confirm the exact error text when `test.use` is called inside a test before using question 3.
+- **Real on screen:** The Test use options page at https://playwright.dev/docs/test-use-options, section on configuration scopes. Then UI mode from npx playwright test --ui showing the planned Orderly i18n page under the global, German project and test.use locales, with DevTools Elements panel on the html node showing its lang attribute.
+- **Story beat:** Orderly's German customers arrive, and the team sets the language once per scope instead of in every file.
 
 #### 13.5 `webServer`: let the run start Orderly
 - **Type:** demo · **Length:** 7 min
@@ -59,6 +67,8 @@ The learner reads and writes `playwright.config.ts` with confidence and knows wh
 - **Sketchboard:** 1) A stage manager switching on a theatre, a green light, then actors walking in. 2) Two kitchens (front and back) that must both open before the restaurant does.
 - **Docs:** https://playwright.dev/docs/test-webserver · https://github.com/microsoft/playwright/releases/tag/v1.66.0
 - **VERIFY:** re-read docs for 1.66: `testProject.webServer` (starts only when the project or a dependent is selected, after `globalSetup`, stops before `globalTeardown`). Show it only after playwright.dev documents it.
+- **Real on screen:** The Web server page at https://playwright.dev/docs/test-webserver, sections on the webServer block and multiple web servers. Then the terminal run with the server log prefix as Orderly starts by itself, Orderly /api/health opened in the browser, and a second run that reuses the running server. The 1.66 per-project webServer is not shown.
+- **Story beat:** New teammates keep forgetting to start Orderly first, so the run itself opens the shop before any test walks in.
 
 #### 13.6 Environment variables, `.env` and the CLI flags that override config
 - **Type:** demo · **Length:** 6 min
@@ -70,6 +80,8 @@ The learner reads and writes `playwright.config.ts` with confidence and knows wh
 - **Interview questions:** 1) How would you run the same suite against staging without editing the config? 2) What is the difference between `--reporter` and `--add-reporter`? 3) Where should passwords for tests live?
 - **Sketchboard:** 1) A thermostat with a weekly schedule and a hand pressing a temporary override button.
 - **Docs:** https://playwright.dev/docs/test-parameterize · https://playwright.dev/docs/test-cli
+- **Real on screen:** The Parameterize tests page at https://playwright.dev/docs/test-parameterize, section on passing environment variables and the .env file, then the options table at https://playwright.dev/docs/test-cli. Then Orderly /login opened on the URL taken from the environment, and three terminal runs of the same suite with different flags, including --reporter against --add-reporter.
+- **Story beat:** Orderly now has a staging copy, and the same suite must point at it without anyone editing the config.
 
 #### 13.7 Interview corner: Configuration
 - **Type:** interview · **Length:** 5 min
@@ -81,6 +93,8 @@ The learner reads and writes `playwright.config.ts` with confidence and knows wh
 - **Interview questions:** 1) Walk me through your `playwright.config.ts`. 2) Top-level option or `use` option: how do you decide? 3) How does your suite start the application on CI, and how does it know the app is ready?
 - **Sketchboard:** 1) A floor plan of a house with rooms labelled Runner rules, Test equipment, Projects, Web server.
 - **Docs:** https://playwright.dev/docs/test-configuration · https://playwright.dev/docs/test-use-options · https://playwright.dev/docs/test-webserver · https://playwright.dev/docs/test-cli
+- **Real on screen:** Each answer cuts to a clip from the section: the Configuration page at https://playwright.dev/docs/test-configuration, the Orderly config file in the IDE, the terminal log of webServer starting Orderly, and the HTML report from the run. A Mermaid diagram of config, projects and webServer drawn from the repo's playwright.config.ts.
+- **Story beat:** A new hire asks how Orderly's suite is set up, and the learner explains the config without opening it.
 
 ### Section 14: Organising tests: hooks, annotations, tags, steps  (7 lectures, about 39 min)
 The learner structures a growing suite so that a report reads like a description of the product. By the end the Orderly tests are grouped, tagged, annotated with ticket ids, split into steps and protected against a forgotten `test.only`.
@@ -96,6 +110,8 @@ The learner structures a growing suite so that a report reads like a description
 - **Sketchboard:** 1) A dinner timeline: table set once, hands washed before each of three meals, table cleared once.
 - **Docs:** https://playwright.dev/docs/writing-tests · https://playwright.dev/docs/test-retries
 - **VERIFY:** The research file does not state the order of hooks across nested `test.describe` blocks or of several hooks of the same kind; check the `test.beforeEach` API page before scripting that part.
+- **Real on screen:** The Writing tests page at https://playwright.dev/docs/writing-tests, section on hooks, and the Retries page at https://playwright.dev/docs/test-retries, section on the worker process. Then Orderly /customers in a headed run, and the HTML report showing hook steps in order, then the failing run where beforeAll runs again in a new worker.
+- **Story beat:** The customers tests keep repeating the same setup, and the growing suite needs hooks that run in a predictable order.
 
 #### 14.2 `test.skip`, `test.fixme`, `test.fail`, `test.slow`
 - **Type:** demo · **Length:** 6 min
@@ -108,6 +124,8 @@ The learner structures a growing suite so that a report reads like a description
 - **Sketchboard:** 1) Four road signs on one road, each with a plain-English label and a small note card for the reason.
 - **Docs:** https://playwright.dev/docs/test-annotations · https://playwright.dev/docs/release-notes
 - **VERIFY:** The description-only form (`test.skip('Not implemented yet')`, 1.65 release notes) is not on the annotations guide page; confirm on the `test.skip` API page before showing it.
+- **Real on screen:** The Annotations page at https://playwright.dev/docs/test-annotations, sections on focus, skip, fixme, fail and slow, and conditional skip. Then Orderly /tasks and the slow dashboard at /dashboard in the browser, and the HTML report filtered to skipped, expected-to-fail and slow tests.
+- **Story beat:** Some Orderly tests are blocked by known bugs, and the team marks them honestly instead of commenting them out.
 
 #### 14.3 Tags and `--grep`
 - **Type:** demo · **Length:** 5 min
@@ -119,6 +137,8 @@ The learner structures a growing suite so that a report reads like a description
 - **Interview questions:** 1) How do you run only smoke tests? 2) How do you run tests that have both of two tags? 3) What rule must a tag name follow?
 - **Sketchboard:** 1) A folder of pages with coloured tabs; a hand pulls out only the pages with a red tab.
 - **Docs:** https://playwright.dev/docs/test-annotations · https://playwright.dev/docs/test-cli
+- **Real on screen:** The Annotations page at https://playwright.dev/docs/test-annotations, section on tag tests, and the --grep and --grep-invert rows on https://playwright.dev/docs/test-cli. Then Orderly /login and /orders/new in the browser, four filtered terminal runs, and the HTML report showing the tags on each test.
+- **Story beat:** Orderly's suite is too big to run in full on every change, so the team tags a smoke slice it can run in minutes.
 
 #### 14.4 Custom annotations: ticket and test-case ids
 - **Type:** demo · **Length:** 5 min
@@ -130,6 +150,8 @@ The learner structures a growing suite so that a report reads like a description
 - **Interview questions:** 1) How do you link a test to a ticket? 2) What is the difference between a tag and an annotation? 3) How do you add an annotation while the test is running?
 - **Sketchboard:** 1) A suitcase with two luggage tags, "ticket" and "test case", on a conveyor belt going to a report desk.
 - **Docs:** https://playwright.dev/docs/test-annotations · https://playwright.dev/docs/api/class-testinfo
+- **Real on screen:** The Annotations page at https://playwright.dev/docs/test-annotations, section on annotating tests, and the annotations property on https://playwright.dev/docs/api/class-testinfo. Then Orderly /orders/new in the browser and the HTML report showing the issue annotation, the runtime version annotation, and the hidden underscore one missing.
+- **Story beat:** Orderly's bug tracker gets busy, and every test must point to its ticket without stuffing numbers into titles.
 
 #### 14.5 `test.step`: make the report read like the scenario
 - **Type:** demo · **Length:** 6 min
@@ -142,6 +164,8 @@ The learner structures a growing suite so that a report reads like a description
 - **Sketchboard:** 1) A book open at a contents page with three chapters, one marked with a red bookmark for "failed here".
 - **Docs:** https://playwright.dev/docs/api/class-test · https://playwright.dev/docs/api/class-teststepinfo · https://playwright.dev/docs/release-notes
 - **VERIFY:** The research file confirms `test.step(title, body, { subtitle, params })`, `test.step.skip` and `TestStepInfo`; it does not list the `box` option or return values of `test.step`. Read the `test.step` API page before scripting.
+- **Real on screen:** The test.step section of https://playwright.dev/docs/api/class-test and the TestStepInfo page at https://playwright.dev/docs/api/class-teststepinfo. Then Orderly /orders/new during the run, the HTML report step tree, and the trace viewer opened on the failure inside step two. The box option is shown only once the API page confirms it.
+- **Story beat:** A failed order test on Orderly reads like a line number, and the team wants the report to tell the story instead.
 
 #### 14.6 `testInfo`, attachments, `test.only` and `forbidOnly`
 - **Type:** demo · **Length:** 6 min
@@ -153,6 +177,8 @@ The learner structures a growing suite so that a report reads like a description
 - **Interview questions:** 1) How do you attach a file or text to the report? 2) What does `forbidOnly` protect against? 3) How do you get a unique output path for a test?
 - **Sketchboard:** 1) A clipboard on a hospital bed with a paper clipped on. 2) A gate guard stopping one runner wearing an "only me" shirt.
 - **Docs:** https://playwright.dev/docs/api/class-testinfo · https://playwright.dev/docs/test-annotations · https://playwright.dev/docs/test-configuration
+- **Real on screen:** The TestInfo page at https://playwright.dev/docs/api/class-testinfo, sections on attach and outputPath, and the forbidOnly option on https://playwright.dev/docs/test-configuration. Then the CSV export on Orderly /customers, the HTML report with the attachment, and the failing terminal run with --forbid-only.
+- **Story beat:** Someone commits a focused test and Orderly's suite quietly shrinks to one test, so the team builds a gate against it.
 
 #### 14.7 Interview corner: Organising tests
 - **Type:** interview · **Length:** 5 min
@@ -164,6 +190,8 @@ The learner structures a growing suite so that a report reads like a description
 - **Interview questions:** 1) `test.skip`, `test.fixme` and `test.fail`: when do you use each? 2) How do you run only smoke tests for one feature? 3) Your CI ran one test instead of five hundred. What happened and how do you prevent it?
 - **Sketchboard:** 1) Moving boxes with clear labels on a shelf, one unlabelled box with a question mark.
 - **Docs:** https://playwright.dev/docs/test-annotations · https://playwright.dev/docs/api/class-test · https://playwright.dev/docs/api/class-testinfo
+- **Real on screen:** Each answer is a short clip from the section: the Annotations page at https://playwright.dev/docs/test-annotations, the HTML report with tags, skipped and flaky labels, the step tree in the trace viewer, and the failing --forbid-only run in the terminal. Orderly /customers, /orders/new and /tasks appear as the scenes behind each answer.
+- **Story beat:** Orderly's suite has grown into hundreds of tests, and the learner explains how anyone can still find their way around it.
 
 ### Section 15: Fixtures  (10 lectures, about 56 min)
 The learner understands fixtures well enough to write their own, which is the base of the framework built later. By the end Orderly has a fixtures file with a page object fixture, a worker-scoped workspace, an automatic fixture and typed options.
@@ -179,6 +207,8 @@ The learner understands fixtures well enough to write their own, which is the ba
 - **Sketchboard:** 1) A table where everyone gets the same set menu, next to a table where each person has only the plates they ordered.
 - **3D scene (Three.js):** A test block rides a conveyor. Tools labelled "page", "user" and "data" lower into place before it runs and lift away after, while a tangled pile labelled "shared hooks" fades out.
 - **Docs:** https://playwright.dev/docs/test-fixtures
+- **Real on screen:** The Fixtures page at https://playwright.dev/docs/test-fixtures, section listing why fixtures beat hooks (encapsulation, reusability, on demand, composable, flexible). Then the three Orderly spec files with their repeated beforeEach blocks in the IDE, and a Mermaid diagram of the replacing fixture drawn from the repo's fixtures file.
+- **Story beat:** Three Orderly spec files copy the same setup, and the team looks for a better way before the suite doubles.
 
 #### 15.2 The built-in fixtures
 - **Type:** demo · **Length:** 4 min
@@ -190,6 +220,8 @@ The learner understands fixtures well enough to write their own, which is the ba
 - **Interview questions:** 1) List the built-in fixtures. 2) Which built-in fixture is shared between tests? 3) What type is the `request` fixture?
 - **Sketchboard:** 1) A hotel building labelled Browser with separate rooms labelled Context, each with one guest labelled Page.
 - **Docs:** https://playwright.dev/docs/test-fixtures · https://playwright.dev/docs/api/class-fixtures
+- **Real on screen:** The Fixtures page at https://playwright.dev/docs/test-fixtures, section on built-in fixtures, and the Fixtures class at https://playwright.dev/docs/api/class-fixtures. Then Orderly /login in a headed run, the request-only test with no browser window, and the trace viewer showing a fresh context for each test.
+- **Story beat:** The learner realises the page they have used since day one at Orderly was a fixture all along.
 
 #### 15.3 Your first custom fixture and the `use` callback
 - **Type:** demo · **Length:** 7 min
@@ -202,6 +234,8 @@ The learner understands fixtures well enough to write their own, which is the ba
 - **Sketchboard:** 1) Three panels: waiter brings plate, waiter waits while guest eats, waiter clears table, labelled Setup, Test runs, Teardown.
 - **3D scene (Three.js):** A timeline split into bands labelled "setup", "test" and "teardown". A fixture block hands a glowing object across to the test band and takes it back at the end.
 - **Docs:** https://playwright.dev/docs/test-fixtures
+- **Real on screen:** The Fixtures page at https://playwright.dev/docs/test-fixtures, section on creating a fixture and the use call. Then Orderly /customers in the browser and the terminal log printing the lines before use, inside the test and after use, in that order.
+- **Story beat:** Opening the customers table by hand in every Orderly test ends today, with the team's first custom fixture.
 
 #### 15.4 Setup and teardown order
 - **Type:** demo · **Length:** 6 min
@@ -214,6 +248,8 @@ The learner understands fixtures well enough to write their own, which is the ba
 - **Sketchboard:** 1) A person putting on socks, shoes, coat, then the reverse order in a second row.
 - **3D scene (Three.js):** Nested rings labelled "worker fixture", "test fixture" and "test" open from the outside in along a timeline, then close in reverse order, showing setup going in and teardown coming out.
 - **Docs:** https://playwright.dev/docs/test-fixtures
+- **Real on screen:** The Fixtures page at https://playwright.dev/docs/test-fixtures, section on execution order. Then Orderly /customers in the browser, the terminal log of the three chained fixtures and the hook read top to bottom, and a Mermaid dependency graph of workspace, customer and customersPage drawn from the repo's fixtures file.
+- **Story beat:** An Orderly teardown deletes data another fixture still needs, and the team learns the order rules that explain it.
 
 #### 15.5 Worker-scoped fixtures
 - **Type:** demo · **Length:** 6 min
@@ -227,6 +263,8 @@ The learner understands fixtures well enough to write their own, which is the ba
 - **3D scene (Three.js):** Four worker lanes run side by side. One block labelled "worker fixture" sits at the start of each lane and serves every test that passes, while small per-test blocks appear and vanish.
 - **Docs:** https://playwright.dev/docs/test-fixtures · https://playwright.dev/docs/api/class-workerinfo
 - **VERIFY:** The research file shows a worker fixture depending on `browser`; it does not state the rule that worker fixtures cannot use test-scoped fixtures. Confirm before using question 3.
+- **Real on screen:** The Fixtures page at https://playwright.dev/docs/test-fixtures, section on worker-scoped fixtures, and workerIndex on https://playwright.dev/docs/api/class-workerinfo. Then two Orderly workspaces signed in side by side, and the terminal run with two workers, each test logging its own workspace name.
+- **Story beat:** Parallel Orderly tests collide in one shared account, so each worker gets a workspace of its own.
 
 #### 15.6 Automatic fixtures
 - **Type:** demo · **Length:** 5 min
@@ -239,6 +277,8 @@ The learner understands fixtures well enough to write their own, which is the ba
 - **Sketchboard:** 1) A kitchen with a smoke detector on the ceiling, quiet over one pan and ringing over a burning one.
 - **3D scene (Three.js):** Every test block that rolls onto the stage passes under an arch labelled "automatic fixture", which stamps it with a glow whether or not the test asked for it.
 - **Docs:** https://playwright.dev/docs/test-fixtures
+- **Real on screen:** The Fixtures page at https://playwright.dev/docs/test-fixtures, section on automatic fixtures. Then Orderly /playground/broken with the DevTools Console panel showing its console.error and console.warn lines, and the HTML report where only the failing test carries the attached log.
+- **Story beat:** Console errors on Orderly pages go unnoticed, so the team adds a fixture that watches every test without being asked.
 
 #### 15.7 Option fixtures and overriding built-ins
 - **Type:** demo · **Length:** 6 min
@@ -250,6 +290,8 @@ The learner understands fixtures well enough to write their own, which is the ba
 - **Interview questions:** 1) What is an option fixture? 2) How do you make every test start on a given page without a hook? 3) What happens if the config sets a fixture that is not declared as an option?
 - **Sketchboard:** 1) Two identical coffee machines in two kitchens, dials set to different strengths.
 - **Docs:** https://playwright.dev/docs/test-fixtures · https://playwright.dev/docs/test-parameterize · https://playwright.dev/docs/release-notes
+- **Real on screen:** The Fixtures page at https://playwright.dev/docs/test-fixtures, section on fixture options, and the project options section of https://playwright.dev/docs/test-parameterize. Then Orderly opened automatically by the overridden page fixture, and the HTML report with the two projects carrying different option values.
+- **Story beat:** Orderly's staff roles differ by project, and the team makes the role a typed setting instead of a stray environment variable.
 
 #### 15.8 Fixture `timeout`, `box` and `title`
 - **Type:** demo · **Length:** 5 min
@@ -261,6 +303,8 @@ The learner understands fixtures well enough to write their own, which is the ba
 - **Interview questions:** 1) Does a fixture have its own timeout by default? 2) What is the difference between `box: true` and `box: 'self'`? 3) Why not just raise the test timeout?
 - **Sketchboard:** 1) A film credits screen with three rows: a name shown, a name replaced by a title, a blank row.
 - **Docs:** https://playwright.dev/docs/test-fixtures · https://playwright.dev/docs/test-timeouts
+- **Real on screen:** The Fixtures page at https://playwright.dev/docs/test-fixtures, sections on fixture timeout, box and title, and the fixture timeout row on https://playwright.dev/docs/test-timeouts. Then the Orderly /signup page in the browser, and the trace viewer and HTML report before and after, showing hidden and renamed fixture steps.
+- **Story beat:** Workspace sign-up slows Orderly's tests, and the team gives only that fixture more time and tidies the noisy report.
 
 #### 15.9 `mergeTests` and page objects as fixtures
 - **Type:** demo · **Length:** 6 min
@@ -273,6 +317,8 @@ The learner understands fixtures well enough to write their own, which is the ba
 - **Sketchboard:** 1) Two small Lego boxes poured together into one finished model.
 - **3D scene (Three.js):** Two stacks of tool trays labelled "pages" and "data" slide together and lock into one stack labelled "merged fixtures", then a test block draws tools from it.
 - **Docs:** https://playwright.dev/docs/test-fixtures · https://playwright.dev/docs/pom · https://playwright.dev/docs/test-typescript
+- **Real on screen:** The merge section of https://playwright.dev/docs/test-fixtures and the Page object models page at https://playwright.dev/docs/pom. Then Orderly /customers and /orders in the browser, and a UML class diagram of the CustomersPage page object plus the two fixture modules joined by mergeTests, drawn from the repo files and shown beside them in the IDE.
+- **Story beat:** Orderly's fixtures file is turning into a giant, so the team splits it into modules that click back together.
 
 #### 15.10 Interview corner: Fixtures
 - **Type:** interview · **Length:** 6 min
@@ -284,6 +330,8 @@ The learner understands fixtures well enough to write their own, which is the ba
 - **Interview questions:** 1) What is a fixture and what does the `use` callback do? 2) Test scope, worker scope, automatic: give one use for each. 3) How would you share a logged-in page object across fifty spec files?
 - **Sketchboard:** 1) A restaurant cut in half: dining room in front, kitchen behind, plates passing through a hatch labelled "use".
 - **Docs:** https://playwright.dev/docs/test-fixtures
+- **Real on screen:** Each answer is a short real clip: the Fixtures page at https://playwright.dev/docs/test-fixtures, the terminal log showing setup, test and teardown order, two worker workspaces on Orderly, and a Mermaid diagram of the Orderly fixtures drawn from the repo's fixtures files.
+- **Story beat:** A senior interviewer asks how Orderly's suite shares a signed-in page across fifty files, and the learner explains fixtures from scratch.
 
 ### Section 16: Projects, browsers and emulation  (8 lectures, about 45 min)
 The learner runs one suite under many configurations without copying tests. By the end Orderly runs on three engines, two mobile devices, a German locale and two environments, with setup and teardown projects.
@@ -299,6 +347,8 @@ The learner runs one suite under many configurations without copying tests. By t
 - **Sketchboard:** 1) One script page with three arrows to three different stages.
 - **3D scene (Three.js):** One set of test blocks is copied onto three platforms, each wearing a settings badge labelled "desktop", "mobile" or "dark mode", and all three platforms run together.
 - **Docs:** https://playwright.dev/docs/test-projects · https://playwright.dev/docs/api/class-testproject
+- **Real on screen:** The Projects page at https://playwright.dev/docs/test-projects, section on configuring projects, and the TestProject properties at https://playwright.dev/docs/api/class-testproject. Then a real HTML report listing the Orderly /orders/new test three times, once per project name.
+- **Story beat:** Orderly's customers use laptops, phones and German settings, so one test must run in several setups without copies.
 
 #### 16.2 Cross-browser runs: Chromium, Firefox, WebKit
 - **Type:** demo · **Length:** 5 min
@@ -311,6 +361,8 @@ The learner runs one suite under many configurations without copying tests. By t
 - **Sketchboard:** 1) One key and three locks labelled with the three engine names.
 - **3D scene (Three.js):** One stack of tests fans out into three browser blocks labelled "Chromium", "Firefox" and "WebKit", each lighting green or red on its own as results stream back.
 - **Docs:** https://playwright.dev/docs/test-projects · https://playwright.dev/docs/browsers
+- **Real on screen:** The Projects page at https://playwright.dev/docs/test-projects, section on configuring projects for multiple browsers, and https://playwright.dev/docs/browsers. Then the Orderly date picker on /orders/new in Chromium, Firefox and WebKit side by side, and the terminal summary per project plus the report's project filter.
+- **Story beat:** An Orderly customer reports a date picker bug in Safari, and the suite learns to run on three engines.
 
 #### 16.3 Branded channels, Chrome for Testing and the headless shell
 - **Type:** concept · **Length:** 6 min
@@ -323,6 +375,8 @@ The learner runs one suite under many configurations without copying tests. By t
 - **Sketchboard:** 1) Three cars: test-track car, a stripped version with no windows labelled "headless", showroom car with a brand badge.
 - **Docs:** https://playwright.dev/docs/browsers · https://playwright.dev/docs/release-notes
 - **VERIFY:** The Browsers page still says "open source Chromium builds" while the 1.57 notes say Chrome for Testing. Re-read both before scripting and teach it as the research file advises.
+- **Real on screen:** The Browsers page at https://playwright.dev/docs/browsers, sections on Chromium and Google Chrome and Microsoft Edge, then the 1.57 entry on https://playwright.dev/docs/release-notes. Then the terminal running npx playwright install --list. Wording about Chrome for Testing follows whatever both pages say on recording day.
+- **Story beat:** Orderly's office runs Edge, and the team needs to know which Chromium its tests actually use.
 
 #### 16.4 Devices and mobile emulation
 - **Type:** demo · **Length:** 6 min
@@ -335,6 +389,8 @@ The learner runs one suite under many configurations without copying tests. By t
 - **Sketchboard:** 1) A pilot in a flight simulator cabin with a blank screen. 2) One page drawn wide with a sidebar and narrow with a menu button.
 - **3D scene (Three.js):** A desktop-sized glass box shrinks and turns into a phone-sized box as badges labelled "small screen", "touch" and "sharp pixels" snap onto it, and the page inside reflows to fit.
 - **Docs:** https://playwright.dev/docs/emulation · https://playwright.dev/docs/test-projects
+- **Real on screen:** The Emulation page at https://playwright.dev/docs/emulation, section on devices, and the Projects page at https://playwright.dev/docs/test-projects. Then the planned Orderly responsive layout in desktop and phone sizes, with DevTools device toolbar beside it, and UI mode running the two mobile projects.
+- **Story beat:** Orderly's staff start checking orders on their phones, and the suite must see the mobile layout they see.
 
 #### 16.5 Locale, time zone, geolocation, permissions and colour scheme
 - **Type:** demo · **Length:** 6 min
@@ -346,6 +402,8 @@ The learner runs one suite under many configurations without copying tests. By t
 - **Interview questions:** 1) How do you test a page in another language and time zone? 2) Why does `geolocation` alone not work? 3) Does `timezoneId` change the time zone of your test code?
 - **Sketchboard:** 1) A film set room with a swappable window view, a wall clock and a light switch.
 - **Docs:** https://playwright.dev/docs/emulation · https://playwright.dev/docs/test-use-options
+- **Real on screen:** The Emulation page at https://playwright.dev/docs/emulation, sections on locale and timezone, permissions, geolocation and color scheme. Then Orderly /orders with its relative due dates as a German user, and DevTools Rendering panel set to dark color scheme for comparison, then UI mode running both projects.
+- **Story beat:** Orderly ships to another time zone, and due-date labels must read right for a German user at night.
 
 #### 16.6 Project dependencies and teardown
 - **Type:** demo · **Length:** 6 min
@@ -358,6 +416,8 @@ The learner runs one suite under many configurations without copying tests. By t
 - **Sketchboard:** 1) A relay race with three runners: Setup hands a baton to Tests, who hands it to Cleanup.
 - **3D scene (Three.js):** A chain of platforms: "setup" must turn green before the main "tests" platforms light up, and "teardown" glows last. A red setup stops the whole chain.
 - **Docs:** https://playwright.dev/docs/test-projects · https://playwright.dev/docs/test-global-setup-teardown
+- **Real on screen:** The Projects page at https://playwright.dev/docs/test-projects, section on dependencies and teardown, and https://playwright.dev/docs/test-global-setup-teardown. Then the seeded Orderly data in /customers, the HTML report with the setup test first, and the failed-setup run where dependents do not run.
+- **Story beat:** Every Orderly run needs seeded data first and cleanup last, and the team wires them in as projects.
 
 #### 16.7 `default: false`, `--project` and environments as projects
 - **Type:** demo · **Length:** 6 min
@@ -370,6 +430,8 @@ The learner runs one suite under many configurations without copying tests. By t
 - **Sketchboard:** 1) A switch panel with a main switch for three lamps and a separate switch for a fourth.
 - **Docs:** https://playwright.dev/docs/test-projects · https://playwright.dev/docs/api/class-testproject · https://playwright.dev/docs/release-notes
 - **VERIFY:** `default: false` and `--project="*"` come from the 1.64 release notes; the test-projects guide does not mention them. Confirm behaviour on the TestProject API page and in a real run.
+- **Real on screen:** The Projects page at https://playwright.dev/docs/test-projects, sections on environments, and the TestProject page at https://playwright.dev/docs/api/class-testproject. Then Orderly on two base URLs, and three terminal runs with --list compared. default false is shown only after the TestProject page and a real run confirm it.
+- **Story beat:** Orderly now has local and staging environments, and the slow visual project should not run on every push.
 
 #### 16.8 Interview corner: Projects, browsers and emulation
 - **Type:** interview · **Length:** 5 min
@@ -381,6 +443,8 @@ The learner runs one suite under many configurations without copying tests. By t
 - **Interview questions:** 1) How does your suite cover Safari and mobile? 2) Setup project or `globalSetup`, and why? 3) Which browser binary runs when you run headless Chromium today?
 - **Sketchboard:** 1) A travel desk with two boards: "real flights" and "simulator sessions".
 - **Docs:** https://playwright.dev/docs/test-projects · https://playwright.dev/docs/browsers · https://playwright.dev/docs/emulation
+- **Real on screen:** Each answer cuts to a real clip from the section: https://playwright.dev/docs/browsers, the Orderly date picker in three engines, the phone layout in UI mode, and the report with the setup project listed first. A Mermaid diagram of the Orderly projects and their dependencies drawn from the repo's playwright.config.ts.
+- **Story beat:** A hiring manager asks how Orderly is covered on Safari and phones, and the learner answers with engines, channels and limits.
 
 ### Section 17: Isolation, parallelism and locks  (7 lectures, about 38 min)
 The learner can explain what runs at the same time as what, and keep parallel tests from stepping on each other. By the end the Orderly suite runs fully parallel, with locks around the few shared resources.
@@ -396,6 +460,8 @@ The learner can explain what runs at the same time as what, and keep parallel te
 - **Sketchboard:** 1) A row of identical clean hotel rooms, one guest per room, inside one building labelled Browser.
 - **3D scene (Three.js):** One large browser block opens into several sealed glass rooms labelled "context", each with its own cookie jar and storage shelf. A cookie dropped in one room never appears in another.
 - **Docs:** https://playwright.dev/docs/browser-contexts
+- **Real on screen:** The Browser contexts page at https://playwright.dev/docs/browser-contexts, section on test isolation. Then Orderly in two contexts with the DevTools Application panel open on Cookies and Local storage: one has the dark-mode preference, the other is empty. The trace viewer then shows a fresh context per test.
+- **Story beat:** An Orderly test leaves a theme setting behind, and the team sees why every test starts in a fresh room.
 
 #### 17.2 Workers are operating-system processes
 - **Type:** concept · **Length:** 5 min
@@ -408,6 +474,8 @@ The learner can explain what runs at the same time as what, and keep parallel te
 - **Sketchboard:** 1) Three separate kitchen buildings, each with a cook and its own fridge note, no doors between them.
 - **3D scene (Three.js):** A machine block splits into four separate towers labelled "worker 1" to "worker 4", each with its own browser inside, and test cards drop into whichever tower is free.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/test-retries
+- **Real on screen:** The Parallelism page at https://playwright.dev/docs/test-parallel, section on worker processes, and the worker section of https://playwright.dev/docs/test-retries. Then the terminal run of an Orderly spec where a module-level counter prints different values in different workers, with the worker count in the run summary.
+- **Story beat:** The suite must finish fast now, and the team learns what a worker really is before splitting the work.
 
 #### 17.3 Files in parallel, tests in order, and `fullyParallel`
 - **Type:** demo · **Length:** 5 min
@@ -420,6 +488,8 @@ The learner can explain what runs at the same time as what, and keep parallel te
 - **Sketchboard:** 1) Left: families each queueing at their own till. Right: single shoppers spread over all tills.
 - **3D scene (Three.js):** Files are dealt as card stacks into worker lanes and run in order inside each stack. Then a switch labelled "fully parallel" flips and single cards scatter across all lanes.
 - **Docs:** https://playwright.dev/docs/test-parallel
+- **Real on screen:** The Parallelism page at https://playwright.dev/docs/test-parallel, sections on parallelize tests in a single file and fullyParallel. Then Orderly /customers in the browser, and two HTML reports side by side, one before and one after fullyParallel, with durations and worker indexes.
+- **Story beat:** One big Orderly customers file runs as a slow queue, and the team spreads its tests across all workers.
 
 #### 17.4 `test.describe.configure` modes, and why serial is not recommended
 - **Type:** demo · **Length:** 6 min
@@ -432,6 +502,8 @@ The learner can explain what runs at the same time as what, and keep parallel te
 - **Sketchboard:** 1) A dark string of fairy lights with one broken bulb, above a row of separate lamps with one off and the rest on.
 - **3D scene (Three.js):** Three lanes show three modes: "default" with cards in order, "parallel" with cards spread out, and "serial", where one red card stops the rest of its chain.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/test-retries · https://playwright.dev/docs/api/class-test
+- **Real on screen:** The Parallelism page at https://playwright.dev/docs/test-parallel, section on serial mode and its not-recommended note, plus describe.configure on https://playwright.dev/docs/api/class-test. Then Orderly /customers/new, the HTML report with skipped followers in serial mode, and the independent version all green.
+- **Story beat:** Orderly's create, edit and delete chain breaks all at once, so the team rewrites it as independent tests.
 
 #### 17.5 Test locks and `-exclusive-`
 - **Type:** demo · **Length:** 6 min
@@ -445,6 +517,8 @@ The learner can explain what runs at the same time as what, and keep parallel te
 - **3D scene (Three.js):** Several worker lanes reach for one shared block labelled "exclusive". A lock closes on it while one lane uses it and the others queue, then opens for the next lane.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/release-notes
 - **VERIFY:** The docs note that in default and serial modes a lock declared on any test is held for the whole file; show this in a real run. `testInfo.locks` is 1.66: re-read docs for 1.66 before mentioning it.
+- **Real on screen:** The Parallelism page at https://playwright.dev/docs/test-parallel, section on locks, and the lock entry on https://playwright.dev/docs/release-notes. Then the failing collision run in the terminal, and the HTML report timeline with locked tests never overlapping. testInfo.locks is not shown until the 1.66 docs describe it.
+- **Story beat:** Two Orderly tests fight over one workspace setting, and the team serialises only them while the rest stays parallel.
 
 #### 17.6 Worker index, per-worker data, `--shuffle` and `maxFailures`
 - **Type:** demo · **Length:** 6 min
@@ -457,6 +531,8 @@ The learner can explain what runs at the same time as what, and keep parallel te
 - **Sketchboard:** 1) A wall of numbered lockers, one swimmer per locker. 2) A deck of cards being shuffled with a number tag on the deck.
 - **3D scene (Three.js):** Worker lanes carry number badges and each picks the data crate with its own number. A shuffle swaps card order, and a counter labelled "max failures" stops the run early.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/test-cli
+- **Real on screen:** The Parallelism page at https://playwright.dev/docs/test-parallel, sections on worker index and parallel index and on shuffle, plus --shuffle and --max-failures on https://playwright.dev/docs/test-cli. Then two Orderly workspaces, one per worker, and terminal runs: shuffled with the printed seed, repeated with that seed, then a -x run.
+- **Story beat:** Orderly's tests pass only in one order, and a shuffled run with a seed exposes the hidden shared state.
 
 #### 17.7 Interview corner: Isolation, parallelism and locks
 - **Type:** interview · **Length:** 5 min
@@ -469,6 +545,8 @@ The learner can explain what runs at the same time as what, and keep parallel te
 - **Sketchboard:** 1) A shared kitchen with labelled shelves per person and one shared oven with a sign-up sheet.
 - **3D scene (Three.js):** Recap: glass rooms labelled "contexts", worker towers and parallel lanes rotate into one combined view, each part lighting up as its interview question is named.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/browser-contexts
+- **Real on screen:** Each answer plays a real clip: the DevTools Application panel on two Orderly contexts, the terminal worker count, the report timeline with locked tests, and the shuffled run with its seed, plus https://playwright.dev/docs/test-parallel. A Mermaid diagram of workers, contexts and pages drawn from the section's lesson files.
+- **Story beat:** An interviewer asks how Orderly's suite stays parallel-safe, and the learner walks through workers, contexts and locks.
 
 ### Section 18: Timeouts, retries and flaky tests  (8 lectures, about 44 min)
 The learner knows every timeout by name and treats a flaky test as a bug with a cause. By the end they can reproduce a flaky Orderly test on demand, find the cause and fix it without raising a timeout.
@@ -484,6 +562,8 @@ The learner knows every timeout by name and treats a flaky test as a bug with a 
 - **Sketchboard:** 1) Nested clocks: a big one labelled Whole run, inside it Test, inside it Assertion, with two faint clocks labelled Action and Navigation marked "off by default".
 - **3D scene (Three.js):** Nested bars on a timeline labelled "whole run", "one test", "one action" and "one assertion", each shorter bar inside the longer one, with a red marker where one runs out.
 - **Docs:** https://playwright.dev/docs/test-timeouts
+- **Real on screen:** The Timeouts page at https://playwright.dev/docs/test-timeouts, scrolled to its table of timeouts and defaults. Then a real failing run on the slow Orderly /dashboard sales report, with the error message in the terminal naming the expect timeout.
+- **Story beat:** Orderly's slow sales report starts failing tests, and the team first learns which clock actually ran out.
 
 #### 18.2 `test.setTimeout`, `test.slow` and timeouts for hooks and fixtures
 - **Type:** demo · **Length:** 5 min
@@ -495,6 +575,8 @@ The learner knows every timeout by name and treats a flaky test as a bug with a 
 - **Interview questions:** 1) How do you give one test more time? 2) How do you extend the timeout from a `beforeEach` hook? 3) Why is raising `actionTimeout` rarely the answer to flakiness?
 - **Sketchboard:** 1) A race finish line with one runner carrying a heavy backpack and a personal, later stopwatch.
 - **Docs:** https://playwright.dev/docs/test-timeouts
+- **Real on screen:** The Timeouts page at https://playwright.dev/docs/test-timeouts, sections on test timeout, expect timeout, and hooks and fixtures. Then Orderly /dashboard with its spinner, the timeout failure message in the terminal, and the passing run after test.slow.
+- **Story beat:** Only Orderly's report test is slow, so the team gives it more time without slowing the rest of the suite.
 
 #### 18.3 Retries and the worker-restart model
 - **Type:** concept · **Length:** 5 min
@@ -507,6 +589,8 @@ The learner knows every timeout by name and treats a flaky test as a bug with a 
 - **Sketchboard:** 1) A timeline: worker one runs two tests, stops at a red cross, worker two starts with the same test and continues.
 - **3D scene (Three.js):** A worker tower runs a test card that turns red. The tower collapses, a fresh tower rises in its place, and the same card runs again under a label reading "retry".
 - **Docs:** https://playwright.dev/docs/test-retries
+- **Real on screen:** The Retries page at https://playwright.dev/docs/test-retries, sections on worker process and retries. Then the terminal list output of the five-test Orderly file, showing the failure, the new worker and the rerun, then the trace viewer opened on the failed attempt.
+- **Story beat:** An Orderly test fails mid-file and the team learns exactly what the runner does next.
 
 #### 18.4 Passed, flaky, failed: reading retry results
 - **Type:** demo · **Length:** 5 min
@@ -519,6 +603,8 @@ The learner knows every timeout by name and treats a flaky test as a bug with a 
 - **Sketchboard:** 1) Three exam papers: a tick, a cross followed by a tick, and three crosses, labelled Passed, Flaky, Failed.
 - **3D scene (Three.js):** Three test cards travel a timeline: one green at first try labelled "passed", one red then green labelled "flaky", one red on every try labelled "failed".
 - **Docs:** https://playwright.dev/docs/test-retries
+- **Real on screen:** The Retries page at https://playwright.dev/docs/test-retries, sections on retries and flaky tests. Then Orderly's disappearing toast in the browser, and the HTML report with the flaky label and both attempts, each with its own trace opened in the trace viewer.
+- **Story beat:** The suite turns green with a flaky label on Orderly's toast test, and the team refuses to call it passed.
 
 #### 18.5 `retryStrategy` and conditional retry rules
 - **Type:** concept · **Length:** 6 min
@@ -531,6 +617,8 @@ The learner knows every timeout by name and treats a flaky test as a bug with a 
 - **Sketchboard:** 1) A sorting desk: failed tests go left to "retry, looks like a crash" or right to "do not retry, looks like a bug". 2) A queue where a failed test rejoins at the back.
 - **Docs:** https://playwright.dev/docs/api/class-testconfig · https://playwright.dev/docs/release-notes · https://github.com/microsoft/playwright/releases/tag/v1.66.0
 - **VERIFY:** re-read docs for 1.66: conditional retry rules and `retryStrategy: 'deferred'` come only from the GitHub release. The test-retries guide did not mention `retryStrategy` at all; read the TestConfig API page for what `'isolated'` does exactly before scripting.
+- **Real on screen:** The TestConfig page at https://playwright.dev/docs/api/class-testconfig, the retries and retryStrategy entries, and the 1.62 entry on https://playwright.dev/docs/release-notes. The 1.66 release page https://github.com/microsoft/playwright/releases/tag/v1.66.0 is shown only as the source for features playwright.dev does not yet document.
+- **Story beat:** Retrying every Orderly failure three times starts hiding real bugs, and the team retries only what looks like infrastructure.
 
 #### 18.6 `--fail-on-flaky-tests` and `--repeat-each`
 - **Type:** demo · **Length:** 5 min
@@ -542,6 +630,8 @@ The learner knows every timeout by name and treats a flaky test as a bug with a 
 - **Interview questions:** 1) How do you reproduce a test that fails one time in twenty? 2) What does `--fail-on-flaky-tests` change? 3) How do you rerun only the tests that failed last time?
 - **Sketchboard:** 1) A hand tossing a coin many times with a tally sheet of results.
 - **Docs:** https://playwright.dev/docs/test-cli · https://playwright.dev/docs/api/class-testconfig
+- **Real on screen:** The --repeat-each, --fail-on-flaky-tests and --last-failed rows on https://playwright.dev/docs/test-cli, and failOnFlakyTests on https://playwright.dev/docs/api/class-testconfig. Then the terminal: the repeated Orderly toast run with its failure count, then the failing CI-style run.
+- **Story beat:** Orderly's toast test fails now and then, and the team must reproduce it on demand before anyone can fix it.
 
 #### 18.7 A method for finding the root cause of a flaky test
 - **Type:** demo · **Length:** 7 min
@@ -555,6 +645,8 @@ The learner knows every timeout by name and treats a flaky test as a bug with a 
 - **3D scene (Three.js):** A green run and a red run of the same test lie as two stacked timelines. A magnifier slides along both until the first point where they differ glows amber.
 - **Docs:** https://playwright.dev/docs/test-retries · https://playwright.dev/docs/test-timeouts · https://playwright.dev/docs/test-cli · research/03-demo-app.md section 7.1
 - **VERIFY:** Orderly does not exist yet. Confirm the final names and behaviour of the delay and fault switches and how a test turns them on (the research file gives the headers as examples only).
+- **Real on screen:** The Retries page at https://playwright.dev/docs/test-retries, then the trace viewer opened on the failing attempt of the Orderly order test, with its Network tab showing the slowed API call. Orderly /orders/new with the DevTools Network panel showing the delayed request. Then the repeated run with --repeat-each and zero failures. Switch names follow the built app.
+- **Story beat:** A save-order test fails once in a while on Orderly, and the team turns the drip into a jet to find the cause.
 
 #### 18.8 Interview corner: Timeouts, retries and flaky tests
 - **Type:** interview · **Length:** 5 min
@@ -566,6 +658,8 @@ The learner knows every timeout by name and treats a flaky test as a bug with a 
 - **Interview questions:** 1) Name the timeouts in Playwright Test and their defaults. 2) What exactly happens when a test fails and retries are on? 3) A test fails one run in thirty on CI only. What do you do, step by step?
 - **Sketchboard:** 1) A mechanic listening to an engine with a stethoscope while a radio sits switched off on the bench.
 - **Docs:** https://playwright.dev/docs/test-timeouts · https://playwright.dev/docs/test-retries
+- **Real on screen:** Each answer cuts to a real clip: the timeouts table on https://playwright.dev/docs/test-timeouts, the report with flaky and failed attempts, the trace of the failing Orderly order test, and the repeat-each run before and after the fix, plus https://playwright.dev/docs/test-retries.
+- **Story beat:** An interviewer asks how flaky tests are handled at Orderly, and the learner answers with a method, not more retries.
 
 ### Section 19: Data-driven tests  (5 lectures, about 25 min)
 The learner runs one test body against many inputs and knows where the data should come from. By the end Orderly has parameterised validation tests fed from an array, a project option, a CSV file and the environment.
@@ -580,6 +674,8 @@ The learner runs one test body against many inputs and knows where the data shou
 - **Interview questions:** 1) How do you run the same test with ten inputs? 2) Why must each generated test have a unique title? 3) Where do hooks go when tests are created in a loop?
 - **Sketchboard:** 1) One biscuit cutter, a tray of identical biscuits with different toppings, one oven.
 - **Docs:** https://playwright.dev/docs/test-parameterize
+- **Real on screen:** The Parameterize tests page at https://playwright.dev/docs/test-parameterize, sections on parameterized tests and on hooks before and after. Then Orderly /orders/new with its inline errors and DevTools Elements panel on an input with aria-invalid, and the HTML report with one named test per row.
+- **Story beat:** Orderly's order form has many validation rules, and the team checks them all with one test body.
 
 #### 19.2 Project-level parameters
 - **Type:** demo · **Length:** 6 min
@@ -591,6 +687,8 @@ The learner runs one test body against many inputs and knows where the data shou
 - **Interview questions:** 1) What is the difference between test-level and project-level parameterisation? 2) How does the config get type checking for your own option? 3) When would you choose a project parameter over a loop?
 - **Sketchboard:** 1) One museum route and three tour groups each holding a different flag.
 - **Docs:** https://playwright.dev/docs/test-parameterize · https://playwright.dev/docs/test-fixtures
+- **Real on screen:** The Parameterize tests page at https://playwright.dev/docs/test-parameterize, section on parameterized projects, and option fixtures on https://playwright.dev/docs/test-fixtures. Then the planned Orderly page that looks different per role, and the HTML report grouped by the three role projects.
+- **Story beat:** Admins, managers and viewers see Orderly differently, so the whole suite runs once per staff role.
 
 #### 19.3 Tests from a CSV file
 - **Type:** demo · **Length:** 5 min
@@ -603,6 +701,8 @@ The learner runs one test body against many inputs and knows where the data shou
 - **Sketchboard:** 1) A letter template and an address list feeding a printer that outputs a stack of letters.
 - **Docs:** https://playwright.dev/docs/test-parameterize
 - **VERIFY:** The reason given for synchronous reading (collection time) is our explanation, not a sentence in the research file; confirm against the parameterize page.
+- **Real on screen:** The Parameterize tests page at https://playwright.dev/docs/test-parameterize, section on creating tests from a CSV file. Then the CSV in the IDE beside the Orderly product form, and the terminal output of npx playwright test --list with one test per row, then the run.
+- **Story beat:** Orderly's product team keeps test cases in a spreadsheet, and the suite reads it directly instead of retyping rows.
 
 #### 19.4 Environment-driven data and a first look at test data builders
 - **Type:** demo · **Length:** 5 min
@@ -614,6 +714,8 @@ The learner runs one test body against many inputs and knows where the data shou
 - **Interview questions:** 1) How do you pass credentials to tests? 2) What is a test data builder and what problem does it solve? 3) Static data file or generated data: how do you decide?
 - **Sketchboard:** 1) A sandwich counter with a "standard" sandwich and a customer pointing at one ingredient to change.
 - **Docs:** https://playwright.dev/docs/test-parameterize · https://playwright.dev/docs/test-parallel
+- **Real on screen:** The Parameterize tests page at https://playwright.dev/docs/test-parameterize, section on passing environment variables, and https://playwright.dev/docs/test-parallel. Then the customer created by the builder on Orderly /customers, and two parallel terminal runs with no name collisions.
+- **Story beat:** Orderly's static test data keeps colliding in parallel runs, so the team builds fresh customers per test.
 
 #### 19.5 Interview corner: Data-driven tests
 - **Type:** interview · **Length:** 4 min
@@ -625,6 +727,8 @@ The learner runs one test body against many inputs and knows where the data shou
 - **Interview questions:** 1) What ways does Playwright Test give you to parameterise tests? 2) Where do hooks go in a parameterised file and why? 3) How do you keep test data from colliding in parallel runs?
 - **Sketchboard:** 1) Four sources pouring into one funnel labelled "one test body": a list, a settings dial, a spreadsheet, an envelope marked secret.
 - **Docs:** https://playwright.dev/docs/test-parameterize
+- **Real on screen:** Each answer plays a real clip: the Parameterize tests page at https://playwright.dev/docs/test-parameterize, the report with one test per row, the report grouped by role projects, and the --list output from the CSV file, all against Orderly.
+- **Story beat:** An interviewer asks whether Orderly's framework is data-driven, and the learner names each data source and why.
 
 ### Section 20: Authentication  (8 lectures, about 46 min)
 The learner logs in once and reuses the session safely across a parallel suite. By the end Orderly tests start signed in as admin, manager or viewer, with one account per worker, API login, and a second factor handled.
@@ -640,6 +744,8 @@ The learner logs in once and reuses the session safely across a parallel suite. 
 - **Sketchboard:** 1) A festival gate with one long queue, and people with wristbands walking straight in through a side entrance.
 - **3D scene (Three.js):** A key card labelled "saved login" is made once at a desk, copied, and slid into many sealed glass rooms, each door opening already signed in.
 - **Docs:** https://playwright.dev/docs/auth
+- **Real on screen:** The Authentication page at https://playwright.dev/docs/auth, section on core concepts and reusing signed-in state. Then Orderly /login with the DevTools Application panel on Cookies showing the orderly_session cookie after sign-in, and a new context landing on /dashboard already signed in.
+- **Story beat:** Every Orderly test logs in through the form, and the suite is spending more time at the front door than testing.
 
 #### 20.2 The setup project, and why not `globalSetup`
 - **Type:** demo · **Length:** 7 min
@@ -652,6 +758,8 @@ The learner logs in once and reuses the session safely across a parallel suite. 
 - **Sketchboard:** 1) An early worker unlocking an office door, colleagues walking in behind without stopping.
 - **3D scene (Three.js):** A small platform labelled "setup" runs first and produces a key card. A bridge then extends to the platforms labelled "tests", which light up only after the card arrives.
 - **Docs:** https://playwright.dev/docs/auth · https://playwright.dev/docs/test-global-setup-teardown
+- **Real on screen:** The Authentication page at https://playwright.dev/docs/auth, section on basic shared account in all tests, and https://playwright.dev/docs/test-global-setup-teardown. Then Orderly /login once and tests starting on /dashboard, the HTML report with the setup test and its trace first, and the UI mode filters enabling setup.
+- **Story beat:** The first person into Orderly's suite now signs in for everyone, and the rest walk straight to the dashboard.
 
 #### 20.3 One account per worker
 - **Type:** demo · **Length:** 6 min
@@ -664,6 +772,8 @@ The learner logs in once and reuses the session safely across a parallel suite. 
 - **Sketchboard:** 1) Three tills, three cashiers, each with a different name badge.
 - **3D scene (Three.js):** Four worker lanes each receive a different key card labelled "account 1" to "account 4", so no two lanes ever share an account.
 - **Docs:** https://playwright.dev/docs/auth · https://playwright.dev/docs/test-parallel
+- **Real on screen:** The Authentication page at https://playwright.dev/docs/auth, section on one account per parallel worker, plus https://playwright.dev/docs/test-parallel. Then two Orderly windows signed in as different users, and the terminal parallel run logging the user per worker.
+- **Story beat:** Parallel Orderly tests overwrite each other in one shared account, so each worker signs in as its own user.
 
 #### 20.4 Log in through the API
 - **Type:** demo · **Length:** 5 min
@@ -676,6 +786,8 @@ The learner logs in once and reuses the session safely across a parallel suite. 
 - **Sketchboard:** 1) A building with a long queue at the front door and one person swiping a badge at a side door.
 - **3D scene (Three.js):** A packet labelled "login" travels straight to a server tower and returns a key card, while a long winding path through the login page stays greyed out beside it.
 - **Docs:** https://playwright.dev/docs/auth · https://playwright.dev/docs/api-testing
+- **Real on screen:** The Authentication page at https://playwright.dev/docs/auth, section on authenticating with API request, and https://playwright.dev/docs/api-testing. Then the Orderly /api/docs page on POST /api/auth/login, the trace viewer Network tab showing the login request, and the report comparing UI and API setup durations.
+- **Story beat:** Orderly's login form is tested once, and setup now signs in through the API side door instead.
 
 #### 20.5 Multiple roles, and two roles in one test
 - **Type:** demo · **Length:** 6 min
@@ -688,6 +800,8 @@ The learner logs in once and reuses the session safely across a parallel suite. 
 - **Sketchboard:** 1) Two phones side by side with different avatars, a message arrow going from one to the other.
 - **3D scene (Three.js):** Two glass rooms side by side labelled "admin" and "viewer", each with its own key card. An action in the admin room makes a change appear in the viewer room.
 - **Docs:** https://playwright.dev/docs/auth · https://playwright.dev/docs/browser-contexts
+- **Real on screen:** The Authentication page at https://playwright.dev/docs/auth, section on multiple signed-in roles and testing multiple roles together, and https://playwright.dev/docs/browser-contexts. Then Orderly admin and viewer windows side by side on /orders, and the trace viewer showing both pages in one test.
+- **Story beat:** Orderly's admin, manager and viewer each need their own signed-in tests, and one test watches admin and viewer together.
 
 #### 20.6 Session storage, IndexedDB, opting out, and keeping auth files out of git
 - **Type:** demo · **Length:** 6 min
@@ -699,6 +813,8 @@ The learner logs in once and reuses the session safely across a parallel suite. 
 - **Interview questions:** 1) Is session storage saved in storage state? 2) How do you run a test logged out when the project is logged in? 3) Why must auth state files never be committed?
 - **Sketchboard:** 1) A key taped to a front door with a red cross, next to a key in a locked drawer with a green tick.
 - **Docs:** https://playwright.dev/docs/auth
+- **Real on screen:** The Authentication page at https://playwright.dev/docs/auth, sections on session storage and on keeping state files out of version control. Then Orderly with the DevTools Application panel on Session storage, the login page shown again for the opted-out file, and the terminal running git status with the auth folder ignored.
+- **Story beat:** Orderly's saved login file could impersonate a staff member, so the team keeps it out of the repo.
 
 #### 20.7 A second factor: TOTP on Orderly, and passkeys in brief
 - **Type:** demo · **Length:** 6 min
@@ -711,6 +827,8 @@ The learner logs in once and reuses the session safely across a parallel suite. 
 - **Sketchboard:** 1) A safe with a small display and a pocket device, both showing the same blank code window with a clock icon.
 - **Docs:** https://playwright.dev/docs/auth · https://playwright.dev/docs/api/class-credentials · https://playwright.dev/docs/release-notes · research/03-demo-app.md section 7.1
 - **VERIFY:** No research file names a library for generating TOTP codes; choose and verify one. Orderly's TOTP flow and test secret are planned, not built. `browserContext.credentials` is in release notes and the API index only, not in the auth guide: read the Credentials API page before scripting, and check the `credentials` storage-state option (1.62).
+- **Real on screen:** The Credentials page at https://playwright.dev/docs/api/class-credentials and the 1.61 entry on https://playwright.dev/docs/release-notes, shown for the passkey overview. Orderly's planned TOTP prompt and its setup run are recorded only once the flow and a code library are built and verified.
+- **Story beat:** Orderly turns on a second factor for staff accounts, and the suite must keep signing in without switching it off.
 
 #### 20.8 Interview corner: Authentication
 - **Type:** interview · **Length:** 5 min
@@ -722,3 +840,5 @@ The learner logs in once and reuses the session safely across a parallel suite. 
 - **Interview questions:** 1) How do you handle login in your Playwright framework? 2) Shared account, account per worker, or account per test: how do you choose? 3) What is in a storage state file and why is it sensitive?
 - **Sketchboard:** 1) A building lobby with a front desk, staff badges, a visitor pass and a locked cabinet for the master key.
 - **Docs:** https://playwright.dev/docs/auth · https://playwright.dev/docs/test-global-setup-teardown
+- **Real on screen:** Each answer cuts to a real clip: the Authentication page at https://playwright.dev/docs/auth, the setup project first in the HTML report, two worker accounts on Orderly, and the DevTools Application panel showing the orderly_session cookie behind the saved state.
+- **Story beat:** An interviewer asks how Orderly's three staff roles sign in across a parallel suite, and the learner lays out the strategy.

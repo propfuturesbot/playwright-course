@@ -14,6 +14,8 @@ The learner goes from "tests run on my laptop" to a workflow that starts Orderly
 - **Sketchboard:** 1) A laptop with a green tick next to a clean rented kitchen with a red cross, same recipe card in both. 2) Arrow chain: push, runner starts, install, start app, run tests, report, runner thrown away.
 - **3D scene (Three.js):** A code push lights a beacon, a fresh machine labelled "runner" rises from the ground, runs the tests and sinks away, leaving a result flag behind.
 - **Docs:** https://playwright.dev/docs/ci-intro · https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+- **Real on screen:** https://docs.github.com/en/actions/reference/runners/github-hosted-runners at the standard runner table, https://playwright.dev/docs/ci-intro at its opening, and the course repo's real GitHub Actions run page for .github/workflows/ci.yml with the fresh ubuntu-latest set-up log expanded.
+- **Story beat:** Orderly's big sale weekend is coming, and tests that run on one laptop cannot guard every pull request.
 
 #### 36.2 Workflow anatomy: the official workflow line by line
 - **Type:** demo · **Length:** 6 min
@@ -27,6 +29,8 @@ The learner goes from "tests run on my laptop" to a workflow that starts Orderly
 - **3D scene (Three.js):** A workflow drawn as a track of stations labelled "get the code", "install", "browsers", "test" and "upload", with a cart rolling through each station in turn.
 - **Docs:** https://playwright.dev/docs/ci-intro · https://playwright.dev/docs/ci
 - **VERIFY:** The docs samples use `actions/checkout@v6`, `actions/setup-node@v6`, `actions/upload-artifact@v5`; the research file found newer majors released (checkout v7, setup-node v7, upload-artifact v7). Decide which to pin and run it once. Node must be 22, 24 or 26.
+- **Real on screen:** https://playwright.dev/docs/ci-intro at the generated workflow, the workflow file in the IDE narrated top to bottom, and the real Actions tab with each step's log expanded on a green run after a push.
+- **Story beat:** Before the sale weekend, every pull request must run the suite on a clean machine, starting from the official file.
 
 #### 36.3 Starting Orderly in CI with `webServer`
 - **Type:** demo · **Length:** 6 min
@@ -39,6 +43,8 @@ The learner goes from "tests run on my laptop" to a workflow that starts Orderly
 - **Sketchboard:** 1) A kitchen with a light bulb; a waiter waiting at the door until it glows. 2) Timeline: start app, ask "ready?", ready, tests, stop app.
 - **3D scene (Three.js):** On a runner machine an app block labelled "Orderly" starts and its light turns green. Only then does the test block begin sending packets to it.
 - **Docs:** https://playwright.dev/docs/test-webserver
+- **Real on screen:** https://playwright.dev/docs/test-webserver at the configuration part, Orderly's /api/health answering in Chrome, the webServer block in playwright.config.ts, and the real CI log showing the server start then the tests, followed by the red run with a wrong url timing out.
+- **Story beat:** The sale-weekend pipeline must start Orderly itself and wait for it, not hope a sleep was long enough.
 
 #### 36.4 Artifacts: getting the report and traces out of the runner
 - **Type:** demo · **Length:** 6 min
@@ -51,6 +57,8 @@ The learner goes from "tests run on my laptop" to a workflow that starts Orderly
 - **Sketchboard:** 1) A box labeled "report" being carried out of a building that is about to be demolished. 2) Three attempts in a row, a camera only over the second.
 - **3D scene (Three.js):** A runner machine finishes and starts to vanish, but a crane first lifts out boxes labelled "report" and "traces" onto a shelf labelled "artifacts".
 - **Docs:** https://playwright.dev/docs/ci-intro · https://playwright.dev/docs/trace-viewer-intro · https://playwright.dev/docs/test-cli
+- **Real on screen:** The real Actions run page with the playwright-report artifact, the downloaded zip served with `npx playwright show-report`, the trace opened from its trace icon, and https://playwright.dev/docs/ci-intro at the viewing the HTML report part.
+- **Story beat:** A customers-table test fails on CI before the sale, and the evidence must leave the runner before it is deleted.
 
 #### 36.5 The `github` reporter and its matrix caveat
 - **Type:** demo · **Length:** 5 min
@@ -62,6 +70,8 @@ The learner goes from "tests run on my laptop" to a workflow that starts Orderly
 - **Interview questions:** 1) What does the `github` reporter add to a pull request? 2) Why is it a problem with a matrix? 3) What is the default reporter on CI when you set none?
 - **Sketchboard:** 1) A document with one sticky note. 2) The same document buried under identical sticky notes.
 - **Docs:** https://playwright.dev/docs/test-reporters
+- **Real on screen:** https://playwright.dev/docs/test-reporters at the github reporter part with its matrix warning, the real pull request file view with one annotation on the Orderly login test, and the matrix run with the doubled annotations.
+- **Story beat:** Reviewers racing toward the sale read pull requests, not logs, so failures should sit beside the changed code.
 
 #### 36.6 Container jobs: the pinned Playwright image, and why not to cache browsers
 - **Type:** demo · **Length:** 6 min
@@ -75,6 +85,8 @@ The learner goes from "tests run on my laptop" to a workflow that starts Orderly
 - **3D scene (Three.js):** A sealed container block with a version badge slides onto a runner already holding its browsers, beside a second runner that must fetch each browser one by one.
 - **Docs:** https://playwright.dev/docs/ci · https://playwright.dev/docs/docker
 - **VERIFY:** The docs page still printed `v1.64.1-noble`; the research file saw `v1.66.0-noble` on MCR. Pull that tag and run once. Re-read docs for 1.66.
+- **Real on screen:** https://playwright.dev/docs/docker at the image tags part, the container block beside package.json in the IDE, a real Actions log with no browser download, then the red run after bumping the package without the tag. The tag shown is the one pulled and logged.
+- **Story beat:** Install minutes add up across the sale-weekend runs, so the job moves into the pinned Playwright image.
 
 #### 36.7 Secrets and environments
 - **Type:** demo · **Length:** 6 min
@@ -87,6 +99,8 @@ The learner goes from "tests run on my laptop" to a workflow that starts Orderly
 - **Sketchboard:** 1) A safe handing a key to a cook, and a doormat with a crossed-out key. 2) A report folder with a small key visible inside it and a warning triangle.
 - **Docs:** https://playwright.dev/docs/ci-intro (Properly handling Secrets)
 - **VERIFY:** GitHub "environments" (per-environment secrets, approval rules) are not described in the research files beyond the `github-pages` environment. Read GitHub's docs before scripting that half.
+- **Real on screen:** https://playwright.dev/docs/ci-intro at the properly handling secrets part, the repository's Secrets and variables settings page with values blurred, a masked value in a real run log, the workflow step in the IDE, and the fork pull request run that skips itself.
+- **Story beat:** The hosted Orderly admin password must reach the sale-weekend tests without ever entering git history.
 
 #### 36.8 Time limits and schedules: `globalTimeout`, PR smoke, nightly regression
 - **Type:** demo · **Length:** 6 min
@@ -99,6 +113,8 @@ The learner goes from "tests run on my laptop" to a workflow that starts Orderly
 - **Sketchboard:** 1) A referee with a whistle and a score sheet next to a hand on a power switch. 2) A small fast lane labeled "every pull request" and a wide lane labeled "every night".
 - **Docs:** https://playwright.dev/docs/ci · https://playwright.dev/docs/test-annotations
 - **VERIFY:** The scheduled trigger syntax for the nightly workflow is not in the research files; take it from GitHub's docs and run it once.
+- **Real on screen:** https://playwright.dev/docs/ci at the part on globalTimeout, the two workflows in the real Actions tab, the tags and config in the IDE, and a real run stopped by a tiny globalTimeout that still uploads its report.
+- **Story beat:** During the sale every pull request needs a fast answer, while the full regression can run overnight.
 
 #### 36.9 Interview corner: GitHub Actions for Playwright
 - **Type:** interview · **Length:** 6 min
@@ -110,6 +126,8 @@ The learner goes from "tests run on my laptop" to a workflow that starts Orderly
 - **Interview questions:** 1) Walk me through your Playwright workflow file. 2) How does the app under test start in CI? 3) How do you look at a failure that happened on a runner? 4) Why pin the Docker image tag? 5) How do you stop a hung run and keep the report? 6) What runs on a pull request and what runs nightly?
 - **Sketchboard:** 1) The section's arrow chain again with one question mark over each link. 2) A checklist card with six lines.
 - **Docs:** https://playwright.dev/docs/ci-intro · https://playwright.dev/docs/ci
+- **Real on screen:** Five to ten second clips from this section, one per card: the workflow file, the server start in the CI log, the downloaded report and trace, the image tag beside package.json, the globalTimeout run and the two workflows in the Actions tab.
+- **Story beat:** After the sale weekend, the engineer explains Orderly's pipeline to an interviewer from memory.
 
 ### Section 37: Sharding and parallel runs at scale  (8 lectures, about 48 min)
 The learner splits the Orderly suite across machines, merges the results into one report and can say what the split costs. By the end they can choose workers and shards from measurements, not from habit.
@@ -125,6 +143,8 @@ The learner splits the Orderly suite across machines, merges the results into on
 - **Sketchboard:** 1) One kitchen crowded with cooks bumping elbows. 2) Four kitchens side by side with one cook each, the order tickets split between them.
 - **3D scene (Three.js):** One machine with four worker lanes, then a row of four machines each with its own lanes. Labels "workers inside one machine" and "shards across machines".
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/test-sharding · https://playwright.dev/docs/ci
+- **Real on screen:** https://playwright.dev/docs/test-sharding at its opening, https://playwright.dev/docs/ci at the workers advice, then a real Actions run of the Orderly suite on one runner beside the four-shard run. A UML deployment diagram of runners, workers and shards, drawn from the workflow file.
+- **Story beat:** The sale-weekend suite takes too long on one runner, and the choice is more cooks or more kitchens.
 
 #### 37.2 `--shard` and how balancing works
 - **Type:** demo · **Length:** 6 min
@@ -137,6 +157,8 @@ The learner splits the Orderly suite across machines, merges the results into on
 - **Sketchboard:** 1) A dealer handing single cards to four players. 2) The same dealer handing sealed packs of different sizes.
 - **3D scene (Three.js):** A long stack of test cards is cut into four piles labelled "shard 1 of 4" to "shard 4 of 4", and the piles shift cards to even out their heights.
 - **Docs:** https://playwright.dev/docs/test-sharding · https://playwright.dev/docs/test-parallel
+- **Real on screen:** https://playwright.dev/docs/test-sharding at the balancing shards part, fullyParallel in playwright.config.ts, and the real terminal running `--shard` with `--list` four times before and after, the long customers-table spec landing in one shard.
+- **Story beat:** One sale-weekend shard runs far longer than the others, and the way the cards are dealt explains it.
 
 #### 37.3 Matrix sharding in GitHub Actions, and `--pass-with-no-tests`
 - **Type:** demo · **Length:** 7 min
@@ -149,6 +171,8 @@ The learner splits the Orderly suite across machines, merges the results into on
 - **Sketchboard:** 1) One form going into a copier, four identical jobs coming out with numbers 1 to 4. 2) Four lanes, one red, the other three still running.
 - **3D scene (Three.js):** One workflow beacon fans out into a grid of runner machines, each labelled with its shard number, all running at once and sending back a result flag.
 - **Docs:** https://playwright.dev/docs/test-sharding · https://playwright.dev/docs/release-notes (1.65)
+- **Real on screen:** https://playwright.dev/docs/release-notes at the 1.65 note on sharded runs, the real Actions tab with four shard jobs side by side, the strategy block in the IDE, then the red No tests found run and its fix. A UML deployment diagram of the matrix, drawn from the workflow file.
+- **Story beat:** The sale-weekend workflow fans out to four machines from one job definition.
 
 #### 37.4 The `blob` reporter and `merge-reports`
 - **Type:** demo · **Length:** 6 min
@@ -161,6 +185,8 @@ The learner splits the Orderly suite across machines, merges the results into on
 - **Sketchboard:** 1) Four people handing notebooks to an editor who holds one bound book. 2) Arrows from four boxes into one box labeled "one report".
 - **3D scene (Three.js):** Small result packets labelled "blob" fly in from each shard machine and merge into one large block labelled "merged report".
 - **Docs:** https://playwright.dev/docs/test-sharding · https://playwright.dev/docs/test-reporters
+- **Real on screen:** https://playwright.dev/docs/test-sharding at the merging reports part, the real merge job log on the Actions run page, and the downloaded merged report opened with `show-report` showing tests from every shard. A UML deployment diagram of shards, blob artifacts and the merged report, drawn from the workflow.
+- **Story beat:** Managers want one sale-weekend report, not four zips, so the shards are bound into one book.
 
 #### 37.5 Workers, runner size and cost
 - **Type:** demo · **Length:** 6 min
@@ -174,6 +200,8 @@ The learner splits the Orderly suite across machines, merges the results into on
 - **3D scene (Three.js):** A dial sets machine size and worker count while one meter shows run time falling and a coin stack labelled "cost" rising, until a balanced point glows.
 - **Docs:** https://playwright.dev/docs/ci · https://docs.github.com/en/actions/reference/runners/github-hosted-runners · https://docs.github.com/en/billing/concepts/product-billing/github-actions
 - **VERIFY:** Timings come from real runs logged for the course; say them only after measuring. Re-check GitHub's per-minute rates on recording day.
+- **Real on screen:** https://docs.github.com/en/billing/concepts/product-billing/github-actions at the per-minute rates, https://docs.github.com/en/actions/reference/runners/github-hosted-runners at the runner sizes, the run durations in the real Actions tab, and the table of measured timings kept in the repo.
+- **Story beat:** The sale weekend has a CI budget, so the team measures what faster runs really cost.
 
 #### 37.6 Measuring: the Speedboard and the `perfetto` reporter
 - **Type:** demo · **Length:** 6 min
@@ -186,6 +214,8 @@ The learner splits the Orderly suite across machines, merges the results into on
 - **Sketchboard:** 1) Runners on a track, each with a stopwatch above. 2) Horizontal lanes with blocks of different lengths and one long block circled.
 - **3D scene (Three.js):** A wide timeline with one lane per worker, each filled with bars for tests. Idle gaps glow amber and the longest bar is highlighted as "slowest".
 - **Docs:** https://playwright.dev/docs/test-reporters · https://playwright.dev/docs/release-notes (1.57, 1.58, 1.63)
+- **Real on screen:** The Speedboard tab of the merged Orderly HTML report, the real perfetto.json opened in the Perfetto UI with one lane per worker, the terminal adding the reporter with `--add-reporter`, and https://playwright.dev/docs/test-reporters at the perfetto reporter part.
+- **Story beat:** The sale-weekend run is still slow somewhere, and a replay with lap times shows where.
 
 #### 37.7 Publishing the merged report to GitHub Pages
 - **Type:** demo · **Length:** 6 min
@@ -199,6 +229,8 @@ The learner splits the Orderly suite across machines, merges the results into on
 - **3D scene (Three.js):** A merged report block rises from the runner and lands on a public shelf labelled "pages site", where small figures walk up and open it.
 - **Docs:** https://playwright.dev/docs/ci-intro · https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
 - **VERIFY:** Pages action versions (docs show `configure-pages` v5, `upload-pages-artifact` v4, `deploy-pages` v4; newer majors exist). Pages on a private repo may need a paid GitHub plan: unverified. Reports can contain secrets (36.7).
+- **Real on screen:** https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages, the deploy job in the IDE, the real workflow run ending with the Pages link, and the published Orderly report opening a trace in Chrome.
+- **Story beat:** Managers want a link to the latest sale-weekend report, not a zip in an email.
 
 #### 37.8 Interview corner: sharding and parallel runs
 - **Type:** interview · **Length:** 6 min
@@ -211,6 +243,8 @@ The learner splits the Orderly suite across machines, merges the results into on
 - **Sketchboard:** 1) Kitchens-and-cooks drawing again with question marks. 2) A scale with a clock on one side and coins on the other.
 - **3D scene (Three.js):** Recap: lanes, shards, merging and publishing assemble into one moving diagram, each part lighting up as its interview question is named.
 - **Docs:** https://playwright.dev/docs/test-sharding · https://playwright.dev/docs/test-parallel
+- **Real on screen:** Five to ten second clips from this section, one per card: the four shard jobs, the `--list` split, the merged report, the No tests found run, the measured cost table and the published Pages report.
+- **Story beat:** After the sale weekend, the engineer explains how the run time was cut, using the numbers the team measured.
 
 ### Section 38: Red builds: finding and fixing failures  (9 lectures, about 59 min)
 The learner gets a method for a failed CI run: sort it, read the trace, fix the cause, and keep flaky tests from hiding real bugs. By the end they have fixed several real red Orderly runs from start to finish.
@@ -226,6 +260,8 @@ The learner gets a method for a failed CI run: sort it, read the trace, fix the 
 - **Sketchboard:** 1) A door with four signs: "app", "test", "flaky", "environment", and a person sorting envelopes into them. 2) A re-run button with a blindfold on it.
 - **3D scene (Three.js):** A red build flag drops into a sorter with four chutes labelled "app bug", "test bug", "flaky" and "environment" and slides down the right one.
 - **Docs:** https://playwright.dev/docs/test-retries · https://playwright.dev/docs/best-practices
+- **Real on screen:** Four real red Orderly runs on the course repo's Actions page, one per bucket, each opened at its failing line, then https://playwright.dev/docs/test-retries at the part defining passed, flaky and failed.
+- **Story beat:** Mid-sale, four builds go red at once, and the team sorts them before anyone presses re-run.
 
 #### 38.2 Downloading and reading a CI trace
 - **Type:** demo · **Length:** 7 min
@@ -238,6 +274,8 @@ The learner gets a method for a failed CI run: sort it, read the trace, fix the 
 - **Sketchboard:** 1) A film strip with a magnifying glass on one frame. 2) A final scoreboard next to a full replay screen with a play icon.
 - **3D scene (Three.js):** A trace cassette is lifted from a remote runner machine down to a local desk, where it unrolls into a timeline with a red marker at the failing step.
 - **Docs:** https://playwright.dev/docs/trace-viewer · https://playwright.dev/docs/trace-viewer-intro · https://playwright.dev/docs/best-practices
+- **Real on screen:** The real red run page and its artifact, then the trace viewer on the slow-dashboard trace: action list, Before and After snapshots and the Network tab with the report request still pending, plus https://trace.playwright.dev with the zip dropped in, and https://playwright.dev/docs/best-practices at its debugging part.
+- **Story beat:** The dashboard test fails only on CI during the sale, and the trace replays the moment it broke.
 
 #### 38.3 Run less, learn sooner: `--last-failed` and `--only-changed`
 - **Type:** demo · **Length:** 7 min
@@ -250,6 +288,8 @@ The learner gets a method for a failed CI run: sort it, read the trace, fix the 
 - **Sketchboard:** 1) An exam sheet with three red crosses, only those being re-marked. 2) A fast small gate in front of a big gate, both must be passed.
 - **Docs:** https://playwright.dev/docs/test-cli · https://playwright.dev/docs/ci
 - **VERIFY:** Playwright docs have no CI recipe for `--last-failed` with "Re-run failed jobs"; persisting `.last-run.json` between attempts is a course build and must be run before scripting.
+- **Real on screen:** The real terminal with a failing run and then `--last-failed`, the pull-request checks page with the changed-tests step first, the two workflow steps in the IDE, and https://playwright.dev/docs/test-cli at the last-failed and only-changed options.
+- **Story beat:** Mid-sale, each fix must be proven in minutes, not after another full suite run.
 
 #### 38.4 A flaky-test policy: `--fail-on-flaky-tests`, quarantine tags, conditional retries
 - **Type:** demo · **Length:** 7 min
@@ -262,6 +302,8 @@ The learner gets a method for a failed CI run: sort it, read the trace, fix the 
 - **Sketchboard:** 1) A chair with a repair tag in a corner marked "fix by Friday". 2) Three labels: "passed", "flaky", "failed" with a spotlight on the middle one.
 - **Docs:** https://playwright.dev/docs/test-retries · https://playwright.dev/docs/test-annotations · https://playwright.dev/docs/test-cli
 - **VERIFY:** Conditional retries (a list of rules in `retries`) and `retryStrategy: 'deferred'` come from the 1.66 GitHub release only: re-read docs for 1.66 and run the example.
+- **Real on screen:** https://playwright.dev/docs/test-retries, the HTML report's flaky label on the Orderly toast test, the tag, annotation and retries config in the IDE, and the real run that passes on retry and then fails with `--fail-on-flaky-tests`. Conditional retry rules appear only if confirmed on 1.66.
+- **Story beat:** A flaky toast test keeps turning sale-weekend builds green by luck, so the team writes a policy.
 
 #### 38.5 Passes locally, fails in CI (1): timing, data, parallelism
 - **Type:** demo · **Length:** 7 min
@@ -274,6 +316,8 @@ The learner gets a method for a failed CI run: sort it, read the trace, fix the 
 - **Sketchboard:** 1) A dancer alone in a room, then the same dancer on a packed floor. 2) Two hands reaching for the same folder.
 - **3D scene (Three.js):** A laptop block and a runner machine run the same test card side by side. Dials labelled "speed", "data" and "parallel lanes" read differently, and the card turns red only on the runner.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/best-practices · https://playwright.dev/docs/ci
+- **Real on screen:** The traces of three real red Orderly runs, the slow dashboard race, the changed seed data and two workers editing one customer, the before and after of each test in the IDE, the green reruns, and https://playwright.dev/docs/test-parallel at the avoiding shared state part.
+- **Story beat:** Tests that passed on laptops fail on the sale-weekend runners, which are slower and busier.
 
 #### 38.6 Passes locally, fails in CI (2): viewport, fonts, time zone
 - **Type:** demo · **Length:** 7 min
@@ -286,6 +330,8 @@ The learner gets a method for a failed CI run: sort it, read the trace, fix the 
 - **Sketchboard:** 1) Two ovens, same cake tin, two different cakes. 2) Two clocks showing different hours over the same calendar page.
 - **Docs:** https://playwright.dev/docs/emulation · https://playwright.dev/docs/test-snapshots
 - **VERIFY:** The runner's default time zone and installed fonts are not in the research files; state them only from a logged run.
+- **Real on screen:** Local and CI screenshots side by side in the trace for the responsive layout, the gallery and the due label, the use block in the IDE, the red runs then green, and https://playwright.dev/docs/emulation at the locale and timezone part.
+- **Story beat:** On the sale weekend a due label is off by one day on CI only, because the machine looks different.
 
 #### 38.7 Visual baselines in CI via Docker
 - **Type:** demo · **Length:** 6 min
@@ -297,6 +343,8 @@ The learner gets a method for a failed CI run: sort it, read the trace, fix the 
 - **Interview questions:** 1) Where should visual baselines be generated, and why? 2) What does bare `-u` update? 3) Why is raising `maxDiffPixels` a risky fix?
 - **Sketchboard:** 1) One scale used by two people, both reading the same number. 2) Two photos overlaid with a small highlighted difference.
 - **Docs:** https://playwright.dev/docs/test-snapshots · https://playwright.dev/docs/docker · https://playwright.dev/docs/test-cli
+- **Real on screen:** https://playwright.dev/docs/test-snapshots at the part on platform-named snapshot files, the snapshots folder in the IDE, the suite updating snapshots inside the Docker image in the real terminal, the CI run going green, and the report's image diff slider on the gallery with a bug switch on.
+- **Story beat:** Visual tests broke every sale-weekend build because the baselines came from a Mac, so they move into the container.
 
 #### 38.8 Lab: fix four red runs end to end
 - **Type:** demo · **Length:** 7 min
@@ -309,6 +357,8 @@ The learner gets a method for a failed CI run: sort it, read the trace, fix the 
 - **Sketchboard:** 1) A loop of five stations: "sort", "replay", "cause", "fix", "prove". 2) Four red lights turning green one by one.
 - **Docs:** https://playwright.dev/docs/trace-viewer · https://playwright.dev/docs/test-cli
 - **VERIFY:** The four failing runs must exist as real runs in the course repo (run IDs logged) before scripting; no staged failures.
+- **Real on screen:** Four real red runs on the course repo's Actions page with each artifact and trace, each fix as a small commit in the IDE, `--last-failed` in the terminal, and the final green CI run, with https://playwright.dev/docs/trace-viewer shown once.
+- **Story beat:** The sale-weekend lab: four red runs to take to green before the doors open.
 
 #### 38.9 Interview corner: red builds
 - **Type:** interview · **Length:** 6 min
@@ -320,6 +370,8 @@ The learner gets a method for a failed CI run: sort it, read the trace, fix the 
 - **Interview questions:** 1) What are your four failure buckets? 2) How do you read a trace from CI? 3) What is your flaky-test policy? 4) Why can a test pass locally and fail in CI? Give three causes. 5) How do you handle visual baselines across machines? 6) What do `--last-failed` and `--only-changed` do, and what are their limits?
 - **Sketchboard:** 1) The four-door triage drawing with question marks. 2) A clipboard with "symptom, test, cause, treatment".
 - **Docs:** https://playwright.dev/docs/trace-viewer · https://playwright.dev/docs/test-retries
+- **Real on screen:** Five to ten second clips from this section, one per card: the four buckets on the run page, the CI trace, the flaky label, the time-zone screenshots, the Docker baselines and the `--last-failed` run.
+- **Story beat:** After the sale, an interviewer asks the engineer how they keep a busy suite alive.
 
 ### Section 39: Docker and other CI systems  (5 lectures, about 30 min)
 The learner runs the suite inside the official image on their own machine and carries the same idea to Jenkins, GitLab CI and Azure Pipelines exactly as the docs show. By the end they can also run tests against a freshly deployed preview URL.
@@ -335,6 +387,8 @@ The learner runs the suite inside the official image on their own machine and ca
 - **Sketchboard:** 1) A shipping container with a kitchen inside, on a ship, then on a truck. 2) Two tags on the container: "tidy up" and "enough memory".
 - **Docs:** https://playwright.dev/docs/docker
 - **VERIFY:** Run the exact command for `v1.66.0-noble` and log it; the docs page printed `v1.64.1`. The default user is root; note what the docs say about untrusted sites.
+- **Real on screen:** https://playwright.dev/docs/docker at the recommended run flags, the real terminal running the Orderly suite in the pinned image, the run script beside package.json in the IDE, and the HTML report it produced. A UML deployment diagram of container, Orderly and browsers, drawn from the run script.
+- **Story beat:** A partner helping with the sale wants the suite on their machines, and the container runs it the same everywhere.
 
 #### 39.2 Jenkins and GitLab CI, as the docs show them
 - **Type:** demo · **Length:** 6 min
@@ -347,6 +401,8 @@ The learner runs the suite inside the official image on their own machine and ca
 - **Sketchboard:** 1) Three dashboards of different cars with the same three pedals highlighted. 2) One container being lifted onto three different trucks.
 - **Docs:** https://playwright.dev/docs/ci (Jenkins, GitLab CI)
 - **VERIFY:** A real Jenkins and a real GitLab run are needed for the "Run" part. How Jenkins triggers on a commit is not in the research files (a competitor review asked for it): read Jenkins docs or leave it out.
+- **Real on screen:** https://playwright.dev/docs/ci at the Jenkins and GitLab CI parts, the two pipeline files beside the GitHub workflow in the IDE, and one real pipeline run per tool on its own pipeline page, accounts blurred.
+- **Story beat:** The sale partner runs Jenkins and GitLab, so the suite has to move without changing its pedals.
 
 #### 39.3 Azure Pipelines, as the docs show it
 - **Type:** demo · **Length:** 6 min
@@ -359,6 +415,8 @@ The learner runs the suite inside the official image on their own machine and ca
 - **Sketchboard:** 1) A counter clerk accepting one specific form and pushing back another. 2) Two outputs from one run: a form for the office, a book for the team.
 - **Docs:** https://playwright.dev/docs/ci (Azure Pipelines)
 - **VERIFY:** The docs sample uses Node `'22'` in `UseNode@1`; confirm the task and a supported Node version in a real run. Needs an Azure DevOps organisation.
+- **Real on screen:** https://playwright.dev/docs/ci at the Azure Pipelines part, the pipeline file and the junit reporter line in the IDE, then a real Azure DevOps run with its Tests tab and the playwright-report artifact, organisation name blurred.
+- **Story beat:** The partner's office uses Azure Pipelines, which reads only JUnit, so the sale-weekend run fills in its form too.
 
 #### 39.4 Deployment-triggered runs against a preview URL
 - **Type:** demo · **Length:** 6 min
@@ -371,6 +429,8 @@ The learner runs the suite inside the official image on their own machine and ca
 - **Sketchboard:** 1) A dish in the kitchen and the same dish on a customer's table, a taster at each. 2) A chain: "deployed", "signal", "tests", "result on the pull request".
 - **Docs:** https://playwright.dev/docs/ci (On deployment)
 - **VERIFY:** The docs example is Vercel-style; confirm that the hosted Orderly platform emits `deployment_status` with a `target_url`, or use a GitHub deployment created by the deploy job.
+- **Real on screen:** https://playwright.dev/docs/ci at the on deployment part, the hosted Orderly preview URL and the deployment event on the pull request, the trigger and config in the IDE, and the real triggered run on the Actions page.
+- **Story beat:** Before the sale opens, the team tests the deployed preview itself, not only the code on the runner.
 
 #### 39.5 Interview corner: Docker and other CI systems
 - **Type:** interview · **Length:** 5 min
@@ -382,6 +442,8 @@ The learner runs the suite inside the official image on their own machine and ca
 - **Interview questions:** 1) Why run Playwright in Docker? 2) Which Docker flags do the docs recommend and why? 3) What three steps does every CI need? 4) How do test results reach Azure Pipelines or Jenkins? 5) How would you test a preview deployment?
 - **Sketchboard:** 1) One container, four trucks with different logos drawn as plain shapes. 2) Three stepping stones: "browsers ready", "install", "run".
 - **Docs:** https://playwright.dev/docs/ci · https://playwright.dev/docs/docker
+- **Real on screen:** Five to ten second clips, one per card: the container run in the terminal, https://playwright.dev/docs/docker at the flags, the Jenkins, GitLab and Azure pipeline pages, and the deployment-triggered run.
+- **Story beat:** After the sale, an interviewer asks whether the engineer can set the suite up on Jenkins, and the answer is calm.
 
 ## Part 9: Reporting, observability and cloud grids
 
@@ -399,6 +461,8 @@ The learner picks the right built-in reporter for each audience and writes their
 - **Sketchboard:** 1) One match, three outputs: a radio, a scoreboard, a newspaper. 2) A map with three areas: "for people", "for logs", "for tools".
 - **3D scene (Three.js):** Results flow into a hub and out through several nozzles, each shaping them differently: a list of rows labelled "list", a web page labelled "HTML", a stack of sheets labelled "JUnit".
 - **Docs:** https://playwright.dev/docs/test-reporters
+- **Real on screen:** https://playwright.dev/docs/test-reporters at the built-in reporters list, the reporter line changing in playwright.config.ts, the same Orderly run in the real terminal with list, line, dot and failures, and the HTML report for that run.
+- **Story beat:** Management wants to know how the suite is doing, and each audience needs a different kind of report.
 
 #### 40.2 Several reporters at once, `--add-reporter`, and `onlyFailures`
 - **Type:** demo · **Length:** 5 min
@@ -410,6 +474,8 @@ The learner picks the right built-in reporter for each audience and writes their
 - **Interview questions:** 1) How do you configure two reporters? 2) What is the trap with `--reporter` on the command line? 3) What does `onlyFailures` keep?
 - **Sketchboard:** 1) A guest list with one name added, next to a torn list with a single name. 2) A thick book and a thin book labeled "only what went wrong".
 - **Docs:** https://playwright.dev/docs/test-reporters · https://playwright.dev/docs/test-cli
+- **Real on screen:** https://playwright.dev/docs/test-reporters at the onlyFailures part, the reporter array in the IDE, the real terminal with `--reporter` dropping the HTML report and then `--add-reporter` keeping it, and the full and failures-only reports with their folder sizes.
+- **Story beat:** Management's dashboards depend on the HTML report, and one command-line flag nearly removed it.
 
 #### 40.3 JUnit and JSON: output for other tools
 - **Type:** demo · **Length:** 6 min
@@ -422,6 +488,8 @@ The learner picks the right built-in reporter for each audience and writes their
 - **Sketchboard:** 1) A standard form passing through three different gates. 2) One run feeding two pipes: "for people", "for tools".
 - **Docs:** https://playwright.dev/docs/test-reporters
 - **VERIFY:** JUnit `addFileAttribute` and `fileRoot` are listed in the 1.66 GitHub release only: re-read docs for 1.66 before mentioning them.
+- **Real on screen:** https://playwright.dev/docs/test-reporters at the junit reporter part, the real junit.xml and JSON files from an Orderly run in the IDE with retries and two projects visible, and the slowest-tests script printing in the terminal.
+- **Story beat:** Every tool management buys will read Orderly's results, and they all start from JUnit or JSON.
 
 #### 40.4 Writing a custom reporter with the Reporter API
 - **Type:** demo · **Length:** 7 min
@@ -435,6 +503,8 @@ The learner picks the right built-in reporter for each audience and writes their
 - **3D scene (Three.js):** Result events leave the runner as a stream of cards labelled "begin", "test start", "test end" and "end", and a custom block catches each card and builds its own summary.
 - **Docs:** https://playwright.dev/docs/test-reporters · https://playwright.dev/docs/api/class-reporter · https://playwright.dev/docs/api/class-testcase · https://playwright.dev/docs/api/class-testresult
 - **VERIFY:** The API class pages were indexed, not read end to end; confirm each method signature used against the installed types.
+- **Real on screen:** https://playwright.dev/docs/api/class-reporter at onTestEnd, the reporter class in the IDE method by method beside a UML class diagram drawn from it, a real run with one failure and one flaky test, and the summary printed next to the HTML report.
+- **Story beat:** Management wants a summary in the team's own words, and no built-in reporter prints it.
 
 #### 40.5 A Slack notification from the custom reporter
 - **Type:** demo · **Length:** 6 min
@@ -447,6 +517,8 @@ The learner picks the right built-in reporter for each audience and writes their
 - **Sketchboard:** 1) A night guard sending one message at sunrise. 2) A phone buried under notifications, crossed out.
 - **Docs:** https://playwright.dev/docs/api/class-reporter · https://www.npmjs.com/package/playwright-slack-report
 - **VERIFY:** Slack's webhook setup and message format are not in the research files; read Slack's docs and post a real message before scripting. Needs a free Slack workspace.
+- **Real on screen:** The Slack channel with the real message from a main-branch CI run, workspace name blurred, the onEnd method and the secret in the workflow in the IDE, and https://www.npmjs.com/package/playwright-slack-report as the ready-made option.
+- **Story beat:** Nobody at Orderly opens CI at night, so the morning Slack message must say what failed.
 
 #### 40.6 Interview corner: reporters
 - **Type:** interview · **Length:** 5 min
@@ -458,6 +530,8 @@ The learner picks the right built-in reporter for each audience and writes their
 - **Interview questions:** 1) Which reporters do you run locally and in CI, and why? 2) How do you run several reporters? 3) What is the `blob` reporter for? 4) How would you write a custom reporter? 5) How do results get into a tool that only reads JUnit? 6) How do you keep notifications from becoming noise?
 - **Sketchboard:** 1) Radio, scoreboard and newspaper again with question marks. 2) A scorekeeper's notebook with four tabs.
 - **Docs:** https://playwright.dev/docs/test-reporters
+- **Real on screen:** Five to ten second clips, one per card: the reporters in the terminal, the `--add-reporter` run, the JUnit file, the custom reporter's summary and the Slack message, with https://playwright.dev/docs/test-reporters shown once.
+- **Story beat:** Asked in an interview how results are reported, the engineer describes Orderly's audiences, not just flags.
 
 ### Section 41: Allure reports  (7 lectures, about 41 min)
 The learner adds Allure to the Orderly suite, enriches results with steps and labels, and publishes a report with history from GitHub Actions. By the end they can say plainly when Allure is worth it and when the built-in HTML report is enough. Everything here is free and needs no account.
@@ -472,6 +546,8 @@ The learner adds Allure to the Orderly suite, enriches results with steps and la
 - **Interview questions:** 1) What is the difference between Allure 2 and Allure 3? 2) What are the two parts of any Allure setup? 3) Is Allure a paid product?
 - **Sketchboard:** 1) Two printing presses, old and new, printing the same magazine. 2) Two boxes with an arrow: "results from the tests", then "report made from results".
 - **Docs:** https://allurereport.org/docs/v3/ · https://allurereport.org/docs/v3/install/ · https://allurereport.org/docs/playwright/
+- **Real on screen:** https://allurereport.org/docs/v3/ at its introduction, https://allurereport.org/docs/v3/install/ at the Node requirement, and a real Allure 3 report of an Orderly run opened in Chrome.
+- **Story beat:** Management asks for an Allure dashboard, and the first choice is which Allure.
 
 #### 41.2 Setting up `allure-playwright`
 - **Type:** demo · **Length:** 6 min
@@ -484,6 +560,8 @@ The learner adds Allure to the Orderly suite, enriches results with steps and la
 - **Sketchboard:** 1) A camera, a roll of negatives, a photo lab, finished prints. 2) Two reporters side by side writing in two notebooks.
 - **Docs:** https://allurereport.org/docs/playwright/ · https://allurereport.org/docs/v3/configure/
 - **VERIFY:** `allure-playwright` 3.16.0 declares `@playwright/test >=1.62.0`; confirm it runs on 1.66. Config file name and plugin options as accepted by the installed `allure` version.
+- **Real on screen:** https://allurereport.org/docs/playwright/ at the installation part, the reporter entry and the Allure config in the IDE, the real terminal running the tests then generate and open, and the Allure report's overview and one test page in Chrome.
+- **Story beat:** The first Allure report for management turns out to be a folder of JSON until a second tool prints it.
 
 #### 41.3 Steps, labels and attachments
 - **Type:** demo · **Length:** 6 min
@@ -496,6 +574,8 @@ The learner adds Allure to the Orderly suite, enriches results with steps and la
 - **Sketchboard:** 1) A shoebox of photos next to an album with captions. 2) A test drawn as a staircase with named steps.
 - **Docs:** https://allurereport.org/docs/playwright/
 - **VERIFY:** Whether Playwright's own `test.step` and attachments appear in Allure without the Allure API; run and check, so the framework can keep Allure calls in one place.
+- **Real on screen:** https://allurereport.org/docs/playwright/ at the runtime API part, Orderly's order form flow in Chrome, the test with steps and labels in the IDE, and the regenerated Allure test page with its steps, owner, tags and the invoice attachment.
+- **Story beat:** A manager could not read the raw list of clicks, so the order test gets steps and an owner.
 
 #### 41.4 History and trends, and their limits
 - **Type:** demo · **Length:** 6 min
@@ -507,6 +587,8 @@ The learner adds Allure to the Orderly suite, enriches results with steps and la
 - **Interview questions:** 1) What does a trend report give you that a single report does not? 2) How does Allure keep history between runs? 3) What happens to history on a fresh CI runner?
 - **Sketchboard:** 1) A diary with a row of daily ticks and crosses. 2) A clean rented kitchen with no diary on the shelf.
 - **Docs:** https://allurereport.org/docs/history-and-retries/ · https://allurereport.org/docs/v3/configure/
+- **Real on screen:** https://allurereport.org/docs/history-and-retries/ at the history part, the history settings in the Allure config, three real runs in the terminal, and the trend and one test's history in the Allure report.
+- **Story beat:** Management asks whether a test has failed all week, and the report needs a diary to answer.
 
 #### 41.5 Publishing Allure to GitHub Pages from Actions
 - **Type:** demo · **Length:** 7 min
@@ -519,6 +601,8 @@ The learner adds Allure to the Orderly suite, enriches results with steps and la
 - **Sketchboard:** 1) A newsstand with today's paper and a binder of past papers behind it. 2) An arrow loop: "fetch old history", "make report", "publish", "save history".
 - **Docs:** https://allurereport.org/docs/guides/github-pages/ · https://github.com/allure-framework/allure-action
 - **VERIFY:** Persisting `history.jsonl` across runs is a course build, not a documented recipe: run it at least three times. Check action versions (`peaceiris/actions-gh-pages` v4, `allure-framework/allure-action`). Pages on private repos may need a paid GitHub plan.
+- **Real on screen:** https://allurereport.org/docs/guides/github-pages/ at the Allure 3 recipe and its no-history note, https://github.com/allure-framework/allure-action, the workflow job in the IDE, two real CI runs, and the published report with its trend in Chrome.
+- **Story beat:** Management wants the Allure dashboard on a link that keeps its history between runs.
 
 #### 41.6 Environment, categories, and Allure versus the HTML report
 - **Type:** demo · **Length:** 6 min
@@ -531,6 +615,8 @@ The learner adds Allure to the Orderly suite, enriches results with steps and la
 - **Sketchboard:** 1) A mechanic with a manual and a car owner with a booklet. 2) A scale: "history and readers" on one side, "trace and zero setup" on the other.
 - **Docs:** https://allurereport.org/docs/playwright/ · https://playwright.dev/docs/test-reporters
 - **VERIFY:** Allure "categories" (grouping failures by type) are not described in the research file: read the Allure 3 docs for whether and how they are configured, or drop them from the title. `environmentInfo` keeps only the latest run's values when results are merged.
+- **Real on screen:** Allure's environment panel and grouping for a failed Orderly run, then the Playwright HTML report and trace for the same failure with the clicks counted on screen, and https://playwright.dev/docs/test-reporters at the html reporter part.
+- **Story beat:** Managers and engineers argue over which report to keep, so the same failure is opened in both.
 
 #### 41.7 Interview corner: Allure
 - **Type:** interview · **Length:** 5 min
@@ -542,6 +628,8 @@ The learner adds Allure to the Orderly suite, enriches results with steps and la
 - **Interview questions:** 1) How does Allure work with Playwright? 2) Allure 2 or 3, and why? 3) How do you add steps and attachments? 4) How do you keep history in CI? 5) What is Allure TestOps and is it needed? 6) Allure or the Playwright HTML report?
 - **Sketchboard:** 1) Camera, negatives, lab, prints with question marks. 2) The diary on a shelf.
 - **Docs:** https://allurereport.org/docs/playwright/ · https://qameta.io/pricing/
+- **Real on screen:** Five to ten second clips, one per card: the generated Allure report, the steps and attachment, the trend after three runs, the published Pages report, and https://qameta.io/pricing/ for TestOps.
+- **Story beat:** In an interview, the engineer explains the Allure dashboard built for Orderly's managers, and where it stops.
 
 ### Section 42: Datadog Test Optimization  (5 lectures, about 29 min)
 The learner sends Orderly test results to Datadog and uses the flaky-test features that work with Playwright. This is a paid product with a trial and no free tier; every lecture says what was verified, what is not supported and what it costs.
@@ -556,6 +644,8 @@ The learner sends Orderly test results to Datadog and uses the flaky-test featur
 - **Interview questions:** 1) What is the difference between a test report and test observability? 2) Which questions need history across runs? 3) When is such a product not worth paying for?
 - **Sketchboard:** 1) A single reading on a slip of paper next to a year-long chart with one spike circled. 2) Many small report books flowing into one filing cabinet with a search handle.
 - **Docs:** https://docs.datadoghq.com/tests/
+- **Real on screen:** https://docs.datadoghq.com/tests/ at its overview, then the Datadog test runs view with stored Orderly nightly runs and the one intermittent failure, recorded inside the trial, account blurred.
+- **Story beat:** Management asks which tests got flaky this month, and no single report can answer that.
 
 #### 42.2 Setup: `dd-trace` in agentless mode on GitHub Actions
 - **Type:** demo · **Length:** 7 min
@@ -568,6 +658,8 @@ The learner sends Orderly test results to Datadog and uses the flaky-test featur
 - **Sketchboard:** 1) A village with no post office and a courier riding to the city. 2) Two switches labeled "key" and "direct mode", both needed for the lamp.
 - **Docs:** https://docs.datadoghq.com/tests/setup/javascript/ · https://github.com/DataDog/test-visibility-github-action
 - **VERIFY:** Paid product, trial only. `dd-trace` 6 needs Node 22+ and lists Playwright 1.38.0 or newer; confirm it instruments Playwright 1.66 in a real run.
+- **Real on screen:** https://docs.datadoghq.com/tests/setup/javascript/ at the agentless part, https://github.com/DataDog/test-visibility-github-action, the workflow step in the IDE, the real job failing at npm ci and then the corrected run, and the Orderly run in Datadog, recorded inside the trial, account blurred.
+- **Story beat:** Management signs a Datadog trial, and Orderly's runs must reach it from GitHub's hosted runners.
 
 #### 42.3 Flaky-test features that support Playwright
 - **Type:** demo · **Length:** 6 min
@@ -580,6 +672,8 @@ The learner sends Orderly test results to Datadog and uses the flaky-test featur
 - **Sketchboard:** 1) A new worker with a "first weeks" badge and a supervisor with a clipboard. 2) Four boxes in a row: "active", "quarantined", "disabled", "fixed".
 - **Docs:** https://docs.datadoghq.com/tests/flaky_tests/early_flake_detection/ · https://docs.datadoghq.com/tests/flaky_tests/auto_test_retries/ · https://docs.datadoghq.com/tests/flaky_management/
 - **VERIFY:** Paid product, trial only. Quarantine, disable and attempt-to-fix are documented for JavaScript, not for Playwright by name: test each on Playwright before showing it. Media upload needs `dd-trace` 6.21.0 or newer.
+- **Real on screen:** https://docs.datadoghq.com/tests/flaky_tests/early_flake_detection/ and https://docs.datadoghq.com/tests/flaky_management/, the CI run with Datadog's extra attempts, and the flaky toast test's page in Datadog, recorded inside the trial, account blurred. Quarantine is shown only if it works for Playwright.
+- **Story beat:** A new toast test is flaky from day one, and management wants it caught before it hurts.
 
 #### 42.4 What is not supported, and what it costs
 - **Type:** demo · **Length:** 6 min
@@ -592,6 +686,8 @@ The learner sends Orderly test results to Datadog and uses the flaky-test featur
 - **Sketchboard:** 1) A product box with a big front label and a small "not included" list on the back under a magnifying glass. 2) A price tag attached to a group of people labeled "committers".
 - **Docs:** https://docs.datadoghq.com/tests/test_impact_analysis/setup/javascript/ · https://docs.datadoghq.com/tests/setup/junit_xml/ · https://www.datadoghq.com/pricing/list/
 - **VERIFY:** Trial length is not stated on the pricing page (14 days is unverified). Re-read prices and the Test Impact Analysis compatibility list on recording day. No Datadog way to run Playwright code as a Synthetic test was found: unverified, say only that.
+- **Real on screen:** https://docs.datadoghq.com/tests/test_impact_analysis/setup/javascript/ at its compatibility list, https://www.datadoghq.com/pricing/list/ at Test Optimization, the upload step in the IDE, and the thinner JUnit-uploaded run in Datadog, recorded inside the trial, account blurred.
+- **Story beat:** Before management buys Datadog for Orderly, the engineer reads the not-included list and the price aloud.
 
 #### 42.5 Interview corner: test observability
 - **Type:** interview · **Length:** 5 min
@@ -603,6 +699,8 @@ The learner sends Orderly test results to Datadog and uses the flaky-test featur
 - **Interview questions:** 1) What does test observability give you beyond reports? 2) How does Datadog collect Playwright results? 3) Which Datadog test features work with Playwright and which do not? 4) How would you track flaky tests without a paid tool? 5) How is it priced and who counts as a user?
 - **Sketchboard:** 1) The chart with the circled spike and a question mark. 2) A scale with "time saved" and "monthly bill".
 - **Docs:** https://docs.datadoghq.com/tests/ · https://www.datadoghq.com/pricing/list/
+- **Real on screen:** Five to ten second clips, one per card: the Datadog runs view, the agentless step, the flaky test page, the compatibility list and https://www.datadoghq.com/pricing/list/, all recorded inside the trial, account blurred.
+- **Story beat:** Asked whether to buy test observability, the engineer weighs Orderly's flaky test against the monthly bill.
 
 ### Section 43: BrowserStack  (6 lectures, about 35 min)
 The learner runs the Orderly suite on BrowserStack's browsers and real mobile devices, including against an app on localhost. BrowserStack is paid after a small one-time trial, so the section is planned to fit inside it and ends with an honest look at limits.
@@ -618,6 +716,8 @@ The learner runs the Orderly suite on BrowserStack's browsers and real mobile de
 - **Sketchboard:** 1) A home toolbox next to a rented crane with a day ticket. 2) A drawing of a phone outline labeled "pretend" beside a real phone in a hand labeled "real".
 - **3D scene (Three.js):** A local machine with three browsers grows into a cloud grid of many device blocks in different shapes and sizes, each lighting up as tests are sent to it.
 - **Docs:** https://www.browserstack.com/docs/automate/playwright/overview
+- **Real on screen:** https://www.browserstack.com/docs/automate/playwright/overview at its opening, then Orderly's responsive layout on an emulated phone in Chrome DevTools device mode beside a real Android session video in the BrowserStack dashboard, recorded inside the trial, account blurred.
+- **Story beat:** A customer reports an Orderly bug on a real Android phone, and emulation on the laptop cannot reproduce it.
 
 #### 43.2 The SDK and `browserstack.yml`: first run and the dashboard
 - **Type:** demo · **Length:** 7 min
@@ -630,6 +730,8 @@ The learner runs the Orderly suite on BrowserStack's browsers and real mobile de
 - **Sketchboard:** 1) An appliance, a travel adapter, a foreign wall socket. 2) One settings card with four fields: "who", "where", "project", "build".
 - **Docs:** https://www.browserstack.com/docs/automate/playwright/getting-started/nodejs · https://www.browserstack.com/docs/automate/playwright/playwright-capabilities
 - **VERIFY:** Paid after trial; every run spends trial minutes, so record in one take. The npm README of the SDK does not mention Playwright; follow the web docs. Confirm the yml keys the generated file contains.
+- **Real on screen:** https://www.browserstack.com/docs/automate/playwright/getting-started/nodejs at the SDK setup part, browserstack.yml in the IDE, the SDK command in the real terminal, then the BrowserStack dashboard with the build and one session's video and logs, recorded inside the trial, account blurred.
+- **Story beat:** Customers use Safari and Windows, so Orderly's smoke set goes to a cloud grid without changing a test.
 
 #### 43.3 BrowserStack Local: reaching Orderly on localhost
 - **Type:** demo · **Length:** 6 min
@@ -643,6 +745,8 @@ The learner runs the Orderly suite on BrowserStack's browsers and real mobile de
 - **3D scene (Three.js):** A secure tunnel labelled "Local" stretches from a cloud grid to a laptop block running the app, and packets travel through it to reach the app privately.
 - **Docs:** https://www.browserstack.com/docs/automate/playwright/getting-started/nodejs
 - **VERIFY:** Paid after trial. Whether `localhost` works as the address on every platform, including mobile devices, through the tunnel: run and note.
+- **Real on screen:** https://www.browserstack.com/docs/automate/playwright/getting-started/nodejs at the browserstackLocal setting, the one yml line in the IDE, the run failing without the tunnel and passing with it, and the dashboard video of local Orderly /login in a remote browser, recorded inside the trial, account blurred.
+- **Story beat:** Orderly runs on a laptop and a CI runner, and the cloud browsers must reach it without making it public.
 
 #### 43.4 Real mobile browsers and parallel sessions
 - **Type:** demo · **Length:** 6 min
@@ -656,6 +760,8 @@ The learner runs the Orderly suite on BrowserStack's browsers and real mobile de
 - **3D scene (Three.js):** Test cards fan out to a wall of real phones and tablets in the cloud, many sessions lighting up at once, each screen blank or showing one app icon.
 - **Docs:** https://www.browserstack.com/docs/automate/playwright/browsers-and-os
 - **VERIFY:** Paid after trial. iOS Safari through Playwright is listed but its exact mechanics are unverified: run on a real iPhone before promising it. How many parallels the trial gives and the yml key that sets parallels are not in the research file.
+- **Real on screen:** https://www.browserstack.com/docs/automate/playwright/browsers-and-os at the Android rows, the platforms entry in the IDE, and the dashboard with the real Android session video and sessions queued, recorded inside the trial, account blurred. No iPhone session is promised unless it runs.
+- **Story beat:** Customers browse Orderly on phones, so the responsive test runs on a real Android device.
 
 #### 43.5 Limits, version lag and cost
 - **Type:** concept · **Length:** 6 min
@@ -668,6 +774,8 @@ The learner runs the Orderly suite on BrowserStack's browsers and real mobile de
 - **Sketchboard:** 1) A rental car lot with last year's models and a calendar. 2) A taxi meter next to a small pile of trial coins.
 - **Docs:** https://www.browserstack.com/docs/automate/playwright/browsers-and-os · https://www.browserstack.com/pricing · https://www.browserstack.com/open-source · https://www.browserstack.com/support/faq/plans-pricing/plans/what-do-i-get-with-a-free-trial
 - **VERIFY:** Exact trial minutes (the FAQ says 60, an older blog 100). Highest supported Playwright version and all prices on recording day.
+- **Real on screen:** https://www.browserstack.com/docs/automate/playwright/browsers-and-os at the supported versions table, https://www.browserstack.com/pricing at the Automate plans, https://www.browserstack.com/open-source, and https://www.browserstack.com/support/faq/plans-pricing/plans/what-do-i-get-with-a-free-trial, each captured on recording day.
+- **Story beat:** Before management signs a grid contract, the engineer checks the version table and the meter.
 
 #### 43.6 Interview corner: cloud grids with BrowserStack
 - **Type:** interview · **Length:** 5 min
@@ -679,6 +787,8 @@ The learner runs the Orderly suite on BrowserStack's browsers and real mobile de
 - **Interview questions:** 1) Why use a cloud grid with Playwright? 2) How does the BrowserStack SDK integrate? 3) How do you test a localhost app on a grid? 4) Emulated versus real device? 5) What is version lag and how do you handle it? 6) How do you decide which tests run on the grid?
 - **Sketchboard:** 1) Toolbox and crane with question marks. 2) The tunnel tube drawing.
 - **Docs:** https://www.browserstack.com/docs/automate/playwright/overview
+- **Real on screen:** Five to ten second clips, one per card: the dashboard session, browserstack.yml, the tunnel run, the real Android video, and https://www.browserstack.com/docs/automate/playwright/overview, recorded inside the trial, account blurred.
+- **Story beat:** An interviewer asks whether the engineer has used BrowserStack, and the answer is what Orderly sent there and why.
 
 ### Section 44: Sauce Labs  (5 lectures, about 29 min)
 The learner runs Orderly on Sauce Labs and sees how its model differs from BrowserStack's. Sauce Labs is paid after a 28-day, 60-minute trial; the section ends with a plain comparison of four ways to get more browsers.
@@ -695,6 +805,8 @@ The learner runs Orderly on Sauce Labs and sees how its model differs from Brows
 - **3D scene (Three.js):** A box of tests is packed and shipped into a cloud building labelled "Sauce Labs", where the tests run inside, and only the results fly back out.
 - **Docs:** https://docs.saucelabs.com/web-apps/automated-testing/playwright/quickstart/ · https://docs.saucelabs.com/web-apps/automated-testing/playwright/yaml/
 - **VERIFY:** Paid after trial; trial is 60 minutes, record in one take. The course config targets 1.66 and Sauce's table stopped at 1.63.0: confirm which Orderly tests run on that version, and whether a separate config is needed.
+- **Real on screen:** https://docs.saucelabs.com/web-apps/automated-testing/playwright/yaml/ at the suites part, .sauce/config.yml in the IDE, `saucectl run` in the real terminal, and the Sauce test result page for the Orderly suite, recorded inside the trial, account blurred.
+- **Story beat:** Management wants a second grid quote, so Orderly's suite is mailed to Sauce Labs to run in its kitchen.
 
 #### 44.2 Sauce Connect and getting results back
 - **Type:** demo · **Length:** 6 min
@@ -708,6 +820,8 @@ The learner runs Orderly on Sauce Labs and sees how its model differs from Brows
 - **3D scene (Three.js):** A tunnel labelled "Sauce Connect" links the cloud building to the local app, and a result box travels back to the laptop along a separate path.
 - **Docs:** https://docs.saucelabs.com/web-apps/automated-testing/playwright/yaml/ · https://github.com/saucelabs/saucectl-run-action
 - **VERIFY:** Paid after trial. How to install and start Sauce Connect is not in the research file: read Sauce's docs and run it. How Orderly is started in this model (the app must be running on your side of the tunnel).
+- **Real on screen:** https://docs.saucelabs.com/web-apps/automated-testing/playwright/yaml/ at the tunnel and artifacts parts, https://github.com/saucelabs/saucectl-run-action, the workflow step in the IDE, the run and the downloaded files in the terminal, and the Sauce result page, recorded inside the trial, account blurred.
+- **Story beat:** Sauce's machines cannot see Orderly on the laptop, so a tunnel and a return path are needed.
 
 #### 44.3 Limits, version lag and cost
 - **Type:** concept · **Length:** 6 min
@@ -720,6 +834,8 @@ The learner runs Orderly on Sauce Labs and sees how its model differs from Brows
 - **Sketchboard:** 1) A flat door with a list of house rules and a piano on the pavement. 2) A ladder with rungs numbered by version, the vendor three rungs below.
 - **Docs:** https://docs.saucelabs.com/web-apps/automated-testing/playwright/limitations/ · https://docs.saucelabs.com/web-apps/automated-testing/playwright/ · https://docs.saucelabs.com/web-apps/automated-testing/playwright/selenium-grid · https://saucelabs.com/pricing · https://saucelabs.com/signup
 - **VERIFY:** Whether the self-serve plan (39 dollars a month annual, 49 monthly) includes `saucectl` Playwright automation is unverified: ask Sauce or test on a paid plan. Re-read the supported-versions table on recording day.
+- **Real on screen:** https://docs.saucelabs.com/web-apps/automated-testing/playwright/limitations/ at the HTML reporter and Trace Viewer note, https://docs.saucelabs.com/web-apps/automated-testing/playwright/ at the supported versions table, https://saucelabs.com/pricing and https://saucelabs.com/signup, captured on recording day.
+- **Story beat:** Before Orderly commits to Sauce Labs, the engineer reads the house rules and the trial terms.
 
 #### 44.4 BrowserStack, Sauce Labs, Playwright Workspaces or self-hosted
 - **Type:** concept · **Length:** 6 min
@@ -733,6 +849,8 @@ The learner runs Orderly on Sauce Labs and sees how its model differs from Brows
 - **3D scene (Three.js):** Four platforms on a turntable labelled "BrowserStack", "Sauce Labs", "Playwright Workspaces" and "self-hosted", each holding plain cards for "cost", "control" and "speed".
 - **Docs:** https://www.browserstack.com/docs/automate/playwright/overview · https://docs.saucelabs.com/web-apps/automated-testing/playwright/ · https://learn.microsoft.com/en-us/azure/app-testing/playwright-workspaces/overview-what-is-microsoft-playwright-workspaces · https://playwright.dev/docs/docker
 - **VERIFY:** Playwright Workspaces was read from docs only, not run: either run a short trial session or say "not run in this course". Its supported Playwright versions are not in the research file.
+- **Real on screen:** https://www.browserstack.com/docs/automate/playwright/overview, https://docs.saucelabs.com/web-apps/automated-testing/playwright/, https://learn.microsoft.com/en-us/azure/app-testing/playwright-workspaces/overview-what-is-microsoft-playwright-workspaces shown as docs only and not run, and https://playwright.dev/docs/docker at the remote connection part, with the BrowserStack and Sauce run clips from this part.
+- **Story beat:** Management asks for one grid recommendation, and the engineer compares four routes using Orderly's own runs.
 
 #### 44.5 Interview corner: Sauce Labs and choosing a grid
 - **Type:** interview · **Length:** 5 min
@@ -744,6 +862,8 @@ The learner runs Orderly on Sauce Labs and sees how its model differs from Brows
 - **Interview questions:** 1) How does `saucectl` run Playwright tests? 2) Why do you need Sauce Connect? 3) What are Sauce's documented Playwright limits? 4) How do BrowserStack and Sauce differ in model? 5) When is self-hosting the better choice? 6) How do you handle a grid that lags behind Playwright releases?
 - **Sketchboard:** 1) The parcel and the cable drawing with question marks. 2) The four vehicles.
 - **Docs:** https://docs.saucelabs.com/web-apps/automated-testing/playwright/ · https://www.browserstack.com/docs/automate/playwright/overview
+- **Real on screen:** Five to ten second clips, one per card: `saucectl run` and its result page, the tunnel config, https://docs.saucelabs.com/web-apps/automated-testing/playwright/limitations/, and the BrowserStack dashboard, recorded inside the trials, accounts blurred.
+- **Story beat:** An interviewer asks the engineer to defend Orderly's grid choice, and the comparison is the answer.
 
 ### Section 45: Jira and TestRail  (8 lectures, about 48 min)
 The learner connects the Orderly suite to issue tracking and test management: links in the tests, bugs filed by a reporter, and results uploaded to Xray or Zephyr and TestRail. By the end they can keep those tools in sync without the tests depending on them, and know which parts cost money.
@@ -758,6 +878,8 @@ The learner connects the Orderly suite to issue tracking and test management: li
 - **Interview questions:** 1) How do you trace a test to a requirement? 2) What is the difference between a tag and an annotation? 3) Which annotations does the HTML report hide?
 - **Sketchboard:** 1) A suitcase with a tag reading a destination. 2) A line connecting a test card to a ticket card.
 - **Docs:** https://playwright.dev/docs/test-annotations
+- **Real on screen:** https://playwright.dev/docs/test-annotations at the annotations part, the test's details in the IDE, the HTML report showing the issue annotation as a link, the Jira issue it opens on a Jira Free site with the account blurred, and `--grep @smoke` in the terminal.
+- **Story beat:** Management wants every Orderly test linked to its ticket, and Playwright's own annotations are the first step.
 
 #### 45.2 A reporter that files and updates Jira bugs through REST
 - **Type:** demo · **Length:** 7 min
@@ -770,6 +892,8 @@ The learner connects the Orderly suite to issue tracking and test management: li
 - **Sketchboard:** 1) A desk clerk adding a note to one ticket while a queue of people report the same lift. 2) A pile of identical tickets crossed out.
 - **Docs:** https://playwright.dev/docs/api/class-reporter · https://developer.atlassian.com/cloud/jira/platform/basic-auth-for-rest-apis/ · https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/
 - **VERIFY:** The create-issue body shape, the search call and the comment call were not read from the v3 reference: check each against the docs and a real Jira Free site. Confirm API tokens work on Jira Free.
+- **Real on screen:** https://developer.atlassian.com/cloud/jira/platform/basic-auth-for-rest-apis/, the reporter's two methods in the IDE, two real failing CI runs, and the Jira bug created by the first and commented on by the second, site blurred. Request shapes appear only after checking them against Jira's v3 reference.
+- **Story beat:** Product owners want failures filed in Jira automatically, without a flood of duplicate bugs.
 
 #### 45.3 Xray or Zephyr: importing results from JUnit
 - **Type:** demo · **Length:** 7 min
@@ -782,6 +906,8 @@ The learner connects the Orderly suite to issue tracking and test management: li
 - **Sketchboard:** 1) An exam sheet with a candidate number going into a filing cabinet. 2) One form entering two different office doors.
 - **Docs:** https://docs.getxray.app/display/XRAYCLOUD/Testing+web+applications+using+Playwright · https://docs.getxray.app/display/XRAYCLOUD/Import+Execution+Results+-+REST+v2 · https://github.com/Xray-App/playwright-junit-reporter · https://support.smartbear.com/zephyr/docs/en/rest-api/api-access-tokens-management.html
 - **VERIFY:** Paid apps, trial needed (Xray's trial length and price are unverified). Xray Cloud uses its own API keys, not the Jira token. The Zephyr upload hostname and `autoCreateTestCases` are unverified after the product rename: demo Zephyr only if a real upload works; otherwise show Xray and describe Zephyr.
+- **Real on screen:** https://docs.getxray.app/display/XRAYCLOUD/Import+Execution+Results+-+REST+v2 at the JUnit import part, the reporter options and upload step in the IDE, the real CI run with the import response, and the test execution in Jira, recorded inside the trial, site blurred. A Zephyr upload is shown only if it works.
+- **Story beat:** Orderly's QA lead tracks test cases in Xray, and the automated results must land there too.
 
 #### 45.4 TestRail with `trcli`
 - **Type:** demo · **Length:** 6 min
@@ -794,6 +920,8 @@ The learner connects the Orderly suite to issue tracking and test management: li
 - **Sketchboard:** 1) A referee posting a score sheet into a mailbox after the match. 2) Two separate boxes, "run tests" then "send results", with a one-way arrow.
 - **Docs:** https://github.com/gurock/trcli · https://pypi.org/project/trcli/
 - **VERIFY:** Paid after a 30-day trial: record both TestRail lectures in one window. Confirm the global flag spellings with `trcli --help`. TestRail's own Playwright article could not be read (403). The API must be enabled in TestRail's site settings.
+- **Real on screen:** https://github.com/gurock/trcli at the README's parse_junit part, the junit reporter line and workflow step in the IDE, the real upload step output on the Actions run page, and the new run in TestRail, recorded inside the trial, account blurred.
+- **Story beat:** A client asks Orderly for results in TestRail, and the upload must never touch the tests themselves.
 
 #### 45.5 Mapping tests to TestRail case IDs
 - **Type:** demo · **Length:** 6 min
@@ -806,6 +934,8 @@ The learner connects the Orderly suite to issue tracking and test management: li
 - **Sketchboard:** 1) A parcel with a house number arriving at the right door; one without, at the wrong door. 2) Three results pointing at one case box, one arrow highlighted.
 - **Docs:** https://github.com/gurock/trcli · https://playwright.dev/docs/test-reporters
 - **VERIFY:** Paid after trial. The `property` mode with a `test_id` annotation through the Xray JUnit reporter is a course build and unverified end to end: test before mentioning it as working.
+- **Real on screen:** https://github.com/gurock/trcli at the case matcher part, the titled tests and upload flags in the IDE, two uploads in the terminal, and TestRail's cases before and after, including the duplicate made on purpose, recorded inside the trial, account blurred.
+- **Story beat:** The first TestRail upload created duplicate cases, and mapping by case ID fixes it.
 
 #### 45.6 Keeping test management in sync without depending on it
 - **Type:** concept · **Length:** 5 min
@@ -817,6 +947,8 @@ The learner connects the Orderly suite to issue tracking and test management: li
 - **Interview questions:** 1) Should a test fail if the test-management upload fails? 2) Where should integration code live in a framework? 3) How do you find tests and cases that drifted apart?
 - **Sketchboard:** 1) A shop counter still serving while a door marked "accounts" is closed, a tray of receipts waiting. 2) Three rings: "tests" in the middle, "files" around it, "tools" on the outside.
 - **Docs:** https://playwright.dev/docs/test-reporters · https://playwright.dev/docs/test-annotations
+- **Real on screen:** https://playwright.dev/docs/test-reporters, the junit and blob files from a real Orderly run in the IDE, and a real Actions run where the upload step fails while the test job stays green, with the guard conditions visible in the workflow file.
+- **Story beat:** When a test-management tool goes down, Orderly's builds must stay trustworthy and green for the right reasons.
 
 #### 45.7 What needs a paid plan
 - **Type:** concept · **Length:** 5 min
@@ -829,6 +961,8 @@ The learner connects the Orderly suite to issue tracking and test management: li
 - **Sketchboard:** 1) A cheap printer beside a shelf of expensive ink boxes. 2) A row of four doors with a coin slot on three of them.
 - **Docs:** https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/ · https://www.testrail.com/pricing/ · https://www.testrail.com/mcp/
 - **VERIFY:** All prices on recording day. Xray and Zephyr prices were not confirmed (sources disagree or the page failed). TestRail Professional shows 38 dollars on the plan and 39 in the FAQ.
+- **Real on screen:** https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/ at the Free plan, https://www.testrail.com/pricing/ and https://www.testrail.com/mcp/, each captured on recording day. Xray and Zephyr prices are not shown, because they are unverified.
+- **Story beat:** Before management approves the ticket integrations, the engineer lists what each one costs after the trial.
 
 #### 45.8 Interview corner: Jira and TestRail
 - **Type:** interview · **Length:** 6 min
@@ -840,3 +974,5 @@ The learner connects the Orderly suite to issue tracking and test management: li
 - **Interview questions:** 1) How do you link automated tests to Jira issues? 2) How would you file bugs from failures without flooding Jira? 3) How do results reach Xray, Zephyr or TestRail? 4) How do you map tests to case IDs? 5) What happens to your build when TestRail is down? 6) Which of these integrations cost money?
 - **Sketchboard:** 1) A test card, a ticket card and a case card connected by three lines with question marks. 2) The shop counter with the closed accounts door.
 - **Docs:** https://playwright.dev/docs/test-annotations · https://github.com/gurock/trcli
+- **Real on screen:** Five to ten second clips, one per card: the annotation link in the HTML report, the deduplicated Jira bug, the Xray execution, the trcli upload, the green build during a failed upload, and https://www.testrail.com/pricing/.
+- **Story beat:** In an interview, the engineer explains how Orderly's tests, tickets and cases stay linked.

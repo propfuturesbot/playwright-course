@@ -15,6 +15,8 @@ The learner can name every component that takes part in a test run and say what 
 - **3D scene (Three.js):** A map of a whole run: a runner block, worker towers, a box labelled "Playwright server" and browser blocks, joined by glowing wires that carry packets while the camera orbits.
 - **Docs:** https://playwright.dev/docs/library · https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/test-retries
 - **VERIFY:** The research file supports only: workers are OS processes, each with its own browser; Library versus Test. The client/server split, the driver, and whether the server runs inside the worker process or as its own process are not in it. Read the microsoft/playwright repository (client, server and test-runner source and its docs) and capture a real process listing during a run in the repo before drawing any box beyond runner, worker and browser.
+- **Real on screen:** A Mermaid component diagram of runner, workers and browser, drawn from playwright.config.ts and a real process listing captured during an Orderly run, with only the boxes that listing proves. Then https://playwright.dev/docs/library at the part comparing Library and Test, and https://playwright.dev/docs/test-parallel at the worker processes part.
+- **Story beat:** At two in the morning the Orderly build is red, and before opening the trace the on-call engineer sketches who takes part in a run.
 
 #### 30.2 From `npx playwright test` to a list of tests
 - **Type:** demo · **Length:** 6 min
@@ -28,6 +30,8 @@ The learner can name every component that takes part in a test run and say what 
 - **3D scene (Three.js):** A start button drops into the runner, which reads a settings card, scans a shelf of files, and lays out a long row of test cards labelled "test list".
 - **Docs:** https://playwright.dev/docs/test-configuration · https://playwright.dev/docs/test-projects · https://playwright.dev/docs/test-typescript · https://playwright.dev/docs/test-cli
 - **VERIFY:** The exact order of config load, `globalSetup`, `webServer` start and test collection, and which process imports the test files, are not in the research file. Read the runner source in microsoft/playwright and confirm with a real run that logs each stage.
+- **Real on screen:** https://playwright.dev/docs/test-projects at the dependencies part, playwright.config.ts in the IDE, and the real terminal of `npx playwright test --list` and the same with `--project`, setup tests listed first. A Mermaid sequence diagram of config load and collection, drawn only with the stages the logged run confirms.
+- **Story beat:** The red build at two in the morning says a test was not found, so we ask the runner what it collected first.
 
 #### 30.3 The scheduler and worker processes
 - **Type:** demo · **Length:** 6 min
@@ -41,6 +45,8 @@ The learner can name every component that takes part in a test run and say what 
 - **3D scene (Three.js):** A scheduler block deals test cards into worker towers like a card dealer. When a tower finishes it raises a flag labelled "free" and receives the next card.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/test-reporters
 - **VERIFY:** How the runner groups tests, sends them to a worker and decides when a worker is reused or replaced (beyond "after a failure") is not in the research file. Read the dispatcher and worker source in microsoft/playwright and capture a real run log in the repo.
+- **Real on screen:** https://playwright.dev/docs/test-parallel at the worker index part, two headed Chromium windows side by side on Orderly /customers and /orders, the terminal printing workerIndex and parallelIndex, and the real perfetto timeline opened in the Perfetto UI with one lane per worker.
+- **Story beat:** The incident log shows two workers touching the same customer, so we learn how the scheduler deals tests out.
 
 #### 30.4 One test's life: fixtures, hooks, body, teardown
 - **Type:** demo · **Length:** 6 min
@@ -53,6 +59,8 @@ The learner can name every component that takes part in a test run and say what 
 - **Sketchboard:** 1) A timeline with nested brackets: worker, test, body. 2) Boarding checks, flight, landing checks.
 - **3D scene (Three.js):** One test card travels a timeline through bands labelled "fixtures", "hooks", "body" and "teardown", picking up tools at the start and handing them back at the end.
 - **Docs:** https://playwright.dev/docs/test-fixtures · https://playwright.dev/docs/test-timeouts
+- **Real on screen:** https://playwright.dev/docs/test-timeouts at the part on what the test timeout covers, the fixture file in the IDE, and UI Mode on the Orderly orders test with fixture and hook steps in order. A UML sequence diagram of worker fixture, hooks, body and teardown, matched against the logged start and end lines.
+- **Story beat:** The failing order test from the night timed out in setup, not in its body, and the fixture order explains why.
 
 #### 30.5 Browser, context, page, frame: the object model
 - **Type:** demo · **Length:** 5 min
@@ -65,6 +73,8 @@ The learner can name every component that takes part in a test run and say what 
 - **Sketchboard:** 1) Nested boxes: building, flats, rooms, a window. 2) Two flats with different name plates on the doors.
 - **3D scene (Three.js):** Nested glass boxes: a "browser" box holds "context" rooms, each room holds "page" panes, each page holds smaller "frame" panes, and the camera dives in layer by layer.
 - **Docs:** https://playwright.dev/docs/browser-contexts · https://playwright.dev/docs/pages · https://playwright.dev/docs/frames
+- **Real on screen:** https://playwright.dev/docs/browser-contexts at the isolation part, two Chrome windows signed in as admin and viewer on Orderly, the DevTools Application panel showing each context's own session cookie, and the real trace with two pages in one test plus the payment frame from /playground/frames.
+- **Story beat:** Overnight an admin and a viewer seemed to share data in a test, so we open the object model to see where cookies live.
 
 #### 30.6 What happens on `page.click()`
 - **Type:** concept · **Length:** 7 min
@@ -78,6 +88,8 @@ The learner can name every component that takes part in a test run and say what 
 - **3D scene (Three.js):** A packet labelled "click" leaves the test block, crosses a wire labelled "protocol" to the Playwright server, passes check gates, lands as a dot on a button in the browser, and a reply returns.
 - **Docs:** https://playwright.dev/docs/actionability · https://playwright.dev/docs/locators · https://playwright.dev/docs/browsers
 - **VERIFY:** The research file supports the six actionability checks, strictness, locators re-resolving on each use, and that Firefox and WebKit builds rely on patches. It does not describe the client/server split, the transport (pipe or WebSocket), CDP as the Chromium protocol, or in which component the checks and retries run. Read the microsoft/playwright repository source and docs, and back each hop with the captured `DEBUG=pw:api` and `DEBUG=pw:protocol` log from 30.7. Script nothing from memory.
+- **Real on screen:** https://playwright.dev/docs/actionability at the table of checks, then Orderly /orders/new in Chrome with the spinner covering the save button, and the captured `DEBUG=pw:api` log from 30.7 with its waiting lines highlighted. Only hops that the log and the microsoft/playwright source confirm are drawn.
+- **Story beat:** The incident is a click that never landed under a spinner, so we follow one click to the browser and back.
 
 #### 30.7 Follow the request: one UI action, from a captured log
 - **Type:** demo · **Length:** 7 min
@@ -91,6 +103,8 @@ The learner can name every component that takes part in a test run and say what 
 - **3D scene (Three.js):** The same journey replayed slowly from a captured log: each hop between "test", "server" and "browser" lights a numbered marker on a timeline below.
 - **Docs:** https://playwright.dev/docs/debug · https://playwright.dev/docs/ci
 - **VERIFY:** `DEBUG=pw:api` and `DEBUG=pw:browser` are in the research file; `DEBUG=pw:protocol` is not. Confirm the channel name and log format in the microsoft/playwright source, capture the real log on 1.66 into the repo, and label hops only as the log shows them.
+- **Real on screen:** The real terminal of `DEBUG=pw:api npx playwright test` on one Orderly test, the committed log file opened beside the test in the IDE, the same call log inside the trace viewer, and https://playwright.dev/docs/debug at its verbose API logs part. Hop labels follow only what the captured log prints.
+- **Story beat:** The failure message from the night carries a call log, and reading one captured log line by line turns guesswork into evidence.
 
 #### 30.8 Follow the request: an API test, with no browser
 - **Type:** demo · **Length:** 7 min
@@ -104,6 +118,8 @@ The learner can name every component that takes part in a test run and say what 
 - **3D scene (Three.js):** A test block sends a packet through a Playwright box straight to a server tower, while the browser blocks stay dark under a label reading "not needed".
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/api/class-apirequestcontext
 - **VERIFY:** The research file states requests are sent from Node.js without a page and that non-auto fixtures are lazy. Confirm on a real run (process list plus `DEBUG=pw:browser`) that no browser starts when only `request` is used, and read the microsoft/playwright source for whether these calls pass through the same client/server channel as browser calls.
+- **Real on screen:** https://playwright.dev/docs/api-testing at the part on sending requests from Node.js, the two tests side by side in the IDE, the HTML report comparing their durations, and Orderly /api/docs at the customers endpoint. A process listing showing no browser appears only once the real run confirms it.
+- **Story beat:** To rule out the UI during the incident, we recreate the broken customer through the API, where no browser should be needed.
 
 #### 30.9 Where traces, videos, screenshots and reports come from
 - **Type:** demo · **Length:** 6 min
@@ -117,6 +133,8 @@ The learner can name every component that takes part in a test run and say what 
 - **3D scene (Three.js):** Recorders labelled "trace", "video" and "screenshot" clip onto a browser block, and as the run ends their outputs flow down into one shelf labelled "report".
 - **Docs:** https://playwright.dev/docs/test-use-options · https://playwright.dev/docs/videos · https://playwright.dev/docs/test-reporters · https://playwright.dev/docs/api/class-reporter
 - **VERIFY:** Which process records the trace and screenshot, and which process runs reporters, is not stated in the research file. Read the tracing and reporter source in microsoft/playwright and confirm with a real run before placing them on the map.
+- **Real on screen:** https://playwright.dev/docs/videos at the part saying videos are saved when the context closes, the real test-results and playwright-report folders in the IDE after a failing Orderly run, each file matched to its maker, then the report opened with `npx playwright show-report`.
+- **Story beat:** The incident trace is missing for one test, so we find out who should have written each artifact, and when.
 
 #### 30.10 What a failure does to a worker
 - **Type:** demo · **Length:** 5 min
@@ -130,6 +148,8 @@ The learner can name every component that takes part in a test run and say what 
 - **3D scene (Three.js):** A worker tower runs a red test card and shuts down. Its remaining cards pass to a new tower that rises beside it, labelled "fresh worker".
 - **Docs:** https://playwright.dev/docs/test-retries · https://playwright.dev/docs/test-parallel
 - **VERIFY:** re-read docs for 1.66: `retryStrategy: 'deferred'` and conditional `retries` rules came from the GitHub release only. Confirm how each strategy changes where the retry runs before mentioning them.
+- **Real on screen:** https://playwright.dev/docs/test-retries at the part on discarding the worker after a failure, the real terminal showing two worker indexes and the beforeAll log printed twice, the headed browser closing and reopening, and the HTML report marking the retried Orderly test flaky.
+- **Story beat:** The log from the night shows setup running twice in one file, and a failed test discarding its worker is the reason.
 
 #### 30.11 The same picture, stretched: remote browsers and sharded CI
 - **Type:** demo · **Length:** 7 min
@@ -143,6 +163,8 @@ The learner can name every component that takes part in a test run and say what 
 - **3D scene (Three.js):** The whole run map stretches: worker towers move onto distant machines labelled "shard", browser blocks move into a remote cloud, and glowing wires still link them all.
 - **Docs:** https://playwright.dev/docs/docker · https://playwright.dev/docs/api/class-browsertype · https://playwright.dev/docs/test-sharding
 - **VERIFY:** The research file supports `run-server`, `PW_TEST_CONNECT_WS_ENDPOINT`, the version-match rule and that `connectOverCDP()` uses the Chrome DevTools Protocol. The fidelity difference between `connect` and `connectOverCDP`, `launchServer` details and how each cloud grid connects must be read from the BrowserType API page, the microsoft/playwright source and `research/04-integrations.md` sections 3 and 4. Also re-read docs for 1.66 (`launchOptions`, `allowedHosts`, new `connectOverCDP()` URLs).
+- **Real on screen:** https://playwright.dev/docs/docker at the remote connection part, the Playwright container running in the terminal, the Orderly test passing against it, then two shard runs and `npx playwright merge-reports` producing one HTML report. A UML deployment diagram of laptop, container and shards, drawn from playwright.config.ts.
+- **Story beat:** The incident only happens on CI machines, so we stretch the same map until the browser and the shards live elsewhere.
 
 #### 30.12 Interview corner: how Playwright works
 - **Type:** interview · **Length:** 6 min
@@ -156,6 +178,8 @@ The learner can name every component that takes part in a test run and say what 
 - **3D scene (Three.js):** Recap: runner, workers, server and browsers assemble piece by piece into the full stack, each piece lighting up as its interview question is named.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/test-retries · https://playwright.dev/docs/api-testing
 - **VERIFY:** Every answer card must use only what 30.1 to 30.11 verified against the microsoft/playwright source and the captured logs.
+- **Real on screen:** Five to ten second clips from this section, one per card: the process listing, the `DEBUG=pw:api` log, the API test run, the worker restart in the terminal and the merged shard report, each beside the Mermaid map from 30.1 with its stop highlighted.
+- **Story beat:** The incident is closed, and the engineer explains in the review what happened underneath, just as an interviewer will ask.
 
 ### Section 31: Debugging and the trace viewer  (9 lectures, about 54 min)
 The learner gets one repeatable method for any failing test and learns to read a trace fully. By the end they have fixed seven real failures on Orderly using only the trace, and know how agents open the same data.
@@ -170,6 +194,8 @@ The learner gets one repeatable method for any failing test and learns to read a
 - **Interview questions:** 1) How do you approach a test that fails only on CI? 2) How do you prove a flaky test is fixed? 3) Why is raising a timeout not a fix?
 - **Sketchboard:** 1) Five stepping stones across a stream, each with a one-word label. 2) A doctor with a patient and a checklist.
 - **Docs:** https://playwright.dev/docs/debug · https://playwright.dev/docs/best-practices · https://playwright.dev/docs/test-ui-mode
+- **Real on screen:** A real red Orderly order test on the course repo's GitHub Actions run page, then https://playwright.dev/docs/debug at its overview of debugging tools, and short real clips of UI Mode and the VS Code debugger paused at a breakpoint on the same test.
+- **Story beat:** The red build from the night gets a calm, five-step method before anyone edits a line of code.
 
 #### 31.2 Trace modes: all seven and where to use each
 - **Type:** demo · **Length:** 6 min
@@ -183,6 +209,8 @@ The learner gets one repeatable method for any failing test and learns to read a
 - **3D scene (Three.js):** A row of switches with plain mode names such as "always", "never" and "first retry" turns a recorder on or off above a row of test runs.
 - **Docs:** https://playwright.dev/docs/test-use-options · https://playwright.dev/docs/trace-viewer · https://playwright.dev/docs/api/class-testoptions
 - **VERIFY:** The research file lists the seven modes but not the per-mode table (what is recorded and kept with `retries: 2`). Copy that table from the test-use-options page and confirm each row with a real run.
+- **Real on screen:** https://playwright.dev/docs/test-use-options at the trace modes table, the trace option in the IDE, the terminal running with `--trace`, and the real test-results folder after each mode, trace files counted for a flaky Orderly test with two retries.
+- **Story beat:** Last night's run kept no trace because retries were off, and the trace mode setting is why.
 
 #### 31.3 Anatomy of a trace
 - **Type:** demo · **Length:** 7 min
@@ -196,6 +224,8 @@ The learner gets one repeatable method for any failing test and learns to read a
 - **3D scene (Three.js):** A long timeline of actions with film-strip frames above and a network lane below. One action opens a side panel showing "before" and "after" frames.
 - **Docs:** https://playwright.dev/docs/trace-viewer · https://playwright.dev/docs/test-ui-mode · https://playwright.dev/docs/release-notes
 - **VERIFY:** The "Display Aria" mode and `snapshots: { dom, aria, screen }` are in the 1.63 release notes only, and "Blink" mode is 1.66 from the GitHub release. Re-read docs for 1.66 and confirm both in the real viewer.
+- **Real on screen:** The real trace viewer on an Orderly order-creation trace, panel by panel: actions, Before and After snapshots, Source, Call, Log, Errors, Console, and Network with the failed API call, the After snapshot inspected with DevTools. https://playwright.dev/docs/trace-viewer for the panel list. Aria view only if confirmed on 1.66.
+- **Story beat:** The trace from the night holds the answer, so we learn to read every panel of it, not only the screenshots.
 
 #### 31.4 Opening a trace: the report, `show-trace`, trace.playwright.dev
 - **Type:** demo · **Length:** 5 min
@@ -208,6 +238,8 @@ The learner gets one repeatable method for any failing test and learns to read a
 - **Sketchboard:** 1) One sealed envelope and three doors to open it. 2) A cinema, a sofa and a phone.
 - **3D scene (Three.js):** A trace cassette travels three paths, from the report page, from a local player and into a browser tab, and each path ends at the same timeline view.
 - **Docs:** https://playwright.dev/docs/trace-viewer · https://playwright.dev/docs/trace-viewer-intro · https://playwright.dev/docs/ci-intro
+- **Real on screen:** https://playwright.dev/docs/trace-viewer-intro at the opening the trace part, the trace icon in the Orderly HTML report, the terminal running `npx playwright show-report` and `npx playwright show-trace` on the downloaded zip, and https://trace.playwright.dev with the file dropped in.
+- **Story beat:** The on-call engineer has a trace zip from CI and needs it open within a minute, on any machine.
 
 #### 31.5 Lab 1: a bad locator and a strictness violation
 - **Type:** demo · **Length:** 7 min
@@ -220,6 +252,8 @@ The learner gets one repeatable method for any failing test and learns to read a
 - **Sketchboard:** 1) A courier in front of an empty plot, then in front of two identical doors. 2) A magnifying glass narrowing from a street to one door.
 - **Docs:** https://playwright.dev/docs/locators · https://playwright.dev/docs/trace-viewer
 - **VERIFY:** The buggy build's planted defects are not listed in the research file. The app must really produce each lab failure in 31.5 to 31.7, and each red and green run is captured from the repo.
+- **Real on screen:** The real trace of a red run against Orderly's buggy build, the After snapshot with Pick locator showing zero and then two matches on /customers, https://playwright.dev/docs/locators at the strictness part, then the page object fix in the IDE and the green rerun in the terminal.
+- **Story beat:** One of the night's failures is a locator, and the trace alone shows whether the button vanished or doubled.
 
 #### 31.6 Lab 2: a race with a toast and the wrong kind of assertion
 - **Type:** demo · **Length:** 7 min
@@ -231,6 +265,8 @@ The learner gets one repeatable method for any failing test and learns to read a
 - **Interview questions:** 1) What is a web-first assertion? 2) Why is `isVisible()` inside `expect` flaky? 3) How do you reproduce a flaky test locally?
 - **Sketchboard:** 1) A timeline bar with a short toast block and two check marks landing outside it. 2) A driver glancing once at a traffic light.
 - **Docs:** https://playwright.dev/docs/test-assertions · https://playwright.dev/docs/best-practices · https://playwright.dev/docs/test-cli
+- **Real on screen:** The trace timeline showing Orderly's save toast visible for a short range, https://playwright.dev/docs/test-assertions at the auto-retrying assertions part, the two bad assertions and the fix in the IDE, and real terminal runs with `--repeat-each` before and after.
+- **Story beat:** Another failure from the night passes on the laptop and fails on CI, and a toast that vanishes fast is the suspect.
 
 #### 31.7 Lab 3: a network failure, a time-dependent test and a data collision
 - **Type:** demo · **Length:** 7 min
@@ -243,6 +279,8 @@ The learner gets one repeatable method for any failing test and learns to read a
 - **Sketchboard:** 1) Three envelopes: one torn, one with a calendar, one pulled by two hands. 2) One mailbox with two keys.
 - **3D scene (Three.js):** Three stacked timelines: one with a missing network packet, one whose clock jumps, one where two lanes grab the same data crate. A red marker shows each fault.
 - **Docs:** https://playwright.dev/docs/clock · https://playwright.dev/docs/network · https://playwright.dev/docs/test-parallel
+- **Real on screen:** The trace Network panel with the 500 from Orderly's fault switch, the snapshot with the wrong due label on /orders, https://playwright.dev/docs/clock at the fixed time part, the per-worker workspace fix in the IDE, and green runs on several workers in the terminal.
+- **Story beat:** The last three failures of the night look random, and the trace names a server error, a date and a data collision.
 
 #### 31.8 Traces and debugging for agents: `--debug=cli` and `npx playwright trace`
 - **Type:** demo · **Length:** 5 min
@@ -256,6 +294,8 @@ The learner gets one repeatable method for any failing test and learns to read a
 - **3D scene (Three.js):** A robot reads a trace timeline frame by frame, pulling out plain cards labelled "step", "error" and "snapshot" and stacking them for a human reviewer.
 - **Docs:** https://playwright.dev/docs/release-notes · https://playwright.dev/docs/test-cli · https://playwright.dev/agent-cli/introduction
 - **VERIFY:** `npx playwright trace open|actions|action|snapshot|close` appears only in the 1.59 release notes. Confirm the exact subcommands and output on 1.66 with a real run before recording.
+- **Real on screen:** A real coding agent session given only the lab trace: the prompt, the test paused with `--debug=cli` and its attach message, the `npx playwright trace` output limited to subcommands confirmed on 1.66, and the fix it proposed. https://playwright.dev/docs/release-notes at the 1.59 notes.
+- **Story beat:** Near dawn the engineer hands the last failure to a coding agent, with the trace as its only evidence.
 
 #### 31.9 Interview corner: debugging and traces
 - **Type:** interview · **Length:** 5 min
@@ -267,6 +307,8 @@ The learner gets one repeatable method for any failing test and learns to read a
 - **Interview questions:** 1) A test passes locally and fails on CI. What do you do? 2) What is in a trace and which mode do you use on CI? 3) Describe a flaky test and how you proved the fix.
 - **Sketchboard:** 1) A case board with three clues joined by string to one cause. 2) Five stepping stones from 31.1 with ticks.
 - **Docs:** https://playwright.dev/docs/trace-viewer · https://playwright.dev/docs/debug · https://playwright.dev/docs/best-practices
+- **Real on screen:** Five to ten second clips from the labs, one per card: the trace Network panel with the 500, the toast range on the timeline, the `--repeat-each` proof run and the trace-mode folders, with https://playwright.dev/docs/trace-viewer shown once.
+- **Story beat:** The morning after the incident, the engineer retells the toast race and the data collision as short, true interview stories.
 
 ## Part 7: The enterprise framework
 
@@ -283,6 +325,8 @@ The learner can explain what makes a test framework last for years and draw its 
 - **Interview questions:** 1) What makes a test framework maintainable? 2) How do you design for several environments? 3) How would you judge a framework you inherit?
 - **Sketchboard:** 1) Three weights pressing on one table: people, years, environments. 2) A shared kitchen with labeled shelves.
 - **Docs:** https://playwright.dev/docs/best-practices · mobilewright-course `docs/ARCHITECTURE.md` (owner's earlier framework)
+- **Real on screen:** https://playwright.dev/docs/best-practices at its opening principles, then a Mermaid component diagram of the planned Orderly framework layers, source kept in docs/diagrams, shown beside the real repo tree in the IDE as it stands today, and the owner's earlier docs/ARCHITECTURE.md from the mobilewright-course repo.
+- **Story beat:** Orderly hires four more engineers, and a one-person suite must become something a newcomer can extend on day one.
 
 #### 32.2 The layers and the one rule of each
 - **Type:** concept · **Length:** 7 min
@@ -295,6 +339,8 @@ The learner can explain what makes a test framework last for years and draw its 
 - **Sketchboard:** 1) A stack of labeled layers with one short rule beside each. 2) A hospital floor plan with four departments.
 - **3D scene (Three.js):** A tall stack of glass floors labelled "tests", "flows", "pages", "components" and "clients" assembles from bottom to top, each floor with one rule card floating beside it.
 - **Docs:** https://playwright.dev/docs/pom · https://playwright.dev/docs/test-fixtures · mobilewright-course `docs/ARCHITECTURE.md`
+- **Real on screen:** A Mermaid component diagram of the layers with one rule each, source in docs/diagrams and name-checked against the framework folders, then those real folders in the IDE, and https://playwright.dev/docs/pom at its page object example.
+- **Story beat:** With five people adding tests, the team agrees where every line of creating an order for a new customer lives.
 
 #### 32.3 Dependency direction: who may import whom
 - **Type:** concept · **Length:** 5 min
@@ -307,6 +353,8 @@ The learner can explain what makes a test framework last for years and draw its 
 - **Sketchboard:** 1) The layer stack with arrows pointing only downward and one upward arrow crossed out. 2) A hillside stream.
 - **3D scene (Three.js):** The same floor stack with arrows that only point downward. An upward arrow tries to form, turns red and shatters under a label reading "not allowed".
 - **Docs:** mobilewright-course `docs/ARCHITECTURE.md` ("The import rule") · https://playwright.dev/docs/test-fixtures
+- **Real on screen:** A Mermaid component diagram with dependency arrows pointing down only, source in docs/diagrams and checked against the real imports, then the IDE showing a flow importing a page object and a data builder, and https://playwright.dev/docs/test-fixtures at the part on extending test with fixtures.
+- **Story beat:** A new teammate's helper imports a test file, so the team writes down which way imports may flow.
 
 #### 32.4 Page objects, component objects, tasks and helper functions: honest trade-offs
 - **Type:** concept · **Length:** 7 min
@@ -319,6 +367,8 @@ The learner can explain what makes a test framework last for years and draw its 
 - **Sketchboard:** 1) Four columns with a strength and a weakness under each. 2) Three kinds of furniture in three rooms.
 - **3D scene (Three.js):** Four building blocks labelled "page object", "component", "task" and "helper" turn on a turntable, each showing its strengths on one face and its costs on another.
 - **Docs:** https://playwright.dev/docs/pom · mobilewright-course `docs/ARCHITECTURE.md` ("Five ways to organise")
+- **Real on screen:** UML class diagrams of the customers page object and the customers table component with their real fields and methods, drawn from the framework's page and component files and shown beside them in the IDE, plus https://playwright.dev/docs/pom and the real customers table on Orderly /customers in Chrome.
+- **Story beat:** Three engineers each wrote their own customers-table code, and the team must choose one shape for UI code.
 
 #### 32.5 What goes wrong in real frameworks
 - **Type:** concept · **Length:** 6 min
@@ -330,6 +380,8 @@ The learner can explain what makes a test framework last for years and draw its 
 - **Interview questions:** 1) What anti-patterns have you seen in test frameworks? 2) Why is `waitForTimeout` a problem? 3) Why prefer composition over a base-page inheritance chain?
 - **Sketchboard:** 1) Five warning signs, each with a small drawing: a giant box, scattered pins, a sleeping clock, tangled hands, a tall ladder. 2) An overfull drawer.
 - **Docs:** https://playwright.dev/docs/best-practices · https://playwright.dev/docs/api/class-page · mobilewright-course `docs/BEST-PRACTICES.md`
+- **Real on screen:** https://playwright.dev/docs/api/class-page at the deprecated waitForTimeout entry, a UML class diagram of one oversized Orderly page object and the same split into a page and three components, both drawn from repo files at the rendered commit, and https://playwright.dev/docs/best-practices.
+- **Story beat:** Code review on the growing team keeps turning into arguments about taste, so the team names five failure patterns.
 
 #### 32.6 Folder structure and naming
 - **Type:** demo · **Length:** 5 min
@@ -341,6 +393,8 @@ The learner can explain what makes a test framework last for years and draw its 
 - **Interview questions:** 1) How do you structure a Playwright project? 2) How do you name tests so a failure explains itself? 3) Group tests by feature or by type: which and why?
 - **Sketchboard:** 1) A tree of labeled drawers, one per layer. 2) Library shelves with signs.
 - **Docs:** https://playwright.dev/docs/test-configuration · mobilewright-course `docs/ARCHITECTURE.md` ("Where does X go?")
+- **Real on screen:** The real framework skeleton in the IDE explorer with a note in each folder and the where-does-X-go table, the terminal running `npx playwright test --list` on it, and https://playwright.dev/docs/test-configuration at the testDir and testMatch part. A Mermaid component diagram maps each folder to its layer.
+- **Story beat:** The fifth engineer joins and finds code by guessing paths, so the folders must tell the layer.
 
 #### 32.7 Interview corner: framework design
 - **Type:** interview · **Length:** 5 min
@@ -352,6 +406,8 @@ The learner can explain what makes a test framework last for years and draw its 
 - **Interview questions:** 1) Describe the architecture of your test framework. 2) Why did you choose this pattern over Screenplay or plain functions? 3) What would you change first in a messy framework?
 - **Sketchboard:** 1) The layer stack with arrows, drawn as a floor plan. 2) An architect holding a single sheet.
 - **Docs:** https://playwright.dev/docs/pom · https://playwright.dev/docs/best-practices
+- **Real on screen:** The Mermaid layer diagram and the customers page object class diagram from this section, each beside its real files in the IDE, then five to ten second clips of https://playwright.dev/docs/pom and the framework tree, one per card.
+- **Story beat:** A new lead asks the team to describe the Orderly framework in two minutes, which is exactly the interview question.
 
 ### Section 33: Building the framework layer by layer  (15 lectures, about 88 min)
 The learner builds the Orderly framework from the bottom layer up, one or two layers per lecture, every file taken from the course repo. By the end one import gives a test its pages, flows, API clients, data and matchers, and the whole thing type-checks.
@@ -367,6 +423,8 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Sketchboard:** 1) One gate with a guard checking papers; many seats behind it. 2) A single tap feeding labeled pipes.
 - **Docs:** https://playwright.dev/docs/test-parameterize · https://playwright.dev/docs/test-configuration · `research/04-integrations.md` section 9 (Zod)
 - **VERIFY:** Zod is at 4.6.7 and v3 examples need changes. Read the Zod 4 docs and write the schema from them, not from memory.
+- **Real on screen:** A Mermaid component diagram placing the env module in the config layer, drawn from that module and playwright.config.ts, then both files and the example env file in the IDE, the real terminal failing at start-up with the variable named, then green, and https://playwright.dev/docs/test-parameterize at its environment variables part.
+- **Story beat:** A teammate's staging run failed at minute ten with an undefined URL, so configuration gets one checked entrance.
 
 #### 33.2 A base API client
 - **Type:** demo · **Length:** 6 min
@@ -379,6 +437,8 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Sketchboard:** 1) A switchboard with one operator and many lines. 2) A box labeled client between tests and the server.
 - **3D scene (Three.js):** A base client block wraps every outgoing packet in the same envelope labelled "address, sign-in and logging" before it travels to the server tower.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/api/class-apirequestcontext
+- **Real on screen:** A UML class diagram of the base API client with its real methods, drawn from the client file and shown beside it in the IDE, Orderly /api/docs at the health endpoint, https://playwright.dev/docs/api-testing at the part on creating a request context, and the API test's calls in the real trace.
+- **Story beat:** Five engineers each set the bearer token their own way, so all API calls go through one switchboard.
 
 #### 33.3 Resource clients typed from OpenAPI
 - **Type:** demo · **Length:** 6 min
@@ -391,6 +451,8 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Sketchboard:** 1) A template stamping out matching keys. 2) A blueprint with an arrow to three labeled boxes.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/release-notes · `research/03-demo-app.md` section 7.1
 - **VERIFY:** No OpenAPI type generator is named in the research files. Choose one, read its docs and record its version. Typed `request.get<T>()` is in the 1.63 release notes only: confirm on the API page.
+- **Real on screen:** Orderly's real docs page at /api/docs and the document at /api/openapi.json, a UML class diagram of the customers client with its generated types, drawn from those files and shown beside them in the IDE, and the terminal running the generation script and `tsc --noEmit` red, then green.
+- **Story beat:** A backend teammate renamed a field and the API tests broke a week later, so types now come from the spec.
 
 #### 33.4 Component objects 1: table and form
 - **Type:** demo · **Length:** 7 min
@@ -403,6 +465,8 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Sketchboard:** 1) One plug and several sockets in different rooms. 2) A page drawn as a frame holding two reusable blocks.
 - **Docs:** https://playwright.dev/docs/locators · https://playwright.dev/docs/pom
 - **VERIFY:** Orderly does not exist yet. Take roles, labels and test IDs from the built app, not from this outline.
+- **Real on screen:** Orderly /customers in Chrome with the DevTools Accessibility pane on a table row, UML class diagrams of the table and form components drawn from their files and shown beside them in the IDE, UI Mode running a test that uses both, and https://playwright.dev/docs/locators at the filtering part.
+- **Story beat:** The customers table now appears on three pages, and the growing team writes its row-finding code once.
 
 #### 33.5 Component objects 2: modal, toast and date picker
 - **Type:** demo · **Length:** 6 min
@@ -414,6 +478,8 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Interview questions:** 1) How do you test an element that disappears quickly? 2) How do you automate a custom date picker? 3) Where should waiting logic live?
 - **Sketchboard:** 1) Three small tools on a bench: a window, a note that fades, a calendar. 2) A specialist with a toolbox.
 - **Docs:** https://playwright.dev/docs/actionability · https://playwright.dev/docs/test-assertions · https://playwright.dev/docs/clock
+- **Real on screen:** Orderly's confirm modal, save toast and order-form date picker in Chrome with DevTools Elements on the dialog and the calendar grid, UML class diagrams of the three components drawn from their files beside the IDE, the terminal with `--repeat-each`, and https://playwright.dev/docs/clock.
+- **Story beat:** Sleeps were creeping into the team's tests around modals and toasts, so one specialist component handles each.
 
 #### 33.6 Page objects with constructor-assigned locators
 - **Type:** demo · **Length:** 6 min
@@ -425,6 +491,8 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Interview questions:** 1) Why did some page objects break after upgrading to 1.65? 2) What does `useDefineForClassFields` change? 3) What belongs in a page object and what does not?
 - **Sketchboard:** 1) A person receiving a key ring, then tagging each key. 2) A page frame holding component blocks.
 - **Docs:** https://playwright.dev/docs/pom · https://playwright.dev/docs/test-typescript · https://playwright.dev/docs/release-notes
+- **Real on screen:** https://playwright.dev/docs/test-typescript at the class fields part, a UML class diagram of the customers page object composing two components, drawn from its file, the broken field-initializer version with the real error in the terminal, then the constructor version green.
+- **Story beat:** After the 1.65 upgrade a teammate's page objects threw on load, and the team agrees one safe way to assign locators.
 
 #### 33.7 Flows: tasks that cross pages
 - **Type:** demo · **Length:** 5 min
@@ -436,6 +504,8 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Interview questions:** 1) What is the difference between a page object and a flow? 2) Why keep assertions out of flows? 3) When should setup go through the API and not the UI?
 - **Sketchboard:** 1) A dotted route crossing three page boxes. 2) A taxi at a concert hall door.
 - **Docs:** https://playwright.dev/docs/api/class-test · https://playwright.dev/docs/best-practices · mobilewright-course `docs/ARCHITECTURE.md` (Flows)
+- **Real on screen:** A UML sequence diagram of placing an order for a new customer through flow, page objects and components, drawn from the flow file and shown beside it, the headed browser crossing Orderly /customers and /orders/new, the report showing the flow as one named step, and https://playwright.dev/docs/api/class-test at test.step.
+- **Story beat:** Every new teammate retyped the same customer-then-order setup, so the journey becomes one flow everyone calls.
 
 #### 33.8 Fixtures as the wiring: `mergeTests`
 - **Type:** demo · **Length:** 6 min
@@ -448,6 +518,8 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Sketchboard:** 1) A fuse box with labeled circuits leading to rooms. 2) Three small boxes merging into one.
 - **3D scene (Three.js):** Tool trays labelled "pages", "clients", "data" and "sign-in" slide in from the sides and lock into one wiring board that feeds a test block.
 - **Docs:** https://playwright.dev/docs/test-fixtures · https://playwright.dev/docs/test-assertions
+- **Real on screen:** A UML class diagram of the fixtures type and a Mermaid component diagram of three fixture modules merged into one test, drawn from the fixture files and shown beside them in the IDE, UI Mode setting up only requested fixtures, and https://playwright.dev/docs/test-fixtures at the combining fixtures part.
+- **Story beat:** The team's one big fixtures file became a merge-conflict magnet, so it splits into small modules merged once.
 
 #### 33.9 A workspace per worker and auth per role
 - **Type:** demo · **Length:** 7 min
@@ -461,6 +533,8 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **3D scene (Three.js):** Each worker lane gets its own walled garden labelled "workspace" and key cards labelled "admin", "manager" and "viewer", with no paths between the gardens.
 - **Docs:** https://playwright.dev/docs/test-fixtures · https://playwright.dev/docs/auth · https://playwright.dev/docs/test-parallel
 - **VERIFY:** Orderly's sign-up endpoint path and token response are not in the research file. Take them from the built app's OpenAPI document.
+- **Real on screen:** A UML sequence diagram of the worker fixture signing up a workspace and the role fixtures writing storage state, drawn from the fixture files, admin and viewer windows side by side on Orderly /customers, the parallel run green in the terminal, and https://playwright.dev/docs/auth at the multiple signed in roles part.
+- **Story beat:** Five people running the suite in parallel kept colliding on one account, so each worker gets its own Orderly workspace.
 
 #### 33.10 Data builders
 - **Type:** demo · **Length:** 5 min
@@ -473,6 +547,8 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Sketchboard:** 1) A standard sandwich with one ingredient swapped. 2) A stamp producing similar but not identical cards.
 - **Docs:** https://playwright.dev/docs/test-parallel · https://playwright.dev/docs/best-practices · `research/04-integrations.md` section 9 (Faker)
 - **VERIFY:** Only the Faker version (`@faker-js/faker` 10.6.0) is verified. Read its docs for the seeding API before writing the builder.
+- **Real on screen:** A UML class diagram of the customer builder with its real methods, drawn from the builder file and shown beside it, the created customer in Orderly /customers, two terminal runs with the same seed giving the same data, and https://playwright.dev/docs/test-parallel at the avoiding shared state part.
+- **Story beat:** Two teammates' tests both created the same customer and collided, and data builders end that.
 
 #### 33.11 Custom matchers: `expect.extend` and `mergeExpects`
 - **Type:** demo · **Length:** 6 min
@@ -484,6 +560,8 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Interview questions:** 1) How do you add a custom assertion in Playwright? 2) When is a custom matcher better than a helper function? 3) What must a matcher return?
 - **Sketchboard:** 1) A gauge with a part that fits and a part that does not. 2) Two toolboxes poured into one.
 - **Docs:** https://playwright.dev/docs/test-assertions · https://playwright.dev/docs/api/class-genericassertions
+- **Real on screen:** https://playwright.dev/docs/test-assertions at the custom matchers part, the matcher and merge files in the IDE beside a Mermaid component diagram of the matcher modules drawn from them, the order row on Orderly /orders, and a real failing run showing the matcher's message, then green.
+- **Story beat:** The team's tests checked validation errors five different ways, so one named matcher replaces them all.
 
 #### 33.12 Logging and attachments
 - **Type:** demo · **Length:** 5 min
@@ -495,6 +573,8 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Interview questions:** 1) How do you add your own evidence to a Playwright report? 2) Why not rely on `console.log`? 3) What should you never attach?
 - **Sketchboard:** 1) A form with a receipt stapled to it. 2) A folder per test, each with its own papers.
 - **Docs:** https://playwright.dev/docs/api/class-testinfo · https://playwright.dev/docs/test-fixtures · https://playwright.dev/docs/ci-intro
+- **Real on screen:** https://playwright.dev/docs/api/class-testinfo at attach, the automatic fixture in the IDE beside a Mermaid diagram of where attachments flow, drawn from it, a real failing Orderly run, then the HTML report's attachment section with the API response body and the exported CSV, and the same attachments in the trace.
+- **Story beat:** A teammate's console output vanished in a parallel run, so evidence is stapled to each test instead.
 
 #### 33.13 A tags and annotations policy, and a reporter hook-up point
 - **Type:** demo · **Length:** 6 min
@@ -506,6 +586,8 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Interview questions:** 1) How do you organize smoke and regression tests? 2) What is the difference between a tag and an annotation? 3) How do you write a custom reporter?
 - **Sketchboard:** 1) Boxes with two label colors and a legend. 2) A socket on the wall marked for future plugs.
 - **Docs:** https://playwright.dev/docs/test-annotations · https://playwright.dev/docs/test-reporters · https://playwright.dev/docs/api/class-reporter
+- **Real on screen:** https://playwright.dev/docs/test-annotations at the tags part, the policy file, a tagged test and the reporter class in the IDE, the terminal running `--grep @smoke` with the reporter's summary line, and the report filtered by tag. A Mermaid component diagram shows the reporter hook-up point, drawn from the config.
+- **Story beat:** Each teammate invented tags, so the team writes one tag policy and leaves a socket for later integrations.
 
 #### 33.14 Path aliases with tsconfig `paths`, and scripts
 - **Type:** demo · **Length:** 5 min
@@ -517,6 +599,8 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Interview questions:** 1) How do you avoid long relative imports in a Playwright project? 2) Which tsconfig options does Playwright respect? 3) Why keep run commands as scripts?
 - **Sketchboard:** 1) A map pin labeled home next to a long winding address. 2) A row of labeled buttons.
 - **Docs:** https://playwright.dev/docs/test-typescript · https://playwright.dev/docs/test-cli
+- **Real on screen:** https://playwright.dev/docs/test-typescript at the path mapping part, tsconfig.json with paths in the IDE, a spec before and after the alias, the package scripts, and each script run once in the real terminal. The Mermaid layer diagram from 32.2 gains the single alias that tests import through.
+- **Story beat:** Moving one folder broke a teammate's imports across the suite, so the framework gets one alias and named scripts.
 
 #### 33.15 Interview corner: building the framework
 - **Type:** interview · **Length:** 6 min
@@ -528,6 +612,8 @@ The learner builds the Orderly framework from the bottom layer up, one or two la
 - **Interview questions:** 1) How do your fixtures give tests an isolated, signed-in state? 2) How do you keep API types in sync with the service? 3) Why are your locators assigned in the constructor?
 - **Sketchboard:** 1) A cutaway house showing each floor labeled with a layer. 2) One test at the top with a line running down through every layer.
 - **Docs:** https://playwright.dev/docs/test-fixtures · https://playwright.dev/docs/test-assertions · https://playwright.dev/docs/test-typescript
+- **Real on screen:** One Orderly test traced in a UML sequence diagram down through fixtures, flow, page, component, client and builder, drawn from those files, with five to ten second IDE clips of each file and the green UI Mode run, one per card.
+- **Story beat:** A senior candidate interviewing to join the team is asked to show a fixture, and the house tour begins.
 
 ### Section 34: Automating the Orderly suite  (9 lectures, about 56 min)
 The learner uses the framework to automate Orderly feature by feature, starting each time from the feature and its scenarios, not from the code. Every lecture ends with a real green run, and by the end there is a tagged suite covering UI, API, hybrid, visual and accessibility checks.
@@ -543,6 +629,8 @@ The learner uses the framework to automate Orderly feature by feature, starting 
 - **Sketchboard:** 1) A feature card splitting into scenario cards, some marked for automation. 2) A shopper with a list.
 - **Docs:** https://playwright.dev/docs/best-practices · https://playwright.dev/docs/writing-tests
 - **VERIFY:** Scenario details depend on the built Orderly app; confirm each against the real page before scripting.
+- **Real on screen:** Orderly /customers in Chrome with DevTools Elements on the table, a Mermaid diagram of the customers feature splitting into scenarios by test level, drawn from the scenario list in the repo, the spec in the IDE, the list reporter run green, and https://playwright.dev/docs/best-practices at the user-visible behaviour part.
+- **Story beat:** With the framework in place, the five-person team starts on features, beginning with customers from behaviour, not from buttons.
 
 #### 34.2 Orders: forms, dates and a multi-page flow
 - **Type:** demo · **Length:** 7 min
@@ -554,6 +642,8 @@ The learner uses the framework to automate Orderly feature by feature, starting 
 - **Interview questions:** 1) How do you keep UI tests fast when they need a lot of setup? 2) How do you test date-dependent text? 3) How do you handle time zones in tests?
 - **Sketchboard:** 1) Prepared bowls beside a pan. 2) A calendar with a pin holding today in place.
 - **Docs:** https://playwright.dev/docs/clock · https://playwright.dev/docs/emulation · https://playwright.dev/docs/input
+- **Real on screen:** Orderly /orders/new with the calendar and the due label, a UML sequence diagram of builder setup through the API followed by the UI order steps, drawn from the spec and flow files, https://playwright.dev/docs/clock at the fixed time part, and the real orders run green with steps in the report.
+- **Story beat:** Orders depend on customers and dates, so the team prepares the ingredients through the API and films only the cooking.
 
 #### 34.3 Files: upload and download
 - **Type:** demo · **Length:** 6 min
@@ -565,6 +655,8 @@ The learner uses the framework to automate Orderly feature by feature, starting 
 - **Interview questions:** 1) How do you test a file download? 2) Why create the wait before the click? 3) How do you upload a file without a real file on disk?
 - **Sketchboard:** 1) A parcel being opened and checked against a list. 2) A net held out before a ball is thrown.
 - **Docs:** https://playwright.dev/docs/downloads · https://playwright.dev/docs/input
+- **Real on screen:** The upload zone on Orderly's customer Files tab and the Export CSV button on /customers, DevTools Network showing the CSV download, https://playwright.dev/docs/downloads, a UML sequence diagram of wait, click, save and compare with the API, drawn from the spec, and the green run with the CSV attached.
+- **Story beat:** A manager complained an export came out empty, so the team checks what is inside each file, not only that it arrived.
 
 #### 34.4 Dashboard: live data and slow data
 - **Type:** demo · **Length:** 6 min
@@ -576,6 +668,8 @@ The learner uses the framework to automate Orderly feature by feature, starting 
 - **Interview questions:** 1) How do you test real-time updates? 2) How do you wait for slow content without a sleep? 3) What is the difference between `expect.poll` and `toPass`?
 - **Sketchboard:** 1) A tape player feeding a screen that shows one icon. 2) A person checking a kettle at intervals.
 - **Docs:** https://playwright.dev/docs/mock · https://playwright.dev/docs/api/class-websocketroute · https://playwright.dev/docs/test-assertions
+- **Real on screen:** Orderly /dashboard in Chrome with DevTools Network on the slow sales report and the feed's frames, https://playwright.dev/docs/api/class-websocketroute, the spec in the IDE with a UML sequence diagram of the routed feed drawn from it, and the repeated green run in the terminal.
+- **Story beat:** The dashboard tests kept flaking on live data, so the team replaces the live band with a recording.
 
 #### 34.5 Roles: admin, manager and viewer
 - **Type:** demo · **Length:** 6 min
@@ -587,6 +681,8 @@ The learner uses the framework to automate Orderly feature by feature, starting 
 - **Interview questions:** 1) How do you test permissions? 2) How do you use two users in one test? 3) Why check a permission at the API as well as the UI?
 - **Sketchboard:** 1) Three key cards and a corridor of doors, some open per card. 2) Two people at separate windows of the same counter.
 - **Docs:** https://playwright.dev/docs/auth · https://playwright.dev/docs/browser-contexts
+- **Real on screen:** Admin and viewer windows side by side on Orderly /customers, the viewer's 403 in DevTools Network, https://playwright.dev/docs/auth at the multiple roles in one test part, the roles spec with a UML sequence diagram of the two contexts drawn from it, and the trace with both pages.
+- **Story beat:** A viewer could delete a customer on staging, so the team proves each role's doors in the UI and at the API.
 
 #### 34.6 The API suite
 - **Type:** demo · **Length:** 7 min
@@ -599,6 +695,8 @@ The learner uses the framework to automate Orderly feature by feature, starting 
 - **Sketchboard:** 1) A vending machine opened from behind with labeled slots. 2) A stencil laid over a parcel to check its shape.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/test-projects · `research/04-integrations.md` section 9 (Zod, ajv)
 - **VERIFY:** 1.65 changed `params` handling and cookie matching in `APIRequestContext`. Confirm the examples on 1.66, and read the Zod 4 docs for schema syntax.
+- **Real on screen:** Orderly /api/docs at the customers and orders endpoints, the API spec in the IDE beside a UML class diagram of the resource clients it uses, drawn from the client files, the API project run green in the real terminal, and https://playwright.dev/docs/api-testing.
+- **Story beat:** Other Orderly teams now depend on the API, so the team's API suite checks bodies and errors, not only status codes.
 
 #### 34.7 Hybrid tests: act in one place, check in the other
 - **Type:** demo · **Length:** 6 min
@@ -610,6 +708,8 @@ The learner uses the framework to automate Orderly feature by feature, starting 
 - **Interview questions:** 1) What is a hybrid UI and API test? 2) Why not do all setup through the UI? 3) How do you share sign-in between the browser and API calls?
 - **Sketchboard:** 1) Two doors into the same room, a person going in one and looking out the other. 2) A letter and a phone.
 - **Docs:** https://playwright.dev/docs/api-testing · https://playwright.dev/docs/auth
+- **Real on screen:** An order created through the API appearing on Orderly /orders, the audit log page, the hybrid spec with a UML sequence diagram of its API and UI steps drawn from it, the trace showing both kinds of step, and https://playwright.dev/docs/api-testing at the part on reusing authentication state.
+- **Story beat:** A screen showed a saved customer that the database never kept, so the team checks every journey from both doors.
 
 #### 34.8 Visual and accessibility suites, and the smoke and regression split
 - **Type:** demo · **Length:** 7 min
@@ -622,6 +722,8 @@ The learner uses the framework to automate Orderly feature by feature, starting 
 - **Sketchboard:** 1) A short checklist beside a long one. 2) Two overlapping pictures with one small difference circled.
 - **Docs:** https://playwright.dev/docs/test-snapshots · https://playwright.dev/docs/accessibility-testing · https://playwright.dev/docs/aria-snapshots · https://playwright.dev/docs/test-annotations
 - **VERIFY:** `@axe-core/playwright` usage is marked UNVERIFIED in `research/04-integrations.md`. Re-read the accessibility-testing page and the package docs. Visual baselines must come from the same environment as CI.
+- **Real on screen:** Orderly's visual gallery with one planted bug and the clean and broken accessibility pages with the DevTools Accessibility pane, https://playwright.dev/docs/accessibility-testing, the projects and tags in playwright.config.ts beside a Mermaid diagram drawn from it, and the real smoke and full regression runs.
+- **Story beat:** Releases slowed as the team's suite grew, so a short smoke run is split from the full regression.
 
 #### 34.9 Interview corner: automating a real application
 - **Type:** interview · **Length:** 5 min
@@ -633,6 +735,8 @@ The learner uses the framework to automate Orderly feature by feature, starting 
 - **Interview questions:** 1) How would you test an order-creation feature end to end? 2) How do you split tests between UI and API? 3) How do you choose your smoke tests?
 - **Sketchboard:** 1) A feature card fanning out into UI, API, hybrid, visual and accessibility piles. 2) A traveler with a map and a small bag.
 - **Docs:** https://playwright.dev/docs/best-practices · https://playwright.dev/docs/api-testing
+- **Real on screen:** Five to ten second clips from this section, one per card: the orders scenario list, the API suite run, the two role windows and the smoke run, beside the Mermaid feature-to-levels diagram from 34.1 and https://playwright.dev/docs/best-practices.
+- **Story beat:** The team lead asks a candidate how to test order creation, and the Orderly suite is the worked answer.
 
 ### Section 35: Guardrails  (6 lectures, about 32 min)
 The learner adds automatic checks that keep the framework's rules true when many people and agents contribute. By the end a pull request cannot merge with a type error, a floating promise, a locator in a test or a sleep, and the rules are written down in the repo.
@@ -648,6 +752,8 @@ The learner adds automatic checks that keep the framework's rules true when many
 - **Sketchboard:** 1) A page with two words underlined in red. 2) A ball thrown with nobody waiting to catch it.
 - **Docs:** https://playwright.dev/docs/test-typescript · https://playwright.dev/docs/best-practices · `research/04-integrations.md` section 9 (ESLint)
 - **VERIFY:** Only the plugin version (`eslint-plugin-playwright` 2.12.2, flat config) is verified. Read the plugin README for the current rule names and recommended config before naming any rule.
+- **Real on screen:** https://playwright.dev/docs/test-typescript at the part saying Playwright does not type-check, the repo's eslint.config.mjs and the missing-await squiggle in VS Code, the real terminal running `npx tsc -p tsconfig.json --noEmit` and the lint script red then green, and a Mermaid diagram placing the checks beside the layers.
+- **Story beat:** A teammate's forgotten await passed for a week on Orderly, and the team decides machines should catch it.
 
 #### 35.2 Architecture rules as lint: no locators in tests, no sleeps, no bare `page` in flows
 - **Type:** demo · **Length:** 6 min
@@ -660,6 +766,8 @@ The learner adds automatic checks that keep the framework's rules true when many
 - **Sketchboard:** 1) A height bar stopping a tall van. 2) The layer stack with three crossed-out shortcuts.
 - **Docs:** https://playwright.dev/docs/api/class-page · https://playwright.dev/docs/best-practices · mobilewright-course `docs/BEST-PRACTICES.md`
 - **VERIFY:** Decide per rule between an existing `eslint-plugin-playwright` rule, ESLint's restricted-syntax or import rules, and a small script. Read the ESLint and plugin docs; none of these rule names are in the research file.
+- **Real on screen:** https://playwright.dev/docs/api/class-page at the deprecated waitForTimeout entry, the check script and the three violations in the IDE, the real terminal naming file and rule, then passing. A Mermaid component diagram marks the three banned arrows, drawn from the rules and the framework folders.
+- **Story beat:** With five contributors, the layer rules broke within a month, so the team turns them into checks.
 
 #### 35.3 Pre-commit and pull-request checks
 - **Type:** demo · **Length:** 5 min
@@ -672,6 +780,8 @@ The learner adds automatic checks that keep the framework's rules true when many
 - **Sketchboard:** 1) Two checkpoints on a path, a small one and a large one. 2) A gate with a row of lights, one red.
 - **Docs:** https://playwright.dev/docs/test-configuration · https://playwright.dev/docs/ci · `research/04-integrations.md` section 8
 - **VERIFY:** No pre-commit tool is named in the research files. Choose one, read its docs and record its version. Required status checks on GitHub must be confirmed from GitHub's docs.
+- **Real on screen:** The real pull request page on the course repo with its checks red from a leftover test.only and then green, the workflow job and hook config in the IDE, the blocked commit in the terminal, https://playwright.dev/docs/test-configuration at forbidOnly, and a UML deployment diagram of local hook and CI gate drawn from .github/workflows/ci.yml.
+- **Story beat:** Someone merged a focused test on a busy Friday, so Orderly's pull requests get a gate nobody can skip.
 
 #### 35.4 The code review checklist
 - **Type:** concept · **Length:** 5 min
@@ -683,6 +793,8 @@ The learner adds automatic checks that keep the framework's rules true when many
 - **Interview questions:** 1) What do you look for when reviewing a test? 2) Which problems can only a human reviewer catch? 3) How do you review tests written by an AI agent?
 - **Sketchboard:** 1) A clipboard with ten boxes, eight ticked. 2) A pilot and co-pilot reading a card together.
 - **Docs:** https://playwright.dev/docs/best-practices · mobilewright-course `docs/BEST-PRACTICES.md` (review checklist)
+- **Real on screen:** A real Orderly pull request on GitHub with review comments on a vague test name, a literal email and an assertion in a page object, the checklist file in the IDE, and https://playwright.dev/docs/best-practices at its testing philosophy part.
+- **Story beat:** The team now reviews each other's and the agents' tests daily, and one checklist keeps reviews consistent.
 
 #### 35.5 Docs in the repo: ARCHITECTURE, BEST-PRACTICES, ADOPTING
 - **Type:** demo · **Length:** 5 min
@@ -694,6 +806,8 @@ The learner adds automatic checks that keep the framework's rules true when many
 - **Interview questions:** 1) How do you onboard a new engineer to your framework? 2) What documentation does a test framework need? 3) How do you keep docs from going stale?
 - **Sketchboard:** 1) A glove box holding three thin booklets. 2) A new team member at a signpost with three arrows.
 - **Docs:** mobilewright-course `docs/ARCHITECTURE.md` and `docs/BEST-PRACTICES.md` · `docs/CODE-ON-SCREEN-RULES.md`
+- **Real on screen:** The three documents rendered on the course repo's GitHub page, the same files and the where-does-X-go table in the IDE, and the real CI docs check failing then passing. A Mermaid component diagram of the three documents pointing at the code they describe, drawn from the files they link.
+- **Story beat:** The team's wiki went stale within a quarter, so its documents move into the repo beside the code.
 
 #### 35.6 Interview corner: guardrails and quality gates
 - **Type:** interview · **Length:** 5 min
@@ -705,3 +819,5 @@ The learner adds automatic checks that keep the framework's rules true when many
 - **Interview questions:** 1) How do you enforce coding standards in a test framework? 2) Why is type-checking a separate step in Playwright projects? 3) What quality gates would you put on a test pull request?
 - **Sketchboard:** 1) A mountain road with rails on the outer edge. 2) A row of gates in order, each with a plain label.
 - **Docs:** https://playwright.dev/docs/best-practices · https://playwright.dev/docs/test-typescript
+- **Real on screen:** Five to ten second clips of each gate, one per card: the tsc and lint runs, the architecture check failing, the pull request blocked by forbidOnly, the checklist and the rendered docs, beside a Mermaid diagram of the gates drawn from .github/workflows/ci.yml.
+- **Story beat:** Asked how a five-person team keeps quality high, the engineer walks through Orderly's gates one by one.

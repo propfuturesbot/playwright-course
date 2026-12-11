@@ -14,6 +14,8 @@ The learner gets a plain-words picture of what a coding agent is, what it reads 
 - **Sketchboard:** 1) A new hire at a desk with an empty notebook, a thick general book behind them, and a closed door marked "your project". 2) A loop of three boxes with arrows: read, act, check.
 - **Docs:** https://playwright.dev/docs/getting-started-cli , https://code.claude.com/docs/en/memory
 - **VERIFY:** The research files hold no definitions of an LLM or an agent. Take the wording from the agent vendors' own docs before scripting.
+- **Real on screen:** A real session side by side: the request in a chat window, then a coding agent in Claude Code reading the Orderly repo and running the tests with its tool calls visible, plus https://code.claude.com/docs/en/memory and https://playwright.dev/docs/getting-started-cli.
+- **Story beat:** Orderly's team gets its first AI teammate, and on day one it knows nothing about the project.
 
 #### 46.2 Context, rule files, tools and MCP in one picture
 - **Type:** concept · **Length:** 6 min
@@ -26,6 +28,8 @@ The learner gets a plain-words picture of what a coding agent is, what it reads 
 - **Sketchboard:** 1) A small desk holding three things: a handbook, the current task note, a toolbox; a big shelf behind it out of reach. 2) Boxes and arrows: agent in the middle, arrows to "browser", "tickets", "repository".
 - **3D scene (Three.js):** An agent block at the centre: cards labelled "context" feed in, a book labelled "rules" sits beside it, and arms labelled "tools" reach out through a socket labelled "MCP".
 - **Docs:** https://playwright.dev/mcp/introduction , https://code.claude.com/docs/en/memory , https://agents.md/
+- **Real on screen:** A real Claude Code session on Orderly: the handbook loaded, a Playwright MCP call opening /customers and the snapshot text coming back, then https://playwright.dev/mcp/introduction at its overview and https://agents.md/ at its opening.
+- **Story beat:** Before the AI teammate touches code, the team draws what sits on its desk and which tools it can reach.
 
 #### 46.3 What AI is good and bad at in testing, and the risks
 - **Type:** concept · **Length:** 6 min
@@ -37,6 +41,8 @@ The learner gets a plain-words picture of what a coding agent is, what it reads 
 - **Interview questions:** 1) Give one testing task you would give an agent and one you would not, with reasons. 2) Why is a passing agent-written test not proof it tests anything? 3) How do you keep secrets out of an agent session?
 - **Sketchboard:** 1) Two baskets labelled "hand over" and "keep", with task cards being sorted. 2) Three warning signs on a road: "made-up method", "green but empty", "password in the open".
 - **Docs:** https://playwright.dev/mcp/configuration/options (`--secrets`: "A convenience, not a security boundary"), research/01 section 7.0 item 10, research/02 reviewer quotes
+- **Real on screen:** A real agent session that writes an Orderly test with page.waitForTimeout and passes, then https://playwright.dev/mcp/configuration/options at the secrets option note, and https://playwright.dev/docs/api/class-page at the deprecated waitForTimeout entry.
+- **Story beat:** The AI teammate's first test passes and breaks a team rule, so the team decides what to hand over and what to keep.
 
 #### 46.4 Interview corner: AI basics for test engineers
 - **Type:** interview · **Length:** 5 min
@@ -48,6 +54,8 @@ The learner gets a plain-words picture of what a coding agent is, what it reads 
 - **Interview questions:** 1) What is a coding agent and how is it different from autocomplete? 2) What is MCP and why do test engineers care? 3) What are the main risks of AI-written tests and how do you reduce each?
 - **Sketchboard:** 1) Question cards on a table, each paired by an arrow with a small picture from this section (desk, baskets, warning signs).
 - **Docs:** https://playwright.dev/mcp/introduction , https://playwright.dev/docs/getting-started-cli
+- **Real on screen:** Five to ten second clips, one per card: the chat versus agent session, the MCP snapshot text from 46.2, the waitForTimeout test, and https://playwright.dev/mcp/introduction.
+- **Story beat:** Asked in an interview about AI in testing, the engineer answers honestly with Orderly's first agent sessions.
 
 ### Section 47: Playwright MCP  (8 lectures, about 46 min)
 The learner installs Playwright MCP, understands how an agent reads a page through accessibility snapshots, and knows the tool groups, profile modes and security limits. By the end an agent has explored Orderly and produced a scenario list a person can prune.
@@ -63,6 +71,8 @@ The learner installs Playwright MCP, understands how an agent reads a page throu
 - **Sketchboard:** 1) A circle of four arrows: go to page, read page, act, read again. 2) A waiter reading a numbered menu to a customer who answers with a number.
 - **3D scene (Three.js):** An agent block plugs through a socket labelled "MCP" into a Playwright box that drives a browser block, and plain requests and results flow back and forth.
 - **Docs:** https://playwright.dev/mcp/introduction , https://playwright.dev/docs/getting-started-mcp , https://github.com/microsoft/playwright-mcp
+- **Real on screen:** https://playwright.dev/mcp/introduction at the snapshot cycle, then a real agent session opening Orderly /login with the snapshot tree of roles and names, beside the full accessibility tree for the same page in Chrome DevTools.
+- **Story beat:** The AI teammate needs to see Orderly, and it reads the page as a tree, not as a picture.
 
 #### 47.2 Installing Playwright MCP in VS Code and Claude Code
 - **Type:** demo · **Length:** 6 min
@@ -75,6 +85,8 @@ The learner installs Playwright MCP, understands how an agent reads a page throu
 - **Sketchboard:** 1) One tool with two different plugs, each going into a differently shaped wall socket.
 - **Docs:** https://playwright.dev/mcp/installation , https://playwright.dev/mcp/clients/vscode , https://playwright.dev/mcp/clients/claude-code , https://code.visualstudio.com/docs/copilot/customization/mcp-servers
 - **VERIFY:** narration is adjusted to the real session. Confirm which VS Code file the command writes today (`.mcp.json` with `mcpServers` vs legacy `.vscode/mcp.json` with `servers`). `npx playwright mcp` is in the 1.62 release notes only; show it only if it runs.
+- **Real on screen:** https://playwright.dev/mcp/clients/vscode and https://playwright.dev/mcp/clients/claude-code, the commands and the project MCP file in the IDE, the headed browser on Orderly /login, and the agent's first browser_navigate call and reply. The VS Code file shown is the one the command really wrote.
+- **Story beat:** The team installs the AI teammate's browser tool in two editors, the same tool in two different sockets.
 
 #### 47.3 Accessibility snapshots and refs, and when vision mode is needed
 - **Type:** demo · **Length:** 6 min
@@ -88,6 +100,8 @@ The learner installs Playwright MCP, understands how an agent reads a page throu
 - **3D scene (Three.js):** A page dissolves into a tree of nodes, each tagged with a small number badge labelled "ref". The agent points at one badge and the matching button glows.
 - **Docs:** https://playwright.dev/mcp/snapshots , https://playwright.dev/mcp/vision-mode
 - **VERIFY:** narration is adjusted to the real session. The MCP page says every node gets a ref; the CLI page says only interactive ones. Show what the pinned version does.
+- **Real on screen:** https://playwright.dev/mcp/snapshots at the refs part and https://playwright.dev/mcp/vision-mode, the snapshot text beside Orderly /customers, a browser_find result, the stale-ref error, and the real session on the canvas chart with vision on.
+- **Story beat:** The AI teammate points at Orderly's buttons by ticket number, and the tickets expire when the page changes.
 
 #### 47.4 The tool groups and `--caps`
 - **Type:** demo · **Length:** 6 min
@@ -101,6 +115,8 @@ The learner installs Playwright MCP, understands how an agent reads a page throu
 - **3D scene (Three.js):** A cabinet of tool drawers labelled "core", "tabs", "network" and more slide open or stay locked as switches on a board labelled "capabilities" flip.
 - **Docs:** https://playwright.dev/mcp/capabilities , https://playwright.dev/mcp/tools/network-mocking , https://playwright.dev/mcp/tools/assertions
 - **VERIFY:** narration is adjusted to the real session. The README option row lists only three `--caps` values while the docs list seven; check against the pinned version's help output.
+- **Real on screen:** https://playwright.dev/mcp/capabilities at the tool groups list and https://playwright.dev/mcp/tools/network-mocking, the server config in the IDE, and the real session calling browser_route on Orderly's exchange-rate widget, then browser_network_requests. Groups shown match the pinned version's help.
+- **Story beat:** The AI teammate must mock Orderly's rates widget, so the team opens one drawer of tools, not all of them.
 
 #### 47.5 Profiles: persistent, `--isolated`, storage state, extension
 - **Type:** demo · **Length:** 6 min
@@ -114,6 +130,8 @@ The learner installs Playwright MCP, understands how an agent reads a page throu
 - **3D scene (Three.js):** Four glass rooms labelled "persistent", "isolated", "saved state" and "extension". Some keep their furniture between visits, others reset to empty.
 - **Docs:** https://playwright.dev/mcp/configuration/user-profile , https://playwright.dev/mcp/configuration/browser-extension , https://playwright.dev/docs/getting-started-mcp
 - **VERIFY:** narration is adjusted to the real session. Sources disagree on the profile directory name (`ms-playwright-mcp` vs `ms-playwright`); do not name the path unless checked on disk.
+- **Real on screen:** https://playwright.dev/mcp/configuration/user-profile at the profile modes and https://playwright.dev/mcp/configuration/browser-extension, two agent browsers on Orderly as admin and viewer, the configs in the IDE, and the real start-up failure when two sessions share the persistent profile.
+- **Story beat:** Two AI teammates explore Orderly at once, as admin and viewer, and their browsers must not collide.
 
 #### 47.6 Security notes: `browser_run_code_unsafe` and what is not a boundary
 - **Type:** concept · **Length:** 5 min
@@ -126,6 +144,8 @@ The learner installs Playwright MCP, understands how an agent reads a page throu
 - **Sketchboard:** 1) A door with a "staff only" sign and no lock, a person walking straight through. 2) A checklist drawn as four shields: own app only, test accounts, secrets file, a person watching.
 - **3D scene (Three.js):** An agent arm reaches into a glass room, a tool labelled "unsafe tool" glows red, and the fence around the room flickers under a label reading "not a security boundary".
 - **Docs:** https://playwright.dev/mcp/tools/code-execution , https://playwright.dev/mcp/configuration/options , https://github.com/microsoft/playwright-mcp (Security section)
+- **Real on screen:** https://github.com/microsoft/playwright-mcp at its Security section, https://playwright.dev/mcp/tools/code-execution at the RCE warning, and https://playwright.dev/mcp/configuration/options at the origins and secrets options, then a real session config limited to Orderly.
+- **Story beat:** Before the AI teammates get a signed-in browser, the team writes down what MCP does not protect.
 
 #### 47.7 Exploring Orderly with an agent: from a walk to a scenario list
 - **Type:** demo · **Length:** 7 min
@@ -138,6 +158,8 @@ The learner installs Playwright MCP, understands how an agent reads a page throu
 - **Sketchboard:** 1) A surveyor with a clipboard walking a plot, a half-drawn map in hand. 2) A funnel: many scenario cards in, a person removing some, a short list out.
 - **Docs:** https://playwright.dev/docs/getting-started-mcp ; mobilewright-course `docs/AI-WORKFLOW.md` and the `explore-app` skill
 - **VERIFY:** narration is adjusted to the real session. The scenario file location and format must match the framework part of this course.
+- **Real on screen:** A real headed agent session on Orderly /orders/new: the prompt, the tool calls, the scenario file growing in the IDE, and the agent's closing report, with https://playwright.dev/docs/getting-started-mcp shown briefly.
+- **Story beat:** The AI teammate walks Orderly's order form and writes scenarios, and a person decides which ones matter.
 
 #### 47.8 Interview corner: Playwright MCP
 - **Type:** interview · **Length:** 5 min
@@ -149,6 +171,8 @@ The learner installs Playwright MCP, understands how an agent reads a page throu
 - **Interview questions:** 1) How does an agent read and act on a page through Playwright MCP? 2) Snapshot mode versus vision mode: cost and when to use each? 3) How do you run two agents in parallel, signed in, without them clashing?
 - **Sketchboard:** 1) Question cards linked by arrows to the section's pictures: numbered menu, cloakroom tickets, toolbox, door without a lock.
 - **Docs:** https://playwright.dev/mcp/introduction , https://playwright.dev/mcp/snapshots , https://playwright.dev/mcp/configuration/user-profile
+- **Real on screen:** Five to ten second clips, one per card: the snapshot tree, a ref going stale, vision mode on the canvas, the two isolated sessions, and the Security section at https://github.com/microsoft/playwright-mcp.
+- **Story beat:** In an interview, the engineer explains exactly how Orderly's AI teammate sees and acts on a page.
 
 ### Section 48: Playwright CLI and skills  (6 lectures, about 33 min)
 The learner sets up `playwright-cli` with its skills and uses it for what the docs recommend it for: coding agents working inside a codebase. By the end an agent has debugged a failing Orderly test from the command line and the learner can say when to use the CLI and when MCP.
@@ -163,6 +187,8 @@ The learner sets up `playwright-cli` with its skills and uses it for what the do
 - **Interview questions:** 1) Why do the Playwright docs steer coding agents to the CLI? 2) What is a skill in this setup? 3) Which is headed by default, MCP or the CLI?
 - **Sketchboard:** 1) Left: a person buried under a long paper roll. Right: a person taking one page from a shelf. 2) Two labelled lanes: "exploring loops" and "working in the code".
 - **Docs:** https://playwright.dev/docs/getting-started-cli , https://playwright.dev/agent-cli/introduction , https://github.com/microsoft/playwright-mcp
+- **Real on screen:** https://playwright.dev/docs/getting-started-cli at its comparison with MCP, https://github.com/microsoft/playwright-mcp at the README note on CLI plus skills, and the same Orderly task run both ways in real sessions, their token counts kept for 51.7.
+- **Story beat:** The AI teammate's sessions are getting expensive, and the docs point coding agents at a lighter tool.
 
 #### 48.2 Installing the CLI and its skills
 - **Type:** demo · **Length:** 5 min
@@ -175,6 +201,8 @@ The learner sets up `playwright-cli` with its skills and uses it for what the do
 - **Sketchboard:** 1) A workbench with a new tool and an instruction card pinned above it.
 - **Docs:** https://playwright.dev/agent-cli/installation , https://playwright.dev/agent-cli/skills
 - **VERIFY:** `npx playwright init-skills --loop=claude|agents` was seen only in the 1.66.0 `--help`; re-read docs for 1.66 before showing it. Pin the `@playwright/cli` version used on camera.
+- **Real on screen:** https://playwright.dev/agent-cli/installation and https://playwright.dev/agent-cli/skills, the install commands and the new skill folder in the IDE, and the real terminal output of install and of the first snapshot with Orderly open headed.
+- **Story beat:** The AI teammate gets its instruction card pinned above the bench, so it stops guessing commands.
 
 #### 48.3 Sessions and snapshots
 - **Type:** demo · **Length:** 6 min
@@ -187,6 +215,8 @@ The learner sets up `playwright-cli` with its skills and uses it for what the do
 - **Sketchboard:** 1) Two telephones with separate wires going to two separate windows. 2) A control room wall of small blank screens, one person watching.
 - **Docs:** https://playwright.dev/agent-cli/sessions , https://playwright.dev/agent-cli/snapshots
 - **VERIFY:** narration is adjusted to the real session. Docs and README differ on what `--raw` keeps and on snapshot revisions; show only what the pinned version prints.
+- **Real on screen:** https://playwright.dev/agent-cli/sessions at named sessions and https://playwright.dev/agent-cli/snapshots, two Orderly sessions as admin and viewer, the playwright-cli show dashboard, the snapshot file in the IDE, and the real terminal replies.
+- **Story beat:** Two AI teammates work Orderly at once from the command line, each on its own line.
 
 #### 48.4 Debugging a failing test with `--debug=cli` and `npx playwright trace`
 - **Type:** demo · **Length:** 7 min
@@ -199,6 +229,8 @@ The learner sets up `playwright-cli` with its skills and uses it for what the do
 - **Sketchboard:** 1) A car on a lift, a mechanic underneath with a lamp. 2) A film strip of a test with one frame circled and an arrow "pause here".
 - **Docs:** https://playwright.dev/agent-cli/commands/test-debugging , https://playwright.dev/docs/release-notes (1.59: `--debug=cli`, `npx playwright trace open|actions|action|snapshot|close`)
 - **VERIFY:** narration is adjusted to the real session. The `npx playwright trace` subcommands are known from the 1.59 release notes only; check each on the installed version before scripting.
+- **Real on screen:** A real agent session on the buggy build: the red run, the attach line from `--debug=cli`, the agent stepping through, its finding, and the `npx playwright trace` output limited to subcommands that run on the installed version, with https://playwright.dev/agent-cli/commands/test-debugging.
+- **Story beat:** A test fails against Orderly's buggy build, and the AI teammate must say whether the app or the test is wrong.
 
 #### 48.5 CLI or MCP: when to use each
 - **Type:** concept · **Length:** 5 min
@@ -211,6 +243,8 @@ The learner sets up `playwright-cli` with its skills and uses it for what the do
 - **Sketchboard:** 1) A tour bus and a bicycle at a fork in the road, each road with a plain label. 2) A two-column card with four rows of ticks and crosses.
 - **3D scene (Three.js):** Two paths run from an agent block to a browser: a wide pipe labelled "MCP" carrying big page pictures and a thin path labelled "CLI" carrying short notes, with a load meter on each.
 - **Docs:** https://playwright.dev/docs/getting-started-cli , https://playwright.dev/mcp/introduction , research/01 section 7.1 Slice D
+- **Real on screen:** https://playwright.dev/docs/getting-started-cli and https://playwright.dev/mcp/introduction at their stated defaults, then short clips of the same Orderly task in a headed MCP session and a headless CLI session, each with its real usage figure.
+- **Story beat:** The team writes down when its AI teammates use the CLI and when MCP, instead of picking by habit.
 
 #### 48.6 Interview corner: Playwright CLI and skills
 - **Type:** interview · **Length:** 5 min
@@ -222,6 +256,8 @@ The learner sets up `playwright-cli` with its skills and uses it for what the do
 - **Interview questions:** 1) What is `playwright-cli` and how is it different from Playwright MCP? 2) How does an agent debug a failing test with it? 3) How do sessions and storage state work in the CLI?
 - **Sketchboard:** 1) Question cards with arrows to the section's pictures: shelf manual, two telephones, car on a lift.
 - **Docs:** https://playwright.dev/docs/getting-started-cli , https://playwright.dev/agent-cli/commands/test-debugging
+- **Real on screen:** Five to ten second clips, one per card: the skill folder, the two named sessions, the `--debug=cli` attach line and the agent's finding on the buggy build, and https://playwright.dev/agent-cli/commands/test-debugging.
+- **Story beat:** Asked about agent debugging, the engineer retells the buggy-build session from Orderly.
 
 ### Section 49: Test agents: planner, generator, healer  (7 lectures, about 40 min)
 The learner sets up Playwright's three test agents and runs each one against Orderly through our own fixtures. By the end they know what each agent takes in and produces, what the healer does when it thinks the app is broken, and where these agents stop being useful.
@@ -238,6 +274,8 @@ The learner sets up Playwright's three test agents and runs each one against Ord
 - **3D scene (Three.js):** Three robot stations on a conveyor labelled "planner", "generator" and "healer", with the cards each station passes to the next.
 - **Docs:** https://playwright.dev/docs/test-agents , research/04 section 7 (local run on playwright@1.66.0)
 - **VERIFY:** The docs list four loops, the 1.66.0 binary six; re-read docs for 1.66 and show `--help` on camera. The docs label a `--loop=vscode` snippet as Claude Code; do not repeat it.
+- **Real on screen:** https://playwright.dev/docs/test-agents at the init-agents part beside the real terminal with `init-agents --help` and its loop choices, then the files written for `--loop=claude` and `--loop=vscode` in the IDE.
+- **Story beat:** Three more AI teammates arrive through an agency, and the team reads their job cards before they start.
 
 #### 49.2 The seed test, using our fixtures
 - **Type:** demo · **Length:** 5 min
@@ -250,6 +288,8 @@ The learner sets up Playwright's three test agents and runs each one against Ord
 - **Sketchboard:** 1) Knitting needles with a first row done and later rows copying it. 2) A starting block on a running track with three runners lined up behind it.
 - **Docs:** https://playwright.dev/docs/test-agents
 - **VERIFY:** The fixture names and import path come from the framework part of this course.
+- **Real on screen:** https://playwright.dev/docs/test-agents at the seed test part, the generated seed.spec.ts and then ours importing the framework fixtures in the IDE, and the seed passing in the terminal and in UI mode on the Orderly dashboard.
+- **Story beat:** The AI teammates copy whatever the seed test does, so the seed must use the team's framework.
 
 #### 49.3 Planner: from a request to a spec
 - **Type:** demo · **Length:** 6 min
@@ -263,6 +303,8 @@ The learner sets up Playwright's three test agents and runs each one against Ord
 - **3D scene (Three.js):** A request card enters the planner station, which explores a browser block and sends out a neat stack of scenario cards labelled "plan".
 - **Docs:** https://playwright.dev/docs/test-agents
 - **VERIFY:** narration is adjusted to the real session. The docs show prompt examples as screenshots only, so prompt wording comes from our own run.
+- **Real on screen:** A real planner session in the agent panel: the request, the planner's browser on Orderly /customers, the saved Markdown plan under specs in the IDE, and a person deleting two weak scenarios, with https://playwright.dev/docs/test-agents at the planner part.
+- **Story beat:** The planner teammate drafts the customers plan, and a person rubs out the weak rooms before anything is built.
 
 #### 49.4 Generator: from the spec to tests
 - **Type:** demo · **Length:** 6 min
@@ -276,6 +318,8 @@ The learner sets up Playwright's three test agents and runs each one against Ord
 - **3D scene (Three.js):** The plan stack enters the generator station, which turns each scenario card into a test block and runs it against the browser until it lights green.
 - **Docs:** https://playwright.dev/docs/test-agents
 - **VERIFY:** narration is adjusted to the real session. Never promise what the generated code looks like.
+- **Real on screen:** A real generator session performing the plan on Orderly, the generated file with its comments in the IDE, the same test reshaped into the framework layers, and its first real run as it happened, with https://playwright.dev/docs/test-agents at the generator part.
+- **Story beat:** The generator teammate writes tests fast, using its own habits unless the site rules are on the wall.
 
 #### 49.5 Healer on a real failure, and "skip if the app is broken"
 - **Type:** demo · **Length:** 7 min
@@ -289,6 +333,8 @@ The learner sets up Playwright's three test agents and runs each one against Ord
 - **3D scene (Three.js):** A red test block reaches the healer station, which inspects the browser and swaps one part, then sends it on green or stamps it "skipped, app broken".
 - **Docs:** https://playwright.dev/docs/test-agents
 - **VERIFY:** narration is adjusted to the real session. The healer may fix, skip or stop; script all three outcomes as possible.
+- **Real on screen:** Two real healer sessions on Orderly, normal build then buggy build, the diff it proposes for each in the IDE, the final runs, and the skipped test in the HTML report, with https://playwright.dev/docs/test-agents at the healer part.
+- **Story beat:** The healer teammate turns a red test green, and the team checks whether it fixed the engine or removed the bulb.
 
 #### 49.6 Regenerating after upgrades, and honest limits
 - **Type:** concept · **Length:** 5 min
@@ -301,6 +347,8 @@ The learner sets up Playwright's three test agents and runs each one against Ord
 - **Sketchboard:** 1) Two handbooks, one stamped "old" in a bin, one new on the desk. 2) A balance scale: "speed" on one side, "review time" on the other.
 - **Docs:** https://playwright.dev/docs/test-agents , research/01 section 8 (UNVERIFIED items)
 - **VERIFY:** `--run-agents <mode>` and `page.perform` appear only in a CLI options table; leave them out unless the docs explain them. Limits named in narration must come from our logged sessions.
+- **Real on screen:** https://playwright.dev/docs/test-agents at the note on regenerating after upgrades, then the real diff of the agent definitions after re-running init-agents on a Playwright bump in the Orderly repo, and the seed re-run in the terminal.
+- **Story beat:** Orderly upgrades Playwright, and the AI teammates' handbooks must be reprinted, or they follow old rules.
 
 #### 49.7 Interview corner: test agents
 - **Type:** interview · **Length:** 5 min
@@ -312,6 +360,8 @@ The learner sets up Playwright's three test agents and runs each one against Ord
 - **Interview questions:** 1) What are the three Playwright test agents and what does each produce? 2) What is the seed test and why does it matter? 3) When would you not trust the healer's result?
 - **Sketchboard:** 1) Three relay runners passing a baton, a referee watching the handovers.
 - **Docs:** https://playwright.dev/docs/test-agents
+- **Real on screen:** Five to ten second clips, one per card: the init-agents files, the seed run, the pruned plan, a generated test, and the healer's skip in the report, with https://playwright.dev/docs/test-agents shown once.
+- **Story beat:** An interviewer asks about Playwright's test agents, and the engineer tells where Orderly's relay dropped the baton.
 
 ### Section 50: Teaching the AI your framework  (9 lectures, about 57 min)
 This is the core of the part. The learner writes the project handbook (`AGENTS.md` / `CLAUDE.md`) and six skills that encode the framework's layers and rules, then proves on a real run that the same prompt gives better code with them than without.
@@ -327,6 +377,8 @@ This is the core of the part. The learner writes the project handbook (`AGENTS.m
 - **Sketchboard:** 1) A building-site gate with a rules board, workers walking past it. 2) One handbook with arrows to three different helpers.
 - **3D scene (Three.js):** A handbook block sits on top of a stack labelled "repo". Every agent that enters reads its plain section cards first, labelled "rules", "layers" and "how to run".
 - **Docs:** https://agents.md/ , https://code.claude.com/docs/en/memory , https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
+- **Real on screen:** A Mermaid component diagram of the handbook, skills and per-tool rule files feeding each agent, drawn from the repo's AGENTS.md, CLAUDE.md and skills folder and shown beside them in the IDE, then https://agents.md/ and https://code.claude.com/docs/en/memory.
+- **Story beat:** Every AI teammate starts each session blank, so the team posts its rules at the gate.
 
 #### 50.2 Writing the handbook: what belongs in it and what does not
 - **Type:** demo · **Length:** 7 min
@@ -339,6 +391,8 @@ This is the core of the part. The learner writes the project handbook (`AGENTS.m
 - **Sketchboard:** 1) A single card pinned by a stove with five short lines, a thick cookbook closed on the shelf.
 - **Docs:** https://code.claude.com/docs/en/memory ; mobilewright-course `CLAUDE.md` and `AGENTS.md`
 - **VERIFY:** narration is adjusted to the real session. Layer names, commands and rule ids must be copied from the framework part of this course, not from the previous course.
+- **Real on screen:** The handbook written section by section in the IDE, each rule beside the check it mirrors and its layers table matching the Mermaid layer diagram from 32.2, the rendered handbook on the repo page, a fresh real session answering what the rules are, and https://code.claude.com/docs/en/memory.
+- **Story beat:** The team writes one short kitchen card for its AI teammates, not the whole cookbook.
 
 #### 50.3 Skills as task recipes: the anatomy of a `SKILL.md`
 - **Type:** demo · **Length:** 6 min
@@ -352,6 +406,8 @@ This is the core of the part. The learner writes the project handbook (`AGENTS.m
 - **3D scene (Three.js):** A recipe card unfolds into stacked steps labelled "when to use", "steps" and "checks", and an agent block follows it one step at a time.
 - **Docs:** https://code.claude.com/docs/en/skills ; mobilewright-course `.claude/skills/write-test/SKILL.md`
 - **VERIFY:** narration is adjusted to the real session.
+- **Real on screen:** https://code.claude.com/docs/en/skills at the frontmatter part, a SKILL.md built up in the IDE beside a Mermaid flowchart of its numbered steps drawn from it, and a real session picking the skill from its description, then invoked by name.
+- **Story beat:** The AI teammates did tasks in a different order each time, so each task gets a recipe card.
 
 #### 50.4 Three skills for building: `explore-app`, `write-test`, `add-page-object`
 - **Type:** demo · **Length:** 7 min
@@ -364,6 +420,8 @@ This is the core of the part. The learner writes the project handbook (`AGENTS.m
 - **Sketchboard:** 1) An assembly line with three stations and a part moving along. 2) A stop sign beside a worker holding a part with a missing label.
 - **Docs:** mobilewright-course skills `explore-app`, `write-test`, `add-screen` ; https://code.claude.com/docs/en/skills
 - **VERIFY:** narration is adjusted to the real session. `add-page-object` is this course's version of `add-screen`; page-object shape must respect the 1.65 `useDefineForClassFields` change.
+- **Real on screen:** A Mermaid component diagram of the three skills and the framework layers each one writes to, drawn from the skill files and layer folders, then a real session on Orderly /tasks: the scenario file, the new page object, the fixture entry, the new test and the repeated runs.
+- **Story beat:** The AI teammate takes Orderly's kanban board from unknown to automated, one station at a time.
 
 #### 50.5 Three skills for checking: `review-test`, `triage-failure`, `map-framework`
 - **Type:** demo · **Length:** 7 min
@@ -376,6 +434,8 @@ This is the core of the part. The learner writes the project handbook (`AGENTS.m
 - **Sketchboard:** 1) Three figures: an inspector with a checklist, a nurse sorting patients into four chairs, a map-maker with a compass.
 - **Docs:** mobilewright-course skills `review-test`, `triage-failure`, `map-framework`
 - **VERIFY:** narration is adjusted to the real session. Triage evidence for web runs (trace, report, JUnit) must match the reporters set up earlier in this course.
+- **Real on screen:** A Mermaid component diagram of the three read-only skills and what each reads, drawn from the skill files, then real sessions: review findings with file and line, the triage note beside a failed run's HTML report, and the maps folder in the IDE.
+- **Story beat:** The AI teammates now review, triage and map, and none of them is allowed to rebuild.
 
 #### 50.6 The same rules for Copilot and Cursor
 - **Type:** demo · **Length:** 6 min
@@ -388,6 +448,8 @@ This is the core of the part. The learner writes the project handbook (`AGENTS.m
 - **Sketchboard:** 1) One policy sheet copied onto three different letterheads, an arrow from each back to the original.
 - **Docs:** https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions , https://code.visualstudio.com/docs/copilot/customization/custom-instructions , https://docs.grok.com/build/agents-window/rules
 - **VERIFY:** narration is adjusted to the real session. Cursor was reported renamed to Grok Build around 2026-12-01; confirm the product name and docs URL on recording day. Copilot prompt files are UNVERIFIED; leave out.
+- **Real on screen:** https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions and https://docs.grok.com/build/agents-window/rules, the Copilot and Cursor rule files beside AGENTS.md in the IDE with a Mermaid diagram of them pointing at one handbook, and the same question answered in Copilot and in Cursor.
+- **Story beat:** Some teammates use Copilot and some Cursor, and their AI helpers must all read the same rules.
 
 #### 50.7 Keeping rules and code in sync: lint the rules
 - **Type:** demo · **Length:** 6 min
@@ -400,6 +462,8 @@ This is the core of the part. The learner writes the project handbook (`AGENTS.m
 - **Sketchboard:** 1) A fire-exit sign pointing at a bricked-up doorway. 2) A handbook and a codebase joined by a chain with a small alarm bell on it.
 - **Docs:** mobilewright-course `docs/AI-WORKFLOW.md` ("The pull-request checks enforce the ones a script can check")
 - **VERIFY:** The rules-lint script is planned for this course's repo; it must exist and run in CI before scripting.
+- **Real on screen:** The real pull request page with the failed rules check, the rules-lint script and the stale handbook line in the IDE, and the terminal showing the check failing, then passing after the fix. A Mermaid diagram links each handbook claim to the file it names, drawn from the script.
+- **Story beat:** A renamed script left the handbook pointing at a bricked-up door, and an AI teammate walked straight into it.
 
 #### 50.8 The same prompt, with and without the rule files
 - **Type:** demo · **Length:** 7 min
@@ -413,6 +477,8 @@ This is the core of the part. The learner writes the project handbook (`AGENTS.m
 - **3D scene (Three.js):** Two agent blocks build the same test side by side. Without the handbook one builds a wobbly tower. With the handbook the other builds a tower that fits the framework floors.
 - **Docs:** https://code.claude.com/docs/en/memory , https://code.claude.com/docs/en/skills
 - **VERIFY:** narration is adjusted to the real session. Both runs are recorded as they happen; if the no-rules run is fine, the lecture says so.
+- **Real on screen:** Two real sessions with the same prompt, recorded as they happen: the two diffs side by side in the IDE, the check command and test runs on both branches, and Orderly /customers as each test runs, with the Mermaid layer diagram marking where each diff's code landed.
+- **Story beat:** The team proves its rules work by giving two AI teammates the same order, only one of them with the rules.
 
 #### 50.9 Interview corner: teaching the AI your framework
 - **Type:** interview · **Length:** 6 min
@@ -424,6 +490,8 @@ This is the core of the part. The learner writes the project handbook (`AGENTS.m
 - **Interview questions:** 1) How do you make an AI agent follow your framework's architecture? 2) What is the difference between `AGENTS.md`, `CLAUDE.md` and a skill? 3) How do you keep those files from going stale?
 - **Sketchboard:** 1) Question cards with arrows to the section's pictures: rules board, recipe box, fire-exit sign, two cooks.
 - **Docs:** https://agents.md/ , https://code.claude.com/docs/en/memory , https://code.claude.com/docs/en/skills
+- **Real on screen:** Five to ten second clips, one per card: the handbook, a skill invoked by name, the failing rules check, and the two diffs from 50.8, beside the Mermaid diagram from 50.1 and https://agents.md/.
+- **Story beat:** Asked how AI teammates are made to follow the framework, the engineer tells Orderly's with-and-without story.
 
 ### Section 51: AI writes framework and test code, under guardrails  (8 lectures, about 50 min)
 The agent now does real work in the Orderly framework: a UI test, a page object with its fixture, and API tests from the OpenAPI document. Its changes go through the same CI as a person's, and the learner sees where a human decision is still required and what the sessions cost.
@@ -439,6 +507,8 @@ The agent now does real work in the Orderly framework: a UI test, a page object 
 - **Sketchboard:** 1) A tailor with a paper pattern and a finished jacket on a stand.
 - **Docs:** mobilewright-course `write-test` skill and `docs/AI-WORKFLOW.md` ; https://playwright.dev/docs/test-fixtures
 - **VERIFY:** narration is adjusted to the real session.
+- **Real on screen:** A real session: the scenario and nearest test handed to the agent, its tool calls, the diff in the IDE, the check command and the test repeated in the terminal, with Orderly /orders/new and /orders in the browser and https://playwright.dev/docs/test-fixtures shown briefly.
+- **Story beat:** The AI teammate gets its first real ticket on Orderly: a scenario, written into the team's layers.
 
 #### 51.2 The agent adds a page object and a fixture
 - **Type:** demo · **Length:** 7 min
@@ -451,6 +521,8 @@ The agent now does real work in the Orderly framework: a UI test, a page object 
 - **Sketchboard:** 1) A shared toolbox with one empty labelled slot and a hand placing a new tool in it.
 - **Docs:** https://playwright.dev/docs/pom , https://playwright.dev/docs/release-notes (1.65 `useDefineForClassFields`) ; mobilewright-course `add-screen` skill
 - **VERIFY:** narration is adjusted to the real session.
+- **Real on screen:** A real session on the date-range picker: the agent reading the page, the new class with locators assigned in the constructor, the fixture entry and the proving test in the IDE, then typecheck, lint, architecture rules and the test in the terminal, with https://playwright.dev/docs/pom shown briefly.
+- **Story beat:** The AI teammate extends the framework itself, a riskier job because every test inherits the change.
 
 #### 51.3 The agent writes API tests from the OpenAPI document
 - **Type:** demo · **Length:** 7 min
@@ -463,6 +535,8 @@ The agent now does real work in the Orderly framework: a UI test, a page object 
 - **Sketchboard:** 1) An inspector holding a rule book against a wall, ticking items. 2) A contract sheet with two columns: "what must come back" and "what must be refused".
 - **Docs:** https://playwright.dev/docs/api-testing , research/03 section 7.1
 - **VERIFY:** narration is adjusted to the real session. Use only endpoint paths that exist in the built app's OpenAPI document.
+- **Real on screen:** Orderly /api/docs in Chrome and the document at /api/openapi.json, a real session reading it, the new API tests beside the reused client in the IDE, and the API project run and HTML report, with https://playwright.dev/docs/api-testing shown briefly.
+- **Story beat:** The AI teammate writes API tests from Orderly's contract, and the team makes sure the error cases are there.
 
 #### 51.4 Review workflow: the agent's PR passes the same CI
 - **Type:** demo · **Length:** 6 min
@@ -475,6 +549,8 @@ The agent now does real work in the Orderly framework: a UI test, a page object 
 - **Sketchboard:** 1) A row of four gates on a road, the same car passing each; a person standing at the last gate.
 - **Docs:** https://playwright.dev/docs/ci-intro ; mobilewright-course `review-test` skill
 - **VERIFY:** narration is adjusted to the real session. Gate names and commands come from the CI part of this course.
+- **Real on screen:** https://playwright.dev/docs/ci-intro shown briefly, then the real pull request on GitHub with its checks red then green, the review-test findings and the fix in the IDE, and the GitHub Actions run with each gate.
+- **Story beat:** The AI teammate's pull request takes the same driving test as everyone else's on the team.
 
 #### 51.5 Agent-run triage of a red CI run, from traces
 - **Type:** demo · **Length:** 7 min
@@ -487,6 +563,8 @@ The agent now does real work in the Orderly framework: a UI test, a page object 
 - **Sketchboard:** 1) A nurse sorting patients into four chairs with plain labels: app, test, flaky, environment.
 - **Docs:** https://playwright.dev/docs/trace-viewer , https://playwright.dev/docs/release-notes (1.59 `npx playwright trace`) ; mobilewright-course `triage-failure` skill
 - **VERIFY:** narration is adjusted to the real session. Check `npx playwright trace` subcommands on the installed version.
+- **Real on screen:** The real red GitHub Actions run against the buggy build, the merged HTML report, the downloaded traces, the `npx playwright trace` output read by the agent with subcommands checked on the installed version, the diagnosis note, and https://playwright.dev/docs/trace-viewer.
+- **Story beat:** A red run against Orderly's buggy build lands overnight, and the AI teammate drafts the triage note for a person.
 
 #### 51.6 Where a human must decide
 - **Type:** concept · **Length:** 5 min
@@ -498,6 +576,8 @@ The agent now does real work in the Orderly framework: a UI test, a page object 
 - **Interview questions:** 1) What must a human still review in AI-written tests? 2) Give an example of a test that passes for the wrong reason. 3) What should an agent do when the app, not the test, is wrong?
 - **Sketchboard:** 1) A cockpit: autopilot switch on, the pilot's hand on a lever marked "decide". 2) A checklist of six plain questions with a pencil.
 - **Docs:** mobilewright-course `docs/AI-WORKFLOW.md` ("What a person must still review")
+- **Real on screen:** The real agent-written Orderly test whose total matches the seed only by chance, beside its green run in the terminal and the order on /orders in Chrome, then the review checklist file in the IDE.
+- **Story beat:** The AI teammate's test is green for the wrong reason, and only a person can tell.
 
 #### 51.7 Cost and speed, measured on real sessions
 - **Type:** demo · **Length:** 5 min
@@ -510,6 +590,8 @@ The agent now does real work in the Orderly framework: a UI test, a page object 
 - **Sketchboard:** 1) A taxi meter with a rising bar, a passenger choosing the short route on a map.
 - **Docs:** https://playwright.dev/docs/getting-started-cli (token cost positioning) ; mobilewright-course `docs/AI-WORKFLOW.md` ("Keeping the cost down", "Agents in CI")
 - **VERIFY:** narration is adjusted to the real session. Every number on screen comes from a logged session; no figures before the sessions exist.
+- **Real on screen:** The real usage summaries at the end of the recorded sessions, the table of measured figures in the repo, and one short task run both ways with its usage shown, with https://playwright.dev/docs/getting-started-cli at its token cost part. No figure appears before its session is logged.
+- **Story beat:** Management asks what the AI teammates cost, and the team shows the meter from real sessions.
 
 #### 51.8 Interview corner: AI under guardrails
 - **Type:** interview · **Length:** 6 min
@@ -521,6 +603,8 @@ The agent now does real work in the Orderly framework: a UI test, a page object 
 - **Interview questions:** 1) Walk me through how you use an agent to add a test to an existing framework. 2) How do you stop AI-written tests lowering quality? 3) How do you measure whether the agent saves time?
 - **Sketchboard:** 1) Question cards with arrows to the section's pictures: tailor, gates, nurse, cockpit, taxi meter.
 - **Docs:** mobilewright-course `docs/AI-WORKFLOW.md` ; https://playwright.dev/docs/test-agents
+- **Real on screen:** Five to ten second clips, one per card: the scenario-to-test diff, the page object's proving test, the pull request gates, the triage note and the usage table, with https://playwright.dev/docs/test-agents shown once.
+- **Story beat:** Asked whether AI-assisted work can be trusted, the engineer tells Orderly's agent story end to end.
 
 ### Section 52: Agents with Jira and GitHub  (4 lectures, about 23 min)
 The learner connects an agent to Jira through the Atlassian MCP server and to GitHub through the GitHub MCP server, and takes one ticket to a test plan and a pull request. By the end they can set the permissions and say which steps stay human.
@@ -536,6 +620,8 @@ The learner connects an agent to Jira through the Atlassian MCP server and to Gi
 - **Sketchboard:** 1) A contractor holding two keys, two doors with plain labels "tickets" and "code", other doors locked.
 - **Docs:** https://github.com/github/github-mcp-server , https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/ , https://code.claude.com/docs/en/mcp
 - **VERIFY:** narration is adjusted to the real session. Atlassian MCP availability on Jira Free is UNVERIFIED; some search tools use Rovo credits; v1 tools move to v2 on 2027-03-01. TestRail MCP is in open beta with no published endpoint, so it is mentioned, not shown.
+- **Real on screen:** https://github.com/github/github-mcp-server at the toolsets and read-only part, https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/, the project MCP file in the IDE, the sign-in in a real session with accounts blurred, and the agent listing the Jira story and open pull requests.
+- **Story beat:** The AI teammate is given two keys, one to Orderly's Jira project and one to its repository.
 
 #### 52.2 From ticket to test plan to PR
 - **Type:** demo · **Length:** 7 min
@@ -548,6 +634,8 @@ The learner connects an agent to Jira through the Atlassian MCP server and to Gi
 - **Sketchboard:** 1) Four relay runners labelled ticket, plan, tests, review, with a referee at the second handover.
 - **Docs:** https://playwright.dev/docs/test-annotations , https://github.com/github/github-mcp-server , research/04 section 5 (options A and E)
 - **VERIFY:** narration is adjusted to the real session.
+- **Real on screen:** A real session: the Jira story about the customers CSV export with the site blurred, the scenario file, the new test with its issue annotation, the pull request text, the CI run on it, and the annotation in the HTML report, with https://playwright.dev/docs/test-annotations shown briefly.
+- **Story beat:** A manager's Jira story about the CSV export goes from ticket to pull request, with a person approving the plan.
 
 #### 52.3 Guardrails, permissions and what stays human
 - **Type:** concept · **Length:** 5 min
@@ -560,6 +648,8 @@ The learner connects an agent to Jira through the Atlassian MCP server and to Gi
 - **Sketchboard:** 1) A trainee handing a draft letter to a manager who holds the pen and the stamp. 2) A board buried under identical sticky notes, one person looking dismayed.
 - **Docs:** https://github.com/github/github-mcp-server , https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/extend-coding-agent-with-mcp , research/04 sections 5 and 7 (Gotchas)
 - **VERIFY:** Copilot cloud agent plan tiers and the localhost limit of its built-in Playwright server are UNVERIFIED; do not state them.
+- **Real on screen:** https://github.com/github/github-mcp-server at the read-only option, https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/extend-coding-agent-with-mcp at the tools allowlist, and the repo's real MCP file with its limited toolsets in the IDE.
+- **Story beat:** With write access to tickets and code, the AI teammates get a policy on what only people may do.
 
 #### 52.4 Interview corner: agents with Jira and GitHub
 - **Type:** interview · **Length:** 5 min
@@ -571,6 +661,8 @@ The learner connects an agent to Jira through the Atlassian MCP server and to Gi
 - **Interview questions:** 1) What is the GitHub MCP server and how do you restrict it? 2) Describe a ticket to test plan to pull request flow and its approval points. 3) Which parts of that flow would you never automate?
 - **Sketchboard:** 1) Question cards with arrows to the section's pictures: two keys, relay with referee, trainee and manager.
 - **Docs:** https://github.com/github/github-mcp-server , https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/
+- **Real on screen:** Five to ten second clips, one per card: the MCP file with limited toolsets, the ticket-to-pull-request session from 52.2, and https://github.com/github/github-mcp-server.
+- **Story beat:** An interviewer asks about agentic pipelines, and the engineer names every approval point in Orderly's flow.
 
 ## Part 11: Capstone and interview preparation
 
@@ -588,6 +680,8 @@ The learner points their own suite at Orderly's buggy build and finds the plante
 - **Sketchboard:** 1) A detective's board with pinned cards and strings between them. 2) A grid of app areas, some cells shaded darker for higher risk.
 - **Docs:** research/03 section 7.2 (buggy build), https://playwright.dev/docs/best-practices
 - **VERIFY:** The exact number and nature of planted defects is fixed only when the app is built; the lecture must not hint at any defect.
+- **Real on screen:** Orderly's normal build in Chrome with no hint of the planted defects, the plan table in the IDE, and https://playwright.dev/docs/best-practices at its part on testing user-visible behaviour.
+- **Story beat:** Orderly ships a buggy release and nobody hands over the defect list, so the plan comes first.
 
 #### 53.2 Build: your suite against the buggy build
 - **Type:** demo · **Length:** 7 min
@@ -600,6 +694,8 @@ The learner points their own suite at Orderly's buggy build and finds the plante
 - **Sketchboard:** 1) A person with a metal detector on a beach, small flags where it beeped, one hole dug.
 - **Docs:** https://playwright.dev/docs/test-projects , https://playwright.dev/docs/trace-viewer
 - **VERIFY:** How the buggy build is selected in config depends on the built app; the demo shows one defect only, agreed with the owner, so the rest stay hidden.
+- **Real on screen:** Orderly's normal and buggy builds side by side for the one agreed failing flow, the config entry in the IDE, both runs in the real terminal, then the trace of that failure in the trace viewer, with https://playwright.dev/docs/test-projects shown briefly.
+- **Story beat:** The suite turns red on the buggy release, and each beep must be dug up before it counts.
 
 #### 53.3 CI and the defect report
 - **Type:** demo · **Length:** 6 min
@@ -612,6 +708,8 @@ The learner points their own suite at Orderly's buggy build and finds the plante
 - **Sketchboard:** 1) An inspector's clipboard with rooms listed, a small photo clipped to each line.
 - **Docs:** https://playwright.dev/docs/ci-intro , https://playwright.dev/docs/test-reporters
 - **VERIFY:** Workflow steps and action versions come from the CI part of this course.
+- **Real on screen:** The real GitHub Actions run with the normal-build job green and the buggy-build job red, the report opened from its artifact, the workflow file and defect report template in the IDE, and https://playwright.dev/docs/ci-intro shown briefly.
+- **Story beat:** The defects from the buggy release must reach developers as a report they can act on.
 
 #### 53.4 Presenting it on your CV and GitHub
 - **Type:** concept · **Length:** 5 min
@@ -624,6 +722,8 @@ The learner points their own suite at Orderly's buggy build and finds the plante
 - **Sketchboard:** 1) A carpenter carrying a chair into an interview room. 2) A page layout sketch: title, diagram box, badge, short list.
 - **Docs:** research/02 (positioning and gaps), the course repository README
 - **VERIFY:** Licence and reuse terms for publishing work based on the course repo must be stated by the owner.
+- **Real on screen:** The reference capstone repository on GitHub: the README with its layers diagram rendered from Mermaid, the green CI badge and the defect report, then the Actions run the badge links to.
+- **Story beat:** The buggy release is caught, and the work becomes a repository an interviewer can open.
 
 #### 53.5 Interview corner: your capstone
 - **Type:** interview · **Length:** 5 min
@@ -635,6 +735,8 @@ The learner points their own suite at Orderly's buggy build and finds the plante
 - **Interview questions:** 1) Tell me about a project where your tests found real defects. 2) Which defect was hardest to catch and why? 3) Which defects did you miss, and what does that tell you about your suite?
 - **Sketchboard:** 1) A story arc drawn as a hill with four flags: task, approach, findings, lessons.
 - **Docs:** research/03 section 7.2
+- **Real on screen:** Five to ten second clips from the reference capstone run, one per card: the plan table, the red buggy-build job, one trace and the defect report.
+- **Story beat:** In the interview, the engineer tells the buggy-release story in two minutes: task, approach, findings, lessons.
 
 ### Section 54: Interview preparation  (8 lectures, about 56 min)
 A question bank by theme, each question tied to the lecture that answers it. By the end the learner has answered about eighty real interview questions aloud and practised live-coding tasks and the "tell me about your framework" answer.
@@ -649,6 +751,8 @@ A question bank by theme, each question tied to the lecture that answers it. By 
 - **Interview questions:** 1) What is Playwright Test, and how does it differ from the Playwright library? (2.5) 2) Which Node.js versions does it support today? (3.1) 3) Which browsers does it run, and what are Chrome for Testing and the headless shell? (2.5, 16.3) 4) What is a browser context and why does each test get a new one? (17.1) 5) What does codegen give you and what must you fix afterwards? (6.6, 12.1) 6) What is in a trace and which trace modes exist? (31.2, 31.3) 7) What are the runner's default timeouts? (18.1) 8) What is UI mode and how does it differ from `--debug`? (12.2, 12.3) 9) Name three APIs old tutorials teach that are now removed or deprecated. (7.10, 8.2, 9.5) 10) How do you keep the installed version, the docs and the Docker image in step? (36.6)
 - **Sketchboard:** 1) A stack of ten question cards with a one-minute sand timer beside it.
 - **Docs:** https://playwright.dev/docs/intro , https://playwright.dev/docs/browsers , https://playwright.dev/docs/test-timeouts , research/01 section 7.0
+- **Real on screen:** One five to ten second clip per question from the lecture it cites: the Library and Test comparison, a fresh context, a trace, UI mode, and https://playwright.dev/docs/intro at the system requirements part.
+- **Story beat:** The buggy release is behind the engineer, and the first interview round opens with the basics.
 
 #### 54.2 Question bank: locators, waiting and assertions
 - **Type:** interview · **Length:** 7 min
@@ -660,6 +764,8 @@ A question bank by theme, each question tied to the lecture that answers it. By 
 - **Interview questions:** 1) In what order do you choose locators, and why role first and test id as fallback? (7.2, 7.4) 2) What is strict mode and why is `.first()` the wrong fix? (7.7) 3) Name the actionability checks, including "not inert". (9.1) 4) Why avoid `page.waitForTimeout`, and what replaces it? (9.5) 5) What is a web-first assertion? (10.1) 6) How do `expect.poll` and `expect.toPass` differ, including default timeouts? (10.6) 7) How do you match only visible elements today? (7.9) 8) How do you narrow a locator: `filter`, `and()`, `or()`, `within()`? (7.5, 7.6) 9) How do you work inside iframes and shadow DOM, and what is the limit? (7.9, 11.2) 10) `fill()` or `pressSequentially()`: when each? (8.2) 11) What does a bare `-u` update? (23.4) 12) When is an aria snapshot better than a screenshot? (23.5)
 - **Sketchboard:** 1) A target with rings labelled from "what the user sees" in the centre to "how the page is built" at the edge.
 - **Docs:** https://playwright.dev/docs/locators , https://playwright.dev/docs/actionability , https://playwright.dev/docs/test-assertions , https://playwright.dev/docs/aria-snapshots
+- **Real on screen:** One five to ten second clip per question: Orderly /customers with the DevTools Accessibility pane for role-first locators, a strict mode violation in a trace, the checks table at https://playwright.dev/docs/actionability, and a toast assertion run.
+- **Story beat:** The second round probes locators and waiting, and each answer points at something done on Orderly.
 
 #### 54.3 Question bank: runner, fixtures and parallelism
 - **Type:** interview · **Length:** 7 min
@@ -672,6 +778,8 @@ A question bank by theme, each question tied to the lecture that answers it. By 
 - **Sketchboard:** 1) A kitchen with four stations working at once, a runner handing trays of prepared ingredients to each cook.
 - **Docs:** https://playwright.dev/docs/test-fixtures , https://playwright.dev/docs/test-parallel , https://playwright.dev/docs/test-projects , https://playwright.dev/docs/test-retries , https://playwright.dev/docs/auth
 - **VERIFY:** Retry answers that use 1.66 features need: re-read docs for 1.66.
+- **Real on screen:** One five to ten second clip per question: the worker restart in the terminal, fixture steps in UI Mode, the setup project in the config, and https://playwright.dev/docs/test-fixtures at the worker-scoped fixtures part.
+- **Story beat:** The mid-level round asks how Orderly's suite runs in parallel without tests stepping on each other.
 
 #### 54.4 Question bank: API testing
 - **Type:** interview · **Length:** 7 min
@@ -683,6 +791,8 @@ A question bank by theme, each question tied to the lecture that answers it. By 
 - **Interview questions:** 1) How does an API test run differently from a UI test in Playwright? (30.8) 2) How do you log in through the API and reuse that in the browser? (20.4, 29.3) 3) How do you check a response against the OpenAPI document? (28.4) 4) Which negative cases do you write for a create endpoint? (28.2) 5) How do you test optimistic locking with `If-Match`? (28.3) 6) What changed in how `params` are applied in 1.65? (27.2) 7) How do you type a response body? (27.3) 8) Mock or real backend: when each, and with which calls? (21.9) 9) What can a route handler not override? (21.6) 10) How do you mock one GraphQL operation? (29.4) 11) What is a hybrid test and why use one? (29.1, 29.2)
 - **Sketchboard:** 1) A restaurant cut in half: dining room in front, kitchen behind, an inspector at the kitchen door.
 - **Docs:** https://playwright.dev/docs/api-testing , https://playwright.dev/docs/mock , https://playwright.dev/docs/network , research/03 section 7.1
+- **Real on screen:** One five to ten second clip per question: Orderly /api/docs, a 409 and a 422 response in the trace Network tab, the hybrid test's trace, and https://playwright.dev/docs/api-testing.
+- **Story beat:** The API round asks for depth, and the contract tests from the buggy-release project provide it.
 
 #### 54.5 Question bank: architecture and framework design
 - **Type:** interview · **Length:** 7 min
@@ -695,6 +805,8 @@ A question bank by theme, each question tied to the lecture that answers it. By 
 - **Sketchboard:** 1) A building cross-section with floors in plain words from "settings" at the bottom to "tests" at the top, arrows pointing down only.
 - **Docs:** https://playwright.dev/docs/pom , https://playwright.dev/docs/test-fixtures , https://playwright.dev/docs/test-typescript , research/02 (gaps table)
 - **VERIFY:** Layer names must match the framework part.
+- **Real on screen:** One five to ten second clip per question: the Mermaid component and sequence diagrams from Parts 6 and 7 beside their files in the IDE, the `DEBUG=pw:api` log, and https://playwright.dev/docs/pom.
+- **Story beat:** The senior round asks the engineer to draw Orderly's framework layer by layer and defend it.
 
 #### 54.6 Question bank: CI, flaky tests and debugging
 - **Type:** interview · **Length:** 7 min
@@ -706,6 +818,8 @@ A question bank by theme, each question tied to the lecture that answers it. By 
 - **Interview questions:** 1) How do sharding, the blob reporter and `merge-reports` fit together? (37.3, 37.4) 2) Why do the docs advise against caching browser binaries? (36.6) 3) `globalTimeout` or `timeout-minutes`: which and why? (36.8) 4) Why `if: ${{ !cancelled() }}` on the report upload? (36.2, 36.4) 5) Which trace mode on CI, and why not `trace: 'on'`? (31.2) 6) Which reporter is the default locally and on CI? (40.1) 7) A test fails once in twenty runs: what do you do? (18.7, 38.4) 8) How do you sort a failure into app bug, test bug, flaky or environment? (38.1, 50.5) 9) Do retries hide problems? What is your policy? (18.5, 38.4) 10) What is `--only-changed` good for, and what is its limit? (38.3) 11) What happens when a sharded run matches no tests? (37.3) 12) How many workers on CI, and why? (37.5)
 - **Sketchboard:** 1) A pit crew around a stopped car, one member reading a clipboard of what happened on the last lap.
 - **Docs:** https://playwright.dev/docs/ci , https://playwright.dev/docs/test-sharding , https://playwright.dev/docs/test-reporters , https://playwright.dev/docs/trace-viewer , research/01 section 7.0
+- **Real on screen:** One five to ten second clip per question: the four shard jobs and merged report on the Actions page, the globalTimeout run, a CI trace, the flaky label, and https://playwright.dev/docs/test-sharding.
+- **Story beat:** The pipeline round asks about Orderly's sharded CI, and current documented practice wins the answer.
 
 #### 54.7 Question bank: AI in testing
 - **Type:** interview · **Length:** 7 min
@@ -717,6 +831,8 @@ A question bank by theme, each question tied to the lecture that answers it. By 
 - **Interview questions:** 1) What are the main risks of AI-written tests? (46.3) 2) How does an agent see a page through Playwright MCP? (47.1, 47.3) 3) Snapshot mode or vision mode: when each? (47.3) 4) Is Playwright MCP a security boundary? What about `browser_run_code_unsafe`? (47.6) 5) Why do the docs point coding agents at `playwright-cli`? (48.1, 48.5) 6) What do planner, generator and healer each take in and produce? (49.3, 49.4, 49.5) 7) What does the healer do if it thinks the app is broken, and why is that a risk? (49.5) 8) What belongs in `AGENTS.md` or `CLAUDE.md`, and what does not? (50.2) 9) Rule file versus skill: what is the difference? (50.3) 10) How do you keep AI-written code at the same quality bar? (51.4) 11) What must a human still decide? (51.6, 52.3) 12) How do you control agent cost? (51.7)
 - **Sketchboard:** 1) A cockpit with an autopilot switch and a pilot's hand resting next to it.
 - **Docs:** https://playwright.dev/docs/getting-started-mcp , https://playwright.dev/docs/getting-started-cli , https://playwright.dev/docs/test-agents
+- **Real on screen:** One five to ten second clip per question from the real Part 10 sessions: the MCP snapshot, a planner plan, the healer skip, the handbook and the usage table, with https://playwright.dev/docs/test-agents shown once.
+- **Story beat:** The AI round asks what Orderly's agents did during the buggy release and where they failed.
 
 #### 54.8 Live-coding practice and how to talk about your framework
 - **Type:** interview · **Length:** 7 min
@@ -729,3 +845,5 @@ A question bank by theme, each question tied to the lecture that answers it. By 
 - **Sketchboard:** 1) A cook at a station with a timer, two judges with clipboards. 2) Four steps as stepping stones across a stream: restate, plan, small pass, improve.
 - **Docs:** research/03 section 7.2 , https://playwright.dev/docs/best-practices
 - **VERIFY:** Practice tasks must use pages and endpoints that exist in the built app.
+- **Real on screen:** Real timed practice on Orderly in the IDE and the headed browser, starting with sorting /customers by name, then the reference capstone repository on GitHub for the framework tour, with https://playwright.dev/docs/best-practices shown once.
+- **Story beat:** The final interview asks for live coding on Orderly and a two-minute tour of the buggy-release project.
