@@ -1,0 +1,240 @@
+{
+ "title": "08-06",
+ "file": "drag-and-drop.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/08-06-drag-and-drop-dragto-manual-mouse-and-locator-drop/drag-and-drop.spec.ts",
+ "code_sha256": "7031d6fcffb710d53b790181ee904dfc3c99b2760d2e5c7f17c3785a76f1326f",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\nimport { createWorkspace } from '../_shared/workspace';\n\ntest('dragTo moves a card to another column', async ({\n  page,\n  request,\n}) => {\n  // The move is saved, so this test gets its own workspace.\n  const users = await createWorkspace(request);\n  await signIn(page, users.admin);\n  await page.goto('http://localhost:4100/tasks');\n\n  const todo = page.getByRole('list', { name: 'To do' });\n  const done = page.getByRole('list', { name: 'Done' });\n  const card = todo\n    .getByRole('listitem')\n    .filter({ hasText: 'Call new leads' });\n\n  await card.dragTo(done);\n\n  await expect(done).toContainText('Call new leads');\n  await expect(page.getByTestId('column-count-done')).toHaveText(\n    '4 tasks',\n  );\n});\n\ntest('a pointer-events list: the manual steps', async ({\n  page,\n}) => {\n  // This list is not saved, so the demo account is fine.\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/tasks');\n  const list = page.getByRole('list', { name: 'Priorities' });\n  const target = list.getByText('Reply to supplier quotes');\n\n  await list.getByText('Archive closed orders').hover();\n  await page.mouse.down();\n  // Two moves over the target, as the docs advise.\n  await target.hover();\n  await target.hover();\n  await page.mouse.up();\n\n  await expect(list.getByRole('listitem')).toHaveText([\n    'Archive closed orders',\n    'Reply to supplier quotes',\n    'Review overdue invoices',\n    'Plan the spring catalog',\n    'Update shipping rates',\n  ]);\n});\n\ntest('drop a file from outside the page', async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/mouse');\n\n  await page.getByTestId('external-drop-zone').drop({\n    files: {\n      name: 'notes.txt',\n      mimeType: 'text/plain',\n      buffer: Buffer.from('Hello'),\n    },\n  });\n\n  await expect(\n    page.getByRole('list', { name: 'Dropped files' }),\n  ).toContainText('notes.txt');\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 08-06-drag-and-drop-dragto-manual-mouse-and-locator-drop",
+  "          drag-and-drop.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 10,
+     "text": "createWorkspace(request)",
+     "note": "its own workspace"
+    }
+   ],
+   "audio": "08-06/voice/c01.mp3",
+   "duration": 16.291
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 20,
+     "text": "card.dragTo(done)",
+     "note": "drag it to Done"
+    },
+    {
+     "line": 22,
+     "text": "toContainText('Call new leads')"
+    }
+   ],
+   "audio": "08-06/voice/c02.mp3",
+   "duration": 14.582
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 26,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 37,
+     "text": "name: 'Priorities'",
+     "note": "a pointer-events list"
+    }
+   ],
+   "audio": "08-06/voice/c03.mp3",
+   "duration": 15.2
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 39,
+   "showLines": 54,
+   "marks": [
+    {
+     "line": 41,
+     "text": "page.mouse.down()",
+     "note": "press and hold"
+    },
+    {
+     "line": 44,
+     "text": "target.hover()",
+     "note": "over the target twice"
+    }
+   ],
+   "audio": "08-06/voice/c04.mp3",
+   "duration": 15.357
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 54,
+   "showLines": 74,
+   "marks": [
+    {
+     "line": 63,
+     "text": ".drop({"
+    },
+    {
+     "line": 65,
+     "text": "name: 'notes.txt'"
+    }
+   ],
+   "audio": "08-06/voice/c05.mp3",
+   "duration": 17.675
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "08-06/voice/c06.mp3",
+   "duration": 2.926,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "08-06/run/pass.mp4",
+     "frames": 324,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/08-06-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/08-06-drag-and-drop-dragto-manual-mouse-and-locator-drop/drag-and-drop.spec.ts:5:1 › dragTo moves a card to another column (1.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/08-06-drag-and-drop-dragto-manual-mouse-and-locator-drop/drag-and-drop.spec.ts:28:1 › a pointer-events list: the manual steps (3.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/08-06-drag-and-drop-dragto-manual-mouse-and-locator-drop/drag-and-drop.spec.ts:56:1 › drop a file from outside the page (1.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (6.8s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "audio": "08-06/voice/c07.mp3",
+   "duration": 4.365,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "08-06/run/pass.mp4",
+     "frames": 324,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 99
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/08-06-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/08-06-drag-and-drop-dragto-manual-mouse-and-locator-drop/drag-and-drop.spec.ts:5:1 › dragTo moves a card to another column (1.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/08-06-drag-and-drop-dragto-manual-mouse-and-locator-drop/drag-and-drop.spec.ts:28:1 › a pointer-events list: the manual steps (3.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/08-06-drag-and-drop-dragto-manual-mouse-and-locator-drop/drag-and-drop.spec.ts:56:1 › drop a file from outside the page (1.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (6.8s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Drag and drop",
+   "points": [
+    "dragTo() first",
+    "Manual mouse steps when needed",
+    "Two moves over the target",
+    "drop() for files from outside"
+   ],
+   "audio": "08-06/voice/c08.mp3",
+   "duration": 10.82
+  }
+ ],
+ "preview": false
+}

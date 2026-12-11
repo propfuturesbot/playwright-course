@@ -1,0 +1,122 @@
+{
+ "lecture": "08-06",
+ "title": "Drag and drop",
+ "file": "drag-and-drop.spec.ts",
+ "code_from": "course/lessons/08-06-drag-and-drop-dragto-manual-mouse-and-locator-drop/drag-and-drop.spec.ts",
+ "voice": "lectures/08-06-code/voice",
+ "narration": "lectures/08-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/08-06-code/run/run.mp4",
+   "terminal": "lectures/08-06-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/08-06-code/run/record.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 10,
+     "text": "createWorkspace(request)",
+     "note": "its own workspace"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 12,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 20,
+     "text": "card.dragTo(done)",
+     "note": "drag it to Done"
+    },
+    {
+     "line": 22,
+     "text": "toContainText('Call new leads')"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 26,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 37,
+     "text": "name: 'Priorities'",
+     "note": "a pointer-events list"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 39,
+   "showLines": 54,
+   "marks": [
+    {
+     "line": 41,
+     "text": "page.mouse.down()",
+     "note": "press and hold"
+    },
+    {
+     "line": 44,
+     "text": "target.hover()",
+     "note": "over the target twice"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 54,
+   "showLines": 74,
+   "marks": [
+    {
+     "line": 63,
+     "text": ".drop({"
+    },
+    {
+     "line": 65,
+     "text": "name: 'notes.txt'"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Drag and drop",
+   "points": [
+    "dragTo() first",
+    "Manual mouse steps when needed",
+    "Two moves over the target",
+    "drop() for files from outside"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Drag and drop. The first test moves a card on the tasks board, and that move gets saved. So this test creates its own workspace first, and signs in as its admin. That way no other test sees the change."
+  },
+  {
+   "id": "c02",
+   "text": "Find the To do and Done columns by their role and name, and the Call new leads card inside To do. Then one line: card, drag to Done. And we check the card landed there, and Done now counts four tasks."
+  },
+  {
+   "id": "c03",
+   "text": "Some pages need you to drive the mouse yourself. The Priorities list is built on pointer events, so here are the manual steps, done by hand."
+  },
+  {
+   "id": "c04",
+   "text": "Hover the item you're moving, press the mouse down, move over the target, then release. The docs advise moving over the target twice, so pages that listen for drag-over events reliably see it. Then check the whole list, in its new order."
+  },
+  {
+   "id": "c05",
+   "text": "And the third case: a file dropped from outside the page. There's no element to drag from, so drop takes the file itself: a name, a type, and its contents. Then the dropped files list shows notes dot t x t."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run all three. Watch the card move across the board."
+  },
+  {
+   "id": "c07",
+   "text": "Three passes: drag to, the manual mouse steps, and a file dropped from outside."
+  },
+  {
+   "id": "c08",
+   "text": "So: reach for drag to first. When a page needs it, drive the mouse yourself, with two moves over the target. And to drop a file from outside the page, use drop with the file. Next, file upload."
+  }
+ ]
+}

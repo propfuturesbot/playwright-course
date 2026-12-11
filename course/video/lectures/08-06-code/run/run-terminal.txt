@@ -1,0 +1,9 @@
+npx playwright test -c course/video/lectures/08-06-code/run/record.config.ts
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/08-06-drag-and-drop-dragto-manual-mouse-and-locator-drop/drag-and-drop.spec.ts:5:1 › dragTo moves a card to another column (1.4s)
+  ✓  2 [chromium] › course/lessons/08-06-drag-and-drop-dragto-manual-mouse-and-locator-drop/drag-and-drop.spec.ts:28:1 › a pointer-events list: the manual steps (3.4s)
+  ✓  3 [chromium] › course/lessons/08-06-drag-and-drop-dragto-manual-mouse-and-locator-drop/drag-and-drop.spec.ts:56:1 › drop a file from outside the page (1.3s)
+
+  3 passed (6.8s)
