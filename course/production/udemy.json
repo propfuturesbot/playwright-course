@@ -197,7 +197,10 @@
    "note": "made before the go-easy-on-zoom rule"
   },
   "7.4": {
-   "id": 60061259
+   "id": 60061259,
+   "sha256": "1e43fca7f72546f574c79b5da3edc5d4268c3f8675e37fa603f00a03631f3782",
+   "made_with": "CourseSmith explanation (script 8e357c2c-347e-4423-9ed5-66b791192d60) + code walk lectures/07-04-code + closing card, join.py",
+   "owner_review": "pending"
   },
   "7.5": {
    "id": 60061261

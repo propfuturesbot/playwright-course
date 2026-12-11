@@ -11,7 +11,7 @@ AT=$(ffmpeg -hide_banner -ss $FROM -i film.mp4 -af silencedetect=n=-32dB:d=0.25 
 import sys,re
 ty=$TY-$FROM; xs=re.findall(r'silence_start: ([0-9.]+)|silence_end: ([0-9.]+)',sys.stdin.read())
 st=[float(a) for a,b in xs if a]; en=[float(b) for a,b in xs if b]
-gaps=[(s,e) for s,e in zip(st,en) if e<=ty+1.5]
+gaps=[(s,e) for s,e in zip(st,en) if e<=ty+0.3]
 s,e=gaps[-1] if gaps else (ty-1,ty-1)
 print(round($FROM+(s+e)/2,3), round($FROM+e-0.05,3))")
 read AT CS <<< "$AT"; echo "part A ends $AT, closing from $CS of $D (Thank-you frame at $TY)"
