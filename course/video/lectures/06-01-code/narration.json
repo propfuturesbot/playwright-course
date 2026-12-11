@@ -1,0 +1,9 @@
+{"lines": [
+ {"id": "c01", "text": "Here's the example test the init command created. Let's take it apart, line by line. The first line brings in two things from Playwright Test: test, which declares a test, and expect, which checks a result."},
+ {"id": "c02", "text": "A test has a title, here, has title, and an async function. That function asks for page, which is a fixture. Playwright hands you a fresh page in its own browser context, like a clean hotel room with the key. Then one action, go to the Playwright site, and one check: the title should contain Playwright."},
+ {"id": "c03", "text": "The object in the middle is optional details. This tag marks the test as external, because it visits a real website instead of Orderly."},
+ {"id": "c04", "text": "The second test does a little more. It clicks the link named Get started, then expects a heading named Installation to be visible. That check keeps retrying until the heading shows up."},
+ {"id": "c05", "text": "Let's run the file and watch."},
+ {"id": "c06", "text": "Two tests, two passes. Each one got its own fresh page, did its job, and handed it back."},
+ {"id": "c07", "text": "So, the parts of a test: test and expect, a title, an async function, the page fixture, then actions and web-first checks. Next, we'll write our own first test."}
+]}

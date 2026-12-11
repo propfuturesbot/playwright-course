@@ -1,0 +1,10 @@
+{"lines": [
+ {"id": "c01", "text": "Same idea, real app. The title says what we expect: a seeded customer is in the table."},
+ {"id": "c02", "text": "First, we sign in. We open Orderly's login page on localhost, so the app has to be running. We fill the email and password by their labels, click the button named Sign in, and expect the Dashboard heading, so we know we really got in. Every Orderly test will need these same steps; later in the course, we'll remove that repetition."},
+ {"id": "c03", "text": "Then we open Customers from the menu, find the table by its name, and inside it, the link for Avery Abbot. That customer is always there, because the seed data is fixed."},
+ {"id": "c04", "text": "Let's run it, with Orderly started for us."},
+ {"id": "c05", "text": "Sign in, the dashboard, the customers table, and there's Avery Abbot. Our first green check on Orderly."},
+ {"id": "c06", "text": "Now let's see what happens when the app isn't running."},
+ {"id": "c07", "text": "The very first step fails: connection refused at the login page. When you see that, check that the app is running before you change the test."},
+ {"id": "c08", "text": "So, from a demo page to a real app: the app has to be running, you sign in first, and fixed seed data keeps your checks stable. Next, we'll look at the ways to run tests from the command line."}
+]}

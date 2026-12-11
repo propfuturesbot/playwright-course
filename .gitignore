@@ -26,3 +26,6 @@ course/video/pilots/**/run/results/
 __pycache__/
 # Codex working folder of the 7.2 pilot (large, regenerated)
 course/video/pilots/07-02/reel/
+
+# raw Playwright output of recording runs (the trimmed run.mp4 and terminal text are kept)
+course/video/lectures/*/run/results*/

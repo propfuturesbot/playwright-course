@@ -1,0 +1,37 @@
+{
+ "lecture": "06-03",
+ "title": "The same test idea on Orderly",
+ "file": "customers.spec.ts",
+ "code_from": "course/lessons/06-03-the-same-test-idea-on-orderly/customers.spec.ts",
+ "voice": "lectures/06-03-code/voice",
+ "narration": "lectures/06-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {"video": "lectures/06-03-code/run/run.mp4", "terminal": "lectures/06-03-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/06-03-code/run/record.config.ts"},
+  "stopped": {"video": "lectures/06-03-code/run/run-stopped.mp4", "terminal": "lectures/06-03-code/run/run-stopped-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/06-03-code/run/record-stopped.config.ts"}
+ },
+ "steps": [
+  {"id": "c01", "kind": "type", "typeFrom": 0, "showLines": 3, "marks": [
+    {"line": 3, "text": "'a seeded customer is in the table'", "note": "what we expect"}]},
+  {"id": "c02", "kind": "type", "typeFrom": 3, "showLines": 11, "marks": [
+    {"line": 5, "text": "http://localhost:4100/login", "note": "Orderly must be running"},
+    {"line": 6, "text": "getByLabel('Email')", "note": "by its label"},
+    {"line": 8, "text": "getByRole('button', { name: 'Sign in' })"},
+    {"line": 10, "text": "'Dashboard'", "note": "proof we got in"}]},
+  {"id": "c03", "kind": "type", "typeFrom": 11, "showLines": 21, "marks": [
+    {"line": 14, "text": "getByRole('link', { name: 'Customers' })"},
+    {"line": 17, "text": "getByRole('table', { name: 'Customers' })", "note": "the table, by name"},
+    {"line": 19, "text": "'Avery Abbot'", "note": "always in the seed data"}]},
+  {"id": "c04", "kind": "run", "run": "pass"},
+  {"id": "c05", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c06", "kind": "run", "run": "stopped"},
+  {"id": "c07", "kind": "run", "run": "stopped", "continue": true},
+  {"id": "c08", "kind": "remember", "heading": "From a demo page to a real app", "points": [
+    "The app has to be running",
+    "Sign in before anything else",
+    "Fixed seed data keeps checks stable",
+    "Connection refused: start the app first"]}
+ ]
+}

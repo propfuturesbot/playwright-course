@@ -1,0 +1,7 @@
+npx playwright test -c course/video/lectures/06-03-code/run/record.config.ts
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › course/lessons/06-03-the-same-test-idea-on-orderly/customers.spec.ts:3:1 › a seeded customer is in the table (2.9s)
+
+  1 passed (3.5s)

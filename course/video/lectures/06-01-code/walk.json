@@ -1,0 +1,236 @@
+{
+ "title": "06-01",
+ "file": "example.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/06-01-anatomy-of-a-test-test-expect-and-the-page-fixture/example.spec.ts",
+ "code_sha256": "cbd38f090ee6beeb2918d1dc197a317c75dce5c2bcde160e63786c2decff7df6",
+ "code": "import { test, expect } from '@playwright/test';\n\ntest('has title', { tag: '@external' }, async ({ page }) => {\n  await page.goto('https://playwright.dev/');\n\n  // Expect a title \"to contain\" a substring.\n  await expect(page).toHaveTitle(/Playwright/);\n});\n\ntest('get started link', { tag: '@external' }, async ({ page }) => {\n  await page.goto('https://playwright.dev/');\n\n  // Click the get started link.\n  await page.getByRole('link', { name: 'Get started' }).click();\n\n  // Expects page to have a heading with the name of Installation.\n  await expect(\n    page.getByRole('heading', { name: 'Installation' }),\n  ).toBeVisible();\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 06-01-anatomy-of-a-test-test-expect-and-the-page-fixture",
+  "          example.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 1,
+   "marks": [
+    {
+     "line": 1,
+     "text": "test",
+     "note": "declares a test"
+    },
+    {
+     "line": 1,
+     "text": "expect",
+     "note": "checks a result"
+    }
+   ],
+   "audio": "06-01/voice/c01.mp3",
+   "duration": 11.146
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 1,
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 3,
+     "text": "'has title'",
+     "note": "the title"
+    },
+    {
+     "line": 3,
+     "text": "{ page }",
+     "note": "the page fixture"
+    },
+    {
+     "line": 4,
+     "text": "page.goto",
+     "note": "an action"
+    },
+    {
+     "line": 7,
+     "text": "toHaveTitle",
+     "note": "a web-first check"
+    }
+   ],
+   "audio": "06-01/voice/c02.mp3",
+   "duration": 17.74
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "{ tag: '@external' }"
+    }
+   ],
+   "method": {
+    "signature": "test(title[, details], body)",
+    "text": "Declares a test."
+   },
+   "audio": "06-01/voice/c03.mp3",
+   "duration": 8.406
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 9,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 14,
+     "text": "getByRole('link', { name: 'Get started' })",
+     "note": "the link named Get started"
+    },
+    {
+     "line": 19,
+     "text": "toBeVisible()",
+     "note": "retries until visible"
+    }
+   ],
+   "audio": "06-01/voice/c04.mp3",
+   "duration": 14.509
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "audio": "06-01/voice/c05.mp3",
+   "duration": 1.579,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "06-01/run/pass.mp4",
+     "frames": 98,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/06-01-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/06-01-anatomy-of-a-test-test-expect-and-the-page-fixture/example.spec.ts:3:1 › has title @external (994ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/06-01-anatomy-of-a-test-test-expect-and-the-page-fixture/example.spec.ts:10:1 › get started link @external (1.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (2.8s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "06-01/voice/c06.mp3",
+   "duration": 5.108,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "06-01/run/pass.mp4",
+     "frames": 98,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 58
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/06-01-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/06-01-anatomy-of-a-test-test-expect-and-the-page-fixture/example.spec.ts:3:1 › has title @external (994ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/06-01-anatomy-of-a-test-test-expect-and-the-page-fixture/example.spec.ts:10:1 › get started link @external (1.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (2.8s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "The parts of a test",
+   "points": [
+    "test and expect come from Playwright Test",
+    "A title and an async function",
+    "page is a fixture: a fresh page for every test",
+    "Actions, then web-first checks"
+   ],
+   "audio": "06-01/voice/c07.mp3",
+   "duration": 9.52
+  }
+ ],
+ "preview": false
+}

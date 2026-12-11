@@ -1,0 +1,8 @@
+npx playwright test -c course/video/lectures/06-01-code/run/record.config.ts
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/06-01-anatomy-of-a-test-test-expect-and-the-page-fixture/example.spec.ts:3:1 › has title @external (994ms)
+  ✓  2 [chromium] › course/lessons/06-01-anatomy-of-a-test-test-expect-and-the-page-fixture/example.spec.ts:10:1 › get started link @external (1.4s)
+
+  2 passed (2.8s)

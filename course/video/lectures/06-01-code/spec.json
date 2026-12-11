@@ -1,0 +1,124 @@
+{
+ "lecture": "06-01",
+ "title": "Anatomy of a test: test, expect and the page fixture",
+ "file": "example.spec.ts",
+ "code_from": "course/lessons/06-01-anatomy-of-a-test-test-expect-and-the-page-fixture/example.spec.ts",
+ "voice": "lectures/06-01-code/voice",
+ "narration": "lectures/06-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/06-01-code/run/run.mp4",
+   "terminal": "lectures/06-01-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/06-01-code/run/record.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 1,
+   "marks": [
+    {
+     "line": 1,
+     "text": "test",
+     "note": "declares a test"
+    },
+    {
+     "line": 1,
+     "text": "expect",
+     "note": "checks a result"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 1,
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 3,
+     "text": "'has title'",
+     "note": "the title"
+    },
+    {
+     "line": 3,
+     "text": "{ page }",
+     "note": "the page fixture"
+    },
+    {
+     "line": 4,
+     "text": "page.goto",
+     "note": "an action"
+    },
+    {
+     "line": 7,
+     "text": "toHaveTitle",
+     "note": "a web-first check"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    3,
+    3
+   ],
+   "marks": [
+    {
+     "line": 3,
+     "text": "{ tag: '@external' }"
+    }
+   ],
+   "method": {
+    "signature": "test(title[, details], body)",
+    "text": "Declares a test."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 9,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 14,
+     "text": "getByRole('link', { name: 'Get started' })",
+     "note": "the link named Get started"
+    },
+    {
+     "line": 19,
+     "text": "toBeVisible()",
+     "note": "retries until visible"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "The parts of a test",
+   "points": [
+    "test and expect come from Playwright Test",
+    "A title and an async function",
+    "page is a fixture: a fresh page for every test",
+    "Actions, then web-first checks"
+   ]
+  }
+ ]
+}

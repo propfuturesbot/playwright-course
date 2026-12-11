@@ -1,0 +1,8 @@
+{"lines": [
+ {"id": "c01", "text": "Let's write it from an empty file. First the import, then a test with a title that says what it checks: add a to-do item. Step one is Go: open the TodoMVC demo page."},
+ {"id": "c02", "text": "Step two is Do. We find the new to-do box by its role, a textbox, and its name, What needs to be done. Then we fill in Buy milk and press Enter, just like a person would."},
+ {"id": "c03", "text": "Step three is Check. We expect Buy milk to be visible, and the counter to say one item left. Both are web-first assertions, so they wait for the page instead of reading it once."},
+ {"id": "c04", "text": "Let's run it and watch the browser."},
+ {"id": "c05", "text": "It opens the page, types Buy milk, presses Enter, and the item appears. One test, passed."},
+ {"id": "c06", "text": "Go, do, check. That's the shape of almost every test in this course. Next, we'll take the same idea to Orderly."}
+]}
