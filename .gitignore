@@ -23,3 +23,6 @@ app/web/.impeccable/review/
 app/web/.impeccable/mocks/
 # Pilot recording run output
 course/video/pilots/**/run/results/
+__pycache__/
+# Codex working folder of the 7.2 pilot (large, regenerated)
+course/video/pilots/07-02/reel/
