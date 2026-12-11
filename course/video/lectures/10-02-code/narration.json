@@ -1,0 +1,60 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The assertions you'll use every day. Every test signs in first."
+  },
+  {
+   "id": "c02",
+   "text": "On the customers page: the table is visible, and the no customers message is hidden. Both keep retrying until they're true, or the timeout runs out."
+  },
+  {
+   "id": "c03",
+   "text": "toHaveCount checks how many rows there are: a header row plus ten customers, eleven. toHaveText checks the whole text of the summary line. toContainText only needs a part of it."
+  },
+  {
+   "id": "c04",
+   "text": "For the search box: toHaveValue checks what's typed in it, and toBeFocused checks it has the keyboard focus."
+  },
+  {
+   "id": "c05",
+   "text": "For checkboxes, toBeChecked, and its negation with not, before and after we tick Avery Abbot's box."
+  },
+  {
+   "id": "c06",
+   "text": "On the first page, Previous is disabled and Next is enabled. And toHaveAccessibleName checks what a screen reader announces for the select all box."
+  },
+  {
+   "id": "c07",
+   "text": "On the order form, placing an empty order marks the customer field invalid, through its aria invalid attribute, and shows the error. The quantity starts at one, and Normal priority is checked."
+  },
+  {
+   "id": "c08",
+   "text": "Let's run all four tests."
+  },
+  {
+   "id": "c09",
+   "text": "Four passes, and every one of those assertions waited for the page on its own."
+  },
+  {
+   "id": "c10",
+   "text": "Now the difference between the two text matchers. Let's give toHaveText just a part of the text."
+  },
+  {
+   "id": "c11",
+   "text": "Run that test."
+  },
+  {
+   "id": "c12",
+   "text": "It fails. Expected of sixty, received the whole line. With a string, toHaveText wants the whole text. For a part of it, use toContainText, like the next line does."
+  },
+  {
+   "id": "c13",
+   "text": "Put the full text back."
+  },
+  {
+   "id": "c14",
+   "text": "So: visible and hidden, count, text and contain text, value and focus, checked, enabled and disabled, accessible name and attribute. Each one retries until it's true. Next, page assertions and toBeOK."
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+npx playwright test -c course/video/lectures/10-02-code/run/record.config.ts
+
+Running 4 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/10-02-the-common-locator-assertions/common-assertions.spec.ts:11:1 › customers table: visible, text and count (807ms)
+  ✓  2 [chromium] › course/lessons/10-02-the-common-locator-assertions/common-assertions.spec.ts:32:1 › search box: value and focus (1.2s)
+  ✓  3 [chromium] › course/lessons/10-02-the-common-locator-assertions/common-assertions.spec.ts:45:1 › controls: checked, enabled, disabled, name (1.4s)
+  ✓  4 [chromium] › course/lessons/10-02-the-common-locator-assertions/common-assertions.spec.ts:71:1 › order form: a field with an error (1.2s)
+
+  4 passed (5.3s)

@@ -1,0 +1,494 @@
+{
+ "title": "10-02",
+ "file": "common-assertions.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/10-02-the-common-locator-assertions/common-assertions.spec.ts",
+ "code_sha256": "a7809c0d46b78fe9e6a3e5ecfd2ea41aa07f54d1419f89b22741b9cb8ced9f9e",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('customers table: visible, text and count', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/customers');\n\n  const table = page.getByRole('table', { name: 'Customers' });\n  await expect(table).toBeVisible();\n  await expect(\n    page.getByText('No customers match your filters.'),\n  ).toBeHidden();\n\n  // A header row plus ten customer rows.\n  await expect(table.getByRole('row')).toHaveCount(11);\n\n  const summary = page.getByText('Showing');\n  await expect(summary).toHaveText(\n    'Showing 1 to 10 of 60 customers',\n  );\n  await expect(summary).toContainText('of 60');\n});\n\ntest('search box: value and focus', async ({ page }) => {\n  await page.goto('http://localhost:4100/customers');\n\n  const search = page.getByLabel('Search customers');\n  await search.fill('Abbot');\n\n  await expect(search).toHaveValue('Abbot');\n  await expect(search).toBeFocused();\n  await expect(page.getByText('Showing')).toHaveText(\n    'Showing 1 to 5 of 5 customers',\n  );\n});\n\ntest('controls: checked, enabled, disabled, name', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/customers');\n\n  const avery = page.getByRole('checkbox', {\n    name: 'Select Avery Abbot',\n  });\n  await expect(avery).not.toBeChecked();\n  await avery.check();\n  await expect(avery).toBeChecked();\n\n  await expect(\n    page.getByRole('button', { name: 'Previous' }),\n  ).toBeDisabled();\n  await expect(\n    page.getByRole('button', { name: 'Next' }),\n  ).toBeEnabled();\n\n  const table = page.getByRole('table', { name: 'Customers' });\n  const firstBox = table.getByRole('checkbox').first();\n  await expect(firstBox).toHaveAccessibleName(\n    'Select all customers on this page',\n  );\n});\n\ntest('order form: a field with an error', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/new');\n  await page.getByRole('button', { name: 'Place order' }).click();\n\n  const customer = page.getByRole('combobox', {\n    name: 'Customer',\n  });\n  await expect(customer).toHaveAttribute('aria-invalid', 'true');\n  await expect(page.getByText('Choose a customer.')).toBeVisible();\n\n  await expect(\n    page.getByRole('spinbutton', { name: 'Quantity' }),\n  ).toHaveValue('1');\n  await expect(\n    page.getByRole('radio', { name: 'Normal' }),\n  ).toBeChecked();\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 10-02-the-common-locator-assertions",
+  "          common-assertions.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ],
+   "audio": "10-02/voice/c01.mp3",
+   "duration": 9.055
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 17,
+     "text": "toBeVisible()",
+     "note": "on screen"
+    },
+    {
+     "line": 20,
+     "text": "toBeHidden()",
+     "note": "not on screen"
+    }
+   ],
+   "audio": "10-02/voice/c02.mp3",
+   "duration": 11.675
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 20,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 23,
+     "text": "toHaveCount(11)",
+     "note": "header plus ten rows"
+    },
+    {
+     "line": 26,
+     "text": "toHaveText(",
+     "note": "the whole text"
+    },
+    {
+     "line": 29,
+     "text": "toContainText('of 60')"
+    }
+   ],
+   "audio": "10-02/voice/c03.mp3",
+   "duration": 10.209
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 30,
+   "showLines": 43,
+   "marks": [
+    {
+     "line": 38,
+     "text": "toHaveValue('Abbot')",
+     "note": "what's in the box"
+    },
+    {
+     "line": 39,
+     "text": "toBeFocused()",
+     "note": "has the focus"
+    }
+   ],
+   "audio": "10-02/voice/c04.mp3",
+   "duration": 13.789
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 43,
+   "showLines": 56,
+   "marks": [
+    {
+     "line": 53,
+     "text": "not.toBeChecked()"
+    },
+    {
+     "line": 55,
+     "text": "toBeChecked()",
+     "note": "checked now"
+    }
+   ],
+   "audio": "10-02/voice/c05.mp3",
+   "duration": 11.573
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "typeFrom": 56,
+   "showLines": 69,
+   "marks": [
+    {
+     "line": 59,
+     "text": "toBeDisabled()",
+     "note": "Previous: disabled"
+    },
+    {
+     "line": 66,
+     "text": "toHaveAccessibleName(",
+     "note": "what a screen reader says"
+    }
+   ],
+   "audio": "10-02/voice/c06.mp3",
+   "duration": 14.027
+  },
+  {
+   "id": "c07",
+   "kind": "type",
+   "typeFrom": 69,
+   "showLines": 87,
+   "marks": [
+    {
+     "line": 78,
+     "text": "toHaveAttribute('aria-invalid', 'true')"
+    },
+    {
+     "line": 83,
+     "text": "toHaveValue('1')"
+    }
+   ],
+   "audio": "10-02/voice/c07.mp3",
+   "duration": 19.41
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "audio": "10-02/voice/c08.mp3",
+   "duration": 1.347,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "10-02/run/pass.mp4",
+     "frames": 266,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/10-02-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 4 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/10-02-the-common-locator-assertions/common-assertions.spec.ts:11:1 › customers table: visible, text and count (807ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/10-02-the-common-locator-assertions/common-assertions.spec.ts:32:1 › search box: value and focus (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/10-02-the-common-locator-assertions/common-assertions.spec.ts:45:1 › controls: checked, enabled, disabled, name (1.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  4 [chromium] › course/lessons/10-02-the-common-locator-assertions/common-assertions.spec.ts:71:1 › order form: a field with an error (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  4 passed (5.3s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "audio": "10-02/voice/c09.mp3",
+   "duration": 4.18,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "10-02/run/pass.mp4",
+     "frames": 266,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 51
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/10-02-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 4 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/10-02-the-common-locator-assertions/common-assertions.spec.ts:11:1 › customers table: visible, text and count (807ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/10-02-the-common-locator-assertions/common-assertions.spec.ts:32:1 › search box: value and focus (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/10-02-the-common-locator-assertions/common-assertions.spec.ts:45:1 › controls: checked, enabled, disabled, name (1.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  4 [chromium] › course/lessons/10-02-the-common-locator-assertions/common-assertions.spec.ts:71:1 › order form: a field with an error (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  4 passed (5.3s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c10",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('customers table: visible, text and count', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/customers');\n\n  const table = page.getByRole('table', { name: 'Customers' });\n  await expect(table).toBeVisible();\n  await expect(\n    page.getByText('No customers match your filters.'),\n  ).toBeHidden();\n\n  // A header row plus ten customer rows.\n  await expect(table.getByRole('row')).toHaveCount(11);\n\n  const summary = page.getByText('Showing');\n  await expect(summary).toHaveText('of 60');\n  await expect(summary).toContainText('of 60');\n});\n\ntest('search box: value and focus', async ({ page }) => {\n  await page.goto('http://localhost:4100/customers');\n\n  const search = page.getByLabel('Search customers');\n  await search.fill('Abbot');\n\n  await expect(search).toHaveValue('Abbot');\n  await expect(search).toBeFocused();\n  await expect(page.getByText('Showing')).toHaveText(\n    'Showing 1 to 5 of 5 customers',\n  );\n});\n\ntest('controls: checked, enabled, disabled, name', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/customers');\n\n  const avery = page.getByRole('checkbox', {\n    name: 'Select Avery Abbot',\n  });\n  await expect(avery).not.toBeChecked();\n  await avery.check();\n  await expect(avery).toBeChecked();\n\n  await expect(\n    page.getByRole('button', { name: 'Previous' }),\n  ).toBeDisabled();\n  await expect(\n    page.getByRole('button', { name: 'Next' }),\n  ).toBeEnabled();\n\n  const table = page.getByRole('table', { name: 'Customers' });\n  const firstBox = table.getByRole('checkbox').first();\n  await expect(firstBox).toHaveAccessibleName(\n    'Select all customers on this page',\n  );\n});\n\ntest('order form: a field with an error', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/new');\n  await page.getByRole('button', { name: 'Place order' }).click();\n\n  const customer = page.getByRole('combobox', {\n    name: 'Customer',\n  });\n  await expect(customer).toHaveAttribute('aria-invalid', 'true');\n  await expect(page.getByText('Choose a customer.')).toBeVisible();\n\n  await expect(\n    page.getByRole('spinbutton', { name: 'Quantity' }),\n  ).toHaveValue('1');\n  await expect(\n    page.getByRole('radio', { name: 'Normal' }),\n  ).toBeChecked();\n});\n",
+   "focus": [
+    26,
+    26
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "await expect(summary).toHaveText("
+    }
+   ],
+   "audio": "10-02/voice/c10.mp3",
+   "duration": 4.876
+  },
+  {
+   "id": "c11",
+   "kind": "run",
+   "audio": "10-02/voice/c11.mp3",
+   "duration": 1.022,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "10-02/run/broken.mp4",
+     "frames": 288,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/10-02-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/10-02-the-common-locator-assertions/common-assertions.spec.ts:11:1 › customers table: visible, text and count (6.2s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: expect(locator).toHaveText(expected) failed",
+      "tone": "bad"
+     },
+     {
+      "text": "    Locator:  getByText('Showing')",
+      "tone": "plain"
+     },
+     {
+      "text": "    Expected: \"of 60\"",
+      "tone": "plain"
+     },
+     {
+      "text": "    Received: \"Showing 1 to 10 of 60 customers\"",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "      25 |   const summary = page.getByText('Showing');",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 26 |   await expect(summary).toHaveText('of 60');",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt"
+   }
+  },
+  {
+   "id": "c12",
+   "kind": "run",
+   "audio": "10-02/voice/c12.mp3",
+   "duration": 8.452,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "10-02/run/broken.mp4",
+     "frames": 288,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 42
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/10-02-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/10-02-the-common-locator-assertions/common-assertions.spec.ts:11:1 › customers table: visible, text and count (6.2s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: expect(locator).toHaveText(expected) failed",
+      "tone": "bad"
+     },
+     {
+      "text": "    Locator:  getByText('Showing')",
+      "tone": "plain"
+     },
+     {
+      "text": "    Expected: \"of 60\"",
+      "tone": "plain"
+     },
+     {
+      "text": "    Received: \"Showing 1 to 10 of 60 customers\"",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "      25 |   const summary = page.getByText('Showing');",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 26 |   await expect(summary).toHaveText('of 60');",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c13",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('customers table: visible, text and count', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/customers');\n\n  const table = page.getByRole('table', { name: 'Customers' });\n  await expect(table).toBeVisible();\n  await expect(\n    page.getByText('No customers match your filters.'),\n  ).toBeHidden();\n\n  // A header row plus ten customer rows.\n  await expect(table.getByRole('row')).toHaveCount(11);\n\n  const summary = page.getByText('Showing');\n  await expect(summary).toHaveText(\n    'Showing 1 to 10 of 60 customers',\n  );\n  await expect(summary).toContainText('of 60');\n});\n\ntest('search box: value and focus', async ({ page }) => {\n  await page.goto('http://localhost:4100/customers');\n\n  const search = page.getByLabel('Search customers');\n  await search.fill('Abbot');\n\n  await expect(search).toHaveValue('Abbot');\n  await expect(search).toBeFocused();\n  await expect(page.getByText('Showing')).toHaveText(\n    'Showing 1 to 5 of 5 customers',\n  );\n});\n\ntest('controls: checked, enabled, disabled, name', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/customers');\n\n  const avery = page.getByRole('checkbox', {\n    name: 'Select Avery Abbot',\n  });\n  await expect(avery).not.toBeChecked();\n  await avery.check();\n  await expect(avery).toBeChecked();\n\n  await expect(\n    page.getByRole('button', { name: 'Previous' }),\n  ).toBeDisabled();\n  await expect(\n    page.getByRole('button', { name: 'Next' }),\n  ).toBeEnabled();\n\n  const table = page.getByRole('table', { name: 'Customers' });\n  const firstBox = table.getByRole('checkbox').first();\n  await expect(firstBox).toHaveAccessibleName(\n    'Select all customers on this page',\n  );\n});\n\ntest('order form: a field with an error', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/new');\n  await page.getByRole('button', { name: 'Place order' }).click();\n\n  const customer = page.getByRole('combobox', {\n    name: 'Customer',\n  });\n  await expect(customer).toHaveAttribute('aria-invalid', 'true');\n  await expect(page.getByText('Choose a customer.')).toBeVisible();\n\n  await expect(\n    page.getByRole('spinbutton', { name: 'Quantity' }),\n  ).toHaveValue('1');\n  await expect(\n    page.getByRole('radio', { name: 'Normal' }),\n  ).toBeChecked();\n});\n",
+   "focus": [
+    26,
+    28
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "await expect(summary).toHaveText("
+    }
+   ],
+   "audio": "10-02/voice/c13.mp3",
+   "duration": 1.207
+  },
+  {
+   "id": "c14",
+   "kind": "remember",
+   "heading": "Locator assertions",
+   "points": [
+    "Visible, hidden, count",
+    "Whole text vs contained text",
+    "Value, focus, checked, enabled",
+    "Each one retries until true"
+   ],
+   "audio": "10-02/voice/c14.mp3",
+   "duration": 12.91
+  }
+ ],
+ "preview": false
+}

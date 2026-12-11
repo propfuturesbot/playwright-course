@@ -1,0 +1,15 @@
+npx playwright test -c course/video/lectures/10-02-code/run/record-broken.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/10-02-the-common-locator-assertions/common-assertions.spec.ts:11:1 › customers table: visible, text and count (6.2s)
+
+    Error: expect(locator).toHaveText(expected) failed
+    Locator:  getByText('Showing')
+    Expected: "of 60"
+    Received: "Showing 1 to 10 of 60 customers"
+
+      25 |   const summary = page.getByText('Showing');
+    > 26 |   await expect(summary).toHaveText('of 60');
+
+  1 failed
