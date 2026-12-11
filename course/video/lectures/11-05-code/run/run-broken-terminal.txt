@@ -1,0 +1,8 @@
+npx playwright test -c course/video/lectures/11-05-code/run/record-broken.config.ts
+Running 1 test using 1 worker
+  ✘  1 [chromium] › course/lessons/11-05-downloads-csv-and-pdf/downloads.spec.ts:12:1 › export the customers as CSV (8.8s)
+    Error: page.waitForEvent: Test timeout of 8000ms exceeded.
+    waiting for event "download"
+    > 16 |   const download = await page.waitForEvent('download');
+      17 |   await page.getByRole('button', { name: 'Export CSV' }).click();
+  1 failed

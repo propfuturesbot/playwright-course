@@ -1,0 +1,173 @@
+{
+ "lecture": "11-05",
+ "title": "Downloads: CSV and PDF",
+ "file": "downloads.spec.ts",
+ "code_from": "course/lessons/11-05-downloads-csv-and-pdf/downloads.spec.ts",
+ "voice": "lectures/11-05-code/voice",
+ "narration": "lectures/11-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/11-05-code/run/run.mp4",
+   "terminal": "lectures/11-05-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/11-05-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/11-05-code/run/run-broken.mp4",
+   "terminal": "lectures/11-05-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/11-05-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 2,
+     "text": "readFile, stat",
+     "note": "to read the files"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 11,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 16,
+     "text": "page.waitForEvent('download')",
+     "note": "start waiting first"
+    },
+    {
+     "line": 20,
+     "text": "download.suggestedFilename()"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 21,
+   "showLines": 32,
+   "marks": [
+    {
+     "line": 23,
+     "text": "testInfo.outputPath('customers.csv')",
+     "note": "this test's own folder"
+    },
+    {
+     "line": 25,
+     "text": "testInfo.attach("
+    },
+    {
+     "line": 31,
+     "text": "toHaveLength(61)",
+     "note": "header plus sixty"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 32,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 37,
+     "text": "expect(lines[1]).toContain('Avery Abbot')",
+     "note": "matches the table"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 39,
+   "showLines": 53,
+   "marks": [
+    {
+     "line": 43,
+     "text": "page.waitForEvent('download')"
+    },
+    {
+     "line": 52,
+     "text": "toBeGreaterThan(0)",
+     "note": "not empty"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { readFile, stat } from 'node:fs/promises';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('export the customers as CSV', async ({ page }, testInfo) => {\n  await page.goto('http://localhost:4100/customers');\n\n  // Ready first, then click. Note: no await yet.\n  const download = await page.waitForEvent('download');\n  await page.getByRole('button', { name: 'Export CSV' }).click();\n\n  expect(download.suggestedFilename()).toBe('customers.csv');\n\n  // Keep a copy in this test's own output folder.\n  const file = testInfo.outputPath('customers.csv');\n  await download.saveAs(file);\n  await testInfo.attach('customers.csv', { path: file });\n\n  const lines = (await readFile(file, 'utf8')).trim().split('\\r\\n');\n  expect(lines[0]).toBe(\n    'id,name,email,phone,company,country,status,tier,createdAt',\n  );\n  expect(lines).toHaveLength(61);\n\n  // The first data row is the first row of the table.\n  const table = page.getByRole('table', { name: 'Customers' });\n  const firstName = table.getByRole('rowheader').first();\n  await expect(firstName).toHaveText('Avery Abbot');\n  expect(lines[1]).toContain('Avery Abbot');\n});\n\ntest('download the invoice PDF', async ({ page }, testInfo) => {\n  await page.goto('http://localhost:4100/orders/ord_022');\n\n  const downloadPromise = page.waitForEvent('download');\n  await page.getByRole('link', { name: 'Download PDF' }).click();\n  const download = await downloadPromise;\n\n  expect(download.suggestedFilename()).toBe('invoice-ORD-1022.pdf');\n\n  const file = testInfo.outputPath('invoice-ORD-1022.pdf');\n  await download.saveAs(file);\n  const { size } = await stat(file);\n  expect(size).toBeGreaterThan(0);\n});\n",
+   "focus": [
+    16,
+    17
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "page.waitForEvent('download')"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c11",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { readFile, stat } from 'node:fs/promises';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('export the customers as CSV', async ({ page }, testInfo) => {\n  await page.goto('http://localhost:4100/customers');\n\n  // Ready first, then click. Note: no await yet.\n  const downloadPromise = page.waitForEvent('download');\n  await page.getByRole('button', { name: 'Export CSV' }).click();\n  const download = await downloadPromise;\n\n  expect(download.suggestedFilename()).toBe('customers.csv');\n\n  // Keep a copy in this test's own output folder.\n  const file = testInfo.outputPath('customers.csv');\n  await download.saveAs(file);\n  await testInfo.attach('customers.csv', { path: file });\n\n  const lines = (await readFile(file, 'utf8')).trim().split('\\r\\n');\n  expect(lines[0]).toBe(\n    'id,name,email,phone,company,country,status,tier,createdAt',\n  );\n  expect(lines).toHaveLength(61);\n\n  // The first data row is the first row of the table.\n  const table = page.getByRole('table', { name: 'Customers' });\n  const firstName = table.getByRole('rowheader').first();\n  await expect(firstName).toHaveText('Avery Abbot');\n  expect(lines[1]).toContain('Avery Abbot');\n});\n\ntest('download the invoice PDF', async ({ page }, testInfo) => {\n  await page.goto('http://localhost:4100/orders/ord_022');\n\n  const downloadPromise = page.waitForEvent('download');\n  await page.getByRole('link', { name: 'Download PDF' }).click();\n  const download = await downloadPromise;\n\n  expect(download.suggestedFilename()).toBe('invoice-ORD-1022.pdf');\n\n  const file = testInfo.outputPath('invoice-ORD-1022.pdf');\n  await download.saveAs(file);\n  const { size } = await stat(file);\n  expect(size).toBeGreaterThan(0);\n});\n",
+   "focus": [
+    16,
+    18
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "page.waitForEvent('download')"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "kind": "remember",
+   "heading": "Downloads",
+   "points": [
+    "Start waiting before the click",
+    "Check the suggested file name",
+    "Save to the test's own folder",
+    "Read it when contents matter"
+   ]
+  }
+ ]
+}

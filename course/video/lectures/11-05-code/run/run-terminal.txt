@@ -1,0 +1,8 @@
+npx playwright test -c course/video/lectures/11-05-code/run/record.config.ts
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/11-05-downloads-csv-and-pdf/downloads.spec.ts:12:1 › export the customers as CSV (1.4s)
+  ✓  2 [chromium] › course/lessons/11-05-downloads-csv-and-pdf/downloads.spec.ts:40:1 › download the invoice PDF (1.2s)
+
+  2 passed (3.3s)

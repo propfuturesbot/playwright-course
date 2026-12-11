@@ -1,0 +1,52 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Downloads. We'll read the downloaded files, so we import two helpers from Node's file system. Every test signs in first."
+  },
+  {
+   "id": "c02",
+   "text": "Same pattern as new tabs: start waiting for the download event, with no await yet, click Export CSV, then await the download. Its suggested file name is customers dot csv."
+  },
+  {
+   "id": "c03",
+   "text": "Save it in this test's own output folder, and attach it to the report, so you can open it after the run. Then read it: the header line is right, and there are sixty-one lines, a header plus sixty customers."
+  },
+  {
+   "id": "c04",
+   "text": "And the first data row matches the first row of the table on screen: Avery Abbot."
+  },
+  {
+   "id": "c05",
+   "text": "The invoice PDF works the same way: wait, click Download PDF, await. Check the file name, save it, and check the file isn't empty."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run both."
+  },
+  {
+   "id": "c07",
+   "text": "Two passes: a CSV we read line by line, and a PDF we saved and checked."
+  },
+  {
+   "id": "c08",
+   "text": "Now the slip that's easy to make: await the download first, then click."
+  },
+  {
+   "id": "c09",
+   "text": "Run it."
+  },
+  {
+   "id": "c10",
+   "text": "It times out, waiting for event download. The test is stuck on the first line, waiting for a download that only the next line would start. The click never happens."
+  },
+  {
+   "id": "c11",
+   "text": "Put the promise back."
+  },
+  {
+   "id": "c12",
+   "text": "So: start waiting for the download before the click, then await it. Check the suggested name, save it to the test's own folder, and read the file if its contents matter. Next, page events on the broken page."
+  }
+ ]
+}

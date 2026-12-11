@@ -1,0 +1,378 @@
+{
+ "title": "11-05",
+ "file": "downloads.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/11-05-downloads-csv-and-pdf/downloads.spec.ts",
+ "code_sha256": "54efbe0fbd23a7516b0dda916e42ad52503021627db6225eb023be11d281595f",
+ "code": "import { test, expect } from '@playwright/test';\nimport { readFile, stat } from 'node:fs/promises';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('export the customers as CSV', async ({ page }, testInfo) => {\n  await page.goto('http://localhost:4100/customers');\n\n  // Ready first, then click. Note: no await yet.\n  const downloadPromise = page.waitForEvent('download');\n  await page.getByRole('button', { name: 'Export CSV' }).click();\n  const download = await downloadPromise;\n\n  expect(download.suggestedFilename()).toBe('customers.csv');\n\n  // Keep a copy in this test's own output folder.\n  const file = testInfo.outputPath('customers.csv');\n  await download.saveAs(file);\n  await testInfo.attach('customers.csv', { path: file });\n\n  const lines = (await readFile(file, 'utf8')).trim().split('\\r\\n');\n  expect(lines[0]).toBe(\n    'id,name,email,phone,company,country,status,tier,createdAt',\n  );\n  expect(lines).toHaveLength(61);\n\n  // The first data row is the first row of the table.\n  const table = page.getByRole('table', { name: 'Customers' });\n  const firstName = table.getByRole('rowheader').first();\n  await expect(firstName).toHaveText('Avery Abbot');\n  expect(lines[1]).toContain('Avery Abbot');\n});\n\ntest('download the invoice PDF', async ({ page }, testInfo) => {\n  await page.goto('http://localhost:4100/orders/ord_022');\n\n  const downloadPromise = page.waitForEvent('download');\n  await page.getByRole('link', { name: 'Download PDF' }).click();\n  const download = await downloadPromise;\n\n  expect(download.suggestedFilename()).toBe('invoice-ORD-1022.pdf');\n\n  const file = testInfo.outputPath('invoice-ORD-1022.pdf');\n  await download.saveAs(file);\n  const { size } = await stat(file);\n  expect(size).toBeGreaterThan(0);\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 11-05-downloads-csv-and-pdf",
+  "          downloads.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 2,
+     "text": "readFile, stat",
+     "note": "to read the files"
+    }
+   ],
+   "audio": "11-05/voice/c01.mp3",
+   "duration": 10.909
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 11,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 16,
+     "text": "page.waitForEvent('download')",
+     "note": "start waiting first"
+    },
+    {
+     "line": 20,
+     "text": "download.suggestedFilename()"
+    }
+   ],
+   "audio": "11-05/voice/c02.mp3",
+   "duration": 14.47
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 21,
+   "showLines": 32,
+   "marks": [
+    {
+     "line": 23,
+     "text": "testInfo.outputPath('customers.csv')",
+     "note": "this test's own folder"
+    },
+    {
+     "line": 25,
+     "text": "testInfo.attach("
+    },
+    {
+     "line": 31,
+     "text": "toHaveLength(61)",
+     "note": "header plus sixty"
+    }
+   ],
+   "audio": "11-05/voice/c03.mp3",
+   "duration": 14.164
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 32,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 37,
+     "text": "expect(lines[1]).toContain('Avery Abbot')",
+     "note": "matches the table"
+    }
+   ],
+   "audio": "11-05/voice/c04.mp3",
+   "duration": 10.945
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 39,
+   "showLines": 53,
+   "marks": [
+    {
+     "line": 43,
+     "text": "page.waitForEvent('download')"
+    },
+    {
+     "line": 52,
+     "text": "toBeGreaterThan(0)",
+     "note": "not empty"
+    }
+   ],
+   "audio": "11-05/voice/c05.mp3",
+   "duration": 18.766
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "11-05/voice/c06.mp3",
+   "duration": 1.161,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-05/run/pass.mp4",
+     "frames": 167,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-05-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/11-05-downloads-csv-and-pdf/downloads.spec.ts:12:1 › export the customers as CSV (1.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/11-05-downloads-csv-and-pdf/downloads.spec.ts:40:1 › download the invoice PDF (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (3.3s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "audio": "11-05/voice/c07.mp3",
+   "duration": 4.923,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-05/run/pass.mp4",
+     "frames": 167,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 46
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-05-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/11-05-downloads-csv-and-pdf/downloads.spec.ts:12:1 › export the customers as CSV (1.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/11-05-downloads-csv-and-pdf/downloads.spec.ts:40:1 › download the invoice PDF (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (3.3s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { readFile, stat } from 'node:fs/promises';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('export the customers as CSV', async ({ page }, testInfo) => {\n  await page.goto('http://localhost:4100/customers');\n\n  // Ready first, then click. Note: no await yet.\n  const download = await page.waitForEvent('download');\n  await page.getByRole('button', { name: 'Export CSV' }).click();\n\n  expect(download.suggestedFilename()).toBe('customers.csv');\n\n  // Keep a copy in this test's own output folder.\n  const file = testInfo.outputPath('customers.csv');\n  await download.saveAs(file);\n  await testInfo.attach('customers.csv', { path: file });\n\n  const lines = (await readFile(file, 'utf8')).trim().split('\\r\\n');\n  expect(lines[0]).toBe(\n    'id,name,email,phone,company,country,status,tier,createdAt',\n  );\n  expect(lines).toHaveLength(61);\n\n  // The first data row is the first row of the table.\n  const table = page.getByRole('table', { name: 'Customers' });\n  const firstName = table.getByRole('rowheader').first();\n  await expect(firstName).toHaveText('Avery Abbot');\n  expect(lines[1]).toContain('Avery Abbot');\n});\n\ntest('download the invoice PDF', async ({ page }, testInfo) => {\n  await page.goto('http://localhost:4100/orders/ord_022');\n\n  const downloadPromise = page.waitForEvent('download');\n  await page.getByRole('link', { name: 'Download PDF' }).click();\n  const download = await downloadPromise;\n\n  expect(download.suggestedFilename()).toBe('invoice-ORD-1022.pdf');\n\n  const file = testInfo.outputPath('invoice-ORD-1022.pdf');\n  await download.saveAs(file);\n  const { size } = await stat(file);\n  expect(size).toBeGreaterThan(0);\n});\n",
+   "focus": [
+    16,
+    17
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "page.waitForEvent('download')"
+    }
+   ],
+   "audio": "11-05/voice/c08.mp3",
+   "duration": 4.365
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "audio": "11-05/voice/c09.mp3",
+   "duration": 0.697,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-05/run/broken.mp4",
+     "frames": 330,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-05-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/11-05-downloads-csv-and-pdf/downloads.spec.ts:12:1 › export the customers as CSV (8.8s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    Error: page.waitForEvent: Test timeout of 8000ms exceeded.",
+      "tone": "bad"
+     },
+     {
+      "text": "    waiting for event \"download\"",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 16 |   const download = await page.waitForEvent('download');",
+      "tone": "plain"
+     },
+     {
+      "text": "      17 |   await page.getByRole('button', { name: 'Export CSV' }).click();",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt"
+   }
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "audio": "11-05/voice/c10.mp3",
+   "duration": 9.242,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-05/run/broken.mp4",
+     "frames": 330,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 32
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-05-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/11-05-downloads-csv-and-pdf/downloads.spec.ts:12:1 › export the customers as CSV (8.8s)",
+      "tone": "bad"
+     },
+     {
+      "text": "    Error: page.waitForEvent: Test timeout of 8000ms exceeded.",
+      "tone": "bad"
+     },
+     {
+      "text": "    waiting for event \"download\"",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 16 |   const download = await page.waitForEvent('download');",
+      "tone": "plain"
+     },
+     {
+      "text": "      17 |   await page.getByRole('button', { name: 'Export CSV' }).click();",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c11",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { readFile, stat } from 'node:fs/promises';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('export the customers as CSV', async ({ page }, testInfo) => {\n  await page.goto('http://localhost:4100/customers');\n\n  // Ready first, then click. Note: no await yet.\n  const downloadPromise = page.waitForEvent('download');\n  await page.getByRole('button', { name: 'Export CSV' }).click();\n  const download = await downloadPromise;\n\n  expect(download.suggestedFilename()).toBe('customers.csv');\n\n  // Keep a copy in this test's own output folder.\n  const file = testInfo.outputPath('customers.csv');\n  await download.saveAs(file);\n  await testInfo.attach('customers.csv', { path: file });\n\n  const lines = (await readFile(file, 'utf8')).trim().split('\\r\\n');\n  expect(lines[0]).toBe(\n    'id,name,email,phone,company,country,status,tier,createdAt',\n  );\n  expect(lines).toHaveLength(61);\n\n  // The first data row is the first row of the table.\n  const table = page.getByRole('table', { name: 'Customers' });\n  const firstName = table.getByRole('rowheader').first();\n  await expect(firstName).toHaveText('Avery Abbot');\n  expect(lines[1]).toContain('Avery Abbot');\n});\n\ntest('download the invoice PDF', async ({ page }, testInfo) => {\n  await page.goto('http://localhost:4100/orders/ord_022');\n\n  const downloadPromise = page.waitForEvent('download');\n  await page.getByRole('link', { name: 'Download PDF' }).click();\n  const download = await downloadPromise;\n\n  expect(download.suggestedFilename()).toBe('invoice-ORD-1022.pdf');\n\n  const file = testInfo.outputPath('invoice-ORD-1022.pdf');\n  await download.saveAs(file);\n  const { size } = await stat(file);\n  expect(size).toBeGreaterThan(0);\n});\n",
+   "focus": [
+    16,
+    18
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "page.waitForEvent('download')"
+    }
+   ],
+   "audio": "11-05/voice/c11.mp3",
+   "duration": 1.254
+  },
+  {
+   "id": "c12",
+   "kind": "remember",
+   "heading": "Downloads",
+   "points": [
+    "Start waiting before the click",
+    "Check the suggested file name",
+    "Save to the test's own folder",
+    "Read it when contents matter"
+   ],
+   "audio": "11-05/voice/c12.mp3",
+   "duration": 11.935
+  }
+ ],
+ "preview": false
+}
