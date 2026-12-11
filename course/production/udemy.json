@@ -360,10 +360,16 @@
    "owner_review": "pending"
   },
   "10.2": {
-   "id": 60061315
+   "id": 60061315,
+   "sha256": "dd061845b0666c9b848a9cb572c8494e118d428e7bc03117b59e4c4a218b6042",
+   "made_with": "CourseSmith explanation (script 43221ff5-e65b-4052-abdf-915aade381e5, motioncraft) + code walk lectures/10-02-code (real pass + real toHaveText failure) + closing card, join.py",
+   "owner_review": "pending"
   },
   "10.3": {
-   "id": 60061317
+   "id": 60061317,
+   "sha256": "af3ebd4f0649f594a9d40d3f37f2209390e1ebc843fbbc176bd1b7c5a0f8b6ef",
+   "made_with": "CourseSmith explanation (script c9f9131e-3a2b-4b4c-afdc-2ec221f0a08f, motioncraft) + code walk lectures/10-03-code (real pass + real one-shot url failure) + closing card, join.py",
+   "owner_review": "pending"
   },
   "10.4": {
    "id": 60061319
