@@ -1,0 +1,175 @@
+{
+ "lecture": "08-02",
+ "title": "Typing: fill, pressSequentially, press and shortcuts",
+ "file": "typing.spec.ts",
+ "code_from": "course/lessons/08-02-typing-fill-presssequentially-press-and-shortcuts/typing.spec.ts",
+ "voice": "lectures/08-02-code/voice",
+ "narration": "lectures/08-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/08-02-code/run/run.mp4",
+   "terminal": "lectures/08-02-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/08-02-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/08-02-code/run/run-broken.mp4",
+   "terminal": "lectures/08-02-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/08-02-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 10,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 14,
+     "text": "fill('Ada Lovelace')",
+     "note": "the whole value"
+    },
+    {
+     "line": 18,
+     "text": "getByTestId('input-summary')",
+     "note": "what the page got"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 22,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 28,
+     "text": "shipAfter.fill('2026-02-02')",
+     "note": "year, month, day"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 31,
+   "showLines": 47,
+   "marks": [
+    {
+     "line": 41,
+     "text": "card.pressSequentially('4242424242424242', { delay: 50 })",
+     "note": "one key at a time"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 47,
+   "showLines": 58,
+   "marks": [
+    {
+     "line": 53,
+     "text": "area.press('Control+K')",
+     "note": "a shortcut"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 58,
+   "showLines": 70,
+   "marks": [
+    {
+     "line": 67,
+     "text": "search.press('Escape')",
+     "note": "a single key"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('fill sets the whole value at once', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/inputs');\n\n  await page.getByLabel('Full name').fill('Ada Lovelace');\n  await page.getByLabel('Quantity').fill('3');\n  await page.getByLabel('Comment').fill('Call before noon');\n\n  const summary = page.getByTestId('input-summary');\n  await expect(summary).toContainText('\"text\": \"Ada Lovelace\"');\n  await expect(summary).toContainText('\"quantity\": \"3\"');\n  await expect(summary).toContainText('\"Call before noon\"');\n});\n\ntest('fill takes a date as yyyy-mm-dd', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/new');\n\n  const shipAfter = page.getByLabel('Ship after');\n  await shipAfter.fill('2026-02-02');\n\n  await expect(shipAfter).toHaveValue('2026-02-02');\n});\n\ntest('pressSequentially for a field that reads keys', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/inputs');\n\n  // This field ignores a value set in one step: it builds the\n  // number from key presses, so we press the keys one by one.\n  const card = page.getByLabel('Card number');\n  await card.fill('4242424242424242');\n\n  await expect(card).toHaveValue('4242 4242 4242 4242');\n  await expect(\n    page.getByText('16 of 16 digits entered'),\n  ).toBeVisible();\n});\n\ntest('press sends single keys and shortcuts', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/inputs');\n\n  const area = page.getByRole('group', { name: 'Shortcut area' });\n  await area.press('Control+K');\n\n  const palette = page.getByRole('dialog', {\n    name: 'Command palette',\n  });\n  await expect(palette).toBeVisible();\n  const search = palette.getByLabel('Search commands');\n  await search.fill('order');\n  const results = palette.getByRole('list', { name: 'Results' });\n  await expect(results.getByRole('button')).toHaveText([\n    'Go to orders',\n    'New order',\n  ]);\n\n  await search.press('Escape');\n  await expect(palette).toBeHidden();\n  await expect(area).toContainText('Last shortcut: Control+K');\n});\n",
+   "focus": [
+    41,
+    41
+   ],
+   "marks": [
+    {
+     "line": 41,
+     "text": "('4242424242424242'"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c10",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('fill sets the whole value at once', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/inputs');\n\n  await page.getByLabel('Full name').fill('Ada Lovelace');\n  await page.getByLabel('Quantity').fill('3');\n  await page.getByLabel('Comment').fill('Call before noon');\n\n  const summary = page.getByTestId('input-summary');\n  await expect(summary).toContainText('\"text\": \"Ada Lovelace\"');\n  await expect(summary).toContainText('\"quantity\": \"3\"');\n  await expect(summary).toContainText('\"Call before noon\"');\n});\n\ntest('fill takes a date as yyyy-mm-dd', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/new');\n\n  const shipAfter = page.getByLabel('Ship after');\n  await shipAfter.fill('2026-02-02');\n\n  await expect(shipAfter).toHaveValue('2026-02-02');\n});\n\ntest('pressSequentially for a field that reads keys', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/inputs');\n\n  // This field ignores a value set in one step: it builds the\n  // number from key presses, so we press the keys one by one.\n  const card = page.getByLabel('Card number');\n  await card.pressSequentially('4242424242424242', { delay: 50 });\n\n  await expect(card).toHaveValue('4242 4242 4242 4242');\n  await expect(\n    page.getByText('16 of 16 digits entered'),\n  ).toBeVisible();\n});\n\ntest('press sends single keys and shortcuts', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/inputs');\n\n  const area = page.getByRole('group', { name: 'Shortcut area' });\n  await area.press('Control+K');\n\n  const palette = page.getByRole('dialog', {\n    name: 'Command palette',\n  });\n  await expect(palette).toBeVisible();\n  const search = palette.getByLabel('Search commands');\n  await search.fill('order');\n  const results = palette.getByRole('list', { name: 'Results' });\n  await expect(results.getByRole('button')).toHaveText([\n    'Go to orders',\n    'New order',\n  ]);\n\n  await search.press('Escape');\n  await expect(palette).toBeHidden();\n  await expect(area).toContainText('Last shortcut: Control+K');\n});\n",
+   "focus": [
+    41,
+    41
+   ],
+   "marks": [
+    {
+     "line": 41,
+     "text": "('4242424242424242'"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c12",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c13",
+   "kind": "remember",
+   "heading": "Typing",
+   "points": [
+    "fill() for almost everything",
+    "Dates as yyyy-mm-dd",
+    "pressSequentially() when keys matter",
+    "press() for keys and shortcuts"
+   ]
+  }
+ ]
+}

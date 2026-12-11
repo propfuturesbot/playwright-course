@@ -1,0 +1,56 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Typing, then. Every test here signs in first."
+  },
+  {
+   "id": "c02",
+   "text": "fill is the one you'll use most. It sets the whole value in one go: a name, a quantity, a comment. And the summary box shows exactly what the page received."
+  },
+  {
+   "id": "c03",
+   "text": "fill also handles date inputs. Give it the date as year, month, day, and the field shows it."
+  },
+  {
+   "id": "c04",
+   "text": "Now a field that's different. The card number field builds its value from key presses, so setting the value in one step does nothing. pressSequentially presses the keys one by one, here with a short delay, and the field formats the number as it goes."
+  },
+  {
+   "id": "c05",
+   "text": "press sends a single key or a shortcut. Control plus K on the shortcut area opens the command palette."
+  },
+  {
+   "id": "c06",
+   "text": "We search the palette for order, check both results at once, and press Escape to close it."
+  },
+  {
+   "id": "c07",
+   "text": "So why not just use fill for the card number? Let's swap it in and see."
+  },
+  {
+   "id": "c08",
+   "text": "Run that one test."
+  },
+  {
+   "id": "c09",
+   "text": "It fails. Expected the formatted number, received an empty string. The field never saw any key presses, so it stayed empty."
+  },
+  {
+   "id": "c10",
+   "text": "Put pressSequentially back."
+  },
+  {
+   "id": "c11",
+   "text": "Now run all four again, and watch the card number field fill up, one digit at a time."
+  },
+  {
+   "id": "c12",
+   "text": "Four passes. fill set the whole values, the date went in as year, month, day, the card number went in key by key, and the shortcut opened the palette."
+  },
+  {
+   "id": "c13",
+   "text": "So: fill for almost everything, dates included. pressSequentially only when a field really reacts to each key. press for single keys and shortcuts. Next, checkboxes, radios and setChecked."
+  }
+ ]
+}

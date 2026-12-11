@@ -1,0 +1,16 @@
+npx playwright test -c course/video/lectures/08-02-code/run/record-broken.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/08-02-typing-fill-presssequentially-press-and-shortcuts/typing.spec.ts:33:1 › pressSequentially for a field that reads keys (6.3s)
+
+    Error: expect(locator).toHaveValue(expected) failed
+    Locator:  getByLabel('Card number')
+    Expected: "4242 4242 4242 4242"
+    Received: ""
+
+      41 |   await card.fill('4242424242424242');
+      42 |
+    > 43 |   await expect(card).toHaveValue('4242 4242 4242 4242');
+
+  1 failed
