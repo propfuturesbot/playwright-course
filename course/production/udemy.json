@@ -218,7 +218,10 @@
    "owner_review": "pending"
   },
   "7.7": {
-   "id": 60061265
+   "id": 60061265,
+   "sha256": "d8a63133a7016945acb2abe8ffe8f4a45fc6b8bd8112772b71999926ab4937ee",
+   "made_with": "CourseSmith explanation (script 920e5ce3-a841-4792-a4d7-d58cb0a1578f) + code walk lectures/07-07-code (real pass + real strict-mode failure) + closing card, join.py",
+   "owner_review": "pending"
   },
   "7.8": {
    "id": 60061267
