@@ -1,0 +1,8 @@
+npx playwright test -c course/video/lectures/10-09b-code/run/record.config.ts
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/10-09-your-first-custom-matcher-with-expect-extend/order-total.spec.ts:11:1 › the order shows its total (825ms)
+  ✓  2 [chromium] › course/lessons/10-09-your-first-custom-matcher-with-expect-extend/order-total.spec.ts:19:1 › a discount lowers the total (719ms)
+
+  2 passed (2.2s)

@@ -1,0 +1,94 @@
+{
+ "title": "10-09a",
+ "file": "amount-expect.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/10-09-your-first-custom-matcher-with-expect-extend/amount-expect.ts",
+ "code_sha256": "ded4fd8ac5ecfbbcf108ff61501ced5a4749e35807b132f0e42f7d0317713303",
+ "code": "import { expect as baseExpect } from '@playwright/test';\nimport type { Locator } from '@playwright/test';\n\nexport { test } from '@playwright/test';\n\n// 25800 cents -> \"$258.00\", the way Orderly shows money.\nconst dollars = (cents: number) =>\n  new Intl.NumberFormat('en-US', {\n    style: 'currency',\n    currency: 'USD',\n  }).format(cents / 100);\n\nexport const expect = baseExpect.extend({\n  async toHaveAmount(\n    locator: Locator,\n    cents: number,\n    options?: { timeout?: number },\n  ) {\n    const name = 'toHaveAmount';\n    const expected = dollars(cents);\n    let pass: boolean;\n    let actual: unknown;\n    try {\n      const check = this.isNot\n        ? baseExpect(locator).not\n        : baseExpect(locator);\n      await check.toHaveText(expected, options);\n      pass = true;\n    } catch (error) {\n      const failed = error as {\n        matcherResult?: { actual?: unknown };\n      };\n      actual = failed.matcherResult?.actual;\n      pass = false;\n    }\n    if (this.isNot) {\n      pass = !pass;\n    }\n\n    const message = () =>\n      this.utils.matcherHint(name, undefined, undefined, {\n        isNot: this.isNot,\n      }) +\n      '\\n\\n' +\n      `Locator: ${locator}\\n` +\n      `Expected: ${this.isNot ? 'not ' : ''}` +\n      `${this.utils.printExpected(expected)}\\n` +\n      `Received: ${this.utils.printReceived(actual)}`;\n\n    return { message, pass, name, expected, actual };\n  },\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 10-09-your-first-custom-matcher-with-expect-extend",
+  "          amount-expect.ts",
+  "          notes.md",
+  "          order-total.spec.ts",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "a01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 7,
+     "text": "const dollars = (cents: number) =>",
+     "note": "cents to dollars"
+    }
+   ],
+   "audio": "10-09a/voice/a01.mp3",
+   "duration": 11.934
+  },
+  {
+   "id": "a02",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 13,
+     "text": "baseExpect.extend({",
+     "note": "add our own matcher"
+    },
+    {
+     "line": 27,
+     "text": "check.toHaveText(expected, options)"
+    }
+   ],
+   "audio": "10-09a/voice/a02.mp3",
+   "duration": 13.374
+  },
+  {
+   "id": "a03",
+   "kind": "type",
+   "typeFrom": 28,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 33,
+     "text": "failed.matcherResult?.actual"
+    },
+    {
+     "line": 36,
+     "text": "this.isNot",
+     "note": "works with not"
+    }
+   ],
+   "audio": "10-09a/voice/a03.mp3",
+   "duration": 8.406
+  },
+  {
+   "id": "a04",
+   "kind": "type",
+   "typeFrom": 39,
+   "showLines": 52,
+   "marks": [
+    {
+     "line": 50,
+     "text": "return { message, pass, name, expected, actual }",
+     "note": "a result and a message"
+    }
+   ],
+   "audio": "10-09a/voice/a04.mp3",
+   "duration": 11.881
+  }
+ ],
+ "preview": false
+}

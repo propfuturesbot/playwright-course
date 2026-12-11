@@ -1,0 +1,131 @@
+{
+ "lecture": "10-09b",
+ "title": "Your first custom matcher with expect.extend",
+ "file": "order-total.spec.ts",
+ "code_from": "course/lessons/10-09-your-first-custom-matcher-with-expect-extend/order-total.spec.ts",
+ "voice": "lectures/10-09b-code/voice",
+ "narration": "lectures/10-09b-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/10-09b-code/run/run.mp4",
+   "terminal": "lectures/10-09b-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/10-09b-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/10-09b-code/run/run-broken.mp4",
+   "terminal": "lectures/10-09b-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/10-09b-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "b01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 1,
+     "text": "from './amount-expect'",
+     "note": "our own expect"
+    }
+   ]
+  },
+  {
+   "id": "b02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 10,
+   "showLines": 18,
+   "marks": [
+    {
+     "line": 15,
+     "text": "toHaveAmount(25800)",
+     "note": "amount in cents"
+    },
+    {
+     "line": 16,
+     "text": "not.toHaveAmount(0)"
+    }
+   ]
+  },
+  {
+   "id": "b03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 18,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 25,
+     "text": "getByTestId('order-total')).toHaveAmount("
+    }
+   ]
+  },
+  {
+   "id": "b04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "b05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "b06",
+   "kind": "edit",
+   "code": "import { test, expect } from './amount-expect';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the order shows its total', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/ord_022');\n\n  const total = page.getByTestId('order-total');\n  await expect(total).toHaveAmount(25900);\n  await expect(total).not.toHaveAmount(0);\n});\n\ntest('a discount lowers the total', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/ord_024');\n\n  await expect(page.getByTestId('order-subtotal')).toHaveAmount(\n    49725,\n  );\n  await expect(page.getByTestId('order-total')).toHaveAmount(\n    44753,\n  );\n});\n",
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "toHaveAmount(25"
+    }
+   ]
+  },
+  {
+   "id": "b07",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "b08",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "b09",
+   "kind": "edit",
+   "code": "import { test, expect } from './amount-expect';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the order shows its total', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/ord_022');\n\n  const total = page.getByTestId('order-total');\n  await expect(total).toHaveAmount(25800);\n  await expect(total).not.toHaveAmount(0);\n});\n\ntest('a discount lowers the total', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/ord_024');\n\n  await expect(page.getByTestId('order-subtotal')).toHaveAmount(\n    49725,\n  );\n  await expect(page.getByTestId('order-total')).toHaveAmount(\n    44753,\n  );\n});\n",
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "toHaveAmount(25"
+    }
+   ]
+  },
+  {
+   "id": "b10",
+   "kind": "remember",
+   "heading": "Custom matchers",
+   "points": [
+    "expect.extend adds your own",
+    "Reuse a web-first assertion inside",
+    "Handle not",
+    "Return a clear message"
+   ]
+  }
+ ]
+}

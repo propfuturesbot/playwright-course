@@ -1,0 +1,20 @@
+{
+ "lines": [
+  {
+   "id": "a01",
+   "text": "A custom matcher. Orderly shows money as dollars, like two hundred fifty-eight dollars, but the API gives cents. So first a small helper that turns cents into the dollars text, the way the page shows it."
+  },
+  {
+   "id": "a02",
+   "text": "expect extend adds our own matcher, toHaveAmount. It takes a locator and an amount in cents, and inside, it simply reuses toHaveText with the dollars text, so it waits and retries like any web-first assertion."
+  },
+  {
+   "id": "a03",
+   "text": "If the check fails, we keep what the page actually showed. And this is not tells us when someone wrote not before our matcher, so it works the other way round too."
+  },
+  {
+   "id": "a04",
+   "text": "Finally the matcher returns whether it passed, plus a message that reads like the built-in ones: the locator, what was expected, what was received. Now the test file."
+  }
+ ]
+}

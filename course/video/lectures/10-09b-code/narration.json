@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "b01",
+   "text": "The test imports test and expect from our own file instead of from Playwright, and signs in first."
+  },
+  {
+   "id": "b02",
+   "text": "Now the assertion reads like the requirement: the order total has the amount twenty-five thousand eight hundred cents. And with not, it's not zero."
+  },
+  {
+   "id": "b03",
+   "text": "The second test checks a discounted order: the subtotal, and the total after ten percent off."
+  },
+  {
+   "id": "b04",
+   "text": "Let's run both."
+  },
+  {
+   "id": "b05",
+   "text": "Two passes. Our matcher waited for the page, just like the built-in ones."
+  },
+  {
+   "id": "b06",
+   "text": "Now expect the wrong amount: two hundred fifty-nine dollars."
+  },
+  {
+   "id": "b07",
+   "text": "Run it."
+  },
+  {
+   "id": "b08",
+   "text": "It fails, with our own message: the locator, expected two hundred fifty-nine dollars, received two hundred fifty-eight. As readable as a built-in assertion."
+  },
+  {
+   "id": "b09",
+   "text": "Put the right amount back."
+  },
+  {
+   "id": "b10",
+   "text": "So: expect extend adds a matcher in the words of your domain. Reuse a web-first assertion inside so it retries, handle not, and return a clear message. Next, the interview corner for assertions."
+  }
+ ]
+}

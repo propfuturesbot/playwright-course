@@ -1,0 +1,383 @@
+{
+ "title": "10-09b",
+ "file": "order-total.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/10-09-your-first-custom-matcher-with-expect-extend/order-total.spec.ts",
+ "code_sha256": "bce4bb8c950679aa4857ba34f8615ef8d4f0cfdea2ec711568664bdb7be29a3c",
+ "code": "import { test, expect } from './amount-expect';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the order shows its total', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/ord_022');\n\n  const total = page.getByTestId('order-total');\n  await expect(total).toHaveAmount(25800);\n  await expect(total).not.toHaveAmount(0);\n});\n\ntest('a discount lowers the total', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/ord_024');\n\n  await expect(page.getByTestId('order-subtotal')).toHaveAmount(\n    49725,\n  );\n  await expect(page.getByTestId('order-total')).toHaveAmount(\n    44753,\n  );\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 10-09-your-first-custom-matcher-with-expect-extend",
+  "          amount-expect.ts",
+  "          notes.md",
+  "          order-total.spec.ts",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "b01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 1,
+     "text": "from './amount-expect'",
+     "note": "our own expect"
+    }
+   ],
+   "audio": "10-09b/voice/b01.mp3",
+   "duration": 9.018
+  },
+  {
+   "id": "b02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 18,
+   "marks": [
+    {
+     "line": 15,
+     "text": "toHaveAmount(25800)",
+     "note": "amount in cents"
+    },
+    {
+     "line": 16,
+     "text": "not.toHaveAmount(0)"
+    }
+   ],
+   "audio": "10-09b/voice/b02.mp3",
+   "duration": 10.073
+  },
+  {
+   "id": "b03",
+   "kind": "type",
+   "typeFrom": 18,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 25,
+     "text": "getByTestId('order-total')).toHaveAmount("
+    }
+   ],
+   "audio": "10-09b/voice/b03.mp3",
+   "duration": 10.982
+  },
+  {
+   "id": "b04",
+   "kind": "run",
+   "audio": "10-09b/voice/b04.mp3",
+   "duration": 1.068,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "10-09b/run/pass.mp4",
+     "frames": 150,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/10-09b-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/10-09-your-first-custom-matcher-with-expect-extend/order-total.spec.ts:11:1 › the order shows its total (825ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/10-09-your-first-custom-matcher-with-expect-extend/order-total.spec.ts:19:1 › a discount lowers the total (719ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (2.2s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "b05",
+   "kind": "run",
+   "audio": "10-09b/voice/b05.mp3",
+   "duration": 3.994,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "10-09b/run/pass.mp4",
+     "frames": 150,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 43
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/10-09b-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/10-09-your-first-custom-matcher-with-expect-extend/order-total.spec.ts:11:1 › the order shows its total (825ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/10-09-your-first-custom-matcher-with-expect-extend/order-total.spec.ts:19:1 › a discount lowers the total (719ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (2.2s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "b06",
+   "kind": "edit",
+   "code": "import { test, expect } from './amount-expect';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the order shows its total', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/ord_022');\n\n  const total = page.getByTestId('order-total');\n  await expect(total).toHaveAmount(25900);\n  await expect(total).not.toHaveAmount(0);\n});\n\ntest('a discount lowers the total', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/ord_024');\n\n  await expect(page.getByTestId('order-subtotal')).toHaveAmount(\n    49725,\n  );\n  await expect(page.getByTestId('order-total')).toHaveAmount(\n    44753,\n  );\n});\n",
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "toHaveAmount(25"
+    }
+   ],
+   "audio": "10-09b/voice/b06.mp3",
+   "duration": 2.926
+  },
+  {
+   "id": "b07",
+   "kind": "run",
+   "audio": "10-09b/voice/b07.mp3",
+   "duration": 0.557,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "10-09b/run/broken.mp4",
+     "frames": 300,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/10-09b-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/10-09-your-first-custom-matcher-with-expect-extend/order-total.spec.ts:11:1 › the order shows its total (6.1s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: expect(received).toHaveAmount(expected)",
+      "tone": "bad"
+     },
+     {
+      "text": "    Locator: getByTestId('order-total')",
+      "tone": "plain"
+     },
+     {
+      "text": "    Expected: \"$259.00\"",
+      "tone": "plain"
+     },
+     {
+      "text": "    Received: \"$258.00\"",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 15 |   await expect(total).toHaveAmount(25900);",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt"
+   }
+  },
+  {
+   "id": "b08",
+   "kind": "run",
+   "audio": "10-09b/voice/b08.mp3",
+   "duration": 9.242,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "10-09b/run/broken.mp4",
+     "frames": 300,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 28
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/10-09b-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/10-09-your-first-custom-matcher-with-expect-extend/order-total.spec.ts:11:1 › the order shows its total (6.1s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: expect(received).toHaveAmount(expected)",
+      "tone": "bad"
+     },
+     {
+      "text": "    Locator: getByTestId('order-total')",
+      "tone": "plain"
+     },
+     {
+      "text": "    Expected: \"$259.00\"",
+      "tone": "plain"
+     },
+     {
+      "text": "    Received: \"$258.00\"",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 15 |   await expect(total).toHaveAmount(25900);",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "b09",
+   "kind": "edit",
+   "code": "import { test, expect } from './amount-expect';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the order shows its total', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/ord_022');\n\n  const total = page.getByTestId('order-total');\n  await expect(total).toHaveAmount(25800);\n  await expect(total).not.toHaveAmount(0);\n});\n\ntest('a discount lowers the total', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/ord_024');\n\n  await expect(page.getByTestId('order-subtotal')).toHaveAmount(\n    49725,\n  );\n  await expect(page.getByTestId('order-total')).toHaveAmount(\n    44753,\n  );\n});\n",
+   "focus": [
+    15,
+    15
+   ],
+   "marks": [
+    {
+     "line": 15,
+     "text": "toHaveAmount(25"
+    }
+   ],
+   "audio": "10-09b/voice/b09.mp3",
+   "duration": 1.207
+  },
+  {
+   "id": "b10",
+   "kind": "remember",
+   "heading": "Custom matchers",
+   "points": [
+    "expect.extend adds your own",
+    "Reuse a web-first assertion inside",
+    "Handle not",
+    "Return a clear message"
+   ],
+   "audio": "10-09b/voice/b10.mp3",
+   "duration": 12.817
+  }
+ ],
+ "preview": false
+}

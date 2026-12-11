@@ -1,0 +1,76 @@
+{
+ "lecture": "10-09a",
+ "title": "Your first custom matcher with expect.extend",
+ "file": "amount-expect.ts",
+ "code_from": "course/lessons/10-09-your-first-custom-matcher-with-expect-extend/amount-expect.ts",
+ "voice": "lectures/10-09a-code/voice",
+ "narration": "lectures/10-09a-code/narration.json",
+ "shots": [],
+ "runs": {},
+ "steps": [
+  {
+   "id": "a01",
+   "kind": "type",
+   "cps": 34,
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 7,
+     "text": "const dollars = (cents: number) =>",
+     "note": "cents to dollars"
+    }
+   ]
+  },
+  {
+   "id": "a02",
+   "kind": "type",
+   "cps": 38,
+   "typeFrom": 12,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 13,
+     "text": "baseExpect.extend({",
+     "note": "add our own matcher"
+    },
+    {
+     "line": 27,
+     "text": "check.toHaveText(expected, options)"
+    }
+   ]
+  },
+  {
+   "id": "a03",
+   "kind": "type",
+   "cps": 38,
+   "typeFrom": 28,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 33,
+     "text": "failed.matcherResult?.actual"
+    },
+    {
+     "line": 36,
+     "text": "this.isNot",
+     "note": "works with not"
+    }
+   ]
+  },
+  {
+   "id": "a04",
+   "kind": "type",
+   "cps": 38,
+   "typeFrom": 39,
+   "showLines": 52,
+   "marks": [
+    {
+     "line": 50,
+     "text": "return { message, pass, name, expected, actual }",
+     "note": "a result and a message"
+    }
+   ]
+  }
+ ]
+}

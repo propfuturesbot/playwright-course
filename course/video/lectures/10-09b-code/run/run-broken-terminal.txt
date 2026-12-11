@@ -1,0 +1,14 @@
+npx playwright test -c course/video/lectures/10-09b-code/run/record-broken.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/10-09-your-first-custom-matcher-with-expect-extend/order-total.spec.ts:11:1 › the order shows its total (6.1s)
+
+    Error: expect(received).toHaveAmount(expected)
+    Locator: getByTestId('order-total')
+    Expected: "$259.00"
+    Received: "$258.00"
+
+    > 15 |   await expect(total).toHaveAmount(25900);
+
+  1 failed
