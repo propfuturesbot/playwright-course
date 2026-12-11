@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "All four tests sign in first, so that's a beforeEach hook. Then the first one searches the customers for Abbot."
+  },
+  {
+   "id": "c02",
+   "text": "Instead of checking rows one by one, we check the whole list at once. Pass an array to toHaveText, and every name has to match, in order. And like every web-first assertion, it keeps retrying until the search results settle."
+  },
+  {
+   "id": "c03",
+   "text": "The second test sorts by the Created column, and checks the column header really says ascending. Then it reads the second name. Here nth is right, because the second oldest customer is the requirement itself, not a guess."
+  },
+  {
+   "id": "c04",
+   "text": "The third test chains filters: the rows that say Gold, then of those, the ones that say Canada. Exactly one, Blake Holloway. And when you truly need to check every row, all gives you a list to loop over. It doesn't wait, so we check the count first."
+  },
+  {
+   "id": "c05",
+   "text": "The last test picks one row by the customer's name, ticks its checkbox, sees one selected in the bulk actions bar, and opens that row's own menu."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run all four."
+  },
+  {
+   "id": "c07",
+   "text": "Search, sort, filter and select: four passes on the real customers table."
+  },
+  {
+   "id": "c08",
+   "text": "So, for lists and tables: check whole lists with an array, use nth only when the position is the requirement, chain filters to narrow rows, and loop with all only after the count is settled. Next, shadow DOM and visible-only matching."
+  }
+ ]
+}

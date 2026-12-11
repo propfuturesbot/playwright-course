@@ -1,0 +1,266 @@
+{
+ "title": "07-08",
+ "file": "customers-table.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/07-08-lists-and-tables-the-orderly-customers-table/customers-table.spec.ts",
+ "code_sha256": "8eb418b84cad516fd0a13376f73cdbb60b638b468c6fc95d99f3eab69e9c5658",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('search, then check the whole list at once', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/customers');\n  await page.getByLabel('Search customers').fill('Abbot');\n\n  const table = page.getByRole('table', { name: 'Customers' });\n  const names = table.getByRole('rowheader');\n  await expect(names).toHaveText([\n    'Avery Abbot',\n    'Carmen Abbot',\n    'Elliot Abbot',\n    'Glenn Abbot',\n    'Imani Abbot',\n  ]);\n});\n\ntest('after sorting, the second row is the point', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/customers');\n  const table = page.getByRole('table', { name: 'Customers' });\n\n  await table.getByRole('button', { name: 'Created' }).click();\n  await expect(\n    table.getByRole('columnheader', { name: 'Created' }),\n  ).toHaveAttribute('aria-sort', 'ascending');\n\n  // \"The second oldest customer\" is the requirement itself.\n  const names = table.getByRole('rowheader');\n  await expect(names.nth(1)).toHaveText('Blake Birch');\n});\n\ntest('chain filters, and loop when you must', async ({ page }) => {\n  await page.goto('http://localhost:4100/customers?status=active');\n  const table = page.getByRole('table', { name: 'Customers' });\n  const rows = table.getByRole('row').filter({\n    has: page.getByRole('rowheader'),\n  });\n  await expect(rows).toHaveCount(10);\n\n  const goldInCanada = rows\n    .filter({ hasText: 'Gold' })\n    .filter({ hasText: 'Canada' });\n  await expect(goldInCanada).toHaveCount(1);\n  await expect(goldInCanada).toContainText('Blake Holloway');\n\n  // all() does not wait, so the count above comes first.\n  for (const row of await rows.all()) {\n    await expect(\n      row.getByRole('cell', { name: 'Active', exact: true }),\n    ).toBeVisible();\n  }\n});\n\ntest('select one row, then open its menu', async ({ page }) => {\n  await page.goto('http://localhost:4100/customers');\n  const row = page\n    .getByRole('row')\n    .filter({ hasText: 'Avery Ellery' });\n\n  await row.getByRole('checkbox').check();\n  await expect(\n    page.getByRole('region', { name: 'Bulk actions' }),\n  ).toContainText('1 selected');\n\n  await row.getByRole('button', { name: 'Actions for' }).click();\n  await expect(\n    page.getByRole('menuitem', { name: 'Edit' }),\n  ).toBeVisible();\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 07-08-lists-and-tables-the-orderly-customers-table",
+  "          customers-table.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    },
+    {
+     "line": 15,
+     "text": "getByLabel('Search customers')",
+     "note": "search for Abbot"
+    }
+   ],
+   "audio": "07-08/voice/c01.mp3",
+   "duration": 15.891
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 15,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 18,
+     "text": "getByRole('rowheader')",
+     "note": "every name cell"
+    },
+    {
+     "line": 19,
+     "text": "toHaveText([",
+     "note": "the whole list, in order"
+    }
+   ],
+   "audio": "07-08/voice/c02.mp3",
+   "duration": 13.235
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 26,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 37,
+     "text": "'aria-sort', 'ascending'",
+     "note": "really sorted"
+    },
+    {
+     "line": 41,
+     "text": "names.nth(1)",
+     "note": "the position is the point"
+    }
+   ],
+   "audio": "07-08/voice/c03.mp3",
+   "duration": 20.727
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 42,
+   "showLines": 64,
+   "marks": [
+    {
+     "line": 53,
+     "text": ".filter({ hasText: 'Gold' })",
+     "note": "Gold rows"
+    },
+    {
+     "line": 54,
+     "text": ".filter({ hasText: 'Canada' })",
+     "note": "then Canada"
+    },
+    {
+     "line": 59,
+     "text": "await rows.all()",
+     "note": "loop, after the count"
+    }
+   ],
+   "audio": "07-08/voice/c04.mp3",
+   "duration": 24.607
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 64,
+   "showLines": 81,
+   "marks": [
+    {
+     "line": 70,
+     "text": "filter({ hasText: 'Avery Ellery' })",
+     "note": "one row, by name"
+    },
+    {
+     "line": 72,
+     "text": "row.getByRole('checkbox').check()",
+     "note": "tick that row"
+    }
+   ],
+   "audio": "07-08/voice/c05.mp3",
+   "duration": 19.236
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "07-08/voice/c06.mp3",
+   "duration": 1.207,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-08/run/pass.mp4",
+     "frames": 231,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-08-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 4 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-08-lists-and-tables-the-orderly-customers-table/customers-table.spec.ts:11:1 › search, then check the whole list at once (1.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/07-08-lists-and-tables-the-orderly-customers-table/customers-table.spec.ts:28:1 › after sorting, the second row is the point (1.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/07-08-lists-and-tables-the-orderly-customers-table/customers-table.spec.ts:44:1 › chain filters, and loop when you must (781ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  4 [chromium] › course/lessons/07-08-lists-and-tables-the-orderly-customers-table/customers-table.spec.ts:66:1 › select one row, then open its menu (1.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  4 passed (5.9s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "audio": "07-08/voice/c07.mp3",
+   "duration": 4.272,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-08/run/pass.mp4",
+     "frames": 231,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 47
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-08-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 4 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-08-lists-and-tables-the-orderly-customers-table/customers-table.spec.ts:11:1 › search, then check the whole list at once (1.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/07-08-lists-and-tables-the-orderly-customers-table/customers-table.spec.ts:28:1 › after sorting, the second row is the point (1.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/07-08-lists-and-tables-the-orderly-customers-table/customers-table.spec.ts:44:1 › chain filters, and loop when you must (781ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  4 [chromium] › course/lessons/07-08-lists-and-tables-the-orderly-customers-table/customers-table.spec.ts:66:1 › select one row, then open its menu (1.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  4 passed (5.9s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Lists and tables",
+   "points": [
+    "Check a whole list with an array",
+    "nth only when position is the requirement",
+    "Chain filters to narrow rows",
+    "Loop with all() after the count settles"
+   ],
+   "audio": "07-08/voice/c08.mp3",
+   "duration": 15.0
+  }
+ ],
+ "preview": false
+}

@@ -1,0 +1,140 @@
+{
+ "lecture": "07-08",
+ "title": "Lists and tables: the Orderly customers table",
+ "file": "customers-table.spec.ts",
+ "code_from": "course/lessons/07-08-lists-and-tables-the-orderly-customers-table/customers-table.spec.ts",
+ "voice": "lectures/07-08-code/voice",
+ "narration": "lectures/07-08-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/07-08-code/run/run.mp4",
+   "terminal": "lectures/07-08-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/07-08-code/run/record.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    },
+    {
+     "line": 15,
+     "text": "getByLabel('Search customers')",
+     "note": "search for Abbot"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 15,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 18,
+     "text": "getByRole('rowheader')",
+     "note": "every name cell"
+    },
+    {
+     "line": 19,
+     "text": "toHaveText([",
+     "note": "the whole list, in order"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 26,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 37,
+     "text": "'aria-sort', 'ascending'",
+     "note": "really sorted"
+    },
+    {
+     "line": 41,
+     "text": "names.nth(1)",
+     "note": "the position is the point"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 34,
+   "typeFrom": 42,
+   "showLines": 64,
+   "marks": [
+    {
+     "line": 53,
+     "text": ".filter({ hasText: 'Gold' })",
+     "note": "Gold rows"
+    },
+    {
+     "line": 54,
+     "text": ".filter({ hasText: 'Canada' })",
+     "note": "then Canada"
+    },
+    {
+     "line": 59,
+     "text": "await rows.all()",
+     "note": "loop, after the count"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 64,
+   "showLines": 81,
+   "marks": [
+    {
+     "line": 70,
+     "text": "filter({ hasText: 'Avery Ellery' })",
+     "note": "one row, by name"
+    },
+    {
+     "line": 72,
+     "text": "row.getByRole('checkbox').check()",
+     "note": "tick that row"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Lists and tables",
+   "points": [
+    "Check a whole list with an array",
+    "nth only when position is the requirement",
+    "Chain filters to narrow rows",
+    "Loop with all() after the count settles"
+   ]
+  }
+ ]
+}
