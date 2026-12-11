@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Section eight is about doing things on the page, and we start with clicks. Every test here signs in first, in a beforeEach hook."
+  },
+  {
+   "id": "c02",
+   "text": "The plain click. Find the New order link by its role and name, click it, and check the New order heading shows up. Before it clicks, Playwright waits until the link is visible, stable and ready to take the click."
+  },
+  {
+   "id": "c03",
+   "text": "On the mouse playground, the project name turns into a field when you double-click it. So dblclick, fill in the new name, and press Enter to save it."
+  },
+  {
+   "id": "c04",
+   "text": "A right-click is the same click with one option: button right. That opens the context menu, and we pick Archive from it."
+  },
+  {
+   "id": "c05",
+   "text": "And sometimes where you click matters. Position is measured from the top-left corner of the element. Click one pixel in on the volume slider, and it jumps from fifty to zero."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run all four."
+  },
+  {
+   "id": "c07",
+   "text": "Click, double-click, right-click and a click at a position: four passes."
+  },
+  {
+   "id": "c08",
+   "text": "So: click waits for the element to be ready, dblclick double-clicks, button right opens context menus, and position picks the exact spot. Next, typing: fill, press sequentially, press, and shortcuts."
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "lecture": "08-01",
+ "title": "The click family and its options",
+ "file": "click-family.spec.ts",
+ "code_from": "course/lessons/08-01-the-click-family-and-its-options/click-family.spec.ts",
+ "voice": "lectures/08-01-code/voice",
+ "narration": "lectures/08-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/08-01-code/run/run.mp4",
+   "terminal": "lectures/08-01-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/08-01-code/run/record.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 10,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 14,
+     "text": "getByRole('link', { name: 'New order' }).click()",
+     "note": "a plain click"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 19,
+   "showLines": 32,
+   "marks": [
+    {
+     "line": 26,
+     "text": ".dblclick()",
+     "note": "double-click to edit"
+    },
+    {
+     "line": 29,
+     "text": "name.press('Enter')",
+     "note": "Enter saves it"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 32,
+   "showLines": 45,
+   "marks": [
+    {
+     "line": 39,
+     "text": ".click({ button: 'right' })",
+     "note": "a right-click"
+    },
+    {
+     "line": 40,
+     "text": "name: 'Archive'",
+     "note": "pick Archive"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 45,
+   "showLines": 58,
+   "marks": [
+    {
+     "line": 55,
+     "text": "click({ position: { x: 1, y: 5 } })",
+     "note": "near the left end"
+    },
+    {
+     "line": 57,
+     "text": "toHaveValue('0')",
+     "note": "now at zero"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "The click family",
+   "points": [
+    "click() waits until it's ready",
+    "dblclick() for double-clicks",
+    "button: 'right' for menus",
+    "position picks the exact spot"
+   ]
+  }
+ ]
+}
