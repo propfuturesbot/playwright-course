@@ -12,12 +12,12 @@ L=open('ocr.txt').read().splitlines()
 o=[int(l[:3]) for l in L if 'open the editor' in l]; w=[int(l[:3]) for l in L if 'wrap on this' in l or 'Thank you' in l]
 print((o[-1]-1)*2+1 if o else 0, (w[0]-1)*2+1 if w else 9999)")
 read TOPEN TWRAP <<< "$TO"
-AT=$(ffmpeg -hide_banner -ss $FROM -i film.mp4 -af silencedetect=n=-32dB:d=0.2 -vn -f null - 2>&1 | python3 -c "
+AT=$(ffmpeg -hide_banner -ss $FROM -i film.mp4 -af silencedetect=n=-32dB:d=0.15 -vn -f null - 2>&1 | python3 -c "
 import sys,re
 xs=re.findall(r'silence_start: ([0-9.]+)|silence_end: ([0-9.]+)',sys.stdin.read())
 st=[float(a)+$FROM for a,b in xs if a]; en=[float(b)+$FROM for a,b in xs if b]
-g=[(s,e) for s,e in zip(st,en) if s>=$TOPEN-0.1 and e<=$TWRAP+0.3]
-s,e=max(g,key=lambda x:x[1]-x[0]) if g else ($TWRAP-1,$TWRAP-1)
+g=[(s,e) for s,e in zip(st,en) if e-s>=0.6 and e<$D-0.3]
+s,e=g[-1] if g else ($TWRAP-1,$TWRAP-1)
 print(round((s+e)/2,3), round(e-0.05,3), 'gaps', len(g))")
 echo "open-editor frame $TOPEN, wrap frame $TWRAP"
 read AT CS _G NG <<< "$AT"; echo "part A ends $AT, closing from $CS of $D ($NG candidate gaps)"

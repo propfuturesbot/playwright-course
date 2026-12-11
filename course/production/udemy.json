@@ -165,7 +165,10 @@
    "id": 60061245
   },
   "6.7": {
-   "id": 60061247
+   "id": 60061247,
+   "sha256": "526d5defcd285dcc9e60d989e803ad22945ee93ea15af79ab04497b2a9da7976",
+   "made_with": "CourseSmith explanation (script 9d9de255-b426-49fe-bd60-c367758df0d5) + code walk lectures/06-07-code + closing card, join.py",
+   "owner_review": "pending"
   },
   "6.8": {
    "id": 60061249,
