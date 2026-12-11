@@ -284,10 +284,16 @@
    "owner_review": "pending"
   },
   "8.6": {
-   "id": 60061291
+   "id": 60061291,
+   "sha256": "97e66f331f534b59e4f889c209727197c8ace4e707d6bf386e53fbd4cadb69ea",
+   "made_with": "CourseSmith explanation (script e71d078b-718d-4f1a-ad95-04b046575001, motioncraft) + code walk lectures/08-06-code (real run) + closing card, join.py",
+   "owner_review": "pending"
   },
   "8.7": {
-   "id": 60061293
+   "id": 60061293,
+   "sha256": "25ecab155f24b29b2fe8eef44c7c318388fb1c4c790588927043aec630d73e23",
+   "made_with": "CourseSmith explanation (script de496cf4-f5a6-4f70-8c3c-c485e8c77859, motioncraft) + code walk lectures/08-07-code (real run) + closing card, join.py",
+   "owner_review": "pending"
   },
   "8.8": {
    "id": 60061295
