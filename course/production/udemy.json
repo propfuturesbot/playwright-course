@@ -40,7 +40,9 @@
    "sha256": "c6e216759a26398ff1d5ff1d2553cf56ab2aa252b8adf856de1c16337ee4d284"
   },
   "2.3": {
-   "id": 60061185
+   "id": 60061185,
+   "uploaded": "s3://course-video-830749667050/lectures/02-03/",
+   "sha256": "c5f8a9b9dfbf23f3b31540bb2a9c18f772485127e10144c522910b52b342dcc8"
   },
   "2.4": {
    "id": 60061187,
