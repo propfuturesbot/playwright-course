@@ -1,0 +1,152 @@
+{
+ "lecture": "08-03",
+ "title": "Checkboxes, radios and setChecked",
+ "file": "checkboxes.spec.ts",
+ "code_from": "course/lessons/08-03-checkboxes-radios-and-setchecked/checkboxes.spec.ts",
+ "voice": "lectures/08-03-code/voice",
+ "narration": "lectures/08-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/08-03-code/run/run.mp4",
+   "terminal": "lectures/08-03-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/08-03-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/08-03-code/run/run-broken.mp4",
+   "terminal": "lectures/08-03-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/08-03-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 9,
+     "text": "playground/inputs",
+     "note": "the inputs page"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 11,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 15,
+     "text": "cheese.check()",
+     "note": "make it checked"
+    },
+    {
+     "line": 19,
+     "text": "cheese.check()",
+     "note": "already checked: no change"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 24,
+   "showLines": 36,
+   "marks": [
+    {
+     "line": 28,
+     "text": "medium.check()",
+     "note": "a radio button"
+    },
+    {
+     "line": 34,
+     "text": "emails.check()",
+     "note": "a switch too"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 36,
+   "showLines": 53,
+   "marks": [
+    {
+     "line": 50,
+     "text": "box.setChecked(wanted)",
+     "note": "state from the data"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/inputs');\n});\n\ntest('check states the result you want', async ({ page }) => {\n  const cheese = page.getByRole('checkbox', { name: 'Cheese' });\n\n  await cheese.check();\n  await expect(cheese).toBeChecked();\n\n  // Already checked, so check() leaves it as it is.\n  await cheese.click();\n  await expect(cheese).toBeChecked();\n\n  await cheese.uncheck();\n  await expect(cheese).not.toBeChecked();\n});\n\ntest('a radio button and a switch', async ({ page }) => {\n  const medium = page.getByRole('radio', { name: 'Medium' });\n  await medium.check();\n  await expect(medium).toBeChecked();\n\n  const emails = page.getByRole('switch', {\n    name: 'Email notifications',\n  });\n  await emails.check();\n  await expect(emails).toBeChecked();\n});\n\ntest('setChecked takes the state from test data', async ({\n  page,\n}) => {\n  const toppings = {\n    Cheese: true,\n    Mushrooms: false,\n    Olives: true,\n    Peppers: false,\n  };\n\n  for (const [name, wanted] of Object.entries(toppings)) {\n    const box = page.getByRole('checkbox', { name });\n    await box.setChecked(wanted);\n    await expect(box).toBeChecked({ checked: wanted });\n  }\n});\n",
+   "focus": [
+    19,
+    19
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "await cheese."
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/inputs');\n});\n\ntest('check states the result you want', async ({ page }) => {\n  const cheese = page.getByRole('checkbox', { name: 'Cheese' });\n\n  await cheese.check();\n  await expect(cheese).toBeChecked();\n\n  // Already checked, so check() leaves it as it is.\n  await cheese.check();\n  await expect(cheese).toBeChecked();\n\n  await cheese.uncheck();\n  await expect(cheese).not.toBeChecked();\n});\n\ntest('a radio button and a switch', async ({ page }) => {\n  const medium = page.getByRole('radio', { name: 'Medium' });\n  await medium.check();\n  await expect(medium).toBeChecked();\n\n  const emails = page.getByRole('switch', {\n    name: 'Email notifications',\n  });\n  await emails.check();\n  await expect(emails).toBeChecked();\n});\n\ntest('setChecked takes the state from test data', async ({\n  page,\n}) => {\n  const toppings = {\n    Cheese: true,\n    Mushrooms: false,\n    Olives: true,\n    Peppers: false,\n  };\n\n  for (const [name, wanted] of Object.entries(toppings)) {\n    const box = page.getByRole('checkbox', { name });\n    await box.setChecked(wanted);\n    await expect(box).toBeChecked({ checked: wanted });\n  }\n});\n",
+   "focus": [
+    19,
+    19
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "await cheese."
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c11",
+   "kind": "remember",
+   "heading": "Checkboxes and radios",
+   "points": [
+    "check() states the result",
+    "A click toggles: avoid it",
+    "Radios and switches too",
+    "setChecked() from test data"
+   ]
+  }
+ ]
+}

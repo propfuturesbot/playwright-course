@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Checkboxes, radio buttons and switches. Every test signs in and opens the inputs page."
+  },
+  {
+   "id": "c02",
+   "text": "check doesn't flip the box. It states the result you want: checked. So when Cheese is already checked, a second check leaves it alone. And uncheck states the opposite."
+  },
+  {
+   "id": "c03",
+   "text": "The same check works on a radio button, like the Medium size, and on a switch, like email notifications."
+  },
+  {
+   "id": "c04",
+   "text": "And when the state comes from test data, setChecked takes true or false. Here we loop over four toppings and set each one, then check it really is in that state."
+  },
+  {
+   "id": "c05",
+   "text": "So why not just click? Let's swap the second check for a click."
+  },
+  {
+   "id": "c06",
+   "text": "Run that test."
+  },
+  {
+   "id": "c07",
+   "text": "It fails. Expected checked, received unchecked. Cheese was already checked, so the click flipped it off. A click toggles. check states the result, whatever the box was before."
+  },
+  {
+   "id": "c08",
+   "text": "Put check back."
+  },
+  {
+   "id": "c09",
+   "text": "And run all three tests. Watch the toppings switch on and off as the loop sets each one."
+  },
+  {
+   "id": "c10",
+   "text": "Three passes: check and uncheck on a checkbox, a radio button and a switch, and setChecked straight from the data."
+  },
+  {
+   "id": "c11",
+   "text": "So: use check and uncheck to say the state you want, never click to toggle a box, and use setChecked when the state comes from data. Next, selectOption and custom comboboxes."
+  }
+ ]
+}

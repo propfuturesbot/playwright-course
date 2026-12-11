@@ -1,0 +1,428 @@
+{
+ "title": "08-03",
+ "file": "checkboxes.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/08-03-checkboxes-radios-and-setchecked/checkboxes.spec.ts",
+ "code_sha256": "ecf41c3da0b00a48bb51a6a9833c841aac884c201a345be70c9b77eee35e3d7a",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/inputs');\n});\n\ntest('check states the result you want', async ({ page }) => {\n  const cheese = page.getByRole('checkbox', { name: 'Cheese' });\n\n  await cheese.check();\n  await expect(cheese).toBeChecked();\n\n  // Already checked, so check() leaves it as it is.\n  await cheese.check();\n  await expect(cheese).toBeChecked();\n\n  await cheese.uncheck();\n  await expect(cheese).not.toBeChecked();\n});\n\ntest('a radio button and a switch', async ({ page }) => {\n  const medium = page.getByRole('radio', { name: 'Medium' });\n  await medium.check();\n  await expect(medium).toBeChecked();\n\n  const emails = page.getByRole('switch', {\n    name: 'Email notifications',\n  });\n  await emails.check();\n  await expect(emails).toBeChecked();\n});\n\ntest('setChecked takes the state from test data', async ({\n  page,\n}) => {\n  const toppings = {\n    Cheese: true,\n    Mushrooms: false,\n    Olives: true,\n    Peppers: false,\n  };\n\n  for (const [name, wanted] of Object.entries(toppings)) {\n    const box = page.getByRole('checkbox', { name });\n    await box.setChecked(wanted);\n    await expect(box).toBeChecked({ checked: wanted });\n  }\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 08-03-checkboxes-radios-and-setchecked",
+  "          checkboxes.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 9,
+     "text": "playground/inputs",
+     "note": "the inputs page"
+    }
+   ],
+   "audio": "08-03/voice/c01.mp3",
+   "duration": 11.309
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 11,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 15,
+     "text": "cheese.check()",
+     "note": "make it checked"
+    },
+    {
+     "line": 19,
+     "text": "cheese.check()",
+     "note": "already checked: no change"
+    }
+   ],
+   "audio": "08-03/voice/c02.mp3",
+   "duration": 14.582
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 24,
+   "showLines": 36,
+   "marks": [
+    {
+     "line": 28,
+     "text": "medium.check()",
+     "note": "a radio button"
+    },
+    {
+     "line": 34,
+     "text": "emails.check()",
+     "note": "a switch too"
+    }
+   ],
+   "audio": "08-03/voice/c03.mp3",
+   "duration": 12.873
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 36,
+   "showLines": 53,
+   "marks": [
+    {
+     "line": 50,
+     "text": "box.setChecked(wanted)",
+     "note": "state from the data"
+    }
+   ],
+   "audio": "08-03/voice/c04.mp3",
+   "duration": 14.13
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/inputs');\n});\n\ntest('check states the result you want', async ({ page }) => {\n  const cheese = page.getByRole('checkbox', { name: 'Cheese' });\n\n  await cheese.check();\n  await expect(cheese).toBeChecked();\n\n  // Already checked, so check() leaves it as it is.\n  await cheese.click();\n  await expect(cheese).toBeChecked();\n\n  await cheese.uncheck();\n  await expect(cheese).not.toBeChecked();\n});\n\ntest('a radio button and a switch', async ({ page }) => {\n  const medium = page.getByRole('radio', { name: 'Medium' });\n  await medium.check();\n  await expect(medium).toBeChecked();\n\n  const emails = page.getByRole('switch', {\n    name: 'Email notifications',\n  });\n  await emails.check();\n  await expect(emails).toBeChecked();\n});\n\ntest('setChecked takes the state from test data', async ({\n  page,\n}) => {\n  const toppings = {\n    Cheese: true,\n    Mushrooms: false,\n    Olives: true,\n    Peppers: false,\n  };\n\n  for (const [name, wanted] of Object.entries(toppings)) {\n    const box = page.getByRole('checkbox', { name });\n    await box.setChecked(wanted);\n    await expect(box).toBeChecked({ checked: wanted });\n  }\n});\n",
+   "focus": [
+    19,
+    19
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "await cheese."
+    }
+   ],
+   "audio": "08-03/voice/c05.mp3",
+   "duration": 2.972
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "08-03/voice/c06.mp3",
+   "duration": 1.115,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "08-03/run/broken.mp4",
+     "frames": 333,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/08-03-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/08-03-checkboxes-radios-and-setchecked/checkboxes.spec.ts:12:1 › check states the result you want (7.2s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: expect(locator).toBeChecked() failed",
+      "tone": "bad"
+     },
+     {
+      "text": "    Locator:  getByRole('checkbox', { name: 'Cheese' })",
+      "tone": "plain"
+     },
+     {
+      "text": "    Expected: checked",
+      "tone": "plain"
+     },
+     {
+      "text": "    Received: unchecked",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "      18 |   // Already checked, so check() leaves it as it is.",
+      "tone": "plain"
+     },
+     {
+      "text": "      19 |   await cheese.click();",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 20 |   await expect(cheese).toBeChecked();",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt"
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "audio": "08-03/voice/c07.mp3",
+   "duration": 9.752,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "08-03/run/broken.mp4",
+     "frames": 333,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 44
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/08-03-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/08-03-checkboxes-radios-and-setchecked/checkboxes.spec.ts:12:1 › check states the result you want (7.2s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: expect(locator).toBeChecked() failed",
+      "tone": "bad"
+     },
+     {
+      "text": "    Locator:  getByRole('checkbox', { name: 'Cheese' })",
+      "tone": "plain"
+     },
+     {
+      "text": "    Expected: checked",
+      "tone": "plain"
+     },
+     {
+      "text": "    Received: unchecked",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "      18 |   // Already checked, so check() leaves it as it is.",
+      "tone": "plain"
+     },
+     {
+      "text": "      19 |   await cheese.click();",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 20 |   await expect(cheese).toBeChecked();",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/inputs');\n});\n\ntest('check states the result you want', async ({ page }) => {\n  const cheese = page.getByRole('checkbox', { name: 'Cheese' });\n\n  await cheese.check();\n  await expect(cheese).toBeChecked();\n\n  // Already checked, so check() leaves it as it is.\n  await cheese.check();\n  await expect(cheese).toBeChecked();\n\n  await cheese.uncheck();\n  await expect(cheese).not.toBeChecked();\n});\n\ntest('a radio button and a switch', async ({ page }) => {\n  const medium = page.getByRole('radio', { name: 'Medium' });\n  await medium.check();\n  await expect(medium).toBeChecked();\n\n  const emails = page.getByRole('switch', {\n    name: 'Email notifications',\n  });\n  await emails.check();\n  await expect(emails).toBeChecked();\n});\n\ntest('setChecked takes the state from test data', async ({\n  page,\n}) => {\n  const toppings = {\n    Cheese: true,\n    Mushrooms: false,\n    Olives: true,\n    Peppers: false,\n  };\n\n  for (const [name, wanted] of Object.entries(toppings)) {\n    const box = page.getByRole('checkbox', { name });\n    await box.setChecked(wanted);\n    await expect(box).toBeChecked({ checked: wanted });\n  }\n});\n",
+   "focus": [
+    19,
+    19
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "await cheese."
+    }
+   ],
+   "audio": "08-03/voice/c08.mp3",
+   "duration": 1.115
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "audio": "08-03/voice/c09.mp3",
+   "duration": 5.108,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "08-03/run/pass.mp4",
+     "frames": 284,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/08-03-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/08-03-checkboxes-radios-and-setchecked/checkboxes.spec.ts:12:1 › check states the result you want (2.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/08-03-checkboxes-radios-and-setchecked/checkboxes.spec.ts:26:1 › a radio button and a switch (1.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/08-03-checkboxes-radios-and-setchecked/checkboxes.spec.ts:38:1 › setChecked takes the state from test data (2.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (7.8s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "audio": "08-03/voice/c10.mp3",
+   "duration": 5.898,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "08-03/run/pass.mp4",
+     "frames": 284,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 164
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/08-03-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/08-03-checkboxes-radios-and-setchecked/checkboxes.spec.ts:12:1 › check states the result you want (2.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/08-03-checkboxes-radios-and-setchecked/checkboxes.spec.ts:26:1 › a radio button and a switch (1.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/08-03-checkboxes-radios-and-setchecked/checkboxes.spec.ts:38:1 › setChecked takes the state from test data (2.8s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (7.8s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c11",
+   "kind": "remember",
+   "heading": "Checkboxes and radios",
+   "points": [
+    "check() states the result",
+    "A click toggles: avoid it",
+    "Radios and switches too",
+    "setChecked() from test data"
+   ],
+   "audio": "08-03/voice/c11.mp3",
+   "duration": 11.424
+  }
+ ],
+ "preview": false
+}

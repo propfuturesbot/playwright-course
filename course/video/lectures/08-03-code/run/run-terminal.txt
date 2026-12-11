@@ -1,0 +1,9 @@
+npx playwright test -c course/video/lectures/08-03-code/run/record.config.ts
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/08-03-checkboxes-radios-and-setchecked/checkboxes.spec.ts:12:1 › check states the result you want (2.4s)
+  ✓  2 [chromium] › course/lessons/08-03-checkboxes-radios-and-setchecked/checkboxes.spec.ts:26:1 › a radio button and a switch (1.8s)
+  ✓  3 [chromium] › course/lessons/08-03-checkboxes-radios-and-setchecked/checkboxes.spec.ts:38:1 › setChecked takes the state from test data (2.8s)
+
+  3 passed (7.8s)

@@ -1,0 +1,16 @@
+npx playwright test -c course/video/lectures/08-03-code/run/record-broken.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/08-03-checkboxes-radios-and-setchecked/checkboxes.spec.ts:12:1 › check states the result you want (7.2s)
+
+    Error: expect(locator).toBeChecked() failed
+    Locator:  getByRole('checkbox', { name: 'Cheese' })
+    Expected: checked
+    Received: unchecked
+
+      18 |   // Already checked, so check() leaves it as it is.
+      19 |   await cheese.click();
+    > 20 |   await expect(cheese).toBeChecked();
+
+  1 failed
