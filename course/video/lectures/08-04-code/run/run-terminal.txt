@@ -1,0 +1,9 @@
+npx playwright test -c course/video/lectures/08-04-code/run/record.config.ts
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/08-04-selectoption-and-custom-comboboxes/select.spec.ts:11:1 › a native select: by value, by label, several (2.4s)
+  ✓  2 [chromium] › course/lessons/08-04-selectoption-and-custom-comboboxes/select.spec.ts:28:1 › a custom combobox: open it, pick by role (1.8s)
+  ✓  3 [chromium] › course/lessons/08-04-selectoption-and-custom-comboboxes/select.spec.ts:41:1 › an autocomplete: type, wait, pick (1.8s)
+
+  3 passed (6.8s)

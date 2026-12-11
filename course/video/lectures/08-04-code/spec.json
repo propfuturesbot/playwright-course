@@ -1,0 +1,155 @@
+{
+ "lecture": "08-04",
+ "title": "selectOption and custom comboboxes",
+ "file": "select.spec.ts",
+ "code_from": "course/lessons/08-04-selectoption-and-custom-comboboxes/select.spec.ts",
+ "voice": "lectures/08-04-code/voice",
+ "narration": "lectures/08-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/08-04-code/run/run.mp4",
+   "terminal": "lectures/08-04-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/08-04-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/08-04-code/run/run-broken.mp4",
+   "terminal": "lectures/08-04-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/08-04-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 10,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 17,
+     "text": "fruit.selectOption('banana')"
+    },
+    {
+     "line": 20,
+     "text": "selectOption({ label: 'Cherry' })"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 26,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 33,
+     "text": "getByRole('combobox', { name: 'Country' }).click()",
+     "note": "open the list"
+    },
+    {
+     "line": 34,
+     "text": "getByRole('option', { name: 'Germany' })",
+     "note": "pick by role"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 39,
+   "showLines": 52,
+   "marks": [
+    {
+     "line": 47,
+     "text": "customer.fill('Imani')",
+     "note": "type to search"
+    },
+    {
+     "line": 49,
+     "text": "getByRole('option', { name: 'Imani Abbot' })",
+     "note": "waits for the option"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('a native select: by value, by label, several', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/inputs');\n\n  const fruit = page.getByLabel('Favorite fruit');\n  await fruit.selectOption('banana');\n  await expect(fruit).toHaveValue('banana');\n\n  await fruit.selectOption({ label: 'Cherry' });\n  await expect(fruit).toHaveValue('cherry');\n\n  const colors = page.getByLabel('Colors');\n  await colors.selectOption(['red', 'blue']);\n  await expect(colors).toHaveValues(['red', 'blue']);\n});\n\ntest('a custom combobox: open it, pick by role', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/customers');\n\n  await page\n    .getByRole('combobox', { name: 'Country' })\n    .selectOption('Germany');\n\n  await expect(\n    page.getByText('Showing 1 to 8 of 8 customers'),\n  ).toBeVisible();\n});\n\ntest('an autocomplete: type, wait, pick', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/new');\n\n  const customer = page.getByRole('combobox', {\n    name: 'Customer',\n  });\n  await customer.fill('Imani');\n  // The options come from the server after a short pause.\n  await page.getByRole('option', { name: 'Imani Abbot' }).click();\n\n  await expect(customer).toHaveValue('Imani Abbot');\n});\n",
+   "focus": [
+    33,
+    35
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": "await page"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('a native select: by value, by label, several', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/inputs');\n\n  const fruit = page.getByLabel('Favorite fruit');\n  await fruit.selectOption('banana');\n  await expect(fruit).toHaveValue('banana');\n\n  await fruit.selectOption({ label: 'Cherry' });\n  await expect(fruit).toHaveValue('cherry');\n\n  const colors = page.getByLabel('Colors');\n  await colors.selectOption(['red', 'blue']);\n  await expect(colors).toHaveValues(['red', 'blue']);\n});\n\ntest('a custom combobox: open it, pick by role', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/customers');\n\n  await page.getByRole('combobox', { name: 'Country' }).click();\n  await page.getByRole('option', { name: 'Germany' }).click();\n\n  await expect(\n    page.getByText('Showing 1 to 8 of 8 customers'),\n  ).toBeVisible();\n});\n\ntest('an autocomplete: type, wait, pick', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/new');\n\n  const customer = page.getByRole('combobox', {\n    name: 'Customer',\n  });\n  await customer.fill('Imani');\n  // The options come from the server after a short pause.\n  await page.getByRole('option', { name: 'Imani Abbot' }).click();\n\n  await expect(customer).toHaveValue('Imani Abbot');\n});\n",
+   "focus": [
+    33,
+    34
+   ],
+   "marks": [
+    {
+     "line": 33,
+     "text": "await page"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c11",
+   "kind": "remember",
+   "heading": "Dropdowns",
+   "points": [
+    "selectOption() for a real select",
+    "By value, by label, or several",
+    "Custom combobox: click, then option",
+    "Autocomplete: type, then pick"
+   ]
+  }
+ ]
+}

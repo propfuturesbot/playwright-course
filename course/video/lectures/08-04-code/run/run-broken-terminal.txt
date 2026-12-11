@@ -1,0 +1,13 @@
+npx playwright test -c course/video/lectures/08-04-code/run/record-broken.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/08-04-selectoption-and-custom-comboboxes/select.spec.ts:28:1 › a custom combobox: open it, pick by role (1.3s)
+
+    Error: locator.selectOption: Error: Element is not a <select> element
+
+      33 |   await page
+      34 |     .getByRole('combobox', { name: 'Country' })
+    > 35 |     .selectOption('Germany');
+
+  1 failed

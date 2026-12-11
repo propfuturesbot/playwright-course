@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Dropdowns. Every test signs in first."
+  },
+  {
+   "id": "c02",
+   "text": "A native select is easy. selectOption picks by value, like banana, or by the label the user sees, like Cherry. And on a select that allows several, pass a list: red and blue."
+  },
+  {
+   "id": "c03",
+   "text": "The customers page has a Country filter that looks like a dropdown, but it's a custom combobox. So we do what a user does: click it open, then click the Germany option, found by its role."
+  },
+  {
+   "id": "c04",
+   "text": "An autocomplete works the same way. Type Imani into the customer box, and the options arrive from the server after a short pause. The click on Imani Abbot simply waits for it."
+  },
+  {
+   "id": "c05",
+   "text": "So why not use selectOption on the combobox too? Let's try it."
+  },
+  {
+   "id": "c06",
+   "text": "Run that test."
+  },
+  {
+   "id": "c07",
+   "text": "It fails at once: element is not a select element. Under the hood, that combobox is a text input with a combobox role. selectOption only works on a real select."
+  },
+  {
+   "id": "c08",
+   "text": "Put the two clicks back."
+  },
+  {
+   "id": "c09",
+   "text": "And run all three. Watch the customers list filter down to Germany."
+  },
+  {
+   "id": "c10",
+   "text": "Three passes: the native select, the custom combobox and the autocomplete."
+  },
+  {
+   "id": "c11",
+   "text": "So: selectOption for a real select, by value or by label. For a custom combobox, click it open and pick the option by role. Next, hover, context menus and tooltips."
+  }
+ ]
+}
