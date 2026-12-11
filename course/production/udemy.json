@@ -331,10 +331,16 @@
    "id": 60061305
   },
   "9.4": {
-   "id": 60061307
+   "id": 60061307,
+   "sha256": "4eb87505415fbc01d9e3ca777c35a03ed9e105b6b597aca2c3278340696ba8dd",
+   "made_with": "CourseSmith explanation (script 5c1a7d59-3a9f-4cbe-bb1f-2b49b5eedb83, motioncraft) + code walk lectures/09-04-code (real run) + closing card, join.py",
+   "owner_review": "pending"
   },
   "9.5": {
-   "id": 60061309
+   "id": 60061309,
+   "sha256": "47c4d1e0417dda259aa24fa544e990a97083578f0992ff6d67ba8b1f4834cfa4",
+   "made_with": "CourseSmith explanation (script 7e762fe7-0de3-4c2a-b34b-6f4f0cb0601e, motioncraft) + code walk lectures/09-05-code (real pass + real fixed-sleep failure) + closing card, join.py",
+   "owner_review": "pending"
   },
   "9.6": {
    "id": 60061311,
