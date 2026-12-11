@@ -31,12 +31,12 @@ otherwise.
 | 2026-12-10 | 6.6 spec, headless | `npx playwright test todo-list --project=external` | 2 passed |
 | 2026-12-10 | 6.7 `beforeAll` per worker | `npx playwright test before-all.spec.ts`, then with `--workers=1` | 2 workers: hook line twice; 1 worker: once |
 | 2026-12-10 | 6.7 deliberate failure (edit the title, on a temporary copy) | `npx playwright test <copy> --workers=1` | 1 failed, 1 passed; the `beforeAll` line twice (new worker after the failure) |
+| 2026-12-11 | GitHub Actions workflow, first runs (ubuntu-latest) | push to `main` (commits `9cf9f43`, `9239e53`) | runs 48677968899 and 48677978803: success; Orderly API tests pass, `npm run check` passes, 14 passed (8.0s). Annotation: `actions/upload-artifact@v5` targets Node.js 20, forced onto Node.js 24 |
 
 ## Not run yet
 
 | What | Why |
 |---|---|
-| `.github/workflows/ci.yml` | not run yet: repository is not on GitHub |
 | Firefox and WebKit projects | browsers not installed on the verifying machine; only listed with `--list` |
 | UI mode, codegen, Pick Locator, `npx playwright show-report` | interactive; they need a person at the screen |
 | Any command on Windows | no Windows machine was used |
