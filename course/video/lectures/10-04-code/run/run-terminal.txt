@@ -1,0 +1,8 @@
+npx playwright test -c course/video/lectures/10-04-code/run/record.config.ts
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/10-04-negation-and-the-expect-await-x-isvisible-anti-pattern/disappearing.spec.ts:11:1 › the brief toast goes away (2.7s)
+  ✓  2 [chromium] › course/lessons/10-04-negation-and-the-expect-await-x-isvisible-anti-pattern/disappearing.spec.ts:28:1 › the report spinner goes away (3.5s)
+
+  2 passed (6.8s)

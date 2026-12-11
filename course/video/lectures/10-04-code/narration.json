@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Checking that something goes away. Every test signs in first."
+  },
+  {
+   "id": "c02",
+   "text": "On the dialogs playground, a button shows a brief toast: copied to clipboard. First we check it appears."
+  },
+  {
+   "id": "c03",
+   "text": "Then we check it's gone, two ways. toBeHidden, and not dot toContainText on the notifications area. Both keep checking until the toast has actually left, or the timeout runs out."
+  },
+  {
+   "id": "c04",
+   "text": "Same idea on the dashboard: wait until the loading spinner is hidden, then the sales table is there."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run both."
+  },
+  {
+   "id": "c06",
+   "text": "Two passes. Each check waited until the thing had really gone."
+  },
+  {
+   "id": "c07",
+   "text": "Now the trap you'll see a lot: ask is visible once, and expect false."
+  },
+  {
+   "id": "c08",
+   "text": "Run it."
+  },
+  {
+   "id": "c09",
+   "text": "It fails. Expected false, received true. isVisible answers right now, at this instant, and right now the toast is still on screen. It doesn't wait. The web-first assertion does."
+  },
+  {
+   "id": "c10",
+   "text": "Put toBeHidden back."
+  },
+  {
+   "id": "c11",
+   "text": "So: to check something has gone, use toBeHidden, or not with a web-first assertion. Never expect await is visible: it answers once and doesn't wait. Next, soft assertions and custom messages."
+  }
+ ]
+}

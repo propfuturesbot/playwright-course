@@ -1,0 +1,147 @@
+{
+ "lecture": "10-04",
+ "title": "Negation and the expect(await x.isVisible()) anti-pattern",
+ "file": "disappearing.spec.ts",
+ "code_from": "course/lessons/10-04-negation-and-the-expect-await-x-isvisible-anti-pattern/disappearing.spec.ts",
+ "voice": "lectures/10-04-code/voice",
+ "narration": "lectures/10-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/10-04-code/run/run.mp4",
+   "terminal": "lectures/10-04-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/10-04-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/10-04-code/run/run-broken.mp4",
+   "terminal": "lectures/10-04-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/10-04-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 10,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 21,
+     "text": "toBeVisible()",
+     "note": "first, it appears"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 21,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 24,
+     "text": "toBeHidden()",
+     "note": "then it's gone"
+    },
+    {
+     "line": 25,
+     "text": "not.toContainText('Copied to clipboard')",
+     "note": "or not, the web-first way"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 26,
+   "showLines": 38,
+   "marks": [
+    {
+     "line": 34,
+     "text": "expect(spinner).toBeHidden()",
+     "note": "wait for the spinner"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the brief toast goes away', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/dialogs');\n  await page\n    .getByRole('button', { name: 'Show brief toast' })\n    .click();\n\n  const toasts = page.getByRole('status', {\n    name: 'Notifications',\n  });\n  const toast = toasts.getByText('Copied to clipboard');\n  await expect(toast).toBeVisible();\n\n  // Both lines keep checking until the toast has gone.\n  expect(await toast.isVisible()).toBe(false);\n  await expect(toasts).not.toContainText('Copied to clipboard');\n});\n\ntest('the report spinner goes away', async ({ page }) => {\n  await page.goto('http://localhost:4100/dashboard');\n\n  const spinner = page.getByRole('progressbar', {\n    name: 'Loading sales report',\n  });\n  await expect(spinner).toBeHidden();\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    24,
+    24
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "toBe"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c10",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the brief toast goes away', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/dialogs');\n  await page\n    .getByRole('button', { name: 'Show brief toast' })\n    .click();\n\n  const toasts = page.getByRole('status', {\n    name: 'Notifications',\n  });\n  const toast = toasts.getByText('Copied to clipboard');\n  await expect(toast).toBeVisible();\n\n  // Both lines keep checking until the toast has gone.\n  await expect(toast).toBeHidden();\n  await expect(toasts).not.toContainText('Copied to clipboard');\n});\n\ntest('the report spinner goes away', async ({ page }) => {\n  await page.goto('http://localhost:4100/dashboard');\n\n  const spinner = page.getByRole('progressbar', {\n    name: 'Loading sales report',\n  });\n  await expect(spinner).toBeHidden();\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    24,
+    24
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "toBe"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "remember",
+   "heading": "Checking it's gone",
+   "points": [
+    "toBeHidden() waits until it's gone",
+    "Or not with a web-first assertion",
+    "isVisible() answers once",
+    "Never expect(await x.isVisible())"
+   ]
+  }
+ ]
+}

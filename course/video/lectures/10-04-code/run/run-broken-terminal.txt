@@ -1,0 +1,14 @@
+npx playwright test -c course/video/lectures/10-04-code/run/record-broken.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/10-04-negation-and-the-expect-await-x-isvisible-anti-pattern/disappearing.spec.ts:11:1 › the brief toast goes away (1.2s)
+
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: false
+    Received: true
+
+      23 |   // Both lines keep checking until the toast has gone.
+    > 24 |   expect(await toast.isVisible()).toBe(false);
+
+  1 failed

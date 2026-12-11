@@ -1,0 +1,399 @@
+{
+ "title": "10-04",
+ "file": "disappearing.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/10-04-negation-and-the-expect-await-x-isvisible-anti-pattern/disappearing.spec.ts",
+ "code_sha256": "94e6a5fcc82d5dd361c936be95d0c14ad27bebc9a3524df6828295b7a97bfe51",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the brief toast goes away', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/dialogs');\n  await page\n    .getByRole('button', { name: 'Show brief toast' })\n    .click();\n\n  const toasts = page.getByRole('status', {\n    name: 'Notifications',\n  });\n  const toast = toasts.getByText('Copied to clipboard');\n  await expect(toast).toBeVisible();\n\n  // Both lines keep checking until the toast has gone.\n  await expect(toast).toBeHidden();\n  await expect(toasts).not.toContainText('Copied to clipboard');\n});\n\ntest('the report spinner goes away', async ({ page }) => {\n  await page.goto('http://localhost:4100/dashboard');\n\n  const spinner = page.getByRole('progressbar', {\n    name: 'Loading sales report',\n  });\n  await expect(spinner).toBeHidden();\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible();\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 10-04-negation-and-the-expect-await-x-isvisible-anti-pattern",
+  "          disappearing.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ],
+   "audio": "10-04/voice/c01.mp3",
+   "duration": 9.055
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 21,
+     "text": "toBeVisible()",
+     "note": "first, it appears"
+    }
+   ],
+   "audio": "10-04/voice/c02.mp3",
+   "duration": 14.327
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 21,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 24,
+     "text": "toBeHidden()",
+     "note": "then it's gone"
+    },
+    {
+     "line": 25,
+     "text": "not.toContainText('Copied to clipboard')",
+     "note": "or not, the web-first way"
+    }
+   ],
+   "audio": "10-04/voice/c03.mp3",
+   "duration": 10.217
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 26,
+   "showLines": 38,
+   "marks": [
+    {
+     "line": 34,
+     "text": "expect(spinner).toBeHidden()",
+     "note": "wait for the spinner"
+    }
+   ],
+   "audio": "10-04/voice/c04.mp3",
+   "duration": 13.2
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "audio": "10-04/voice/c05.mp3",
+   "duration": 1.022,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "10-04/run/pass.mp4",
+     "frames": 303,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/10-04-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/10-04-negation-and-the-expect-await-x-isvisible-anti-pattern/disappearing.spec.ts:11:1 › the brief toast goes away (2.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/10-04-negation-and-the-expect-await-x-isvisible-anti-pattern/disappearing.spec.ts:28:1 › the report spinner goes away (3.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (6.8s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "10-04/voice/c06.mp3",
+   "duration": 3.669,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "10-04/run/pass.mp4",
+     "frames": 303,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 42
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/10-04-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/10-04-negation-and-the-expect-await-x-isvisible-anti-pattern/disappearing.spec.ts:11:1 › the brief toast goes away (2.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/10-04-negation-and-the-expect-await-x-isvisible-anti-pattern/disappearing.spec.ts:28:1 › the report spinner goes away (3.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (6.8s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the brief toast goes away', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/dialogs');\n  await page\n    .getByRole('button', { name: 'Show brief toast' })\n    .click();\n\n  const toasts = page.getByRole('status', {\n    name: 'Notifications',\n  });\n  const toast = toasts.getByText('Copied to clipboard');\n  await expect(toast).toBeVisible();\n\n  // Both lines keep checking until the toast has gone.\n  expect(await toast.isVisible()).toBe(false);\n  await expect(toasts).not.toContainText('Copied to clipboard');\n});\n\ntest('the report spinner goes away', async ({ page }) => {\n  await page.goto('http://localhost:4100/dashboard');\n\n  const spinner = page.getByRole('progressbar', {\n    name: 'Loading sales report',\n  });\n  await expect(spinner).toBeHidden();\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    24,
+    24
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "toBe"
+    }
+   ],
+   "audio": "10-04/voice/c07.mp3",
+   "duration": 3.855
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "audio": "10-04/voice/c08.mp3",
+   "duration": 0.65,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "10-04/run/broken.mp4",
+     "frames": 173,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/10-04-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/10-04-negation-and-the-expect-await-x-isvisible-anti-pattern/disappearing.spec.ts:11:1 › the brief toast goes away (1.2s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: expect(received).toBe(expected) // Object.is equality",
+      "tone": "bad"
+     },
+     {
+      "text": "    Expected: false",
+      "tone": "plain"
+     },
+     {
+      "text": "    Received: true",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "      23 |   // Both lines keep checking until the toast has gone.",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 24 |   expect(await toast.isVisible()).toBe(false);",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt"
+   }
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "audio": "10-04/voice/c09.mp3",
+   "duration": 10.681,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "10-04/run/broken.mp4",
+     "frames": 173,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 31
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/10-04-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/10-04-negation-and-the-expect-await-x-isvisible-anti-pattern/disappearing.spec.ts:11:1 › the brief toast goes away (1.2s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: expect(received).toBe(expected) // Object.is equality",
+      "tone": "bad"
+     },
+     {
+      "text": "    Expected: false",
+      "tone": "plain"
+     },
+     {
+      "text": "    Received: true",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "      23 |   // Both lines keep checking until the toast has gone.",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 24 |   expect(await toast.isVisible()).toBe(false);",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c10",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the brief toast goes away', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/dialogs');\n  await page\n    .getByRole('button', { name: 'Show brief toast' })\n    .click();\n\n  const toasts = page.getByRole('status', {\n    name: 'Notifications',\n  });\n  const toast = toasts.getByText('Copied to clipboard');\n  await expect(toast).toBeVisible();\n\n  // Both lines keep checking until the toast has gone.\n  await expect(toast).toBeHidden();\n  await expect(toasts).not.toContainText('Copied to clipboard');\n});\n\ntest('the report spinner goes away', async ({ page }) => {\n  await page.goto('http://localhost:4100/dashboard');\n\n  const spinner = page.getByRole('progressbar', {\n    name: 'Loading sales report',\n  });\n  await expect(spinner).toBeHidden();\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    24,
+    24
+   ],
+   "marks": [
+    {
+     "line": 24,
+     "text": "toBe"
+    }
+   ],
+   "audio": "10-04/voice/c10.mp3",
+   "duration": 1.3
+  },
+  {
+   "id": "c11",
+   "kind": "remember",
+   "heading": "Checking it's gone",
+   "points": [
+    "toBeHidden() waits until it's gone",
+    "Or not with a web-first assertion",
+    "isVisible() answers once",
+    "Never expect(await x.isVisible())"
+   ],
+   "audio": "10-04/voice/c11.mp3",
+   "duration": 12.121
+  }
+ ],
+ "preview": false
+}
