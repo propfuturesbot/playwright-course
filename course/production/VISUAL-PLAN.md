@@ -38,6 +38,17 @@ Rules:
   emails and keys are blurred. Nothing is shown from a logged-in personal account that is not needed.
 - Narration never claims what the page on screen does not show.
 
+## 1b. Framing the browser (owner's rule after the 7.2 pilot, 2026-12-11)
+
+- **Showing a page or an element:** start on the full browser window (address bar, the whole page), then zoom in on
+  the element being discussed, hold while it is explained, then zoom back out to the full browser. Never open on a
+  cropped fragment of a page.
+- **A test run:** show the full browser for the whole run, at its real size, with the terminal visible; no crop.
+- **Stepping through a test** (Inspector, `page.pause()`, VS Code debugger, UI mode, trace viewer): the browser and the
+  IDE side by side, both fully visible, the current line highlighted in the IDE while the browser shows its effect.
+- The zooms are camera moves on the real recording (the code-walk renderer and the full-visual scenes both do them);
+  the recording itself is never cropped at capture.
+
 ## 2. The mix inside a lecture
 
 A lecture is a sequence of short beats, not a slide deck. Typical shapes:
