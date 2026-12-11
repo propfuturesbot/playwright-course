@@ -48,10 +48,27 @@ export function SignupPage() {
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   if (session && !busy) return <Navigate to="/dashboard" replace />;
 
+  /**
+   * Validate on blur: when a field loses focus, its own inline error appears or goes away.
+   * The error summary at the top still belongs to the submit (it appears only after one).
+   */
+  const validateField = (field: Field) => {
+    const message = validate({ name, email, password, workspaceName, terms })[field];
+    setErrors((previous) => {
+      if (previous[field] === message) return previous;
+      const next = { ...previous };
+      if (message) next[field] = message;
+      else delete next[field];
+      return next;
+    });
+  };
+
   const showErrors = (found: Errors) => {
+    setSubmitted(true);
     setErrors(found);
     // Move focus to the summary so screen readers and keyboards land on it.
     window.requestAnimationFrame(() => summaryRef.current?.focus());
@@ -105,7 +122,7 @@ export function SignupPage() {
       <div className="auth-card">
         <h1>Create workspace</h1>
 
-        {errorFields.length > 0 ? (
+        {submitted && errorFields.length > 0 ? (
           <div
             ref={summaryRef}
             className="notice notice-error error-summary"
@@ -152,6 +169,7 @@ export function SignupPage() {
               aria-invalid={invalid('name')}
               aria-describedby={describedBy('name')}
               onChange={(event) => setName(event.target.value)}
+              onBlur={() => validateField('name')}
             />
             <FieldError id={`${FIELD_IDS.name}-error`} message={errors.name} />
           </div>
@@ -167,6 +185,7 @@ export function SignupPage() {
               aria-invalid={invalid('email')}
               aria-describedby={describedBy('email')}
               onChange={(event) => setEmail(event.target.value)}
+              onBlur={() => validateField('email')}
             />
             <FieldError id={`${FIELD_IDS.email}-error`} message={errors.email} />
           </div>
@@ -183,6 +202,7 @@ export function SignupPage() {
                 aria-invalid={invalid('password')}
                 aria-describedby={errors.password ? `${FIELD_IDS.password}-error` : `${FIELD_IDS.password}-hint`}
                 onChange={(event) => setPassword(event.target.value)}
+                onBlur={() => validateField('password')}
               />
               <button
                 type="button"
@@ -210,6 +230,7 @@ export function SignupPage() {
               aria-invalid={invalid('workspaceName')}
               aria-describedby={describedBy('workspaceName')}
               onChange={(event) => setWorkspaceName(event.target.value)}
+              onBlur={() => validateField('workspaceName')}
             />
             <FieldError id={`${FIELD_IDS.workspaceName}-error`} message={errors.workspaceName} />
           </div>
@@ -224,12 +245,13 @@ export function SignupPage() {
                 aria-invalid={invalid('terms')}
                 aria-describedby={describedBy('terms')}
                 onChange={(event) => setTerms(event.target.checked)}
+                onBlur={() => validateField('terms')}
               />
               <label htmlFor={FIELD_IDS.terms}>I accept the terms</label>
             </div>
             <FieldError id={`${FIELD_IDS.terms}-error`} message={errors.terms} />
           </div>
-          <button type="submit" className="button button-primary button-wide" disabled={busy}>
+          <button type="submit" className="button button-primary button-wide auth-submit" disabled={busy}>
             Create workspace
           </button>
         </form>

@@ -1,0 +1,4 @@
+node_modules/
+out/
+# Media copied in by tools/codewalk.py from pilots/ (regenerated on every build)
+public/

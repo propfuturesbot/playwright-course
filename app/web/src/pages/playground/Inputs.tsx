@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import type { ClipboardEvent, KeyboardEvent } from 'react';
 import { Switch } from '../../components/Controls';
 import { Modal } from '../../components/Modal';
+import { COUNTRIES } from '../../lib/countries';
 import { Exercise, PlaygroundPage } from './Index';
 
 const TOPPINGS = ['Cheese', 'Mushrooms', 'Olives', 'Peppers'];
@@ -59,6 +60,52 @@ function CardField() {
       <p id="card-number-hint" className="field-hint">
         Formats as you type, in groups of four. {digits.length} of 16 digits entered.
       </p>
+    </div>
+  );
+}
+
+/**
+ * A search box that only listens to keydown. Its results follow the key presses, so
+ * `pressSequentially()` (one keydown per character) updates them and `fill()` (one input
+ * event, no keys) does not.
+ */
+function KeySearch() {
+  const [query, setQuery] = useState('');
+  const [keys, setKeys] = useState(0);
+
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    setKeys((count) => count + 1);
+    // The key has not changed the value yet; read it once the browser has applied it.
+    window.setTimeout(() => setQuery(input.value), 0);
+  };
+
+  const term = query.trim().toLowerCase();
+  const matches = term === '' ? [] : COUNTRIES.filter((country) => country.name.toLowerCase().includes(term));
+
+  return (
+    <div className="field">
+      <label htmlFor="key-search">Search as you type (keys only)</label>
+      <input
+        id="key-search"
+        type="search"
+        autoComplete="off"
+        placeholder="Country name"
+        aria-describedby="key-search-hint"
+        aria-controls="key-search-results"
+        onKeyDown={onKeyDown}
+      />
+      <p id="key-search-hint" className="field-hint">
+        Results follow key presses only. Keys pressed: {keys}.
+      </p>
+      <p className="result">
+        {term === '' ? 'No search yet' : `${matches.length} ${matches.length === 1 ? 'country matches' : 'countries match'} "${query.trim()}"`}
+      </p>
+      <ul id="key-search-results" className="plain-list key-search-results" aria-label="Country matches">
+        {matches.map((country) => (
+          <li key={country.code}>{country.name}</li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -199,6 +246,8 @@ export function InputsPage() {
   const [volume, setVolume] = useState(50);
   const [color, setColor] = useState('#1d4ed8');
   const [files, setFiles] = useState<string[]>([]);
+  const [meetingTime, setMeetingTime] = useState('');
+  const [reminderAt, setReminderAt] = useState('');
 
   const summary = {
     text,
@@ -213,6 +262,8 @@ export function InputsPage() {
     volume,
     color,
     files,
+    meetingTime,
+    reminderAt,
   };
 
   return (
@@ -347,6 +398,33 @@ export function InputsPage() {
             />
           </div>
         </div>
+      </Exercise>
+
+      <Exercise id="date-time-inputs" title="Time and date-time">
+        <p>
+          Native pickers. <code>fill()</code> takes <code>HH:mm</code> for a time and <code>yyyy-MM-ddTHH:mm</code> for a
+          date-time.
+        </p>
+        <div className="form-grid">
+          <div className="field">
+            <label htmlFor="input-time">Meeting time</label>
+            <input id="input-time" type="time" value={meetingTime} onChange={(event) => setMeetingTime(event.target.value)} />
+          </div>
+          <div className="field">
+            <label htmlFor="input-datetime">Reminder at</label>
+            <input
+              id="input-datetime"
+              type="datetime-local"
+              value={reminderAt}
+              onChange={(event) => setReminderAt(event.target.value)}
+            />
+          </div>
+        </div>
+      </Exercise>
+
+      <Exercise id="key-search" title="Search as you type">
+        <p>This box reacts to key presses only. Fill it in one step and nothing happens; press the keys and it searches.</p>
+        <KeySearch />
       </Exercise>
 
       <Exercise id="rich-text" title="Rich text">

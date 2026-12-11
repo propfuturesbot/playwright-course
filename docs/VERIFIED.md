@@ -48,6 +48,7 @@ otherwise.
 | 2026-12-10 | 12.3 lint on an added `page.pause()` (file not changed, text piped in) | `npx eslint --stdin --stdin-filename <spec>` | `playwright/no-page-pause` warning |
 | 2026-12-10 | 12.5 verbose API log | `DEBUG=pw:api npx playwright test course/lessons/12-05-pwdebug-console-and-debug-pw-api` | 1 passed; `pw:api` lines for every call, including request and response headers with the session cookie |
 | 2026-12-10 | 12.1 codegen flags on 1.66.0 | `npx playwright codegen --help` | flag list pasted in 12.1 `notes.md`; the viewport flag is `--viewport-size` |
+| 2026-12-11 | 7.2 pilot film run: both tests, Chromium, video on, slowMo 500 (terminal text and browser video from this one run) | `npx playwright test -c course/video/pilots/07-02/run/record.config.ts` with Orderly started by hand on port 4100 | 2 passed (4.0s); video 1280x720, 4.4 s; saved as course/video/pilots/07-02/run/run.mp4 and run-terminal.txt |
 
 ## Not run yet
 

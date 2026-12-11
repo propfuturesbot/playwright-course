@@ -1,4 +1,4 @@
-import { Link, Navigate, createBrowserRouter } from 'react-router';
+import { Link, createBrowserRouter, useParams } from 'react-router';
 import { RequireAuth } from './auth';
 import { Shell } from './components/Shell';
 import { useTitle } from './lib/hooks';
@@ -22,6 +22,19 @@ import { MousePage } from './pages/playground/Mouse';
 import { ShadowPage } from './pages/playground/Shadow';
 import { WaitingPage } from './pages/playground/Waiting';
 import { WindowsPage } from './pages/playground/Windows';
+import { CartPage } from './pages/store/Cart';
+import { CheckoutPage } from './pages/store/Checkout';
+import { LandingPage } from './pages/store/Landing';
+import { OrderConfirmedPage } from './pages/store/OrderConfirmed';
+import { ProductPage } from './pages/store/Product';
+import { ShopPage } from './pages/store/Shop';
+import { StoreShell } from './store/StoreShell';
+
+/** A fresh product page per SKU, so the quantity starts at 1 again. */
+function ProductRoute() {
+  const { sku = '' } = useParams();
+  return <ProductPage key={sku} />;
+}
 
 function NotFoundPage() {
   useTitle('Page not found');
@@ -39,6 +52,18 @@ function NotFoundPage() {
 }
 
 export const router = createBrowserRouter([
+  // The public storefront.
+  {
+    element: <StoreShell />,
+    children: [
+      { path: '/', element: <LandingPage /> },
+      { path: '/shop', element: <ShopPage /> },
+      { path: '/shop/:sku', element: <ProductRoute /> },
+      { path: '/cart', element: <CartPage /> },
+      { path: '/checkout', element: <CheckoutPage /> },
+      { path: '/order-confirmed/:number', element: <OrderConfirmedPage /> },
+    ],
+  },
   { path: '/login', element: <LoginPage /> },
   { path: '/signup', element: <SignupPage /> },
   {
@@ -50,7 +75,6 @@ export const router = createBrowserRouter([
         // Everything else needs a session.
         element: <RequireAuth />,
         children: [
-          { path: '/', element: <Navigate to="/dashboard" replace /> },
           { path: '/dashboard', element: <DashboardPage /> },
           { path: '/customers', element: <CustomersPage /> },
           { path: '/customers/new', element: <CustomerNewPage /> },

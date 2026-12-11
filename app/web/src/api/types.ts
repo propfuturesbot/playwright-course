@@ -183,3 +183,55 @@ export interface BulkResult {
   affected: string[];
   skipped: Array<{ id: string; reason: 'not_found' | 'has_open_orders' }>;
 }
+
+// ---- Store (public storefront) ----
+
+export type StoreSort = 'featured' | 'price-asc' | 'price-desc' | 'rating' | 'name';
+
+export interface StoreProduct {
+  id: string;
+  sku: string;
+  name: string;
+  category: string;
+  categorySlug: string;
+  /** Integer cents. */
+  price: number;
+  stock: number;
+  inStock: boolean;
+  description: string;
+  rating: number;
+  reviewCount: number;
+  image: string;
+}
+
+export interface StoreProductQuery {
+  q?: string;
+  category?: string;
+  sort?: StoreSort;
+  page?: number;
+  pageSize?: number;
+}
+
+export interface StoreCategory {
+  name: string;
+  slug: string;
+  description: string;
+  image: string;
+  productCount: number;
+}
+
+export interface CheckoutInput {
+  items: Array<{ sku: string; quantity: number }>;
+  contact: { name: string; email: string };
+  shipping: { line1: string; city: string; postcode: string; country: string };
+  payment: { cardNumber: string; expiry: string; cvc: string };
+}
+
+export interface CheckoutResult {
+  orderNumber: string;
+  orderId: string;
+  total: number;
+  status: 'paid';
+  cardLast4: string;
+  customerId: string;
+}

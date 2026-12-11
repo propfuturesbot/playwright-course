@@ -3,6 +3,8 @@ import type { FormEvent, ReactNode } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { ApiError, api, errorMessage } from '../api/client';
 import { safeNext, useAuth } from '../auth';
+import { ArrowRight, LogoMark, Search } from '../components/Icons';
+import { ThemeSwitch } from '../components/ThemeSwitch';
 import { useTitle } from '../lib/hooks';
 
 // Public demo credentials from the SPEC. They are test data, not secrets.
@@ -14,15 +16,67 @@ const DEMO_USERS = [
 ];
 const DEMO_PASSWORD = 'orderly123';
 
+const SHOWCASE = [
+  { slug: 'furniture', title: 'Furniture', tone: 'auth-card-peach' },
+  { slug: 'electronics', title: 'Electronics', tone: 'auth-card-lilac' },
+];
+
+/**
+ * Sign-in and sign-up frame: a split screen. Left, a teal showcase panel (decoration plus two
+ * category cards and a search that lead into the shop); right, the form column with the theme switch.
+ */
 export function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="auth-layout">
-      <header className="auth-header">
-        <span className="brand">Orderly</span>
-      </header>
-      <main id="main" className="auth-main">
-        {children}
-      </main>
+    <div className="auth-page">
+      <aside className="auth-panel" aria-label="The Orderly store">
+        <Link to="/" className="brand auth-panel-brand" aria-label="Orderly store home">
+          <LogoMark size={34} />
+          <span aria-hidden="true">Orderly</span>
+        </Link>
+        <p className="auth-headline">
+          Kit out the office.
+          <br />
+          Track every order.
+          <br />
+          Ship it all together.
+        </p>
+        <p className="auth-lede">Desks, chairs, electronics and software seats for small teams, with a back office to run it.</p>
+        <form className="auth-search" action="/shop" method="get" role="search" aria-label="Store">
+          <label htmlFor="auth-search" className="visually-hidden">
+            Find a product
+          </label>
+          <Search size={20} />
+          <input id="auth-search" name="q" type="search" placeholder="Find a product, like a task chair" />
+          <button type="submit" className="auth-search-go" aria-label="Find">
+            <ArrowRight size={20} />
+          </button>
+        </form>
+        <ul className="auth-cards">
+          {SHOWCASE.map((card) => (
+            <li key={card.slug}>
+              <Link to={`/shop?category=${card.slug}`} className={`auth-card-link ${card.tone}`}>
+                <span className="auth-card-title">{card.title}</span>
+                <img src={`/products/cat-${card.slug}.webp`} alt="" width={220} height={220} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link to="/shop" className="auth-panel-more">
+          Browse the whole store <ArrowRight size={20} />
+        </Link>
+      </aside>
+      <div className="auth-col">
+        <div className="auth-topbar">
+          <Link to="/" className="brand auth-topbar-brand" aria-label="Orderly home">
+            <LogoMark size={28} />
+            <span aria-hidden="true">Orderly</span>
+          </Link>
+          <ThemeSwitch />
+        </div>
+        <main id="main" className="auth-main">
+          {children}
+        </main>
+      </div>
     </div>
   );
 }
@@ -65,6 +119,7 @@ export function LoginPage() {
     <AuthLayout>
       <div className="auth-card">
         <h1>Sign in</h1>
+        <p className="auth-intro">Staff sign in to the back office: customers, orders and tasks.</p>
         <form onSubmit={onSubmit} noValidate>
           {error ? (
             <p className="notice notice-error" role="alert" id="login-error">
@@ -97,7 +152,7 @@ export function LoginPage() {
           </div>
           <button
             type="submit"
-            className="button button-primary button-wide"
+            className="button button-primary button-wide auth-submit"
             disabled={busy || email.trim() === '' || password === ''}
           >
             Sign in
@@ -125,7 +180,11 @@ export function LoginPage() {
             {DEMO_USERS.map((user) => (
               <tr key={user.email}>
                 <td>
-                  <code>{user.email}</code>
+                  {/* A line-break opportunity after "@" only; the text stays the same. */}
+                  <code>
+                    {user.email.split('@')[0]}@<wbr />
+                    {user.email.split('@')[1]}
+                  </code>
                 </td>
                 <td>{user.role}</td>
                 <td>{user.note}</td>

@@ -17,6 +17,18 @@ the page. Everything else is found by role, label or text. This file lists every
 | `order-status` | `/orders/:id` | Status badge next to the heading | A badge with no role |
 | `column-count-todo`, `column-count-doing`, `column-count-done` | `/tasks` | Task count of a column ("3 tasks") | The same text appears in every column |
 
+## Store pages
+
+| Test id | Page | Element | Why it has a test id |
+|---|---|---|---|
+| `cart-total` | `/cart` | Total of the order summary | The same amount shows as the subtotal |
+| `checkout-total` | `/checkout` | Total of the order summary | Same, and the Pay button repeats it |
+
+Everything else in the store is found by role and name: product cards are `article`s named by the product
+(`getByRole('article', { name: 'Task chair' }).getByRole('button', { name: 'Add to cart' })`), the product page's
+buy box is a region named by the product, the landing page's featured product is the region "Featured product",
+and the header cart link is named with its live count ("Cart, 2 items").
+
 ## Playground pages
 
 | Test id | Page | Element | Why it has a test id |
@@ -43,6 +55,9 @@ One section of `/playground/locators` ("Custom test attribute") uses `data-qa` i
   handler is attached.
 - `data-value="YYYY-MM-DD"` on the "Due date" field of the order form: the chosen date in ISO form.
 - `data-kind="success" | "error" | "info"` on each toast.
+- `data-category="office-supplies" | "furniture" | "electronics" | "software"` on store product cards, category
+  tiles and the product page.
+- `data-company-of="<customer id>"` on the company text of each `/customers` row (used to detect truncation).
 - `data-task-id` on task cards and `data-item` on the rows of the "Priorities" list.
 - The invoice page (`/api/orders/:id/invoice`) is rendered by the server; its test ids are listed in
   `server/CONTRACT-NOTES.md`.

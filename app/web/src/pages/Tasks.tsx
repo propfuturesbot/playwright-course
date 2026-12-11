@@ -76,6 +76,24 @@ function Board() {
     }
   };
 
+  /**
+   * Optimistic update with rollback: the checkbox (and the card's column) change at once,
+   * then the API call runs. If it fails (try localStorage `orderly.fail`), the board goes
+   * back to how it was and an error toast says "Could not update task".
+   */
+  const setDone = async (task: Task, done: boolean) => {
+    const before = tasks;
+    const column: TaskColumn = done ? 'done' : 'todo';
+    const position = inColumn(tasks, column).length;
+    setLocal(applyMove(tasks, task.id, column, position));
+    try {
+      setLocal(await api.reorderTask(task.id, column, position));
+    } catch {
+      setLocal(before);
+      toast.error('Could not update task');
+    }
+  };
+
   const onDragOver = (event: DragEvent<HTMLUListElement>, column: TaskColumn) => {
     event.preventDefault();
     event.dataTransfer.dropEffect = 'move';
@@ -167,7 +185,16 @@ function Board() {
                       setOver(null);
                     }}
                   >
-                    <div className="task-title">{task.title}</div>
+                    <div className="task-title-row">
+                      <input
+                        type="checkbox"
+                        className="task-done"
+                        aria-label={`Done: ${task.title}`}
+                        checked={task.column === 'done'}
+                        onChange={(event) => void setDone(task, event.target.checked)}
+                      />
+                      <div className="task-title">{task.title}</div>
+                    </div>
                     <div className="task-meta">
                       {assignee ? <span>{assignee}</span> : null}
                       {task.dueDate ? <span title={formatDate(task.dueDate)}>{dueLabel(task.dueDate, now)}</span> : null}

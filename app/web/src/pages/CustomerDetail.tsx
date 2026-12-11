@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react';
-import type { DragEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { DragEvent, FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { api, errorMessage } from '../api/client';
+import { ApiError, api, errorMessage } from '../api/client';
 import type { Customer } from '../api/types';
-import { Badge, LoadError, Tooltip } from '../components/Controls';
+import { Badge, FieldError, LoadError, Tooltip } from '../components/Controls';
 import { Copy } from '../components/Icons';
+import { Modal } from '../components/Modal';
 import { TabPanel, Tabs } from '../components/Tabs';
 import { useToast } from '../components/Toasts';
 import { countryName } from '../lib/countries';
@@ -21,6 +22,150 @@ const TABS: Array<{ id: TabId; label: string }> = [
   { id: 'files', label: 'Files' },
 ];
 
+/**
+ * "Change photo": the file input does not exist until the button is clicked. The click
+ * creates a hidden `<input type="file" accept="image/*">`, opens the file chooser and removes
+ * the input again, so a test has to use the `filechooser` event. The photo stays in the
+ * browser (an object URL); nothing is uploaded.
+ */
+function CustomerPhoto({ name }: { name: string }) {
+  const [photo, setPhoto] = useState<{ url: string; fileName: string } | null>(null);
+
+  useEffect(() => {
+    if (!photo) return;
+    return () => URL.revokeObjectURL(photo.url);
+  }, [photo]);
+
+  const choose = () => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.hidden = true;
+    const cleanUp = () => input.remove();
+    input.addEventListener('change', () => {
+      const file = input.files?.[0];
+      if (file && file.type.startsWith('image/')) setPhoto({ url: URL.createObjectURL(file), fileName: file.name });
+      cleanUp();
+    });
+    input.addEventListener('cancel', cleanUp);
+    document.body.append(input);
+    input.click();
+  };
+
+  return (
+    <div className="customer-photo">
+      {photo ? (
+        <img className="customer-photo-image" src={photo.url} alt={`Photo of ${name}`} width={96} height={96} />
+      ) : (
+        <div className="customer-photo-empty" aria-hidden="true">
+          {name
+            .split(' ')
+            .map((part) => part[0])
+            .join('')
+            .slice(0, 2)}
+        </div>
+      )}
+      <div>
+        <button type="button" className="button button-small" onClick={choose}>
+          Change photo
+        </button>
+        <p className="field-hint">{photo ? `Preview of ${photo.fileName}. Kept in this browser only.` : 'No photo yet.'}</p>
+      </div>
+    </div>
+  );
+}
+
+type QuickEditField = 'name' | 'email';
+
+/** "Quick edit": a modal dialog "Edit customer" with Name and Email, Save and Cancel. */
+function QuickEditDialog({
+  customer,
+  etag,
+  onClose,
+  onSaved,
+}: {
+  customer: Customer;
+  etag: string | null;
+  onClose: () => void;
+  onSaved: () => void;
+}) {
+  const toast = useToast();
+  const [name, setName] = useState(customer.name);
+  const [email, setEmail] = useState(customer.email);
+  const [errors, setErrors] = useState<Partial<Record<QuickEditField, string>>>({});
+  const [busy, setBusy] = useState(false);
+
+  const onSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    const found: Partial<Record<QuickEditField, string>> = {};
+    if (name.trim() === '') found.name = 'Enter a name.';
+    if (email.trim() === '') found.email = 'Enter an email address.';
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
+    setBusy(true);
+    try {
+      await api.patchCustomer(customer.id, { name: name.trim(), email: email.trim() }, etag);
+      toast.success('Customer saved');
+      onSaved();
+    } catch (caught) {
+      setBusy(false);
+      if (caught instanceof ApiError && (caught.fields.name || caught.fields.email)) {
+        setErrors({ name: caught.fields.name, email: caught.fields.email });
+      } else if (caught instanceof ApiError && caught.code === 'duplicate_email') {
+        setErrors({ email: caught.message });
+      } else {
+        toast.error(errorMessage(caught));
+      }
+    }
+  };
+
+  return (
+    <Modal
+      id="quick-edit-dialog"
+      title="Edit customer"
+      onClose={onClose}
+      actions={
+        <>
+          <button type="button" className="button" onClick={onClose}>
+            Cancel
+          </button>
+          <button type="submit" form="quick-edit-form" className="button button-primary" disabled={busy}>
+            Save
+          </button>
+        </>
+      }
+    >
+      <form id="quick-edit-form" onSubmit={(event) => void onSubmit(event)} noValidate>
+        <div className="field">
+          <label htmlFor="quick-edit-name">Name</label>
+          <input
+            id="quick-edit-name"
+            type="text"
+            maxLength={100}
+            value={name}
+            aria-invalid={errors.name ? true : undefined}
+            aria-describedby={errors.name ? 'quick-edit-name-error' : undefined}
+            onChange={(event) => setName(event.target.value)}
+          />
+          <FieldError id="quick-edit-name-error" message={errors.name} />
+        </div>
+        <div className="field">
+          <label htmlFor="quick-edit-email">Email</label>
+          <input
+            id="quick-edit-email"
+            type="email"
+            value={email}
+            aria-invalid={errors.email ? true : undefined}
+            aria-describedby={errors.email ? 'quick-edit-email-error' : undefined}
+            onChange={(event) => setEmail(event.target.value)}
+          />
+          <FieldError id="quick-edit-email-error" message={errors.email} />
+        </div>
+      </form>
+    </Modal>
+  );
+}
+
 function Overview({ customer }: { customer: Customer }) {
   const toast = useToast();
   const [copied, setCopied] = useState(false);
@@ -36,6 +181,8 @@ function Overview({ customer }: { customer: Customer }) {
   };
 
   return (
+    <>
+    <CustomerPhoto key={customer.id} name={customer.name} />
     <dl className="details">
       <div>
         <dt>Email</dt>
@@ -89,6 +236,7 @@ function Overview({ customer }: { customer: Customer }) {
         <dd className="pre-wrap">{customer.notes || 'None'}</dd>
       </div>
     </dl>
+    </>
   );
 }
 
@@ -255,6 +403,7 @@ export function CustomerDetailPage() {
   const customer = loaded.data?.data;
   useTitle(customer ? customer.name : 'Customer');
   const [tab, setTab] = useState<TabId>('overview');
+  const [quickEdit, setQuickEdit] = useState(false);
 
   if (loaded.error) {
     return (
@@ -302,6 +451,9 @@ export function CustomerDetailPage() {
       <div className="page-header">
         <h1>{customer.name}</h1>
         <div className="page-actions">
+          <button type="button" className="button" onClick={() => setQuickEdit(true)}>
+            Quick edit
+          </button>
           <Link to={`/customers/${customer.id}/edit`} className="button">
             Edit
           </Link>
@@ -326,6 +478,17 @@ export function CustomerDetailPage() {
         <TabPanel idPrefix="customer" id="files">
           <Files customerId={customer.id} />
         </TabPanel>
+      ) : null}
+      {quickEdit ? (
+        <QuickEditDialog
+          customer={customer}
+          etag={loaded.data?.etag ?? null}
+          onClose={() => setQuickEdit(false)}
+          onSaved={() => {
+            setQuickEdit(false);
+            loaded.reload();
+          }}
+        />
       ) : null}
     </>
   );

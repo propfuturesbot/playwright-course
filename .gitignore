@@ -11,3 +11,15 @@ allure-results/
 allure-report/
 playwright/.auth/
 .DS_Store
+
+# Pilot renders and audio (large, regenerated)
+course/video/pilots/**/*.mp4
+course/video/pilots/**/*.mp3
+course/video/pilots/**/*.wav
+course/video/pilots/**/frames/
+
+# Design review captures and mock comps (working material)
+app/web/.impeccable/review/
+app/web/.impeccable/mocks/
+# Pilot recording run output
+course/video/pilots/**/run/results/

@@ -14,10 +14,12 @@ the server does, with the exact shapes. The machine-readable version is `GET /ap
   |---|---|---|
   | 400 | `bad_request` | Malformed JSON |
   | 401 | `unauthorized` | No session or a bad or expired token |
+  | 402 | `card_declined` | Store checkout with the declined test card `4000 0000 0000 0002` (`fields["payment.cardNumber"]` set) |
   | 401 | `invalid_credentials` | Login with a wrong email or password (message `Wrong email or password.`) |
   | 403 | `forbidden` | The role does not allow the action |
   | 404 | `not_found` | Unknown id, unknown `/api` path, or an id of another workspace |
   | 409 | `duplicate_email` | Customer email used in the workspace; signup email already has an account (`fields.email` set) |
+  | 409 | `out_of_stock` | Store checkout asks for more than is in stock (`fields["items.<i>.quantity"]` set) |
   | 409 | `customer_has_orders` | Deleting a customer with orders that are not cancelled |
   | 409 | `illegal_status_transition` | Illegal order status move |
   | 409 | `order_locked` | Editing a shipped or cancelled order |
@@ -132,6 +134,38 @@ the server does, with the exact shapes. The machine-readable version is `GET /ap
 - `POST /api/tasks/reorder` 200: `{ id, column, position }`; a `position` past the end means "last". Both columns are
   renumbered from 0. Returns **all** tasks as `{ items, total }`.
 - There is no endpoint to delete a task.
+
+## Store (public storefront)
+
+No sign-in needed. With a session the store works in the caller's workspace, without one in the default workspace
+"Demo Company" (`ws_demo`). Only active products are sold (22 of the 24; `prd_006` and `prd_018` are inactive).
+Store details (description, rating, review count, image) are fixed seed values per SKU in `src/catalog.ts`; ids,
+names, prices and stock are the products table's.
+
+- Product shape: `{ id, sku, name, category, categorySlug, price, stock, inStock, description, rating, reviewCount,
+  image }`. `rating` has one decimal (3.6 to 4.9); `image` is `/products/<sku in lower case>.webp`, served by the web app.
+- `GET /api/store/products`: `{ items, page, pageSize, total }`. Query: `q` (name, SKU or description, any case),
+  `category` (slug such as `furniture`, or the name), `sort` = `featured` (default: `reviewCount * rating`, highest
+  first) | `price-asc` | `price-desc` | `rating` | `name`, `page` from 1, `pageSize` 1 to 48 (default 12). Ties break by id.
+  Anything else is 422.
+- `GET /api/store/products/:sku`: one product; the SKU is matched in any letter case. Unknown or inactive is 404.
+- `GET /api/store/categories`: `{ items: [{ name, slug, description, image, productCount }], total }` in the order
+  Office supplies, Furniture, Electronics, Software; `image` is `/products/cat-<slug>.webp`.
+- `POST /api/store/checkout` 201:
+  `{ items: [{ sku | productId, quantity 1 to 99 }] (1 to 50), contact: { name, email }, shipping: { line1, city,
+  postcode, country (two letters) }, payment: { cardNumber, expiry "MM/YY", cvc (3 or 4 digits) } }`.
+  Returns `{ orderNumber, orderId, total, status: "paid", cardLast4, customerId }` and `Location: /api/orders/<id>`.
+  - Test cards only: `4242 4242 4242 4242` is paid; `4000 0000 0000 0002` is 402 `card_declined`; any other number
+    (spaces and dashes are ignored) is 422 with `fields["payment.cardNumber"]`. An expiry before the current month is 422.
+  - Lines for the same product are merged. Stock is checked first: more than in stock is 409 `out_of_stock` and
+    nothing changes.
+  - The customer is found by email in the workspace, or created (`status` active, `tier` standard, `country` from
+    the shipping address, note "Created by a web store checkout."). The order gets the next number, status `paid`,
+    priority `normal`, no discount, unit prices from the products, and the note
+    `Web store order, paid by test card ending 4242. Ship to <address>.` Stock goes down by the quantities.
+  - Only the last four digits of the card are stored (table `payments`, with the amount); the card number, expiry
+    and CVC are never stored or returned.
+  - The audit entry is written as for every POST; without a session it is listed under "Demo Company".
 
 ## Reports, widgets, users
 

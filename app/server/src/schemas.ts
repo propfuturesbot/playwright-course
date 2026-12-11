@@ -404,3 +404,128 @@ export const AttachmentParams = z.object({
   id: z.string().max(50).openapi({ param: { name: 'id', in: 'path' }, example: 'cus_001' }),
   attachmentId: z.string().max(50).openapi({ param: { name: 'attachmentId', in: 'path' }, example: 'att_001' }),
 });
+
+// ---- Store (public storefront) ----
+export const STORE_SORTS = ['featured', 'price-asc', 'price-desc', 'rating', 'name'] as const;
+export const StoreProductSchema = z
+  .object({
+    id: z.string().openapi({ example: 'prd_008' }),
+    sku: z.string().openapi({ example: 'FUR-002' }),
+    name: z.string().openapi({ example: 'Task chair' }),
+    category: z.string().openapi({ example: 'Furniture' }),
+    categorySlug: z.string().openapi({ example: 'furniture' }),
+    price: z.number().int().openapi({ description: 'Integer cents' }),
+    stock: z.number().int(),
+    inStock: z.boolean(),
+    description: z.string(),
+    rating: z.number().openapi({ description: 'One decimal, 3.6 to 4.9', example: 4.6 }),
+    reviewCount: z.number().int(),
+    image: z.string().openapi({ example: '/products/fur-002.webp' }),
+  })
+  .openapi('StoreProduct');
+export type StoreProduct = z.infer<typeof StoreProductSchema>;
+export const StoreProductListSchema = z
+  .object({
+    items: z.array(StoreProductSchema),
+    page: z.number().int(),
+    pageSize: z.number().int(),
+    total: z.number().int(),
+  })
+  .openapi('StoreProductList');
+export const StoreProductQuerySchema = z.object({
+  q: z.string().max(100).optional(),
+  category: z.string().max(100).optional().openapi({ description: 'Category slug (`furniture`) or name (`Furniture`)' }),
+  sort: filter(STORE_SORTS),
+  page: z.string().regex(/^[1-9]\d{0,5}$/, 'page must be a whole number from 1.').optional(),
+  pageSize: z.string().regex(/^([1-9]|[1-3]\d|4[0-8])$/, 'pageSize must be 1 to 48.').optional(),
+});
+export const SkuParam = z.object({
+  sku: z.string().max(50).openapi({ param: { name: 'sku', in: 'path' }, example: 'FUR-002' }),
+});
+export const StoreCategorySchema = z
+  .object({
+    name: z.string().openapi({ example: 'Furniture' }),
+    slug: z.string().openapi({ example: 'furniture' }),
+    description: z.string(),
+    image: z.string().openapi({ example: '/products/cat-furniture.webp' }),
+    productCount: z.number().int(),
+  })
+  .openapi('StoreCategory');
+export const StoreCategoryListSchema = z
+  .object({ items: z.array(StoreCategorySchema), total: z.number().int() })
+  .openapi('StoreCategoryList');
+
+const digitsOnly = (value: string) => value.replace(/[\s-]/g, '');
+export const CheckoutSchema = z
+  .object({
+    items: z
+      .array(
+        z.object({
+          sku: z.string().trim().max(50).optional(),
+          productId: z.string().trim().max(50).optional(),
+          quantity: z
+            .number({ error: 'Quantity must be a number.' })
+            .int('Quantity must be a whole number.')
+            .min(1, 'Quantity must be at least 1.')
+            .max(99, 'Quantity must be at most 99.'),
+        }),
+        { error: 'Items are required.' },
+      )
+      .min(1, 'The cart is empty.')
+      .max(50, 'At most 50 items.'),
+    contact: z.object(
+      {
+        name: requiredText('Name', 100),
+        email: email('Email'),
+      },
+      { error: 'Contact is required.' },
+    ),
+    shipping: z.object(
+      {
+        line1: requiredText('Address', 200),
+        city: requiredText('City', 100),
+        postcode: requiredText('Postcode', 20),
+        country: z
+          .string({ error: 'Country is required.' })
+          .trim()
+          .regex(/^[A-Za-z]{2}$/, 'Country must be a two-letter code.')
+          .toUpperCase(),
+      },
+      { error: 'Shipping is required.' },
+    ),
+    payment: z.object(
+      {
+        cardNumber: z
+          .string({ error: 'Card number is required.' })
+          .transform(digitsOnly)
+          .pipe(z.string().regex(/^\d{12,19}$/, 'Enter the card number.')),
+        expiry: z
+          .string({ error: 'Expiry is required.' })
+          .trim()
+          .regex(/^(0[1-9]|1[0-2])\s?\/\s?\d{2}$/, 'Expiry must look like MM/YY.'),
+        cvc: z
+          .string({ error: 'CVC is required.' })
+          .trim()
+          .regex(/^\d{3,4}$/, 'CVC must be 3 or 4 digits.'),
+      },
+      { error: 'Payment is required.' },
+    ),
+  })
+  .openapi('CheckoutRequest', {
+    example: {
+      items: [{ sku: 'FUR-002', quantity: 1 }],
+      contact: { name: 'Robin Vale', email: 'robin.vale@example.test' },
+      shipping: { line1: '12 Harbour Road', city: 'Portsmouth', postcode: 'PO1 2AB', country: 'GB' },
+      payment: { cardNumber: '4242 4242 4242 4242', expiry: '12/30', cvc: '123' },
+    },
+  });
+export const CheckoutResultSchema = z
+  .object({
+    orderNumber: z.string().openapi({ example: 'ORD-1041' }),
+    orderId: z.string().openapi({ example: 'ord_041' }),
+    total: z.number().int().openapi({ description: 'Integer cents' }),
+    status: z.literal('paid'),
+    cardLast4: z.string().openapi({ example: '4242' }),
+    customerId: z.string().openapi({ example: 'cus_061' }),
+  })
+  .openapi('CheckoutResult');

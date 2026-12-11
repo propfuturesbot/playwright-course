@@ -4,7 +4,7 @@ import { bodyLimit } from 'hono/body-limit';
 import { getCookie } from 'hono/cookie';
 import { HTTPException } from 'hono/http-exception';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
-import { type Config, MAX_JSON_BYTES, MAX_UPLOAD_BYTES, SESSION_COOKIE, VERSION } from './config.ts';
+import { type Config, DEMO_WORKSPACE_ID, MAX_JSON_BYTES, MAX_UPLOAD_BYTES, SESSION_COOKIE, VERSION } from './config.ts';
 import { type Db, get, openDb, run } from './db.ts';
 import { docsPage } from './docs.ts';
 import { type Fields, ApiError, errorBody } from './errors.ts';
@@ -13,6 +13,7 @@ import { findAuth, registerAuth } from './routes/auth.ts';
 import { registerCustomers } from './routes/customers.ts';
 import { registerMisc } from './routes/misc.ts';
 import { registerOrders } from './routes/orders.ts';
+import { registerStore } from './routes/store.ts';
 import { registerTesting } from './routes/testing.ts';
 import { ensureDemoWorkspace } from './seed.ts';
 import { serveWeb } from './static.ts';
@@ -82,7 +83,9 @@ export async function createApp(config: Config): Promise<Orderly> {
     await next();
     if (['GET', 'HEAD', 'OPTIONS'].includes(c.req.method)) return;
     const auth = c.get('auth');
-    const workspaceId = auth && get(db, 'SELECT 1 AS x FROM workspaces WHERE id = ?', auth.workspaceId) ? auth.workspaceId : null;
+    let workspaceId = auth && get(db, 'SELECT 1 AS x FROM workspaces WHERE id = ?', auth.workspaceId) ? auth.workspaceId : null;
+    // The public store works in "Demo Company" without a session, so its calls are listed there.
+    if (!auth && c.req.path.startsWith('/api/store/')) workspaceId = DEMO_WORKSPACE_ID;
     run(
       db, 'INSERT INTO audit (workspace_id, at, user_id, method, path, status) VALUES (?, ?, ?, ?, ?, ?)',
       workspaceId, new Date().toISOString(), auth?.user.id ?? null, c.req.method, c.req.path.slice(0, 500), c.res.status,
@@ -109,6 +112,7 @@ export async function createApp(config: Config): Promise<Orderly> {
   registerAuth(app, deps);
   registerCustomers(app, deps);
   registerOrders(app, deps);
+  registerStore(app, deps);
   if (config.testApi) registerTesting(app, deps);
 
   app.openAPIRegistry.registerComponent('securitySchemes', 'bearerAuth', {
@@ -135,7 +139,7 @@ export async function createApp(config: Config): Promise<Orderly> {
     servers: [{ url: '/', description: 'This server' }],
     tags: [
       { name: 'System' }, { name: 'Auth' }, { name: 'Customers' }, { name: 'Attachments' }, { name: 'Products' },
-      { name: 'Orders' }, { name: 'Tasks' }, { name: 'Reports' }, { name: 'Widgets' }, { name: 'Users' },
+      { name: 'Orders' }, { name: 'Store' }, { name: 'Tasks' }, { name: 'Reports' }, { name: 'Widgets' }, { name: 'Users' },
       ...(config.testApi ? [{ name: 'Test support' }] : []),
     ],
   });

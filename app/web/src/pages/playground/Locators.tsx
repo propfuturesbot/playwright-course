@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import type { FormEvent } from 'react';
+import { Link, useSearchParams } from 'react-router';
 import { formatMoney } from '../../lib/format';
 import { Exercise, PlaygroundPage } from './Index';
 
@@ -40,7 +42,98 @@ function AddressCard({ id, title }: { id: string; title: string }) {
   );
 }
 
+/**
+ * The "Newsletter" sign-up in two markup versions. `?layout=v2` changes only the DOM structure,
+ * ids and CSS classes; the visible text, roles and accessible names stay the same. So a CSS or
+ * XPath locator written against v1 (`#nl-box .btn-primary.submit-js`) breaks on v2, while
+ * `getByRole('region', { name: 'Newsletter' }).getByRole('button', { name: 'Subscribe' })` keeps working.
+ */
+function NewsletterSignup({ version }: { version: 'v1' | 'v2' }) {
+  const [email, setEmail] = useState('');
+  const [result, setResult] = useState<string | null>(null);
+
+  const onSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const value = email.trim();
+    setResult(value === '' ? 'Enter an email address first' : `Subscribed ${value}`);
+  };
+
+  const message = <p className="result">{result ?? 'Not subscribed yet'}</p>;
+
+  if (version === 'v1') {
+    // v1: the "legacy" markup, an id- and class-heavy div soup.
+    return (
+      <section id="nl-section" className="newsletter-v1 subpanel" aria-labelledby="nl-title">
+        <div id="nl-box" className="newsletter-box">
+          <div className="nl-header">
+            <h3 id="nl-title" className="nl-title">
+              Newsletter
+            </h3>
+          </div>
+          <form id="nl-form" className="nl-form" onSubmit={onSubmit} noValidate>
+            <div className="nl-row form-row">
+              <div className="nl-col">
+                <label htmlFor="nl-email" className="nl-label">
+                  Email address
+                </label>
+              </div>
+              <div className="nl-col">
+                <input
+                  id="nl-email"
+                  className="form-input nl-input"
+                  type="email"
+                  autoComplete="off"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                />
+              </div>
+            </div>
+            <div className="nl-row nl-actions">
+              <button type="submit" className="btn-primary submit-js">
+                Subscribe
+              </button>
+            </div>
+          </form>
+          <div className="nl-footer">{message}</div>
+        </div>
+      </section>
+    );
+  }
+
+  // v2: the same content after a "redesign": new class names, new ids, other wrappers.
+  return (
+    <section className="signup-card" aria-labelledby="newsletter-heading">
+      <header className="signup-card__header">
+        <h3 id="newsletter-heading">Newsletter</h3>
+      </header>
+      <form className="signup-card__form" onSubmit={onSubmit} noValidate>
+        <p className="signup-card__field">
+          <label htmlFor="newsletter-email">Email address</label>
+          <span className="signup-card__control">
+            <input
+              id="newsletter-email"
+              className="signup-card__input"
+              type="email"
+              autoComplete="off"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+            />
+          </span>
+        </p>
+        <footer className="signup-card__footer">
+          <button type="submit" className="button button-primary signup-card__submit">
+            Subscribe
+          </button>
+        </footer>
+      </form>
+      {message}
+    </section>
+  );
+}
+
 export function LocatorsPage() {
+  const [params] = useSearchParams();
+  const layout = params.get('layout') === 'v2' ? 'v2' : 'v1';
   const [cart, setCart] = useState<string[]>([]);
   const [feedback, setFeedback] = useState(false);
   const [coupon, setCoupon] = useState(false);
@@ -182,6 +275,21 @@ export function LocatorsPage() {
         <p className="result" data-qa="plan-result">
           {plan ? `${plan} plan chosen` : 'No plan chosen'}
         </p>
+      </Exercise>
+
+      <Exercise id="markup-versions" title="Markup versions">
+        <p>
+          The sign-up below exists in two markup versions. Layout {layout} is shown. The text, roles and names stay the
+          same; only the HTML structure and CSS classes change.
+        </p>
+        <p>
+          {layout === 'v1' ? (
+            <Link to="?layout=v2">Switch to layout v2</Link>
+          ) : (
+            <Link to="?layout=v1">Switch to layout v1</Link>
+          )}
+        </p>
+        <NewsletterSignup key={layout} version={layout} />
       </Exercise>
     </PlaygroundPage>
   );

@@ -109,6 +109,14 @@ CREATE TABLE IF NOT EXISTS attachments (
   content BLOB NOT NULL,
   PRIMARY KEY (workspace_id, id)
 );
+CREATE TABLE IF NOT EXISTS payments (
+  workspace_id TEXT NOT NULL,
+  order_id TEXT NOT NULL,
+  card_last4 TEXT NOT NULL,
+  amount INTEGER NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (workspace_id, order_id)
+);
 CREATE TABLE IF NOT EXISTS audit (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   workspace_id TEXT,
@@ -122,7 +130,7 @@ CREATE INDEX IF NOT EXISTS audit_workspace ON audit (workspace_id);
 `;
 
 /** Tables whose rows belong to a workspace and are rebuilt by the seed. */
-export const DATA_TABLES = ['customers', 'products', 'orders', 'tasks', 'attachments', 'counters', 'audit'] as const;
+export const DATA_TABLES = ['customers', 'products', 'orders', 'tasks', 'attachments', 'payments', 'counters', 'audit'] as const;
 
 export function openDb(dbPath: string): Db {
   if (dbPath !== ':memory:') {

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ApiError, api, errorMessage } from '../api/client';
@@ -82,6 +82,24 @@ function validate(state: FormState): Errors {
   return errors;
 }
 
+/**
+ * The error summary's entries: one link per field with an error, named by the field (not by the
+ * message, which already shows next to the field). Each link moves focus to its field.
+ */
+function summaryItems(errors: Errors, state: FormState): Array<{ target: string; label: string }> {
+  const items: Array<{ target: string; label: string }> = [];
+  if (errors.customerId) items.push({ target: 'order-customer', label: 'Customer' });
+  if (errors.lines) items.push({ target: 'order-add-line', label: 'Line items' });
+  state.lines.forEach((line, index) => {
+    if (errors[`lines.${index}.productId`]) items.push({ target: `line-${line.key}-product`, label: `Product on line ${index + 1}` });
+    if (errors[`lines.${index}.quantity`]) items.push({ target: `line-${line.key}-quantity`, label: `Quantity on line ${index + 1}` });
+  });
+  if (errors.dueDate) items.push({ target: 'order-due-date', label: 'Due date' });
+  if (errors.shipAfter) items.push({ target: 'order-ship-after', label: 'Ship after' });
+  if (errors.note) items.push({ target: 'order-note', label: 'Note' });
+  return items;
+}
+
 function OrderForm({ order, onSaved }: { order: Order | null; onSaved: (order: Order) => void }) {
   const toast = useToast();
   const [state, setState] = useState<FormState>(() => (order ? fromOrder(order) : NEW_ORDER));
@@ -133,11 +151,21 @@ function OrderForm({ order, onSaved }: { order: Order | null; onSaved: (order: O
     note: state.note,
   });
 
+  const summaryRef = useRef<HTMLDivElement>(null);
+  const [showSummary, setShowSummary] = useState(false);
+  const focusSummary = () => {
+    setShowSummary(true);
+    window.requestAnimationFrame(() => summaryRef.current?.focus());
+  };
+
   const check = (): boolean => {
     setFormError(null);
     const found = validate(state);
     setErrors(found);
-    return Object.keys(found).length === 0;
+    const ok = Object.keys(found).length === 0;
+    if (ok) setShowSummary(false);
+    else focusSummary();
+    return ok;
   };
 
   const save = async (place: boolean) => {
@@ -161,6 +189,7 @@ function OrderForm({ order, onSaved }: { order: Order | null; onSaved: (order: O
       if (caught instanceof ApiError && caught.status === 422 && Object.keys(caught.fields).length > 0) {
         setErrors(caught.fields);
         setFormError('The server did not accept the order. Check the marked fields.');
+        focusSummary();
       } else {
         setFormError(errorMessage(caught));
       }
@@ -177,6 +206,36 @@ function OrderForm({ order, onSaved }: { order: Order | null; onSaved: (order: O
   return (
     <>
       <form className="form" onSubmit={onSubmit} noValidate aria-label="Order">
+        {showSummary && summaryItems(errors, state).length > 0 ? (
+          <div
+            ref={summaryRef}
+            className="notice notice-error error-summary"
+            role="group"
+            aria-labelledby="order-summary-title"
+            tabIndex={-1}
+          >
+            <h2 id="order-summary-title">
+              {summaryItems(errors, state).length === 1
+                ? 'Fix 1 field before you go on'
+                : `Fix ${summaryItems(errors, state).length} fields before you go on`}
+            </h2>
+            <ul>
+              {summaryItems(errors, state).map((item) => (
+                <li key={item.target}>
+                  <a
+                    href={`#${item.target}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      document.getElementById(item.target)?.focus();
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         {formError ? (
           <p className="notice notice-error" role="alert">
             {formError}
@@ -286,6 +345,7 @@ function OrderForm({ order, onSaved }: { order: Order | null; onSaved: (order: O
           })}
           <button
             type="button"
+            id="order-add-line"
             className="button"
             onClick={() =>
               setState((previous) => ({

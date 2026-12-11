@@ -1,0 +1,8 @@
+npx playwright test -c course/video/pilots/07-02/run/record.config.ts
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/07-02-getbyrole-first-and-why/get-by-role.spec.ts:4:1 › sign in with role locators only (2.9s)
+  ✓  2 [chromium] › course/lessons/07-02-getbyrole-first-and-why/get-by-role.spec.ts:23:1 › the name option: string, exact and regex (733ms)
+
+  2 passed (4.0s)

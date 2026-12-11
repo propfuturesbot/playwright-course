@@ -1,0 +1,861 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T01:25:06+00:00",
+  "title": "Design System: Orderly",
+  "extensions": {
+    "colorMeta": {
+      "royal-blue": {
+        "role": "primary",
+        "displayName": "Royal Blue",
+        "canonical": "#2a4fd8",
+        "tonalRamp": [
+          "#010330",
+          "#09195e",
+          "#1a3391",
+          "#2c4fc7",
+          "#4671f3",
+          "#6e98ff",
+          "#9dc1ff",
+          "#d3eeff"
+        ]
+      },
+      "royal-blue-deep": {
+        "role": "primary",
+        "displayName": "Royal Blue Deep",
+        "canonical": "#2243c0",
+        "tonalRamp": [
+          "#01042d",
+          "#0a1b5a",
+          "#1c358c",
+          "#2f52c0",
+          "#4973eb",
+          "#7199fe",
+          "#a0c2ff",
+          "#d5eeff"
+        ]
+      },
+      "royal-blue-wash": {
+        "role": "primary",
+        "displayName": "Royal Blue Wash",
+        "canonical": "#e8edff",
+        "tonalRamp": [
+          "#0a0b10",
+          "#22242b",
+          "#3c3f4a",
+          "#595d6b",
+          "#787d8c",
+          "#9a9eab",
+          "#c1c4ce",
+          "#eceef6"
+        ]
+      },
+      "royal-blue-wash-ink": {
+        "role": "primary",
+        "displayName": "Royal Blue Wash Ink",
+        "canonical": "#1d3aa8",
+        "tonalRamp": [
+          "#02062a",
+          "#0d1d55",
+          "#1f3884",
+          "#3354b7",
+          "#4e75e0",
+          "#769af5",
+          "#a4c2ff",
+          "#d7eeff"
+        ]
+      },
+      "night-blue": {
+        "role": "primary",
+        "displayName": "Night Blue",
+        "canonical": "#3d66f2",
+        "tonalRamp": [
+          "#010330",
+          "#0a195f",
+          "#1a3392",
+          "#2d4ec8",
+          "#4770f4",
+          "#6f98ff",
+          "#9ec1ff",
+          "#d3eeff"
+        ]
+      },
+      "night-blue-text": {
+        "role": "primary",
+        "displayName": "Night Blue Text",
+        "canonical": "#8fa6ff",
+        "tonalRamp": [
+          "#050822",
+          "#182048",
+          "#2e3a72",
+          "#4757a0",
+          "#6477c6",
+          "#889adf",
+          "#b2c2f9",
+          "#e1edff"
+        ]
+      },
+      "showcase-teal": {
+        "role": "secondary",
+        "displayName": "Showcase Teal",
+        "canonical": "#0d5048",
+        "tonalRamp": [
+          "#000f0c",
+          "#0b2a26",
+          "#1f4842",
+          "#346860",
+          "#528980",
+          "#7ba9a1",
+          "#a9cdc6",
+          "#dcf5f0"
+        ]
+      },
+      "showcase-teal-ink": {
+        "role": "secondary",
+        "displayName": "Showcase Teal Ink",
+        "canonical": "#d7ece8",
+        "tonalRamp": [
+          "#070c0b",
+          "#1d2625",
+          "#364340",
+          "#51625f",
+          "#70827e",
+          "#93a29f",
+          "#bbc7c5",
+          "#e8f1ef"
+        ]
+      },
+      "pastel-peach": {
+        "role": "tertiary",
+        "displayName": "Pastel Peach",
+        "canonical": "#f8c8a3",
+        "tonalRamp": [
+          "#140801",
+          "#331f0e",
+          "#553821",
+          "#795436",
+          "#9c7353",
+          "#ba967b",
+          "#dbbea8",
+          "#ffeadb"
+        ]
+      },
+      "pastel-lilac": {
+        "role": "tertiary",
+        "displayName": "Pastel Lilac",
+        "canonical": "#c9c9f6",
+        "tonalRamp": [
+          "#0a0916",
+          "#222135",
+          "#3d3c57",
+          "#5a597c",
+          "#79799f",
+          "#9b9bbc",
+          "#c1c1dc",
+          "#ececff"
+        ]
+      },
+      "pastel-mint": {
+        "role": "tertiary",
+        "displayName": "Pastel Mint",
+        "canonical": "#bfead9",
+        "tonalRamp": [
+          "#030e0a",
+          "#152922",
+          "#2b463c",
+          "#446659",
+          "#618778",
+          "#87a79a",
+          "#b2cbc1",
+          "#e2f3ec"
+        ]
+      },
+      "pastel-sky": {
+        "role": "tertiary",
+        "displayName": "Pastel Sky",
+        "canonical": "#c4dcf7",
+        "tonalRamp": [
+          "#060c13",
+          "#1b2530",
+          "#334151",
+          "#4d5f74",
+          "#6b7f96",
+          "#8fa0b4",
+          "#b8c6d6",
+          "#e6f0fb"
+        ]
+      },
+      "edge-office": {
+        "role": "tertiary",
+        "displayName": "Edge Office",
+        "canonical": "#e8752e",
+        "tonalRamp": [
+          "#1f0000",
+          "#450e00",
+          "#6f2400",
+          "#9c3b00",
+          "#c35a10",
+          "#de8453",
+          "#fab18b",
+          "#ffe2c7"
+        ]
+      },
+      "edge-furniture": {
+        "role": "tertiary",
+        "displayName": "Edge Furniture",
+        "canonical": "#0d7a6d",
+        "tonalRamp": [
+          "#00100c",
+          "#002c26",
+          "#004b42",
+          "#116c61",
+          "#378e81",
+          "#6aada1",
+          "#9dd0c7",
+          "#d4f7f0"
+        ]
+      },
+      "edge-electronics": {
+        "role": "tertiary",
+        "displayName": "Edge Electronics",
+        "canonical": "#2a4fd8",
+        "tonalRamp": [
+          "#010330",
+          "#09195e",
+          "#1a3391",
+          "#2c4fc7",
+          "#4671f3",
+          "#6e98ff",
+          "#9dc1ff",
+          "#d3eeff"
+        ]
+      },
+      "edge-software": {
+        "role": "tertiary",
+        "displayName": "Edge Software",
+        "canonical": "#8b5cf6",
+        "tonalRamp": [
+          "#0f002d",
+          "#2a0b5a",
+          "#47228b",
+          "#663ac0",
+          "#865bea",
+          "#a486fe",
+          "#c7b3ff",
+          "#f0e4ff"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "paper-subtle": {
+        "role": "neutral",
+        "displayName": "Paper Subtle",
+        "canonical": "#f7f7fa",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#242426",
+          "#3f3f42",
+          "#5d5d60",
+          "#7d7d7f",
+          "#9e9ea1",
+          "#c4c4c6",
+          "#eeeef1"
+        ]
+      },
+      "paper-alt": {
+        "role": "neutral",
+        "displayName": "Paper Alt",
+        "canonical": "#f3f3f7",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#242427",
+          "#3f3f42",
+          "#5d5d60",
+          "#7d7d80",
+          "#9e9ea2",
+          "#c4c4c7",
+          "#eeeef2"
+        ]
+      },
+      "paper-sunk": {
+        "role": "neutral",
+        "displayName": "Paper Sunk",
+        "canonical": "#ececf2",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#242328",
+          "#3f3f44",
+          "#5d5d62",
+          "#7d7d82",
+          "#9e9ea3",
+          "#c3c3c9",
+          "#eeeef4"
+        ]
+      },
+      "studio-grey": {
+        "role": "neutral",
+        "displayName": "Studio Grey",
+        "canonical": "#e9e9ec",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#242426",
+          "#3f3f42",
+          "#5d5d60",
+          "#7d7d80",
+          "#9e9ea1",
+          "#c4c4c7",
+          "#eeeef1"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#111118",
+        "tonalRamp": [
+          "#0a0a11",
+          "#23232b",
+          "#3f3f47",
+          "#5c5d66",
+          "#7c7c86",
+          "#9d9da7",
+          "#c3c3cd",
+          "#ededf8"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#464655",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#23232b",
+          "#3e3f49",
+          "#5c5c6a",
+          "#7b7c8b",
+          "#9d9daa",
+          "#c3c3ce",
+          "#edeef5"
+        ]
+      },
+      "ink-subtle": {
+        "role": "neutral",
+        "displayName": "Ink Subtle",
+        "canonical": "#5f5f6e",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#23232b",
+          "#3f3f49",
+          "#5c5c6a",
+          "#7c7c8a",
+          "#9d9daa",
+          "#c3c3cd",
+          "#edeef5"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e4e4eb",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#232328",
+          "#3f3f45",
+          "#5d5d63",
+          "#7c7c83",
+          "#9e9ea4",
+          "#c3c3ca",
+          "#eeeef5"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#cdcdd8",
+        "tonalRamp": [
+          "#0a0a11",
+          "#23232b",
+          "#3f3f48",
+          "#5d5d66",
+          "#7c7c86",
+          "#9d9da8",
+          "#c3c3ce",
+          "#ededf9"
+        ]
+      },
+      "control-edge": {
+        "role": "neutral",
+        "displayName": "Control Edge",
+        "canonical": "#85859a",
+        "tonalRamp": [
+          "#0a0a11",
+          "#23232d",
+          "#3e3e4c",
+          "#5c5c6d",
+          "#7b7b8f",
+          "#9c9dae",
+          "#c2c3d0",
+          "#ededf7"
+        ]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#09090b",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#242426",
+          "#3f3f42",
+          "#5d5d60",
+          "#7d7d80",
+          "#9e9ea1",
+          "#c4c4c7",
+          "#eeeef1"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Surface",
+        "canonical": "#141418",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#232428",
+          "#3f3f44",
+          "#5d5d62",
+          "#7d7d82",
+          "#9e9ea3",
+          "#c3c3c9",
+          "#eeeef4"
+        ]
+      },
+      "night-surface-alt": {
+        "role": "neutral",
+        "displayName": "Night Surface Alt",
+        "canonical": "#1c1c22",
+        "tonalRamp": [
+          "#0b0a10",
+          "#232329",
+          "#3f3f46",
+          "#5d5d64",
+          "#7c7c84",
+          "#9d9da5",
+          "#c3c3cb",
+          "#edeef6"
+        ]
+      },
+      "night-hairline": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "#27272f",
+        "tonalRamp": [
+          "#0a0a11",
+          "#23232b",
+          "#3f3f47",
+          "#5c5d66",
+          "#7c7c86",
+          "#9d9da7",
+          "#c3c3cd",
+          "#ededf8"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#f6f6f8",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242425",
+          "#3f3f41",
+          "#5d5d5f",
+          "#7d7d7f",
+          "#9e9ea0",
+          "#c4c4c6",
+          "#eeeef0"
+        ]
+      },
+      "danger": {
+        "role": "state",
+        "displayName": "Danger",
+        "canonical": "#b91c1c",
+        "tonalRamp": [
+          "#240000",
+          "#4c0001",
+          "#790d0e",
+          "#a9221f",
+          "#d3453c",
+          "#ed766a",
+          "#ffa79b",
+          "#ffdbd1"
+        ]
+      },
+      "danger-wash": {
+        "role": "state",
+        "displayName": "Danger Wash",
+        "canonical": "#fbeaea",
+        "tonalRamp": [
+          "#120808",
+          "#2c2021",
+          "#493c3c",
+          "#685a5a",
+          "#887979",
+          "#aa9a9a",
+          "#d0c0c0",
+          "#fbeaea"
+        ]
+      },
+      "success": {
+        "role": "state",
+        "displayName": "Success",
+        "canonical": "#15803d",
+        "tonalRamp": [
+          "#001101",
+          "#002e0d",
+          "#014e20",
+          "#147035",
+          "#389252",
+          "#6bb17b",
+          "#9ed4a8",
+          "#d4fadb"
+        ]
+      },
+      "success-wash": {
+        "role": "state",
+        "displayName": "Success Wash",
+        "canonical": "#e6f4ea",
+        "tonalRamp": [
+          "#050e08",
+          "#1c2720",
+          "#38433b",
+          "#556159",
+          "#748178",
+          "#95a299",
+          "#bbc8be",
+          "#e5f3e9"
+        ]
+      },
+      "warning": {
+        "role": "state",
+        "displayName": "Warning",
+        "canonical": "#b45309",
+        "tonalRamp": [
+          "#1e0200",
+          "#421300",
+          "#6a2900",
+          "#964100",
+          "#bc6027",
+          "#d7885c",
+          "#f4b391",
+          "#ffe3cb"
+        ]
+      },
+      "warning-wash": {
+        "role": "state",
+        "displayName": "Warning Wash",
+        "canonical": "#fdf1e3",
+        "tonalRamp": [
+          "#0e0b07",
+          "#28231d",
+          "#453e36",
+          "#655c51",
+          "#857b70",
+          "#a69d93",
+          "#cac3bb",
+          "#f3eee8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing hero headline only; the sign-in headline and closing band reuse the voice at smaller clamps."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Storefront page h1 and the sign-in form heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Landing section heads; back-office page h1 at weight 700."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Panel and card h2; checkout step legends."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Back office and Playground text."
+      },
+      "body-store": {
+        "displayName": "Body Store",
+        "purpose": "Storefront and auth page text; ledes step up to 1.125rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Badges, table header cells, stat labels, counts. Sentence case."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Every price, with tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "rest",
+        "value": "0 1px 2px rgb(17 17 24 / 0.06), 0 1px 1px rgb(17 17 24 / 0.03)",
+        "darkValue": "0 1px 2px rgb(0 0 0 / 0.5)",
+        "purpose": "Buttons, panels, stat cards, table wraps, task cards."
+      },
+      {
+        "name": "card",
+        "value": "0 2px 4px rgb(17 17 24 / 0.04), 0 8px 24px -8px rgb(17 17 24 / 0.12)",
+        "darkValue": "0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px -10px rgb(0 0 0 / 0.7)",
+        "purpose": "Product tile hover, order summary, confirmation card."
+      },
+      {
+        "name": "pop",
+        "value": "0 4px 8px rgb(17 17 24 / 0.06), 0 16px 40px -8px rgb(17 17 24 / 0.22)",
+        "darkValue": "0 4px 10px rgb(0 0 0 / 0.5), 0 18px 44px -8px rgb(0 0 0 / 0.75)",
+        "purpose": "Menus, combobox lists, dialogs, toasts, tooltips."
+      },
+      {
+        "name": "stage",
+        "value": "0 6px 12px rgb(17 17 24 / 0.08), 0 28px 60px -12px rgb(17 17 24 / 0.35)",
+        "purpose": "The featured product card on the landing stage only."
+      },
+      {
+        "name": "focus-ring-input",
+        "value": "0 0 0 3px color-mix(in srgb, var(--primary) 24%, transparent)",
+        "purpose": "Text input, select and textarea focus."
+      }
+    ],
+    "effects": [
+      {
+        "name": "dark-plate-dim",
+        "value": "filter: brightness(0.9)",
+        "purpose": "Dark theme only: product plates in tiles, product page, cart and summary step down so they do not glare."
+      },
+      {
+        "name": "stage-plate-mask",
+        "value": "mask-image: linear-gradient(to bottom, transparent, #000 32%), linear-gradient(to right, transparent, #000 30%); mask-composite: intersect",
+        "purpose": "Fades the landing studio plate into the dot grid at its top and left edges."
+      },
+      {
+        "name": "category-art-mask",
+        "value": "mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent)",
+        "purpose": "Fades category tile and sign-in card art at its left and right edges."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "House easing for tiles, stage and hero motion."
+      },
+      {
+        "name": "state-fast",
+        "value": "120ms",
+        "purpose": "Back-office and control state transitions (ceiling 150ms)."
+      },
+      {
+        "name": "tile-lift",
+        "value": "200ms",
+        "purpose": "Product and category tile hover lift."
+      },
+      {
+        "name": "photo-zoom",
+        "value": "400ms",
+        "purpose": "Product photo 3% scale on tile hover."
+      },
+      {
+        "name": "stage-light",
+        "value": "1400ms",
+        "purpose": "Landing stage backdrop reveal; reduced-motion gated."
+      },
+      {
+        "name": "stage-card-in",
+        "value": "900ms, 180ms delay",
+        "purpose": "Featured card settles onto the stage; reduced-motion gated."
+      },
+      {
+        "name": "title-in",
+        "value": "800ms, 90ms stagger",
+        "purpose": "Hero headline lines rise; reduced-motion gated."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px",
+        "purpose": "max-width: product grids 2-up, cart rows stack, stage simplifies."
+      },
+      {
+        "name": "md",
+        "value": "900px",
+        "purpose": "max-width: two-column layouts stack, nav wraps."
+      },
+      {
+        "name": "lg",
+        "value": "1024px",
+        "purpose": "min-width: auth split screen shows the teal panel."
+      },
+      {
+        "name": "xl",
+        "value": "1080px",
+        "purpose": "max-width: 4-up grids go 2-up."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Hairline-bordered white button for secondary actions.",
+      "html": "<button class=\"ds-btn\">Browse categories</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text);font:600 0.875rem/1.3 var(--font);cursor:pointer;box-shadow:var(--shadow);transition:background-color 120ms,border-color 120ms,transform 120ms}.ds-btn:hover{border-color:var(--control);background:var(--surface-alt)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one royal blue action per context.",
+      "html": "<button class=\"ds-btn-primary\">Shop now</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 22px;border:1px solid var(--primary);border-radius:12px;background:var(--primary);color:var(--on-primary);font:600 1rem/1.3 var(--font);cursor:pointer;box-shadow:var(--shadow);transition:background-color 120ms,border-color 120ms,transform 120ms}.ds-btn-primary:hover{border-color:var(--primary-dark);background:var(--primary-dark)}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Labelled input with a royal blue focus ring.",
+      "html": "<label class=\"ds-field\"><span>Email</span><input type=\"email\" placeholder=\"you@example.test\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;font:600 0.875rem var(--font);color:var(--text)}.ds-field input{min-height:38px;padding:7px 11px;border:1px solid var(--control);border-radius:var(--radius);background:var(--surface);color:var(--text);font:400 0.875rem var(--font);transition:border-color 120ms,box-shadow 120ms}.ds-field input::placeholder{color:var(--subtle)}.ds-field input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 24%,transparent)}"
+    },
+    {
+      "name": "File Input",
+      "kind": "input",
+      "refersTo": "input-file-button",
+      "description": "Native file control whose selector button takes the default button face.",
+      "html": "<label class=\"ds-field\"><span>Photo</span><input class=\"ds-file\" type=\"file\"></label>",
+      "css": ".ds-file{color:var(--muted);font:400 0.875rem var(--font)}.ds-file::file-selector-button{min-height:34px;margin-right:12px;padding:5px 12px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--text);font:600 0.875rem var(--font);cursor:pointer;box-shadow:var(--shadow);transition:background-color 120ms,border-color 120ms}.ds-file::file-selector-button:hover{border-color:var(--control);background:var(--surface-alt)}.ds-file:focus-visible{outline:2px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "Storefront Nav",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Pill links with the dark cart pill and blue count.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-active\">Shop</a><a href=\"#\">Categories</a><a href=\"#\">Back office</a><a href=\"#\" class=\"ds-cart\">Cart <span>2</span></a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:2px;font:550 1rem var(--font)}.ds-nav a{padding:8px 14px;border-radius:999px;color:var(--muted);text-decoration:none;transition:color 120ms,background-color 120ms}.ds-nav a:hover{background:var(--surface-alt);color:var(--text)}.ds-nav a.ds-active{color:var(--text);font-weight:650}.ds-nav a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.ds-nav a.ds-cart{display:inline-flex;align-items:center;gap:8px;margin-left:12px;padding:6px 8px 6px 14px;background:var(--text);color:var(--bg-page);font-weight:650}.ds-nav a.ds-cart:hover{transform:translateY(-1px);background:var(--text);color:var(--bg-page)}.ds-cart span{display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--primary);color:#fff;font-size:0.8125rem}"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge-success",
+      "description": "Dot-led pill for status and priority.",
+      "html": "<span class=\"ds-badge ds-badge-ok\">Shipped</span> <span class=\"ds-badge\">Draft</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;background:var(--neutral-soft);color:var(--neutral-text);font:600 0.8125rem/1.5 var(--font)}.ds-badge::before{content:\"\";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}.ds-badge-ok{background:var(--success-soft);color:var(--success-text)}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Back-office container: hairline, 16px radius, rest shadow.",
+      "html": "<section class=\"ds-panel\"><h2>Recent orders</h2><p>Three orders placed today.</p></section>",
+      "css": ".ds-panel{padding:24px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow);color:var(--text);font:400 0.875rem/1.55 var(--font)}.ds-panel h2{margin:0 0 12px;font:650 1.125rem/1.2 var(--display);letter-spacing:-0.015em}.ds-panel p{margin:0;color:var(--muted)}"
+    },
+    {
+      "name": "Product Tile",
+      "kind": "card",
+      "refersTo": "product-tile",
+      "description": "Signature tile: category edge, photo well, price and pill Add to cart.",
+      "html": "<article class=\"ds-tile\" style=\"--edge:var(--cat-furniture)\"><div class=\"ds-tile-media\"></div><div class=\"ds-tile-body\"><h3>Ergonomic Office Chair</h3><p class=\"ds-tile-cat\">Furniture</p><div class=\"ds-tile-foot\"><span class=\"ds-price\">$249.00</span><button class=\"ds-tile-add\">Add to cart</button></div></div></article>",
+      "css": ".ds-tile{position:relative;display:flex;flex-direction:column;width:260px;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);color:var(--text);font-family:var(--font);transition:box-shadow 200ms var(--ease-out),transform 200ms var(--ease-out)}.ds-tile::before{content:\"\";position:absolute;inset:0 0 auto;z-index:1;height:3px;background:var(--edge)}.ds-tile:hover{box-shadow:var(--shadow-card);transform:translateY(-2px)}.ds-tile-media{aspect-ratio:1;background:var(--photo,#e9e9ec)}.ds-tile-body{display:flex;flex-direction:column;gap:6px;padding:16px}.ds-tile h3{margin:0;font:650 1rem var(--font);letter-spacing:-0.01em}.ds-tile-cat{margin:0;color:var(--muted);font-size:0.8125rem}.ds-tile-foot{display:flex;align-items:center;justify-content:space-between;padding-top:12px}.ds-price{font:700 1.125rem var(--display);letter-spacing:-0.01em;font-variant-numeric:tabular-nums}.ds-tile-add{min-height:30px;padding:3px 10px;border:1px solid var(--primary);border-radius:999px;background:var(--primary);color:var(--on-primary);font:600 0.8125rem var(--font);cursor:pointer}.ds-tile-add:hover{background:var(--primary-dark);border-color:var(--primary-dark)}.ds-tile-add:focus-visible{outline:2px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "Category Tile",
+      "kind": "custom",
+      "refersTo": "category-tile",
+      "description": "Pastel landing tile with Outfit name and count.",
+      "html": "<a href=\"#\" class=\"ds-cat\"><span class=\"ds-cat-name\">Furniture</span><span class=\"ds-cat-count\">6 products</span></a>",
+      "css": ".ds-cat{display:flex;flex-direction:column;gap:2px;width:240px;min-height:248px;padding:20px 20px 0;border-radius:20px;background:#bfead9;color:#10201e;text-decoration:none;transition:transform 200ms cubic-bezier(0.16,1,0.3,1)}.ds-cat:hover{transform:translateY(-3px)}.ds-cat:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.ds-cat-name{font:750 1.375rem var(--display);letter-spacing:-0.02em}.ds-cat-count{color:#2c3b39;font:400 0.875rem var(--font)}"
+    },
+    {
+      "name": "Teal Showcase Panel",
+      "kind": "custom",
+      "refersTo": "showcase-panel",
+      "description": "Sign-in left field: teal ground, heavy white headline, pastel cards.",
+      "html": "<aside class=\"ds-teal\"><h2>Gear for teams<br>that get things<br>done.</h2><p>Desks, chairs, electronics and software.</p><div class=\"ds-teal-cards\"><a href=\"#\" class=\"ds-pc ds-peach\">Office supplies</a><a href=\"#\" class=\"ds-pc ds-lilac\">Software</a></div></aside>",
+      "css": ".ds-teal{width:480px;padding:40px;border-radius:28px;background:#0d5048;color:#fff;font-family:var(--font)}.ds-teal h2{margin:0;font:800 2.75rem/1.04 var(--display);letter-spacing:-0.035em}.ds-teal p{margin:16px 0 0;color:#d7ece8;font-size:1.125rem}.ds-teal-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.ds-pc{min-height:120px;padding:18px 20px;border-radius:20px;color:#10201e;font:750 1.125rem var(--display);text-decoration:none;transition:transform 200ms cubic-bezier(0.16,1,0.3,1)}.ds-pc:hover{transform:translateY(-3px)}.ds-pc:focus-visible{outline:2px solid #ffd8a8;outline-offset:2px}.ds-peach{background:#f8c8a3}.ds-lilac{background:#c9c9f6}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Confident Showroom",
+    "overview": "Orderly is a small-team workspace store that has to pass for a real company on camera and hold still between recordings. The system is AlgoViz's, translated to commerce: a clean white (or near-black) ground, one royal blue accent, heavy and tightly tracked Outfit display type over quiet Inter text, and a single deep teal showcase field that carries pastel category cards. Products and their photography do the selling; chrome stays thin, hairline-bordered and calm.\n\nTwo densities share one token set. The storefront (landing, shop, product, cart, checkout, sign-in) runs at 16px body on a 1240px frame with generous 72px section rhythm, soft lifted cards and 20 to 28px corners. The back office and Playground run at 14px body on a 1180px frame, flatter, with 10 to 16px corners and 120ms transitions, because staff read tables, not hero moments. Both themes (light, dark, or system) come from the same custom properties; the dark theme is a true near-black ground (#09090b), not a dimmed grey.\n\nThe world refuses the template shop: no banner carousel, no coupon strip, no stock hero over a grid of identical tiles. Identity comes from type weight, the teal showcase, pastel tints, and the thin coloured top edge that names each product's category on product cards.\n\n**Binding product constraint.** Every accessible name, label, route, lesson-visible text and test id (see `TESTIDS.md`) is a public contract for 133 course tests. A visual change must never rename, remove or restructure them; new UI is additive, and page titles keep the form \"<Page> · Orderly\".",
+    "keyCharacteristics": [
+      "One blue accent; category colours appear only as 3px top edges on product cards and as pastel tints on category art.",
+      "Outfit 700 to 800 with negative tracking for headings, prices and stats; Inter for everything read.",
+      "Hairline borders first, soft offset shadows second, never both heavy.",
+      "Pills for navigation, cart, badges and tile actions; rounded rectangles for controls and cards.",
+      "Light and dark themes are equals; every token has a night value."
+    ],
+    "rules": [
+      {
+        "name": "The One Voice Rule",
+        "body": "Royal blue is the only interactive accent. Category hues are labels, not actions; they never fill a button or a link.",
+        "section": "colors"
+      },
+      {
+        "name": "The Edge, Not Fill Rule",
+        "body": "A product's category shows as a 3px coloured top edge on a white product card (shop tiles and the featured stage card). Full category tints are reserved for the four landing category tiles and the sign-in showcase cards, which never also carry an edge.",
+        "section": "colors"
+      },
+      {
+        "name": "The Both Themes Rule",
+        "body": "A colour without a dark-theme value is not a token. Hard-coded colours are allowed only on surfaces that stay fixed in both themes (pastels, teal, photo backdrops).",
+        "section": "colors"
+      },
+      {
+        "name": "The Heavy Display, Quiet Text Rule",
+        "body": "Outfit is for headings, prices, stats and category names; Inter is for anything a user reads in a sentence or a form. Never set body copy or labels in Outfit.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Money Rule",
+        "body": "Every price, quantity, total, stat and count uses tabular figures and right alignment in tables.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lift On Intent Rule",
+        "body": "Product tiles rest flat with a hairline and gain the Card shadow plus a 2px rise only on hover. Elevation answers interaction; it is not decoration.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every accessible name, label, route, visible lesson text and test id exactly as it is; style around them, and add new UI rather than replacing existing elements.",
+      "**Do** use royal blue (#2a4fd8 light, #3d66f2 dark) as the only fill for primary actions, and give every new colour a dark-theme value.",
+      "**Do** mark a product's category with the 3px top edge via `data-category` on product tiles and the featured card only, not with a coloured background, and never add the edge to category tiles or product-page media.",
+      "**Do** set headings, prices and stats in Outfit 700 to 800 with negative tracking, and everything else in Inter.",
+      "**Do** keep back-office transitions at or under 150ms (120ms is standard) and wrap any authored motion in `prefers-reduced-motion: no-preference`.",
+      "**Do** keep text at WCAG 2.2 AA in both themes, using the `-text` variants of state colours on their washes.",
+      "**Do** ship fonts and images from the repo; no network fonts or CDN assets."
+    ],
+    "donts": [
+      "**Don't** introduce a second accent hue, gradient buttons, or category colours on buttons and links.",
+      "**Don't** build the template shop: no banner carousel, no coupon strip, no stock hero over identical tiles.",
+      "**Don't** add uppercase tracked labels, eyebrows or kickers above headings; the system uses sentence-case labels only.",
+      "**Don't** stack a heavy shadow on a heavy border; hairline plus soft shadow is the ceiling.",
+      "**Don't** use the teal field or pastel tints outside the auth showcase, the closing band and the landing category tiles.",
+      "**Don't** add motion to the back office or Playground beyond state transitions; the Waiting practice page's timings are lesson content and must not change."
+    ]
+  }
+}

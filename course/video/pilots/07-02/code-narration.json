@@ -1,0 +1,16 @@
+{
+  "voice": "Tej_voice, ElevenLabs voice id HRs5R8FwJBHvsw52nKMv, model eleven_v3, the same settings as part A",
+  "note": "One clip per line, file name = id + .mp3, same voice and pace as part A. Spoken words exactly as written.",
+  "lines": [
+    {"id": "c01", "text": "So let's write it. We'll sign in to Orderly using nothing but roles, the same way a person would describe the page out loud."},
+    {"id": "c02", "text": "Email and password both get getByRole with the role textbox. Yes, a password field is a textbox too. And the name is the label the user reads, the exact one we just saw in the accessibility tree."},
+    {"id": "c03", "text": "Here's why that matters. If a designer renames a CSS class or wraps the field in three new divs tomorrow, this line doesn't notice. The label didn't change, so the locator didn't break."},
+    {"id": "c04", "text": "The button gets the same treatment: role button, name Sign in. Then we fill the fields and click."},
+    {"id": "c05", "text": "Now we prove we actually arrived. We expect the Dashboard heading to be visible, click the Customers link, and expect the Customers heading. Every one of these reads like a sentence a user would say."},
+    {"id": "c06", "text": "The second test is about the name option, because it has three moods. A plain string matches any part of the name and ignores case. So lowercase place order still finds the Place order button."},
+    {"id": "c07", "text": "Add exact true, and now it must be the whole name with the same case. That's how you stop Cancel from also matching Cancel order."},
+    {"id": "c08", "text": "And a regular expression gives you full control. Here we anchor it at both ends and make it case insensitive."},
+    {"id": "c09", "text": "Let's run both tests and watch the browser."},
+    {"id": "c10", "text": "Two green tests. No CSS selectors, no XPath, no waits. Just roles and names, exactly the way your users see the page."}
+  ]
+}

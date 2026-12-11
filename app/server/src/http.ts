@@ -54,6 +54,7 @@ export const body = <T extends z.ZodType>(schema: T) => ({
 const ERROR_TEXT: Record<number, string> = {
   400: 'Malformed request',
   401: 'Not signed in',
+  402: 'The card was declined (`card_declined`)',
   403: 'The role does not allow this',
   404: 'Not found',
   409: 'Conflict with the current state',

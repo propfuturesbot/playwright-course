@@ -1,6 +1,6 @@
 # Orderly
 
-Orderly is a small back-office app (customers, products, orders, tasks) that exists to be tested.
+Orderly is a small online store with its back office (customers, products, orders, tasks) that exists to be tested.
 It is the app under test for the Playwright course. One Node process serves the API and the web app on one port.
 The contract is in [SPEC.md](SPEC.md); the exact API shapes are in [server/CONTRACT-NOTES.md](server/CONTRACT-NOTES.md).
 
@@ -26,6 +26,16 @@ The commands are the same on macOS, Windows and Linux.
 | `npm run lint` | ESLint for server and web |
 
 To rebuild the web app after a change, run `npm run build` and restart.
+
+## Storefront and back office
+
+Orderly has two halves. The public **store** needs no sign-in: `/` (landing page), `/shop` (catalog; `?q=`,
+`?category=furniture`, `?sort=price-asc`, `?page=2`), `/shop/<SKU>` (product page, for example `/shop/FUR-002`),
+`/cart`, `/checkout` and `/order-confirmed/<order number>`. The cart lives in localStorage `orderly.cart`.
+Checkout takes test cards only: `4242 4242 4242 4242` is paid, `4000 0000 0000 0002` is declined; any future
+expiry and any three digits. A paid web order appears in the **back office** (`/dashboard`, `/customers`,
+`/orders`, `/tasks`, and the Playground) with status Paid. The theme switch (light, dark, system) is stored in
+localStorage `orderly.theme` and applied before the first paint.
 
 ## Sign in
 
@@ -59,6 +69,7 @@ other machines. Set `HOST=0.0.0.0` to change that, for example inside a containe
 | `HOST` | loopback only | Address to listen on, for example `0.0.0.0` |
 | `ORDERLY_DB` | `.data/orderly.db` | Database file (relative to this folder), or `:memory:` for a database that is gone on exit |
 | `ORDERLY_SEED_DATE` | today (UTC) | Pins the seed day, for example `2026-01-15`. Set it in CI and for visual tests so every seeded date is the same on every run |
+| `ORDERLY_WEB_DIST` | `web/dist` | Absolute path of a built web app to serve instead, for example a second server on a scratch build. A relative path is refused |
 | `ORDERLY_TEST_API` | on | `0` turns off the test endpoints and the delay and fault switches |
 | `ORDERLY_REPORT_DELAY_MS` | `3000` | How long `GET /api/reports/sales` takes |
 | `ORDERLY_REPORT_READY_MS` | `4000` | How long `GET /api/reports/status` says `running` |

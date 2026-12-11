@@ -1,0 +1,293 @@
+{
+ "title": "07-02",
+ "file": "get-by-role.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/07-02-getbyrole-first-and-why/get-by-role.spec.ts",
+ "code_sha256": "4e29c9ca5219176dc49988654983d984831d82ec9e0c690b9a64d96fd6090e58",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest('sign in with role locators only', async ({ page }) => {\n  await page.goto('http://localhost:4100/login');\n\n  // A password field has the role textbox too.\n  const email = page.getByRole('textbox', { name: 'Email' });\n  const password = page.getByRole('textbox', { name: 'Password' });\n  await email.fill('admin@orderly.test');\n  await password.fill('orderly123');\n  await page.getByRole('button', { name: 'Sign in' }).click();\n\n  await expect(\n    page.getByRole('heading', { name: 'Dashboard' }),\n  ).toBeVisible();\n  await page.getByRole('link', { name: 'Customers' }).click();\n  await expect(\n    page.getByRole('heading', { name: 'Customers' }),\n  ).toBeVisible();\n});\n\ntest('the name option: string, exact and regex', async ({\n  page,\n}) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/orders/new');\n\n  // A string matches any part of the name, in any case.\n  await expect(\n    page.getByRole('button', { name: 'place order' }),\n  ).toBeVisible();\n\n  // exact: the whole name, same case.\n  await expect(\n    page.getByRole('link', { name: 'Cancel', exact: true }),\n  ).toBeVisible();\n\n  // A regular expression, here also case-insensitive.\n  await expect(\n    page.getByRole('button', { name: /^save draft$/i }),\n  ).toBeVisible();\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 07-02-getbyrole-first-and-why",
+  "          get-by-role.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 5,
+   "marks": [
+    {
+     "line": 4,
+     "text": "'sign in with role locators only'",
+     "note": "nothing but roles"
+    }
+   ],
+   "audio": "07-02/voice/c01.mp3",
+   "duration": 8.291
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 5,
+   "showLines": 9,
+   "marks": [
+    {
+     "line": 9,
+     "text": "'textbox'",
+     "note": "a textbox too"
+    },
+    {
+     "line": 8,
+     "text": "name: 'Email'",
+     "note": "the label the user reads"
+    }
+   ],
+   "audio": "07-02/voice/c02.mp3",
+   "duration": 15.985
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 9,
+   "focus": [
+    8,
+    9
+   ],
+   "marks": [
+    {
+     "line": 8,
+     "text": "'Email'"
+    },
+    {
+     "line": 9,
+     "text": "'Password'"
+    }
+   ],
+   "method": {
+    "signature": "page.getByRole(role[, options]): Locator",
+    "text": "Allows locating elements by their ARIA role, ARIA attributes and accessible name."
+   },
+   "audio": "07-02/voice/c03.mp3",
+   "duration": 13.937
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 9,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 12,
+     "text": "'button', { name: 'Sign in' }",
+     "note": "role button, name Sign in"
+    },
+    {
+     "line": 10,
+     "text": "fill"
+    },
+    {
+     "line": 12,
+     "text": "click"
+    }
+   ],
+   "audio": "07-02/voice/c04.mp3",
+   "duration": 6.517
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 15,
+     "text": "'heading', { name: 'Dashboard' }",
+     "note": "the Dashboard heading"
+    },
+    {
+     "line": 17,
+     "text": "'link', { name: 'Customers' }",
+     "note": "click the Customers link"
+    },
+    {
+     "line": 19,
+     "text": "'heading', { name: 'Customers' }",
+     "note": "the Customers heading"
+    }
+   ],
+   "audio": "07-02/voice/c05.mp3",
+   "duration": 14.527
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "typeFrom": 21,
+   "showLines": 35,
+   "marks": [
+    {
+     "line": 34,
+     "text": "name: 'place order'",
+     "note": "any part, any case"
+    }
+   ],
+   "audio": "07-02/voice/c06.mp3",
+   "duration": 17.939
+  },
+  {
+   "id": "c07",
+   "kind": "type",
+   "typeFrom": 35,
+   "showLines": 40,
+   "marks": [
+    {
+     "line": 39,
+     "text": "exact: true",
+     "note": "whole name, same case"
+    }
+   ],
+   "audio": "07-02/voice/c07.mp3",
+   "duration": 10.227
+  },
+  {
+   "id": "c08",
+   "kind": "type",
+   "typeFrom": 40,
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 44,
+     "text": "^",
+     "note": "anchored at the start"
+    },
+    {
+     "line": 44,
+     "text": "$",
+     "note": "anchored at the end"
+    },
+    {
+     "line": 44,
+     "text": "i",
+     "note": "case insensitive"
+    }
+   ],
+   "audio": "07-02/voice/c08.mp3",
+   "duration": 8.275
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "showLines": 46,
+   "audio": "07-02/voice/c09.mp3",
+   "duration": 2.713,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-02/run/pass.mp4",
+     "frames": 132,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/pilots/07-02/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-02-getbyrole-first-and-why/get-by-role.spec.ts:4:1 › sign in with role locators only (2.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/07-02-getbyrole-first-and-why/get-by-role.spec.ts:23:1 › the name option: string, exact and regex (733ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (4.0s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "showLines": 46,
+   "audio": "07-02/voice/c10.mp3",
+   "duration": 9.835,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-02/run/pass.mp4",
+     "frames": 132,
+     "startFrom": 92
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/pilots/07-02/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-02-getbyrole-first-and-why/get-by-role.spec.ts:4:1 › sign in with role locators only (2.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/07-02-getbyrole-first-and-why/get-by-role.spec.ts:23:1 › the name option: string, exact and regex (733ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (4.0s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  }
+ ],
+ "preview": false
+}

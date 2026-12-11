@@ -16,6 +16,11 @@ import type {
   ReportStatus,
   SalesReport,
   Session,
+  CheckoutInput,
+  CheckoutResult,
+  StoreCategory,
+  StoreProduct,
+  StoreProductQuery,
   Task,
   TaskColumn,
   User,
@@ -181,6 +186,12 @@ export const api = {
       body: input,
       headers: etag ? { 'If-Match': etag } : undefined,
     }),
+  /** Changes only the fields given (the server keeps the others). */
+  patchCustomer: (id: string, changes: Partial<CustomerInput>, etag: string | null = null) =>
+    request<Customer>('PUT', `/api/customers/${encodeURIComponent(id)}`, {
+      body: changes,
+      headers: etag ? { 'If-Match': etag } : undefined,
+    }),
   deleteCustomer: (id: string) => request<void>('DELETE', `/api/customers/${encodeURIComponent(id)}`),
   bulkCustomers: (ids: string[], action: 'activate' | 'deactivate' | 'delete') =>
     request<BulkResult>('POST', '/api/customers/bulk', { body: { ids, action } }),
@@ -245,6 +256,16 @@ export const api = {
 
   // Users
   users: async () => asList(await request<User[] | { items: User[] }>('GET', '/api/users')),
+
+  // Store (public; works with or without a session)
+  storeProducts: (query: StoreProductQuery = {}) =>
+    request<Paged<StoreProduct>>('GET', '/api/store/products', { query, quiet401: true }),
+  storeProduct: (sku: string) =>
+    request<StoreProduct>('GET', `/api/store/products/${encodeURIComponent(sku)}`, { quiet401: true }),
+  storeCategories: async () =>
+    asList(await request<{ items: StoreCategory[] }>('GET', '/api/store/categories', { quiet401: true })),
+  checkout: (input: CheckoutInput) =>
+    request<CheckoutResult>('POST', '/api/store/checkout', { body: input, quiet401: true }),
 
   /** Used by the broken page: an API call that the server is told to fail. */
   failingCall: () => send('GET', '/api/health', { headers: { 'x-orderly-fail': '500' }, quiet401: true }),

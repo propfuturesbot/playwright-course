@@ -5,6 +5,9 @@ import tseslint from 'typescript-eslint';
 export default defineConfig([
   globalIgnores([
     'app/',
+    // The video tooling is its own package with its own checks.
+    'course/video/',
+    '.claude/',
     'node_modules/',
     'playwright-report/',
     'test-results/',

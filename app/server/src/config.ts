@@ -56,6 +56,14 @@ function intEnv(env: NodeJS.ProcessEnv, name: string, fallback: number, min: num
   return n;
 }
 
+/** ORDERLY_WEB_DIST: an absolute folder with a built web app (for a second server on a scratch build). */
+function webDistFrom(env: NodeJS.ProcessEnv): string {
+  const raw = env.ORDERLY_WEB_DIST?.trim();
+  if (!raw) return path.join(APP_ROOT, 'web', 'dist');
+  if (!path.isAbsolute(raw)) throw new Error('ORDERLY_WEB_DIST must be an absolute path');
+  return path.resolve(raw);
+}
+
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const dbEnv = env.ORDERLY_DB?.trim();
   const seedDate = env.ORDERLY_SEED_DATE?.trim() || undefined;
@@ -68,7 +76,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     dbPath: dbEnv ? (dbEnv === ':memory:' ? dbEnv : path.resolve(APP_ROOT, dbEnv)) : path.join(APP_ROOT, '.data', 'orderly.db'),
     seedDate,
     testApi: env.ORDERLY_TEST_API?.trim() !== '0',
-    webDist: path.join(APP_ROOT, 'web', 'dist'),
+    webDist: webDistFrom(env),
     webPublic: path.join(APP_ROOT, 'web', 'public'),
     reportDelayMs: intEnv(env, 'ORDERLY_REPORT_DELAY_MS', 3000, 0, 60000),
     reportReadyMs: intEnv(env, 'ORDERLY_REPORT_READY_MS', 4000, 0, 60000),

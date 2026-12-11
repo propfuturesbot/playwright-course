@@ -4,7 +4,9 @@ import { RouterProvider } from 'react-router';
 import { AuthProvider } from './auth';
 import { ToastProvider } from './components/Toasts';
 import { router } from './router';
+import { CartProvider } from './store/cart';
 import './styles.css';
+import './store.css';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root element');
@@ -12,9 +14,11 @@ if (!root) throw new Error('Missing #root element');
 createRoot(root).render(
   <StrictMode>
     <AuthProvider>
-      <ToastProvider>
-        <RouterProvider router={router} />
-      </ToastProvider>
+      <CartProvider>
+        <ToastProvider>
+          <RouterProvider router={router} />
+        </ToastProvider>
+      </CartProvider>
     </AuthProvider>
   </StrictMode>,
 );

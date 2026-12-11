@@ -212,6 +212,15 @@ describe('ORDERLY_TEST_API=0', () => {
     assert.equal(loadConfig({ ORDERLY_DB: ':memory:' }).dbPath, ':memory:');
     assert.throws(() => loadConfig({ PORT: 'abc' }));
   });
+
+  test('config: ORDERLY_WEB_DIST points the server at another built web app (absolute paths only)', async () => {
+    const { loadConfig, APP_ROOT } = await import('../src/config.ts');
+    assert.equal(loadConfig({}).webDist, path.join(APP_ROOT, 'web', 'dist'));
+    assert.equal(loadConfig({ ORDERLY_WEB_DIST: '  ' }).webDist, path.join(APP_ROOT, 'web', 'dist'));
+    const elsewhere = path.join(tmpdir(), 'orderly-scratch-dist');
+    assert.equal(loadConfig({ ORDERLY_WEB_DIST: elsewhere }).webDist, elsewhere);
+    assert.throws(() => loadConfig({ ORDERLY_WEB_DIST: 'relative/dist' }), /absolute/);
+  });
 });
 
 describe('OpenAPI, errors and static files', () => {

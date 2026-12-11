@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { api, errorMessage } from '../api/client';
 import type { Order, Task } from '../api/types';
 import { Badge } from '../components/Controls';
+import { Close } from '../components/Icons';
 import { capitalize, daysUntil, formatDate, formatMoney, formatNumber } from '../lib/format';
 import { useLoad, useNow, useTitle } from '../lib/hooks';
 
@@ -204,6 +205,51 @@ function WeatherWidget() {
   );
 }
 
+const UPGRADE_NOTICE_KEY = 'orderly.upgradeNotice';
+
+function noticeDismissed(): boolean {
+  try {
+    return window.localStorage.getItem(UPGRADE_NOTICE_KEY) === 'dismissed';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * A dismissible notice: a region named "Upgrade notice". Its "See plans" link has a role
+ * (link), a name (its text) and a `title` ("Compare plans"), so getByRole and getByTitle both
+ * find it. Dismissing it is remembered in localStorage `orderly.upgradeNotice`.
+ */
+function UpgradeNotice() {
+  const [hidden, setHidden] = useState(noticeDismissed);
+  if (hidden) return null;
+  return (
+    <section className="notice notice-info upgrade-notice" aria-label="Upgrade notice">
+      <p>
+        Your workspace is on the Starter plan. Team plans add more users and longer order history.{' '}
+        <Link to="/playground/locators#custom-attribute-title" title="Compare plans">
+          See plans
+        </Link>
+      </p>
+      <button
+        type="button"
+        className="icon-button"
+        aria-label="Dismiss upgrade notice"
+        onClick={() => {
+          setHidden(true);
+          try {
+            window.localStorage.setItem(UPGRADE_NOTICE_KEY, 'dismissed');
+          } catch {
+            // Storage can be blocked; then it is hidden for this visit only.
+          }
+        }}
+      >
+        <Close />
+      </button>
+    </section>
+  );
+}
+
 export function DashboardPage() {
   useTitle('Dashboard');
   const now = useNow();
@@ -215,6 +261,8 @@ export function DashboardPage() {
       <div className="page-header">
         <h1>Dashboard</h1>
       </div>
+
+      <UpgradeNotice />
 
       {stats.error ? (
         <div className="notice notice-error" role="alert">

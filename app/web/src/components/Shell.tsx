@@ -1,7 +1,10 @@
 import { Link, NavLink, Outlet } from 'react-router';
 import { useAuth } from '../auth';
-import { ChevronDown } from './Icons';
+import { ConsentBanner } from './ConsentBanner';
+import { HelpMenu } from './HelpMenu';
+import { ChevronDown, LogoMark } from './Icons';
 import { MenuButton } from './MenuButton';
+import { ThemeSwitch } from './ThemeSwitch';
 
 const NAV = [
   { to: '/dashboard', label: 'Dashboard' },
@@ -23,6 +26,7 @@ export function Shell() {
       <header className="shell-header">
         <div className="shell-header-inner">
           <Link to="/dashboard" className="brand">
+            <LogoMark size={28} />
             Orderly
           </Link>
           {session ? (
@@ -40,6 +44,8 @@ export function Shell() {
             </ul>
           </nav>
           <div className="shell-account">
+            <HelpMenu />
+            <ThemeSwitch />
             {session ? (
               <MenuButton
                 id="account-menu"
@@ -73,6 +79,7 @@ export function Shell() {
       <main id="main" className="shell-main" tabIndex={-1}>
         <Outlet />
       </main>
+      {session ? <ConsentBanner /> : null}
     </div>
   );
 }
