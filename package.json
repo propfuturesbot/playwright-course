@@ -1,0 +1,26 @@
+{
+  "name": "playwright-course",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Course repository: Playwright Test with TypeScript",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "playwright test",
+    "test:lessons": "playwright test course/lessons",
+    "test:external": "playwright test --project=external",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:lessons": "node course/tools/check-lessons.mjs",
+    "check": "npm run typecheck && npm run lint && npm run lint:lessons",
+    "report": "playwright show-report",
+    "app": "npm start --prefix app"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "22.20.8",
+    "eslint": "10.16.0",
+    "eslint-plugin-playwright": "2.12.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0"
+  }
+}
