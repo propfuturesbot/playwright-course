@@ -1,0 +1,9 @@
+npx playwright test -c course/video/lectures/10-08-code/run/record.config.ts
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/10-08-value-matchers-and-asymmetric-matchers/customer-api.spec.ts:11:1 › one customer: only the parts that matter (135ms)
+  ✓  2 [chromium] › course/lessons/10-08-value-matchers-and-asymmetric-matchers/customer-api.spec.ts:33:1 › a search: length and contents (181ms)
+  ✓  3 [chromium] › course/lessons/10-08-value-matchers-and-asymmetric-matchers/customer-api.spec.ts:53:1 › a discounted order total (173ms)
+
+  3 passed (1.1s)

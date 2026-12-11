@@ -1,0 +1,56 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Value matchers, for plain data like an API response. These assertions don't retry: the value is already in your hands. Every test signs in first."
+  },
+  {
+   "id": "c02",
+   "text": "Ask Orderly's API for one customer. toMatchObject checks only the fields you list, the id, the name and the status, and ignores the rest."
+  },
+  {
+   "id": "c03",
+   "text": "Asymmetric matchers describe a shape instead of an exact value. objectContaining: at least these fields. The email just needs to contain example dot test. createdAt can be any string, and version any number."
+  },
+  {
+   "id": "c04",
+   "text": "For a search: the total is exactly five, the list has five items, and toContainEqual checks one of them is Imani Abbot."
+  },
+  {
+   "id": "c05",
+   "text": "arrayContaining checks the names include Avery and Glenn, in any order, among others."
+  },
+  {
+   "id": "c06",
+   "text": "And money. Ten percent off isn't always a round number, so closeTo compares the total within a small margin, instead of to the exact last digit."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run all three."
+  },
+  {
+   "id": "c08",
+   "text": "Three passes, in about a second. No browser waiting at all: just data."
+  },
+  {
+   "id": "c09",
+   "text": "Now let's expect the wrong email domain."
+  },
+  {
+   "id": "c10",
+   "text": "Run it."
+  },
+  {
+   "id": "c11",
+   "text": "It fails, and the diff shows exactly where: we expected an email containing orderly dot test, and the real one is at example dot test."
+  },
+  {
+   "id": "c12",
+   "text": "Put the right domain back."
+  },
+  {
+   "id": "c13",
+   "text": "So: toMatchObject and objectContaining check only what matters, any and stringContaining describe a shape, arrayContaining ignores order, and closeTo handles money. Next, your first custom matcher."
+  }
+ ]
+}

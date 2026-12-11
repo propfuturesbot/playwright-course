@@ -1,0 +1,13 @@
+npx playwright test -c course/video/lectures/10-08-code/run/record-broken.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/10-08-value-matchers-and-asymmetric-matchers/customer-api.spec.ts:11:1 › one customer: only the parts that matter (159ms)
+
+    Error: expect(received).toEqual(expected) // deep equality
+    -   "email": StringContaining "@orderly.test",
+    +   "email": "avery.abbot@example.test",
+
+    > 24 |   expect(customer).toEqual(
+
+  1 failed

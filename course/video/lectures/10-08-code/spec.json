@@ -1,0 +1,189 @@
+{
+ "lecture": "10-08",
+ "title": "Value matchers and asymmetric matchers",
+ "file": "customer-api.spec.ts",
+ "code_from": "course/lessons/10-08-value-matchers-and-asymmetric-matchers/customer-api.spec.ts",
+ "voice": "lectures/10-08-code/voice",
+ "narration": "lectures/10-08-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/10-08-code/run/run.mp4",
+   "terminal": "lectures/10-08-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/10-08-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/10-08-code/run/run-broken.mp4",
+   "terminal": "lectures/10-08-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/10-08-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 10,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 14,
+     "text": "page.request.get(",
+     "note": "ask the API"
+    },
+    {
+     "line": 19,
+     "text": "toMatchObject({",
+     "note": "only these fields"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 23,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 25,
+     "text": "expect.objectContaining({",
+     "note": "at least these"
+    },
+    {
+     "line": 26,
+     "text": "expect.stringContaining('@example.test')"
+    },
+    {
+     "line": 27,
+     "text": "expect.any(String)",
+     "note": "any string"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 31,
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 40,
+     "text": "toHaveLength(5)",
+     "note": "five items"
+    },
+    {
+     "line": 41,
+     "text": "toContainEqual(",
+     "note": "one of them"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 44,
+   "showLines": 52,
+   "marks": [
+    {
+     "line": 49,
+     "text": "expect.arrayContaining(",
+     "note": "these, in any order"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 52,
+   "showLines": 68,
+   "marks": [
+    {
+     "line": 66,
+     "text": "expect.closeTo(447.525, 1)",
+     "note": "close enough"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('one customer: only the parts that matter', async ({\n  page,\n}) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/customers/cus_001',\n  );\n  const customer = await response.json();\n\n  expect(customer).toMatchObject({\n    id: 'cus_001',\n    name: 'Avery Abbot',\n    status: 'active',\n  });\n  expect(customer).toEqual(\n    expect.objectContaining({\n      email: expect.stringContaining('@orderly.test'),\n      createdAt: expect.any(String),\n      version: expect.any(Number),\n    }),\n  );\n});\n\ntest('a search: length and contents', async ({ page }) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/customers?q=Abbot',\n  );\n  const body = await response.json();\n\n  expect(body.total).toBe(5);\n  expect(body.items).toHaveLength(5);\n  expect(body.items).toContainEqual(\n    expect.objectContaining({ name: 'Imani Abbot' }),\n  );\n\n  const names = body.items.map(\n    (item: { name: string }) => item.name,\n  );\n  expect(names).toEqual(\n    expect.arrayContaining(['Avery Abbot', 'Glenn Abbot']),\n  );\n});\n\ntest('a discounted order total', async ({ page }) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/orders/ord_024',\n  );\n  const order = await response.json();\n\n  expect(order).toMatchObject({\n    number: 'ORD-1024',\n    subtotal: 49725,\n    discountPercent: 10,\n  });\n  // 10% off $497.25 is $447.525; the server rounds to the cent.\n  expect({ dollars: order.total / 100 }).toEqual({\n    dollars: expect.closeTo(447.525, 1),\n  });\n});\n",
+   "focus": [
+    26,
+    26
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "expect.stringContaining('@"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c11",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c12",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('one customer: only the parts that matter', async ({\n  page,\n}) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/customers/cus_001',\n  );\n  const customer = await response.json();\n\n  expect(customer).toMatchObject({\n    id: 'cus_001',\n    name: 'Avery Abbot',\n    status: 'active',\n  });\n  expect(customer).toEqual(\n    expect.objectContaining({\n      email: expect.stringContaining('@example.test'),\n      createdAt: expect.any(String),\n      version: expect.any(Number),\n    }),\n  );\n});\n\ntest('a search: length and contents', async ({ page }) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/customers?q=Abbot',\n  );\n  const body = await response.json();\n\n  expect(body.total).toBe(5);\n  expect(body.items).toHaveLength(5);\n  expect(body.items).toContainEqual(\n    expect.objectContaining({ name: 'Imani Abbot' }),\n  );\n\n  const names = body.items.map(\n    (item: { name: string }) => item.name,\n  );\n  expect(names).toEqual(\n    expect.arrayContaining(['Avery Abbot', 'Glenn Abbot']),\n  );\n});\n\ntest('a discounted order total', async ({ page }) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/orders/ord_024',\n  );\n  const order = await response.json();\n\n  expect(order).toMatchObject({\n    number: 'ORD-1024',\n    subtotal: 49725,\n    discountPercent: 10,\n  });\n  // 10% off $497.25 is $447.525; the server rounds to the cent.\n  expect({ dollars: order.total / 100 }).toEqual({\n    dollars: expect.closeTo(447.525, 1),\n  });\n});\n",
+   "focus": [
+    26,
+    26
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "expect.stringContaining('@"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "kind": "remember",
+   "heading": "Value matchers",
+   "points": [
+    "toMatchObject: only what matters",
+    "any, stringContaining: a shape",
+    "arrayContaining: any order",
+    "closeTo for money"
+   ]
+  }
+ ]
+}

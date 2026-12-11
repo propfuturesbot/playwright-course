@@ -1,0 +1,443 @@
+{
+ "title": "10-08",
+ "file": "customer-api.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/10-08-value-matchers-and-asymmetric-matchers/customer-api.spec.ts",
+ "code_sha256": "29881422a9e71d8676e30914ef9fb8c34e26bbf386c476fe7c46f4a4ff767b8d",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('one customer: only the parts that matter', async ({\n  page,\n}) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/customers/cus_001',\n  );\n  const customer = await response.json();\n\n  expect(customer).toMatchObject({\n    id: 'cus_001',\n    name: 'Avery Abbot',\n    status: 'active',\n  });\n  expect(customer).toEqual(\n    expect.objectContaining({\n      email: expect.stringContaining('@example.test'),\n      createdAt: expect.any(String),\n      version: expect.any(Number),\n    }),\n  );\n});\n\ntest('a search: length and contents', async ({ page }) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/customers?q=Abbot',\n  );\n  const body = await response.json();\n\n  expect(body.total).toBe(5);\n  expect(body.items).toHaveLength(5);\n  expect(body.items).toContainEqual(\n    expect.objectContaining({ name: 'Imani Abbot' }),\n  );\n\n  const names = body.items.map(\n    (item: { name: string }) => item.name,\n  );\n  expect(names).toEqual(\n    expect.arrayContaining(['Avery Abbot', 'Glenn Abbot']),\n  );\n});\n\ntest('a discounted order total', async ({ page }) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/orders/ord_024',\n  );\n  const order = await response.json();\n\n  expect(order).toMatchObject({\n    number: 'ORD-1024',\n    subtotal: 49725,\n    discountPercent: 10,\n  });\n  // 10% off $497.25 is $447.525; the server rounds to the cent.\n  expect({ dollars: order.total / 100 }).toEqual({\n    dollars: expect.closeTo(447.525, 1),\n  });\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 10-08-value-matchers-and-asymmetric-matchers",
+  "          customer-api.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ],
+   "audio": "10-08/voice/c01.mp3",
+   "duration": 9.288
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 14,
+     "text": "page.request.get(",
+     "note": "ask the API"
+    },
+    {
+     "line": 19,
+     "text": "toMatchObject({",
+     "note": "only these fields"
+    }
+   ],
+   "audio": "10-08/voice/c02.mp3",
+   "duration": 12.509
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 23,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 25,
+     "text": "expect.objectContaining({",
+     "note": "at least these"
+    },
+    {
+     "line": 26,
+     "text": "expect.stringContaining('@example.test')"
+    },
+    {
+     "line": 27,
+     "text": "expect.any(String)",
+     "note": "any string"
+    }
+   ],
+   "audio": "10-08/voice/c03.mp3",
+   "duration": 12.26
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 31,
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 40,
+     "text": "toHaveLength(5)",
+     "note": "five items"
+    },
+    {
+     "line": 41,
+     "text": "toContainEqual(",
+     "note": "one of them"
+    }
+   ],
+   "audio": "10-08/voice/c04.mp3",
+   "duration": 14.0
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 44,
+   "showLines": 52,
+   "marks": [
+    {
+     "line": 49,
+     "text": "expect.arrayContaining(",
+     "note": "these, in any order"
+    }
+   ],
+   "audio": "10-08/voice/c05.mp3",
+   "duration": 7.127
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "typeFrom": 52,
+   "showLines": 68,
+   "marks": [
+    {
+     "line": 66,
+     "text": "expect.closeTo(447.525, 1)",
+     "note": "close enough"
+    }
+   ],
+   "audio": "10-08/voice/c06.mp3",
+   "duration": 17.709
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "audio": "10-08/voice/c07.mp3",
+   "duration": 1.254,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "10-08/run/pass.mp4",
+     "frames": 150,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/10-08-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/10-08-value-matchers-and-asymmetric-matchers/customer-api.spec.ts:11:1 › one customer: only the parts that matter (135ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/10-08-value-matchers-and-asymmetric-matchers/customer-api.spec.ts:33:1 › a search: length and contents (181ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/10-08-value-matchers-and-asymmetric-matchers/customer-api.spec.ts:53:1 › a discounted order total (173ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (1.1s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "audio": "10-08/voice/c08.mp3",
+   "duration": 4.319,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "10-08/run/pass.mp4",
+     "frames": 150,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 49
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/10-08-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/10-08-value-matchers-and-asymmetric-matchers/customer-api.spec.ts:11:1 › one customer: only the parts that matter (135ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/10-08-value-matchers-and-asymmetric-matchers/customer-api.spec.ts:33:1 › a search: length and contents (181ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/10-08-value-matchers-and-asymmetric-matchers/customer-api.spec.ts:53:1 › a discounted order total (173ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (1.1s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c09",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('one customer: only the parts that matter', async ({\n  page,\n}) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/customers/cus_001',\n  );\n  const customer = await response.json();\n\n  expect(customer).toMatchObject({\n    id: 'cus_001',\n    name: 'Avery Abbot',\n    status: 'active',\n  });\n  expect(customer).toEqual(\n    expect.objectContaining({\n      email: expect.stringContaining('@orderly.test'),\n      createdAt: expect.any(String),\n      version: expect.any(Number),\n    }),\n  );\n});\n\ntest('a search: length and contents', async ({ page }) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/customers?q=Abbot',\n  );\n  const body = await response.json();\n\n  expect(body.total).toBe(5);\n  expect(body.items).toHaveLength(5);\n  expect(body.items).toContainEqual(\n    expect.objectContaining({ name: 'Imani Abbot' }),\n  );\n\n  const names = body.items.map(\n    (item: { name: string }) => item.name,\n  );\n  expect(names).toEqual(\n    expect.arrayContaining(['Avery Abbot', 'Glenn Abbot']),\n  );\n});\n\ntest('a discounted order total', async ({ page }) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/orders/ord_024',\n  );\n  const order = await response.json();\n\n  expect(order).toMatchObject({\n    number: 'ORD-1024',\n    subtotal: 49725,\n    discountPercent: 10,\n  });\n  // 10% off $497.25 is $447.525; the server rounds to the cent.\n  expect({ dollars: order.total / 100 }).toEqual({\n    dollars: expect.closeTo(447.525, 1),\n  });\n});\n",
+   "focus": [
+    26,
+    26
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "expect.stringContaining('@"
+    }
+   ],
+   "audio": "10-08/voice/c09.mp3",
+   "duration": 2.043
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "audio": "10-08/voice/c10.mp3",
+   "duration": 0.65,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "10-08/run/broken.mp4",
+     "frames": 150,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/10-08-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/10-08-value-matchers-and-asymmetric-matchers/customer-api.spec.ts:11:1 › one customer: only the parts that matter (159ms)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: expect(received).toEqual(expected) // deep equality",
+      "tone": "bad"
+     },
+     {
+      "text": "    -   \"email\": StringContaining \"@orderly.test\",",
+      "tone": "plain"
+     },
+     {
+      "text": "    +   \"email\": \"avery.abbot@example.test\",",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 24 |   expect(customer).toEqual(",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt"
+   }
+  },
+  {
+   "id": "c11",
+   "kind": "run",
+   "audio": "10-08/voice/c11.mp3",
+   "duration": 8.545,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "10-08/run/broken.mp4",
+     "frames": 150,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 31
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/10-08-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/10-08-value-matchers-and-asymmetric-matchers/customer-api.spec.ts:11:1 › one customer: only the parts that matter (159ms)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: expect(received).toEqual(expected) // deep equality",
+      "tone": "bad"
+     },
+     {
+      "text": "    -   \"email\": StringContaining \"@orderly.test\",",
+      "tone": "plain"
+     },
+     {
+      "text": "    +   \"email\": \"avery.abbot@example.test\",",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 24 |   expect(customer).toEqual(",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c12",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('one customer: only the parts that matter', async ({\n  page,\n}) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/customers/cus_001',\n  );\n  const customer = await response.json();\n\n  expect(customer).toMatchObject({\n    id: 'cus_001',\n    name: 'Avery Abbot',\n    status: 'active',\n  });\n  expect(customer).toEqual(\n    expect.objectContaining({\n      email: expect.stringContaining('@example.test'),\n      createdAt: expect.any(String),\n      version: expect.any(Number),\n    }),\n  );\n});\n\ntest('a search: length and contents', async ({ page }) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/customers?q=Abbot',\n  );\n  const body = await response.json();\n\n  expect(body.total).toBe(5);\n  expect(body.items).toHaveLength(5);\n  expect(body.items).toContainEqual(\n    expect.objectContaining({ name: 'Imani Abbot' }),\n  );\n\n  const names = body.items.map(\n    (item: { name: string }) => item.name,\n  );\n  expect(names).toEqual(\n    expect.arrayContaining(['Avery Abbot', 'Glenn Abbot']),\n  );\n});\n\ntest('a discounted order total', async ({ page }) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/orders/ord_024',\n  );\n  const order = await response.json();\n\n  expect(order).toMatchObject({\n    number: 'ORD-1024',\n    subtotal: 49725,\n    discountPercent: 10,\n  });\n  // 10% off $497.25 is $447.525; the server rounds to the cent.\n  expect({ dollars: order.total / 100 }).toEqual({\n    dollars: expect.closeTo(447.525, 1),\n  });\n});\n",
+   "focus": [
+    26,
+    26
+   ],
+   "marks": [
+    {
+     "line": 26,
+     "text": "expect.stringContaining('@"
+    }
+   ],
+   "audio": "10-08/voice/c12.mp3",
+   "duration": 1.347
+  },
+  {
+   "id": "c13",
+   "kind": "remember",
+   "heading": "Value matchers",
+   "points": [
+    "toMatchObject: only what matters",
+    "any, stringContaining: a shape",
+    "arrayContaining: any order",
+    "closeTo for money"
+   ],
+   "audio": "10-08/voice/c13.mp3",
+   "duration": 11.889
+  }
+ ],
+ "preview": false
+}
