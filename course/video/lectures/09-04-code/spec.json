@@ -1,0 +1,112 @@
+{
+ "lecture": "09-04",
+ "title": "Waiting for the network: waitForResponse started before the action",
+ "file": "wait-for-response.spec.ts",
+ "code_from": "course/lessons/09-04-waiting-for-the-network-waitforresponse-started-before-the-action/wait-for-response.spec.ts",
+ "voice": "lectures/09-04-code/voice",
+ "narration": "lectures/09-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/09-04-code/run/run.mp4",
+   "terminal": "lectures/09-04-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/09-04-code/run/record.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 9,
+     "text": "localhost:4100/customers",
+     "note": "start on customers"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 11,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 16,
+     "text": "getByRole('progressbar', { name: 'Loading sales report' })",
+     "note": "loading first"
+    },
+    {
+     "line": 20,
+     "text": "name: 'Sales by category'",
+     "note": "the assertion waits"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 22,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 28,
+     "text": "page.waitForResponse('**/api/widgets/rates')",
+     "note": "one: start waiting"
+    },
+    {
+     "line": 30,
+     "text": ".click()"
+    },
+    {
+     "line": 32,
+     "text": "await ratesPromise"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 37,
+   "showLines": 54,
+   "marks": [
+    {
+     "line": 41,
+     "text": "/\\/api\\/reports\\/status$/"
+    },
+    {
+     "line": 44,
+     "text": "(response) =>"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Waiting for the network",
+   "points": [
+    "The screen is usually enough",
+    "Start waiting before the action",
+    "Then await the response",
+    "The other order is a race"
+   ]
+  }
+ ]
+}

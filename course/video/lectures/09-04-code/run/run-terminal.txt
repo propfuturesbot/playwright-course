@@ -1,0 +1,9 @@
+npx playwright test -c course/video/lectures/09-04-code/run/record.config.ts
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/09-04-waiting-for-the-network-waitforresponse-started-before-the-action/wait-for-response.spec.ts:12:1 › often the screen is all you need (4.1s)
+  ✓  2 [chromium] › course/lessons/09-04-waiting-for-the-network-waitforresponse-started-before-the-action/wait-for-response.spec.ts:24:1 › wait for a response: start, act, then await (1.2s)
+  ✓  3 [chromium] › course/lessons/09-04-waiting-for-the-network-waitforresponse-started-before-the-action/wait-for-response.spec.ts:39:1 › a regex, and a predicate function (3.7s)
+
+  3 passed (9.7s)

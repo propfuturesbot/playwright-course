@@ -1,0 +1,229 @@
+{
+ "title": "09-04",
+ "file": "wait-for-response.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/09-04-waiting-for-the-network-waitforresponse-started-before-the-action/wait-for-response.spec.ts",
+ "code_sha256": "0d5c7c76bfae682d28364aba5a450b2cac8a6e11d1136d86ec3ded8f05e6e497",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/customers');\n});\n\ntest('often the screen is all you need', async ({ page }) => {\n  await page.getByRole('link', { name: 'Dashboard' }).click();\n\n  await expect(\n    page.getByRole('progressbar', { name: 'Loading sales report' }),\n  ).toBeVisible();\n  // The report takes about 3 seconds; the assertion waits.\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible();\n});\n\ntest('wait for a response: start, act, then await', async ({\n  page,\n}) => {\n  // 1. Start waiting. No await here.\n  const ratesPromise = page.waitForResponse('**/api/widgets/rates');\n  // 2. Do the thing that sends the request.\n  await page.getByRole('link', { name: 'Dashboard' }).click();\n  // 3. Now await the response.\n  const rates = await ratesPromise;\n\n  expect(rates.status()).toBe(200);\n  const body = await rates.json();\n  expect(body.base).toBe('USD');\n});\n\ntest('a regex, and a predicate function', async ({ page }) => {\n  const statusPromise = page.waitForResponse(\n    /\\/api\\/reports\\/status$/,\n  );\n  const reportPromise = page.waitForResponse(\n    (response) =>\n      response.url().endsWith('/api/reports/sales') &&\n      response.status() === 200,\n  );\n  await page.getByRole('link', { name: 'Dashboard' }).click();\n\n  await statusPromise;\n  const report = await reportPromise;\n  const body = await report.json();\n  expect(body.rows).toHaveLength(4);\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 09-04-waiting-for-the-network-waitforresponse-started-before-the-action",
+  "          notes.md",
+  "          wait-for-response.spec.ts",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 9,
+     "text": "localhost:4100/customers",
+     "note": "start on customers"
+    }
+   ],
+   "audio": "09-04/voice/c01.mp3",
+   "duration": 11.018
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 11,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 16,
+     "text": "getByRole('progressbar', { name: 'Loading sales report' })",
+     "note": "loading first"
+    },
+    {
+     "line": 20,
+     "text": "name: 'Sales by category'",
+     "note": "the assertion waits"
+    }
+   ],
+   "audio": "09-04/voice/c02.mp3",
+   "duration": 14.945
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 22,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 28,
+     "text": "page.waitForResponse('**/api/widgets/rates')",
+     "note": "one: start waiting"
+    },
+    {
+     "line": 30,
+     "text": ".click()"
+    },
+    {
+     "line": 32,
+     "text": "await ratesPromise"
+    }
+   ],
+   "audio": "09-04/voice/c03.mp3",
+   "duration": 16.789
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 37,
+   "showLines": 54,
+   "marks": [
+    {
+     "line": 41,
+     "text": "/\\/api\\/reports\\/status$/"
+    },
+    {
+     "line": 44,
+     "text": "(response) =>"
+    }
+   ],
+   "audio": "09-04/voice/c04.mp3",
+   "duration": 18.016
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "audio": "09-04/voice/c05.mp3",
+   "duration": 3.297,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "09-04/run/pass.mp4",
+     "frames": 398,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/09-04-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/09-04-waiting-for-the-network-waitforresponse-started-before-the-action/wait-for-response.spec.ts:12:1 › often the screen is all you need (4.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/09-04-waiting-for-the-network-waitforresponse-started-before-the-action/wait-for-response.spec.ts:24:1 › wait for a response: start, act, then await (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/09-04-waiting-for-the-network-waitforresponse-started-before-the-action/wait-for-response.spec.ts:39:1 › a regex, and a predicate function (3.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (9.7s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "09-04/voice/c06.mp3",
+   "duration": 2.647,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "09-04/run/pass.mp4",
+     "frames": 398,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 110
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/09-04-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/09-04-waiting-for-the-network-waitforresponse-started-before-the-action/wait-for-response.spec.ts:12:1 › often the screen is all you need (4.1s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/09-04-waiting-for-the-network-waitforresponse-started-before-the-action/wait-for-response.spec.ts:24:1 › wait for a response: start, act, then await (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/09-04-waiting-for-the-network-waitforresponse-started-before-the-action/wait-for-response.spec.ts:39:1 › a regex, and a predicate function (3.7s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (9.7s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Waiting for the network",
+   "points": [
+    "The screen is usually enough",
+    "Start waiting before the action",
+    "Then await the response",
+    "The other order is a race"
+   ],
+   "audio": "09-04/voice/c07.mp3",
+   "duration": 13.003
+  }
+ ],
+ "preview": false
+}

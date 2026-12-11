@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Waiting for the network. Every test signs in and starts on the customers page."
+  },
+  {
+   "id": "c02",
+   "text": "First, the honest truth: usually the screen is all you need. Click Dashboard, see the loading bar, and assert on the sales table. The report takes about three seconds, and the assertion simply waits for it."
+  },
+  {
+   "id": "c03",
+   "text": "When you really need a response, the order matters. One: start waiting, with no await yet. Two: do the thing that sends the request, here the click. Three: now await the response, and check its status and its body."
+  },
+  {
+   "id": "c04",
+   "text": "If you flip that order, clicking first and only then starting to wait, the response can arrive before you're listening. That's a race: in real runs of that version, it hung three times out of thirteen. The match can also be a regular expression, or a function that checks the address and the status."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run all three, and watch the dashboard load its report."
+  },
+  {
+   "id": "c06",
+   "text": "Three passes, each one waiting for the right thing."
+  },
+  {
+   "id": "c07",
+   "text": "So: wait for what the user sees when you can. When you need a response, start waiting before the action, then await it. Flip the order, and you've written a race. Next, why waitForTimeout is the wrong tool."
+  }
+ ]
+}
