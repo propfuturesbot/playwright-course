@@ -212,7 +212,10 @@
    "owner_review": "pending"
   },
   "7.6": {
-   "id": 60061263
+   "id": 60061263,
+   "sha256": "55c319e71080a35e54572e60d587adba70333c4aed7f038180ce81a218811a9c",
+   "made_with": "CourseSmith explanation (script 274c38f1-638e-4353-bdd1-372aa411a63d) + code walk lectures/07-06-code + closing card, join.py",
+   "owner_review": "pending"
   },
   "7.7": {
    "id": 60061265
