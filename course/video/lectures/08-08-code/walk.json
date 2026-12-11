@@ -1,0 +1,226 @@
+{
+ "title": "08-08",
+ "file": "scrolling.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/08-08-scrolling-and-virtualized-lists/scrolling.spec.ts",
+ "code_sha256": "d7c1d99bd14130290522cd2ea849c5d2c977caf03e1a2e487c713270974e439f",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/playground/waiting');\n});\n\ntest('an action scrolls the element into view', async ({\n  page,\n}) => {\n  const firstRow = page.getByText('Row 1', { exact: true });\n  await expect(firstRow).not.toBeInViewport();\n\n  await firstRow.hover();\n\n  await expect(firstRow).toBeInViewport();\n});\n\ntest('an infinite feed: scroll to load more', async ({\n  page,\n}) => {\n  const feed = page.getByRole('group', { name: 'Activity feed' });\n  await expect(page.getByText('Showing 20 of 200')).toBeVisible();\n\n  await feed.getByText('Scroll for more').scrollIntoViewIfNeeded();\n  await expect(page.getByText('Showing 40 of 200')).toBeVisible();\n\n  // The wheel scrolls whatever is under the mouse pointer.\n  await feed.hover();\n  await page.mouse.wheel(0, 2000);\n  await expect(page.getByText('Showing 60 of 200')).toBeVisible();\n});\n\ntest('a virtual list: scroll the box, then the row exists', async ({\n  page,\n}) => {\n  const box = page.getByRole('group', { name: 'Inventory rows' });\n  const row = box.getByText('Row 9000', { exact: true });\n  await expect(row).toHaveCount(0);\n\n  // Each row is 32 pixels high, so row 9000 starts here.\n  await box.evaluate((element) => {\n    element.scrollTop = 8999 * 32;\n  });\n\n  await expect(row).toBeVisible();\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 08-08-scrolling-and-virtualized-lists",
+  "          notes.md",
+  "          scrolling.spec.ts",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 9,
+     "text": "playground/waiting",
+     "note": "the waiting page"
+    }
+   ],
+   "audio": "08-08/voice/c01.mp3",
+   "duration": 11.345
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 11,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 16,
+     "text": "not.toBeInViewport()",
+     "note": "not on screen yet"
+    },
+    {
+     "line": 18,
+     "text": "firstRow.hover()",
+     "note": "scrolls it into view"
+    }
+   ],
+   "audio": "08-08/voice/c02.mp3",
+   "duration": 10.495
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 21,
+   "showLines": 36,
+   "marks": [
+    {
+     "line": 29,
+     "text": ".scrollIntoViewIfNeeded()",
+     "note": "load the next twenty"
+    },
+    {
+     "line": 34,
+     "text": "page.mouse.wheel(0, 2000)"
+    }
+   ],
+   "audio": "08-08/voice/c03.mp3",
+   "duration": 18.868
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 36,
+   "showLines": 51,
+   "marks": [
+    {
+     "line": 43,
+     "text": "toHaveCount(0)",
+     "note": "not in the page yet"
+    },
+    {
+     "line": 47,
+     "text": "element.scrollTop = 8999 * 32"
+    }
+   ],
+   "audio": "08-08/voice/c04.mp3",
+   "duration": 15.186
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "audio": "08-08/voice/c05.mp3",
+   "duration": 2.415,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "08-08/run/pass.mp4",
+     "frames": 257,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/08-08-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/08-08-scrolling-and-virtualized-lists/scrolling.spec.ts:12:1 › an action scrolls the element into view (1.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/08-08-scrolling-and-virtualized-lists/scrolling.spec.ts:23:1 › an infinite feed: scroll to load more (2.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/08-08-scrolling-and-virtualized-lists/scrolling.spec.ts:38:1 › a virtual list: scroll the box, then the row exists (691ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (5.1s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "08-08/voice/c06.mp3",
+   "duration": 3.901,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "08-08/run/pass.mp4",
+     "frames": 257,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 83
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/08-08-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/08-08-scrolling-and-virtualized-lists/scrolling.spec.ts:12:1 › an action scrolls the element into view (1.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/08-08-scrolling-and-virtualized-lists/scrolling.spec.ts:23:1 › an infinite feed: scroll to load more (2.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/08-08-scrolling-and-virtualized-lists/scrolling.spec.ts:38:1 › a virtual list: scroll the box, then the row exists (691ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (5.1s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Scrolling",
+   "points": [
+    "Actions scroll for you",
+    "Feeds: marker or mouse wheel",
+    "Wheel needs the pointer over it",
+    "Virtual lists: scroll the box first"
+   ],
+   "audio": "08-08/voice/c07.mp3",
+   "duration": 19.226
+  }
+ ],
+ "preview": false
+}

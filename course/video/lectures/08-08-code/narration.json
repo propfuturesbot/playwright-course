@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Scrolling. Every test signs in and opens the waiting playground, which has a long table, an endless feed, and a huge list."
+  },
+  {
+   "id": "c02",
+   "text": "Most of the time you don't scroll at all. Row 1 starts off screen, and toBeInViewport proves it. Then any action, like hover, scrolls the element into view first, on its own."
+  },
+  {
+   "id": "c03",
+   "text": "An endless feed loads more when you reach the bottom. scrollIntoViewIfNeeded on the Scroll for more marker loads the next twenty. And the mouse wheel scrolls whatever is under the pointer, so hover over the feed first, then wheel down for twenty more."
+  },
+  {
+   "id": "c04",
+   "text": "A virtual list only puts the rows you can see into the page. So row nine thousand doesn't exist yet: count zero. We set the box's scroll position ourselves, each row is thirty-two pixels high, and now the row is there and visible."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run all three, and watch the page scroll."
+  },
+  {
+   "id": "c06",
+   "text": "Three passes: automatic scrolling, the endless feed, and the virtual list."
+  },
+  {
+   "id": "c07",
+   "text": "So: actions scroll for you. For endless feeds, scroll the marker into view or use the wheel over the feed. For virtual lists, scroll the box first, because the row isn't in the page until you do. Next, focus, blur, dispatchEvent and the force option."
+  }
+ ]
+}

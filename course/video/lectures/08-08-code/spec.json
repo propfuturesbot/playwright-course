@@ -1,0 +1,109 @@
+{
+ "lecture": "08-08",
+ "title": "Scrolling and virtualized lists",
+ "file": "scrolling.spec.ts",
+ "code_from": "course/lessons/08-08-scrolling-and-virtualized-lists/scrolling.spec.ts",
+ "voice": "lectures/08-08-code/voice",
+ "narration": "lectures/08-08-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/08-08-code/run/run.mp4",
+   "terminal": "lectures/08-08-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/08-08-code/run/record.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 9,
+     "text": "playground/waiting",
+     "note": "the waiting page"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 11,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 16,
+     "text": "not.toBeInViewport()",
+     "note": "not on screen yet"
+    },
+    {
+     "line": 18,
+     "text": "firstRow.hover()",
+     "note": "scrolls it into view"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 21,
+   "showLines": 36,
+   "marks": [
+    {
+     "line": 29,
+     "text": ".scrollIntoViewIfNeeded()",
+     "note": "load the next twenty"
+    },
+    {
+     "line": 34,
+     "text": "page.mouse.wheel(0, 2000)"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 36,
+   "showLines": 51,
+   "marks": [
+    {
+     "line": 43,
+     "text": "toHaveCount(0)",
+     "note": "not in the page yet"
+    },
+    {
+     "line": 47,
+     "text": "element.scrollTop = 8999 * 32"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Scrolling",
+   "points": [
+    "Actions scroll for you",
+    "Feeds: marker or mouse wheel",
+    "Wheel needs the pointer over it",
+    "Virtual lists: scroll the box first"
+   ]
+  }
+ ]
+}

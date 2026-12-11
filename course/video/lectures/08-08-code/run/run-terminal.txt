@@ -1,0 +1,9 @@
+npx playwright test -c course/video/lectures/08-08-code/run/record.config.ts
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/08-08-scrolling-and-virtualized-lists/scrolling.spec.ts:12:1 › an action scrolls the element into view (1.4s)
+  ✓  2 [chromium] › course/lessons/08-08-scrolling-and-virtualized-lists/scrolling.spec.ts:23:1 › an infinite feed: scroll to load more (2.3s)
+  ✓  3 [chromium] › course/lessons/08-08-scrolling-and-virtualized-lists/scrolling.spec.ts:38:1 › a virtual list: scroll the box, then the row exists (691ms)
+
+  3 passed (5.1s)
