@@ -1,0 +1,52 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "New tabs and popups. Every test signs in first."
+  },
+  {
+   "id": "c02",
+   "text": "On an order, Open invoice opens the invoice in a new tab. Same pattern as waiting for a response: start waiting for the new page first, with no await, then click, then await it. Now invoice is the new tab."
+  },
+  {
+   "id": "c03",
+   "text": "Check the new tab's title and total. The first tab is still there and still works, and the browser context now has two pages."
+  },
+  {
+   "id": "c04",
+   "text": "A popup window works the same way, but you wait on the page itself for a popup event. Here, the help window."
+  },
+  {
+   "id": "c05",
+   "text": "And a popup can talk back. This one asks for permission: fill in the account name, allow access, and the popup closes itself and sends the answer to the first page."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run all three. You'll see each test's second window on the right."
+  },
+  {
+   "id": "c07",
+   "text": "Three passes: a new tab, a help popup, and a popup that sent a value back."
+  },
+  {
+   "id": "c08",
+   "text": "Now a very common slip: checking the title on page instead of on invoice."
+  },
+  {
+   "id": "c09",
+   "text": "Run it."
+  },
+  {
+   "id": "c10",
+   "text": "It fails. Received: Order ORD ten twenty-two, the first tab's title. The page variable still points at the first tab. The new tab is only in the variable you awaited."
+  },
+  {
+   "id": "c11",
+   "text": "Put invoice back."
+  },
+  {
+   "id": "c12",
+   "text": "So: start waiting for the new page or popup before the click, then await it, and use that new variable for everything in the new window. Next, frames."
+  }
+ ]
+}

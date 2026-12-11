@@ -1,0 +1,422 @@
+{
+ "title": "11-01",
+ "file": "new-tabs.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/11-01-multiple-pages-and-popups-the-new-tab-invoice/new-tabs.spec.ts",
+ "code_sha256": "723c805daebe23068bec746285c1cc4f777e96cd75abb7441bc71fb770d6354c",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the invoice opens in a new tab', async ({\n  page,\n  context,\n}) => {\n  await page.goto('http://localhost:4100/orders/ord_022');\n\n  // Start waiting before the click. Note: no await yet.\n  const invoicePromise = context.waitForEvent('page');\n  await page.getByRole('link', { name: 'Open invoice' }).click();\n  const invoice = await invoicePromise;\n\n  await expect(invoice).toHaveTitle('Invoice ORD-1022 · Orderly');\n  await expect(invoice.getByTestId('invoice-total')).toHaveText(\n    '$258.00',\n  );\n\n  // The first tab is still there, and still usable.\n  await expect(\n    page.getByRole('heading', { name: 'Order ORD-1022' }),\n  ).toBeVisible();\n  expect(context.pages()).toHaveLength(2);\n});\n\ntest('the help window is a popup', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/windows');\n\n  const helpPromise = page.waitForEvent('popup');\n  await page\n    .getByRole('button', { name: 'Open help window' })\n    .click();\n  const help = await helpPromise;\n\n  await expect(\n    help.getByRole('heading', { name: 'Orderly help' }),\n  ).toBeVisible();\n});\n\ntest('a popup sends a value back', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/windows');\n\n  const popupPromise = page.waitForEvent('popup');\n  await page\n    .getByRole('button', { name: 'Connect Ledgerline' })\n    .click();\n  const popup = await popupPromise;\n\n  await popup.getByLabel('Account name').fill('north-shop');\n  await popup.getByRole('button', { name: 'Allow access' }).click();\n\n  // The popup closed itself; the first page has the answer.\n  await expect(\n    page.getByText('Connected as north-shop with code-north-shop'),\n  ).toBeVisible();\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 11-01-multiple-pages-and-popups-the-new-tab-invoice",
+  "          new-tabs.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ],
+   "audio": "11-01/voice/c01.mp3",
+   "duration": 9.055
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 18,
+     "text": "context.waitForEvent('page')",
+     "note": "start waiting first"
+    },
+    {
+     "line": 20,
+     "text": "await invoicePromise",
+     "note": "the new tab"
+    }
+   ],
+   "audio": "11-01/voice/c02.mp3",
+   "duration": 13.6
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 20,
+   "showLines": 32,
+   "marks": [
+    {
+     "line": 22,
+     "text": "expect(invoice).toHaveTitle(",
+     "note": "check the new tab"
+    },
+    {
+     "line": 31,
+     "text": "context.pages()",
+     "note": "two tabs now"
+    }
+   ],
+   "audio": "11-01/voice/c03.mp3",
+   "duration": 13.418
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 32,
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 37,
+     "text": "page.waitForEvent('popup')",
+     "note": "a popup this time"
+    }
+   ],
+   "audio": "11-01/voice/c04.mp3",
+   "duration": 14.764
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 46,
+   "showLines": 64,
+   "marks": [
+    {
+     "line": 57,
+     "text": "popup.getByLabel('Account name')"
+    },
+    {
+     "line": 62,
+     "text": "'Connected as north-shop with code-north-shop'"
+    }
+   ],
+   "audio": "11-01/voice/c05.mp3",
+   "duration": 20.982
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "11-01/voice/c06.mp3",
+   "duration": 3.901,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-01/run/pass.mp4",
+     "frames": 270,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-01-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/11-01-multiple-pages-and-popups-the-new-tab-invoice/new-tabs.spec.ts:11:1 › the invoice opens in a new tab (1.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/11-01-multiple-pages-and-popups-the-new-tab-invoice/new-tabs.spec.ts:34:1 › the help window is a popup (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/11-01-multiple-pages-and-popups-the-new-tab-invoice/new-tabs.spec.ts:48:1 › a popup sends a value back (2.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (6.1s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "audio": "11-01/voice/c07.mp3",
+   "duration": 4.319,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-01/run/pass.mp4",
+     "frames": 270,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 128
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-01-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/11-01-multiple-pages-and-popups-the-new-tab-invoice/new-tabs.spec.ts:11:1 › the invoice opens in a new tab (1.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/11-01-multiple-pages-and-popups-the-new-tab-invoice/new-tabs.spec.ts:34:1 › the help window is a popup (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/11-01-multiple-pages-and-popups-the-new-tab-invoice/new-tabs.spec.ts:48:1 › a popup sends a value back (2.4s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (6.1s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the invoice opens in a new tab', async ({\n  page,\n  context,\n}) => {\n  await page.goto('http://localhost:4100/orders/ord_022');\n\n  // Start waiting before the click. Note: no await yet.\n  const invoicePromise = context.waitForEvent('page');\n  await page.getByRole('link', { name: 'Open invoice' }).click();\n  const invoice = await invoicePromise;\n\n  await expect(page).toHaveTitle('Invoice ORD-1022 · Orderly');\n  await expect(invoice.getByTestId('invoice-total')).toHaveText(\n    '$258.00',\n  );\n\n  // The first tab is still there, and still usable.\n  await expect(\n    page.getByRole('heading', { name: 'Order ORD-1022' }),\n  ).toBeVisible();\n  expect(context.pages()).toHaveLength(2);\n});\n\ntest('the help window is a popup', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/windows');\n\n  const helpPromise = page.waitForEvent('popup');\n  await page\n    .getByRole('button', { name: 'Open help window' })\n    .click();\n  const help = await helpPromise;\n\n  await expect(\n    help.getByRole('heading', { name: 'Orderly help' }),\n  ).toBeVisible();\n});\n\ntest('a popup sends a value back', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/windows');\n\n  const popupPromise = page.waitForEvent('popup');\n  await page\n    .getByRole('button', { name: 'Connect Ledgerline' })\n    .click();\n  const popup = await popupPromise;\n\n  await popup.getByLabel('Account name').fill('north-shop');\n  await popup.getByRole('button', { name: 'Allow access' }).click();\n\n  // The popup closed itself; the first page has the answer.\n  await expect(\n    page.getByText('Connected as north-shop with code-north-shop'),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    22,
+    22
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": ".toHaveTitle('Invoice ORD-1022 · Orderly')"
+    }
+   ],
+   "audio": "11-01/voice/c08.mp3",
+   "duration": 4.876
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "audio": "11-01/voice/c09.mp3",
+   "duration": 0.557,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-01/run/broken.mp4",
+     "frames": 303,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-01-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/11-01-multiple-pages-and-popups-the-new-tab-invoice/new-tabs.spec.ts:11:1 › the invoice opens in a new tab (6.6s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: expect(page).toHaveTitle(expected) failed",
+      "tone": "bad"
+     },
+     {
+      "text": "    Expected: \"Invoice ORD-1022 · Orderly\"",
+      "tone": "plain"
+     },
+     {
+      "text": "    Received: \"Order ORD-1022 · Orderly\"",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 22 |   await expect(page).toHaveTitle('Invoice ORD-1022 · Orderly');",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt"
+   }
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "audio": "11-01/voice/c10.mp3",
+   "duration": 10.17,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "11-01/run/broken.mp4",
+     "frames": 303,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 28
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/11-01-code/run/record-broken.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/11-01-multiple-pages-and-popups-the-new-tab-invoice/new-tabs.spec.ts:11:1 › the invoice opens in a new tab (6.6s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: expect(page).toHaveTitle(expected) failed",
+      "tone": "bad"
+     },
+     {
+      "text": "    Expected: \"Invoice ORD-1022 · Orderly\"",
+      "tone": "plain"
+     },
+     {
+      "text": "    Received: \"Order ORD-1022 · Orderly\"",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 22 |   await expect(page).toHaveTitle('Invoice ORD-1022 · Orderly');",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-broken-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c11",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('the invoice opens in a new tab', async ({\n  page,\n  context,\n}) => {\n  await page.goto('http://localhost:4100/orders/ord_022');\n\n  // Start waiting before the click. Note: no await yet.\n  const invoicePromise = context.waitForEvent('page');\n  await page.getByRole('link', { name: 'Open invoice' }).click();\n  const invoice = await invoicePromise;\n\n  await expect(invoice).toHaveTitle('Invoice ORD-1022 · Orderly');\n  await expect(invoice.getByTestId('invoice-total')).toHaveText(\n    '$258.00',\n  );\n\n  // The first tab is still there, and still usable.\n  await expect(\n    page.getByRole('heading', { name: 'Order ORD-1022' }),\n  ).toBeVisible();\n  expect(context.pages()).toHaveLength(2);\n});\n\ntest('the help window is a popup', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/windows');\n\n  const helpPromise = page.waitForEvent('popup');\n  await page\n    .getByRole('button', { name: 'Open help window' })\n    .click();\n  const help = await helpPromise;\n\n  await expect(\n    help.getByRole('heading', { name: 'Orderly help' }),\n  ).toBeVisible();\n});\n\ntest('a popup sends a value back', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/windows');\n\n  const popupPromise = page.waitForEvent('popup');\n  await page\n    .getByRole('button', { name: 'Connect Ledgerline' })\n    .click();\n  const popup = await popupPromise;\n\n  await popup.getByLabel('Account name').fill('north-shop');\n  await popup.getByRole('button', { name: 'Allow access' }).click();\n\n  // The popup closed itself; the first page has the answer.\n  await expect(\n    page.getByText('Connected as north-shop with code-north-shop'),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    22,
+    22
+   ],
+   "marks": [
+    {
+     "line": 22,
+     "text": ".toHaveTitle('Invoice ORD-1022 · Orderly')"
+    }
+   ],
+   "audio": "11-01/voice/c11.mp3",
+   "duration": 1.161
+  },
+  {
+   "id": "c12",
+   "kind": "remember",
+   "heading": "Tabs and popups",
+   "points": [
+    "Start waiting before the click",
+    "Then await the new page",
+    "Use the new variable for it",
+    "page is still the first tab"
+   ],
+   "audio": "11-01/voice/c12.mp3",
+   "duration": 8.499
+  }
+ ],
+ "preview": false
+}

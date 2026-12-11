@@ -1,0 +1,13 @@
+npx playwright test -c course/video/lectures/11-01-code/run/record-broken.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/11-01-multiple-pages-and-popups-the-new-tab-invoice/new-tabs.spec.ts:11:1 › the invoice opens in a new tab (6.6s)
+
+    Error: expect(page).toHaveTitle(expected) failed
+    Expected: "Invoice ORD-1022 · Orderly"
+    Received: "Order ORD-1022 · Orderly"
+
+    > 22 |   await expect(page).toHaveTitle('Invoice ORD-1022 · Orderly');
+
+  1 failed
