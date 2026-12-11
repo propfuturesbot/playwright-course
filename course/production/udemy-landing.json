@@ -1,0 +1,28 @@
+{
+ "title": "Playwright Test Automation: Basics to Mastery",
+ "subtitle": "Playwright with TypeScript: UI and API tests, an enterprise framework, CI at scale, debugging and AI agents",
+ "level": "All levels",
+ "language": "English (US)",
+ "category": "Development > Software Testing > Playwright",
+ "description_html": "<p>This course contains the use of artificial intelligence.</p><p>Learn Playwright with TypeScript from your first test to an enterprise framework your team can run for years. You test Orderly, a real store and back office built for this course, so every lesson runs on your own machine with your own data.</p><p><strong>What makes this course different</strong></p><ul><li>How Playwright really works: the test runner, workers, browser contexts and the browser, followed through real captured logs, for UI tests and API tests.</li><li>Every feature from the current documentation (Playwright 1.66): locators, actions, auto-waiting, assertions, fixtures, projects, parallelism, test locks, retries, network mocking, the clock, visual and aria snapshots, accessibility, API testing.</li><li>An enterprise framework built layer by layer: config, API clients, page and component objects, flows, fixtures, data builders, custom matchers and lint rules, drawn as real UML.</li><li>CI at scale with GitHub Actions: sharding, merged reports, fixing red builds from traces, Docker.</li><li>Reporting and cloud grids: Allure, Datadog, BrowserStack, Sauce Labs, Jira and TestRail.</li><li>AI that follows your rules: Playwright MCP, the Playwright CLI and skills, test agents, and AGENTS.md and skills files that teach an AI your framework.</li><li>Interview questions in every lecture and an interview corner at the end of every section.</li></ul><p>All code is in a public GitHub repository and runs in CI, so what you see in the videos is what you get.</p>",
+ "objectives": [
+  "Write reliable Playwright tests in TypeScript for real web apps, using locators, actions and web-first assertions the way the docs recommend",
+  "Test REST APIs with Playwright and combine UI and API steps in the same test",
+  "Explain how Playwright runs a UI test and an API test, component by component, and debug failures with the trace viewer",
+  "Build a layered, reusable test framework with fixtures, page and component objects, flows and data builders",
+  "Run large suites in GitHub Actions with sharding, merged reports and a clear flaky-test policy",
+  "Report results with Allure and Datadog, run on BrowserStack and Sauce Labs, and link tests to Jira and TestRail",
+  "Use Playwright MCP, the Playwright CLI and test agents, and teach an AI agent your framework's rules with AGENTS.md and skills",
+  "Answer Playwright interview questions with confidence"
+ ],
+ "requirements": [
+  "A computer with Windows, macOS or Linux and an internet connection",
+  "Basic comfort with a terminal; no testing or TypeScript experience needed (a short TypeScript section is included)"
+ ],
+ "audience": [
+  "Manual testers moving into test automation",
+  "Test engineers coming from Selenium or Cypress who want to master Playwright",
+  "Developers who want to test their own web apps and APIs",
+  "QA leads who need a framework and CI setup a whole team can maintain"
+ ]
+}

@@ -1,0 +1,2336 @@
+[
+ {
+  "title": "Welcome, and the finished framework in 15 minutes",
+  "description": "The learner sees the finished product before learning any part of it: a UI test, an API test, a CI run, a trace and an AI agent writing a test under written rules.",
+  "lectures": [
+   {
+    "num": "1.1",
+    "title": "What you will build in this course",
+    "description": "The learner can describe the finished framework and the path from zero to it."
+   },
+   {
+    "num": "1.2",
+    "title": "Preview: one UI test and one API test on Orderly",
+    "description": "The learner can tell a UI test from an API test by watching each one run."
+   },
+   {
+    "num": "1.3",
+    "title": "Preview: the CI run and the trace",
+    "description": "The learner can explain what CI does with the tests and what a trace is for."
+   },
+   {
+    "num": "1.4",
+    "title": "Preview: an AI agent writes a test under our rules",
+    "description": "The learner can say what \"AI under rules\" means and why the rules matter more than the prompt."
+   },
+   {
+    "num": "1.5",
+    "title": "How to use this course: repo, exercises and who it is for",
+    "description": "The learner can find the code for any lecture, knows how exercises work and knows which sections they may skip."
+   },
+   {
+    "num": "1.6",
+    "title": "Interview corner: what a test framework is and why Playwright",
+    "description": "The learner can answer opening interview questions about test frameworks and Playwright's place in them."
+   }
+  ]
+ },
+ {
+  "title": "Web and test automation from zero",
+  "description": "The learner gets the web background every later lecture leans on: how a page is built, how the browser describes it to assistive technology, and how HTTP works.",
+  "lectures": [
+   {
+    "num": "2.1",
+    "title": "How a browser turns HTML, CSS and JavaScript into a page",
+    "description": "The learner can explain what the DOM is and how HTML, CSS and JavaScript each change what is on the page."
+   },
+   {
+    "num": "2.2",
+    "title": "The accessibility tree and why Playwright locators lean on it",
+    "description": "The learner can explain what the accessibility tree is and why page.getByRole() is the first choice of locator."
+   },
+   {
+    "num": "2.3",
+    "title": "HTTP basics: requests, responses, status codes and headers",
+    "description": "The learner can read a request and a response: method, URL, headers, body and status code."
+   },
+   {
+    "num": "2.4",
+    "title": "UI, API and end-to-end tests, and the test pyramid",
+    "description": "The learner can place a given check at the right level and explain the trade-off in speed and confidence."
+   },
+   {
+    "num": "2.5",
+    "title": "What Playwright is: Playwright Test, Playwright Library and the browsers",
+    "description": "The learner can tell Playwright Test (@playwright/test) from Playwright Library (playwright) and name the browsers Playwright drives."
+   },
+   {
+    "num": "2.6",
+    "title": "How Playwright's approach differs from Selenium and Cypress",
+    "description": "The learner can explain, at concept level, what Playwright does differently and what that means for daily work."
+   },
+   {
+    "num": "2.7",
+    "title": "Interview corner: web and test automation basics",
+    "description": "The learner can answer the basic web and automation questions that open most testing interviews."
+   }
+  ]
+ },
+ {
+  "title": "Setup on Mac and Windows",
+  "description": "The learner installs everything the course needs on macOS or Windows, and knows what each generated file is for.",
+  "lectures": [
+   {
+    "num": "3.1",
+    "title": "Node.js and VS Code on Mac and Windows",
+    "description": "The learner has a supported Node.js (22, 24 or 26) and VS Code installed, and can check the version."
+   },
+   {
+    "num": "3.2",
+    "title": "npm init playwright@latest and every file it creates",
+    "description": "The learner can scaffold a Playwright project, answer each prompt on purpose, and say what every generated file does."
+   },
+   {
+    "num": "3.3",
+    "title": "Installing browsers: npx playwright install and --with-deps",
+    "description": "The learner can install, list and reinstall Playwright's browsers and knows when --with-deps is needed."
+   },
+   {
+    "num": "3.4",
+    "title": "The Playwright VS Code extension",
+    "description": "The learner can run and debug a single test from VS Code and watch it in a browser."
+   },
+   {
+    "num": "3.5",
+    "title": "Clone the course repo, start Orderly, or use GitHub Codespaces",
+    "description": "The learner has the course repo and a running Orderly, on their own machine or in a Codespace."
+   },
+   {
+    "num": "3.6",
+    "title": "Interview corner: setup and tooling",
+    "description": "The learner can answer setup questions an interviewer uses to check real hands-on experience."
+   }
+  ]
+ },
+ {
+  "title": "Just enough TypeScript for tests, skippable",
+  "description": "The learner gets only the TypeScript that Playwright tests and a framework use, each idea shown inside a test.",
+  "lectures": [
+   {
+    "num": "4.1",
+    "title": "Variables and types",
+    "description": "The learner can declare values with the right keyword and read a type annotation."
+   },
+   {
+    "num": "4.2",
+    "title": "Functions and arrow functions",
+    "description": "The learner can write a typed function and read the arrow function passed to test()."
+   },
+   {
+    "num": "4.3",
+    "title": "Objects, arrays and destructuring",
+    "description": "The learner can build objects and arrays and explain { page } in a test signature as destructuring."
+   },
+   {
+    "num": "4.4",
+    "title": "Promises and async/await: why every Playwright call is awaited",
+    "description": "The learner can explain what a promise is and spot a missing await in a test."
+   },
+   {
+    "num": "4.5",
+    "title": "Modules: import and export",
+    "description": "The learner can export a helper from one file and import it into a test."
+   },
+   {
+    "num": "4.6",
+    "title": "Classes, and the 1.65 useDefineForClassFields change",
+    "description": "The learner can write a class that takes page and assigns its locators in the constructor, and can explain why the shorter form now throws."
+   },
+   {
+    "num": "4.7",
+    "title": "Interfaces, types and generics, as fixtures use them",
+    "description": "The learner can describe the shape of an object with an interface or type and read the angle brackets in base.extend<MyFixtures>(...)."
+   },
+   {
+    "num": "4.8",
+    "title": "tsconfig, tsc --noEmit and ESLint no-floating-promises",
+    "description": "The learner can add a type check and a lint rule so type errors and missing awaits fail before a test runs."
+   },
+   {
+    "num": "4.9",
+    "title": "Interview corner: TypeScript for testers",
+    "description": "The learner can answer the TypeScript questions that come up in test automation interviews."
+   }
+  ]
+ },
+ {
+  "title": "Meet Orderly, the app we test",
+  "description": "The learner gets to know the app as a user and as a tester: its pages, roles, private workspace, REST API and the switches built in for teaching.",
+  "lectures": [
+   {
+    "num": "5.1",
+    "title": "A tour of Orderly and its roles",
+    "description": "The learner can find their way around Orderly and say what admin, manager and viewer can each do."
+   },
+   {
+    "num": "5.2",
+    "title": "Your own workspace, the reset, and the REST API with its OpenAPI page",
+    "description": "The learner can sign up for a private workspace, reseed it, and read an endpoint in the API's OpenAPI page."
+   },
+   {
+    "num": "5.3",
+    "title": "Built to teach: the buggy build, delay and fault switches",
+    "description": "The learner can switch on the buggy build and the delay and fault switches, and knows what each is for in later sections."
+   },
+   {
+    "num": "5.4",
+    "title": "Interview corner: the app under test and test data",
+    "description": "The learner can answer questions about test environments, test data and testability."
+   }
+  ]
+ },
+ {
+  "title": "Your first tests",
+  "description": "The learner writes and runs real tests, first on a public demo page and then on Orderly, and uses the main tools once each: the command line, the HTML report, UI mode and codegen.",
+  "lectures": [
+   {
+    "num": "6.1",
+    "title": "Anatomy of a test: test, expect and the page fixture",
+    "description": "The learner can name every part of a test and say where page comes from."
+   },
+   {
+    "num": "6.2",
+    "title": "Your first test, on demo.playwright.dev/todomvc",
+    "description": "The learner can write a test from an empty file: go to a page, act on it, and assert the result."
+   },
+   {
+    "num": "6.3",
+    "title": "The same test idea on Orderly",
+    "description": "The learner can write a first test against their own running Orderly."
+   },
+   {
+    "num": "6.4",
+    "title": "Running tests from the command line",
+    "description": "The learner can run all tests, one file, one test by line, a headed run and a single project."
+   },
+   {
+    "num": "6.5",
+    "title": "The HTML report and reading a failure message",
+    "description": "The learner can open the HTML report and read a failure from top to bottom: what was expected, what was found, and where."
+   },
+   {
+    "num": "6.6",
+    "title": "UI mode and codegen: first look",
+    "description": "The learner can open UI mode to watch and re-run a test, and use codegen to record actions and pick a locator."
+   },
+   {
+    "num": "6.7",
+    "title": "test.describe and hooks: first look",
+    "description": "The learner can group tests with test.describe and move repeated steps into test.beforeEach."
+   },
+   {
+    "num": "6.8",
+    "title": "Interview corner: first tests and the basic tools",
+    "description": "The learner can answer the first round of Playwright questions with confidence."
+   }
+  ]
+ },
+ {
+  "title": "Locators",
+  "description": "This section teaches how to find elements the way a user finds them, and why that keeps tests stable.",
+  "lectures": [
+   {
+    "num": "7.1",
+    "title": "What a locator really is",
+    "description": "Explain that a locator is a description of how to find an element, re-resolved on every use."
+   },
+   {
+    "num": "7.2",
+    "title": "getByRole first, and why",
+    "description": "Locate buttons, links, headings and form controls with page.getByRole() and its name option."
+   },
+   {
+    "num": "7.3",
+    "title": "The other built-in locators: text, label, placeholder, alt text, title",
+    "description": "Choose between getByText, getByLabel, getByPlaceholder, getByAltText and getByTitle for the element in front of you."
+   },
+   {
+    "num": "7.4",
+    "title": "getByTestId and testIdAttribute",
+    "description": "Use getByTestId() as the fallback and change the attribute it reads with testIdAttribute."
+   },
+   {
+    "num": "7.5",
+    "title": "Filtering locators with filter",
+    "description": "Narrow a set of elements with locator.filter() using hasText, hasNotText, has, hasNot and visible."
+   },
+   {
+    "num": "7.6",
+    "title": "Chaining, locator.within(), and, or",
+    "description": "Combine locators by chaining, with locator.within(parent), locator.and() and locator.or()."
+   },
+   {
+    "num": "7.7",
+    "title": "Strictness, and why first() and nth() are the wrong fix",
+    "description": "Read a strict mode violation and fix it by making the locator specific."
+   },
+   {
+    "num": "7.8",
+    "title": "Lists and tables: the Orderly customers table",
+    "description": "Assert on whole lists and act on one row of a table."
+   },
+   {
+    "num": "7.9",
+    "title": "Shadow DOM and visible-only matching",
+    "description": "Locate elements inside web components, and match only visible elements with locator.visible()."
+   },
+   {
+    "num": "7.10",
+    "title": "CSS, XPath and legacy selectors: recognize them, do not write them",
+    "description": "Read old selector forms in an inherited suite and rewrite them as recommended locators."
+   },
+   {
+    "num": "7.11",
+    "title": "Picking locators with the tools",
+    "description": "Get a good locator from the tools, then edit it by hand."
+   },
+   {
+    "num": "7.12",
+    "title": "Interview corner: Locators",
+    "description": "Answer the common locator questions clearly and in the right order."
+   }
+  ]
+ },
+ {
+  "title": "Actions",
+  "description": "This section covers everything a user does with mouse, keyboard and files.",
+  "lectures": [
+   {
+    "num": "8.1",
+    "title": "The click family and its options",
+    "description": "Use click(), dblclick() and the click options button, modifiers and position."
+   },
+   {
+    "num": "8.2",
+    "title": "Typing: fill, pressSequentially, press and shortcuts",
+    "description": "Enter text with fill(), type key by key only when needed, and send keys and shortcuts with press()."
+   },
+   {
+    "num": "8.3",
+    "title": "Checkboxes, radios and setChecked",
+    "description": "Tick, untick and assert checkboxes, radios and switches."
+   },
+   {
+    "num": "8.4",
+    "title": "selectOption and custom comboboxes",
+    "description": "Choose options in a native select with selectOption() and drive a custom ARIA combobox with ordinary locators."
+   },
+   {
+    "num": "8.5",
+    "title": "Hover, context menus and tooltips",
+    "description": "Reveal and test content that only appears on hover or right-click."
+   },
+   {
+    "num": "8.6",
+    "title": "Drag and drop: dragTo, manual mouse and locator.drop",
+    "description": "Move elements with locator.dragTo(), fall back to manual mouse steps, and drop external files or data with locator.drop()."
+   },
+   {
+    "num": "8.7",
+    "title": "File upload: setInputFiles and the file chooser",
+    "description": "Upload one file, several files and an in-memory file, and handle an upload button that opens a file chooser."
+   },
+   {
+    "num": "8.8",
+    "title": "Scrolling and virtualized lists",
+    "description": "Know when Playwright scrolls for you, and reach rows that are not in the DOM yet."
+   },
+   {
+    "num": "8.9",
+    "title": "focus, blur, dispatchEvent and the force option",
+    "description": "Use focus(), blur() and dispatchEvent() on purpose, and explain why force is a smell."
+   },
+   {
+    "num": "8.10",
+    "title": "Interview corner: Actions",
+    "description": "Explain each action and the reason behind the recommended choice."
+   }
+  ]
+ },
+ {
+  "title": "Auto-waiting and actionability",
+  "description": "This section explains what Playwright waits for before every action, so the learner stops adding sleeps.",
+  "lectures": [
+   {
+    "num": "9.1",
+    "title": "The six actionability checks",
+    "description": "Name the six checks and say what each one means."
+   },
+   {
+    "num": "9.2",
+    "title": "Which action waits for what, and reading a timeout",
+    "description": "Use the per-action table to predict behaviour and read the log of a failed action."
+   },
+   {
+    "num": "9.3",
+    "title": "No \"wait for page load\": navigation, waitForURL and hydration",
+    "description": "Navigate without load waits, wait for a URL change with page.waitForURL(), and recognize a hydration problem."
+   },
+   {
+    "num": "9.4",
+    "title": "Waiting for the network: waitForResponse started before the action",
+    "description": "Wait for a specific response correctly: start waiting, act, then await."
+   },
+   {
+    "num": "9.5",
+    "title": "Why waitForTimeout is the wrong tool, and what to use",
+    "description": "Replace every fixed sleep with a condition-based wait."
+   },
+   {
+    "num": "9.6",
+    "title": "Interview corner: Auto-waiting and actionability",
+    "description": "Explain auto-waiting clearly enough to convince a team to delete its sleeps."
+   }
+  ]
+ },
+ {
+  "title": "Assertions",
+  "description": "This section shows how to check results so that tests are both strict and stable.",
+  "lectures": [
+   {
+    "num": "10.1",
+    "title": "Web-first assertions: retrying versus non-retrying",
+    "description": "Tell an auto-retrying assertion from a non-retrying one and know when each fits."
+   },
+   {
+    "num": "10.2",
+    "title": "The common locator assertions",
+    "description": "Use the everyday locator assertions for visibility, text, value, count, state and attributes."
+   },
+   {
+    "num": "10.3",
+    "title": "Page assertions and toBeOK",
+    "description": "Assert on the page URL and title, and on a response status with toBeOK."
+   },
+   {
+    "num": "10.4",
+    "title": "Negation and the expect(await x.isVisible()) anti-pattern",
+    "description": "Assert that something is absent with .not, and spot the manual-assertion mistake."
+   },
+   {
+    "num": "10.5",
+    "title": "Soft assertions and custom messages",
+    "description": "Collect several failures in one run with expect.soft() and label assertions with a message."
+   },
+   {
+    "num": "10.6",
+    "title": "expect.poll and toPass",
+    "description": "Retry a value from any source with expect.poll, and a whole block with toPass."
+   },
+   {
+    "num": "10.7",
+    "title": "expect.configure and assertion timeouts",
+    "description": "Change the assertion timeout for one check, one group, or the project."
+   },
+   {
+    "num": "10.8",
+    "title": "Value matchers and asymmetric matchers",
+    "description": "Assert on plain values and objects, checking only the parts that matter."
+   },
+   {
+    "num": "10.9",
+    "title": "Your first custom matcher with expect.extend",
+    "description": "Write one small custom matcher and understand its return shape."
+   },
+   {
+    "num": "10.10",
+    "title": "Interview corner: Assertions",
+    "description": "Explain how Playwright assertions avoid flakiness and when each kind applies."
+   }
+  ]
+ },
+ {
+  "title": "Pages, frames, tabs, dialogs, downloads and events",
+  "description": "This section covers everything that happens outside the single page in front of you: new tabs, iframes, browser dialogs, files and page events.",
+  "lectures": [
+   {
+    "num": "11.1",
+    "title": "Multiple pages and popups: the new-tab invoice",
+    "description": "Catch a page opened in a new tab or popup and keep testing in it."
+   },
+   {
+    "num": "11.2",
+    "title": "Frames: frameLocator, nested frames and the no-selector form",
+    "description": "Locate and act on elements inside iframes, including nested ones."
+   },
+   {
+    "num": "11.3",
+    "title": "Native dialogs and beforeunload",
+    "description": "Accept, dismiss and read alert, confirm, prompt and beforeunload dialogs."
+   },
+   {
+    "num": "11.4",
+    "title": "HTML modals are not dialogs",
+    "description": "Test HTML modals, nested modals and drawers with ordinary locators and assertions."
+   },
+   {
+    "num": "11.5",
+    "title": "Downloads: CSV and PDF",
+    "description": "Catch a download, save it, and check its name and content."
+   },
+   {
+    "num": "11.6",
+    "title": "Page events on the broken page: console, pageerror, requestfailed",
+    "description": "Listen for console messages, uncaught errors and failed requests, and fail a test on them."
+   },
+   {
+    "num": "11.7",
+    "title": "evaluate, and why handles are discouraged",
+    "description": "Run JavaScript in the page with page.evaluate() when it is the right tool, and avoid ElementHandle."
+   },
+   {
+    "num": "11.8",
+    "title": "Screenshots and videos: the basics",
+    "description": "Take page, full-page and element screenshots, and turn on video for failing tests."
+   },
+   {
+    "num": "11.9",
+    "title": "Interview corner: Pages, frames, dialogs, downloads and events",
+    "description": "Answer the \"how do you handle...\" questions for tabs, iframes, alerts and downloads."
+   }
+  ]
+ },
+ {
+  "title": "The tools: codegen, UI mode, Inspector, VS Code",
+  "description": "This section turns the tools the learner has seen in passing into daily habits.",
+  "lectures": [
+   {
+    "num": "12.1",
+    "title": "Codegen in depth, with emulation and auth flags",
+    "description": "Record actions and assertions with codegen, under a chosen device or locale and with saved sign-in."
+   },
+   {
+    "num": "12.2",
+    "title": "UI mode: panels and watch mode",
+    "description": "Run, filter, inspect and re-run tests in UI mode."
+   },
+   {
+    "num": "12.3",
+    "title": "The Inspector and page.pause()",
+    "description": "Step through a test with the Playwright Inspector and stop at a chosen line."
+   },
+   {
+    "num": "12.4",
+    "title": "The VS Code extension: run, debug, pick locator, record at cursor",
+    "description": "Run and debug tests, pick locators and record steps without leaving the editor."
+   },
+   {
+    "num": "12.5",
+    "title": "PWDEBUG=console and DEBUG=pw:api",
+    "description": "Try locators in the browser console and print Playwright's API log."
+   },
+   {
+    "num": "12.6",
+    "title": "Interview corner: The tools",
+    "description": "Describe a debugging workflow and say which tool fits which problem."
+   }
+  ]
+ },
+ {
+  "title": "Configuration",
+  "description": "The learner reads and writes playwright.config.ts with confidence and knows which option belongs where.",
+  "lectures": [
+   {
+    "num": "13.1",
+    "title": "defineConfig: runner options and use options",
+    "description": "Explain every line of the basic config and say whether an option is a runner option or a use option."
+   },
+   {
+    "num": "13.2",
+    "title": "Which files are tests: testDir, testMatch, testIgnore",
+    "description": "Control which files the runner collects."
+   },
+   {
+    "num": "13.3",
+    "title": "A tour of the use options",
+    "description": "Name the groups of use options and place any option in its group."
+   },
+   {
+    "num": "13.4",
+    "title": "Three scopes: global, project and test.use",
+    "description": "Set an option at the right scope and predict which value wins."
+   },
+   {
+    "num": "13.5",
+    "title": "webServer: let the run start Orderly",
+    "description": "Configure webServer so one command starts the app, waits until it is ready and runs the tests."
+   },
+   {
+    "num": "13.6",
+    "title": "Environment variables, .env and the CLI flags that override config",
+    "description": "Drive the config from the environment and override it for one run from the command line."
+   },
+   {
+    "num": "13.7",
+    "title": "Interview corner: Configuration",
+    "description": "Answer the usual configuration questions in plain words without looking at a config file."
+   }
+  ]
+ },
+ {
+  "title": "Organising tests: hooks, annotations, tags, steps",
+  "description": "The learner structures a growing suite so that a report reads like a description of the product.",
+  "lectures": [
+   {
+    "num": "14.1",
+    "title": "Groups and hooks: test.describe, beforeEach, beforeAll",
+    "description": "Group tests and run shared setup in the right hook, in the order you expect."
+   },
+   {
+    "num": "14.2",
+    "title": "test.skip, test.fixme, test.fail, test.slow",
+    "description": "Pick the right built-in annotation and write its conditional form."
+   },
+   {
+    "num": "14.3",
+    "title": "Tags and --grep",
+    "description": "Tag tests and run any slice of the suite by tag."
+   },
+   {
+    "num": "14.4",
+    "title": "Custom annotations: ticket and test-case ids",
+    "description": "Attach your own metadata to a test, statically and at runtime."
+   },
+   {
+    "num": "14.5",
+    "title": "test.step: make the report read like the scenario",
+    "description": "Split a long test into named steps that show up in the report and the trace."
+   },
+   {
+    "num": "14.6",
+    "title": "testInfo, attachments, test.only and forbidOnly",
+    "description": "Read facts about the running test, attach evidence to the report and keep test.only out of CI."
+   },
+   {
+    "num": "14.7",
+    "title": "Interview corner: Organising tests",
+    "description": "Explain hooks, annotations, tags and steps as answers to questions."
+   }
+  ]
+ },
+ {
+  "title": "Fixtures",
+  "description": "The learner understands fixtures well enough to write their own, which is the base of the framework built later.",
+  "lectures": [
+   {
+    "num": "15.1",
+    "title": "Why fixtures beat hooks",
+    "description": "Give the reasons the docs list for fixtures over beforeEach and afterEach."
+   },
+   {
+    "num": "15.2",
+    "title": "The built-in fixtures",
+    "description": "Name the built-in fixtures and say which are per test and which are shared."
+   },
+   {
+    "num": "15.3",
+    "title": "Your first custom fixture and the use callback",
+    "description": "Write a fixture with test.extend and explain what await use(...) does."
+   },
+   {
+    "num": "15.4",
+    "title": "Setup and teardown order",
+    "description": "Predict the order in which fixtures and hooks start and stop."
+   },
+   {
+    "num": "15.5",
+    "title": "Worker-scoped fixtures",
+    "description": "Write a fixture that is created once per worker and shared by that worker's tests."
+   },
+   {
+    "num": "15.6",
+    "title": "Automatic fixtures",
+    "description": "Write a fixture that runs for every test without being asked for."
+   },
+   {
+    "num": "15.7",
+    "title": "Option fixtures and overriding built-ins",
+    "description": "Add a typed option that the config can set, and override a built-in fixture."
+   },
+   {
+    "num": "15.8",
+    "title": "Fixture timeout, box and title",
+    "description": "Tune how a fixture is timed and how it appears in reports."
+   },
+   {
+    "num": "15.9",
+    "title": "mergeTests and page objects as fixtures",
+    "description": "Combine fixture sets from several files and deliver page objects through fixtures."
+   },
+   {
+    "num": "15.10",
+    "title": "Interview corner: Fixtures",
+    "description": "Explain fixtures from first principles in an interview."
+   }
+  ]
+ },
+ {
+  "title": "Projects, browsers and emulation",
+  "description": "The learner runs one suite under many configurations without copying tests.",
+  "lectures": [
+   {
+    "num": "16.1",
+    "title": "What a project is",
+    "description": "Define a project and say what it can change."
+   },
+   {
+    "num": "16.2",
+    "title": "Cross-browser runs: Chromium, Firefox, WebKit",
+    "description": "Run the suite on all three engines and on one of them."
+   },
+   {
+    "num": "16.3",
+    "title": "Branded channels, Chrome for Testing and the headless shell",
+    "description": "Explain which Chromium binary runs your tests and when to pick a branded channel."
+   },
+   {
+    "num": "16.4",
+    "title": "Devices and mobile emulation",
+    "description": "Run tests against a phone profile and know what emulation does and does not give you."
+   },
+   {
+    "num": "16.5",
+    "title": "Locale, time zone, geolocation, permissions and colour scheme",
+    "description": "Emulate where and how the user sits, per project or per test."
+   },
+   {
+    "num": "16.6",
+    "title": "Project dependencies and teardown",
+    "description": "Make one project run before others and another run after them."
+   },
+   {
+    "num": "16.7",
+    "title": "default: false, --project and environments as projects",
+    "description": "Model environments as projects and keep some projects out of the normal run."
+   },
+   {
+    "num": "16.8",
+    "title": "Interview corner: Projects, browsers and emulation",
+    "description": "Answer cross-browser and emulation questions with precise terms."
+   }
+  ]
+ },
+ {
+  "title": "Isolation, parallelism and locks",
+  "description": "The learner can explain what runs at the same time as what, and keep parallel tests from stepping on each other.",
+  "lectures": [
+   {
+    "num": "17.1",
+    "title": "Browser contexts: the unit of isolation",
+    "description": "Explain why one test cannot see another test's cookies or storage."
+   },
+   {
+    "num": "17.2",
+    "title": "Workers are operating-system processes",
+    "description": "Describe the worker model and its consequences."
+   },
+   {
+    "num": "17.3",
+    "title": "Files in parallel, tests in order, and fullyParallel",
+    "description": "Predict what runs in parallel by default and switch on full parallelism."
+   },
+   {
+    "num": "17.4",
+    "title": "test.describe.configure modes, and why serial is not recommended",
+    "description": "Set parallel, default and serial mode for a group and explain the cost of serial."
+   },
+   {
+    "num": "17.5",
+    "title": "Test locks and -exclusive-",
+    "description": "Stop specific tests from running at the same time without slowing the whole suite."
+   },
+   {
+    "num": "17.6",
+    "title": "Worker index, per-worker data, --shuffle and maxFailures",
+    "description": "Give each worker its own data, prove tests are order-independent and stop a broken run early."
+   },
+   {
+    "num": "17.7",
+    "title": "Interview corner: Isolation, parallelism and locks",
+    "description": "Explain how Playwright runs tests in parallel and how you keep them independent."
+   }
+  ]
+ },
+ {
+  "title": "Timeouts, retries and flaky tests",
+  "description": "The learner knows every timeout by name and treats a flaky test as a bug with a cause.",
+  "lectures": [
+   {
+    "num": "18.1",
+    "title": "The timeout map",
+    "description": "Name each timeout, its default and what it covers."
+   },
+   {
+    "num": "18.2",
+    "title": "test.setTimeout, test.slow and timeouts for hooks and fixtures",
+    "description": "Give one slow test, hook or fixture more time without changing the rest."
+   },
+   {
+    "num": "18.3",
+    "title": "Retries and the worker-restart model",
+    "description": "Describe exactly what Playwright does after a test fails."
+   },
+   {
+    "num": "18.4",
+    "title": "Passed, flaky, failed: reading retry results",
+    "description": "Enable retries at the right level and read the three result categories."
+   },
+   {
+    "num": "18.5",
+    "title": "retryStrategy and conditional retry rules",
+    "description": "Choose when and how failed tests are retried."
+   },
+   {
+    "num": "18.6",
+    "title": "--fail-on-flaky-tests and --repeat-each",
+    "description": "Make CI refuse flaky tests and reproduce a flaky test locally."
+   },
+   {
+    "num": "18.7",
+    "title": "A method for finding the root cause of a flaky test",
+    "description": "Follow a fixed method: reproduce, read the trace of the failing attempt, widen the race, name the cause, fix, prove."
+   },
+   {
+    "num": "18.8",
+    "title": "Interview corner: Timeouts, retries and flaky tests",
+    "description": "Answer flakiness questions with a method and correct defaults."
+   }
+  ]
+ },
+ {
+  "title": "Data-driven tests",
+  "description": "The learner runs one test body against many inputs and knows where the data should come from.",
+  "lectures": [
+   {
+    "num": "19.1",
+    "title": "Parameterise with forEach, and where the hooks go",
+    "description": "Generate tests from an array and place hooks correctly."
+   },
+   {
+    "num": "19.2",
+    "title": "Project-level parameters",
+    "description": "Run the whole suite once per value of a typed project option."
+   },
+   {
+    "num": "19.3",
+    "title": "Tests from a CSV file",
+    "description": "Generate tests from rows of a CSV file."
+   },
+   {
+    "num": "19.4",
+    "title": "Environment-driven data and a first look at test data builders",
+    "description": "Feed values from the environment and build test data in code instead of relying on fixed records."
+   },
+   {
+    "num": "19.5",
+    "title": "Interview corner: Data-driven tests",
+    "description": "Explain the ways to parameterise tests and when each fits."
+   }
+  ]
+ },
+ {
+  "title": "Authentication",
+  "description": "The learner logs in once and reuses the session safely across a parallel suite.",
+  "lectures": [
+   {
+    "num": "20.1",
+    "title": "storageState: log in once, reuse everywhere",
+    "description": "Explain what storage state is and how reusing it removes the login step from tests."
+   },
+   {
+    "num": "20.2",
+    "title": "The setup project, and why not globalSetup",
+    "description": "Build the recommended login flow with a setup project and dependencies."
+   },
+   {
+    "num": "20.3",
+    "title": "One account per worker",
+    "description": "Give each parallel worker its own signed-in account."
+   },
+   {
+    "num": "20.4",
+    "title": "Log in through the API",
+    "description": "Replace the UI login in setup with one API request."
+   },
+   {
+    "num": "20.5",
+    "title": "Multiple roles, and two roles in one test",
+    "description": "Run tests as different roles and put two roles in the same test."
+   },
+   {
+    "num": "20.6",
+    "title": "Session storage, IndexedDB, opting out, and keeping auth files out of git",
+    "description": "Handle the cases where saved state is incomplete, unwanted or dangerous."
+   },
+   {
+    "num": "20.7",
+    "title": "A second factor: TOTP on Orderly, and passkeys in brief",
+    "description": "Log in to an account protected by a time-based code and know the passkey API exists."
+   },
+   {
+    "num": "20.8",
+    "title": "Interview corner: Authentication",
+    "description": "Describe a complete authentication strategy for a parallel suite."
+   }
+  ]
+ },
+ {
+  "title": "Network: watch, mock, modify, record",
+  "description": "The learner sees every request the page makes, waits on the right one, and replaces, changes or blocks traffic on purpose.",
+  "lectures": [
+   {
+    "num": "21.1",
+    "title": "Watching the network: request and response events",
+    "description": "Log and inspect the requests and responses a page makes during a test."
+   },
+   {
+    "num": "21.2",
+    "title": "waitForResponse without races",
+    "description": "Wait for one specific response, started before the action that triggers it."
+   },
+   {
+    "num": "21.3",
+    "title": "Your first mock: page.route, context.route and route.fulfill",
+    "description": "Answer a request from the test with route.fulfill, and choose between page.route and context.route."
+   },
+   {
+    "num": "21.4",
+    "title": "route.continue, route.abort and route.fallback",
+    "description": "Let a request through with changes, block it, or pass it to another handler."
+   },
+   {
+    "num": "21.5",
+    "title": "Changing a real response with route.fetch",
+    "description": "Fetch the real response, change one field and hand it to the page."
+   },
+   {
+    "num": "21.6",
+    "title": "Why did my route not fire? Globs, hidden headers and service workers",
+    "description": "Find out why a route handler did not run and fix it."
+   },
+   {
+    "num": "21.7",
+    "title": "HAR: record real traffic and replay it",
+    "description": "Record API traffic to a HAR file and replay it in later runs."
+   },
+   {
+    "num": "21.8",
+    "title": "WebSocket mocking with routeWebSocket",
+    "description": "Mock or modify WebSocket messages with page.routeWebSocket."
+   },
+   {
+    "num": "21.9",
+    "title": "When to mock and when not to",
+    "description": "Decide for a given check whether to mock, patch, record or use the real server."
+   },
+   {
+    "num": "21.10",
+    "title": "Interview corner: network control",
+    "description": "Answer the common interview questions on network interception in plain words."
+   }
+  ]
+ },
+ {
+  "title": "Time, browser APIs and page scripts",
+  "description": "The learner controls what the page believes about time, location, permissions, connectivity and storage.",
+  "lectures": [
+   {
+    "num": "22.1",
+    "title": "Fixing the date with page.clock.setFixedTime",
+    "description": "Make the page see a chosen date and time."
+   },
+   {
+    "num": "22.2",
+    "title": "Time travel: install, pauseAt, fastForward, runFor",
+    "description": "Control timers so a 30-minute wait takes no real time."
+   },
+   {
+    "num": "22.3",
+    "title": "Page scripts: addInitScript, mocking browser APIs, exposeFunction",
+    "description": "Run code in the page before its own scripts, and call back from the page into the test."
+   },
+   {
+    "num": "22.4",
+    "title": "Permissions, geolocation and offline",
+    "description": "Set permissions and location, and take the browser offline."
+   },
+   {
+    "num": "22.5",
+    "title": "Clipboard and web storage: page.localStorage, page.sessionStorage",
+    "description": "Test copy to clipboard, and read and write web storage directly."
+   },
+   {
+    "num": "22.6",
+    "title": "Interview corner: time, browser APIs and page scripts",
+    "description": "Explain clock control, init scripts, permissions and storage in interview answers."
+   }
+  ]
+ },
+ {
+  "title": "Visual testing and aria snapshots",
+  "description": "The learner compares pages by pixels and by accessibility tree, and keeps the baselines stable across machines.",
+  "lectures": [
+   {
+    "num": "23.1",
+    "title": "How toHaveScreenshot works",
+    "description": "Write a visual test and explain what happens on the first run and on later runs."
+   },
+   {
+    "num": "23.2",
+    "title": "Baselines per platform: why CI and Docker must match",
+    "description": "Generate baselines in the same environment that checks them."
+   },
+   {
+    "num": "23.3",
+    "title": "Tuning the comparison: maxDiffPixels, threshold, stylePath, masking",
+    "description": "Make a visual test strict where it matters and tolerant where it must be."
+   },
+   {
+    "num": "23.4",
+    "title": "WebP and the --update-snapshots modes",
+    "description": "Update baselines on purpose with the right mode, and store them as WebP."
+   },
+   {
+    "num": "23.5",
+    "title": "Aria snapshots: asserting the accessibility tree",
+    "description": "Assert a page's structure with toMatchAriaSnapshot and a YAML template."
+   },
+   {
+    "num": "23.6",
+    "title": "Aria snapshots: strict matching, files and updates",
+    "description": "Control how strictly an aria snapshot matches, store it in a file and update it safely."
+   },
+   {
+    "num": "23.7",
+    "title": "toMatchSnapshot, and when snapshot tests help or hurt",
+    "description": "Snapshot text or binary data, and judge when any snapshot is the wrong tool."
+   },
+   {
+    "num": "23.8",
+    "title": "Interview corner: visual testing and aria snapshots",
+    "description": "Answer visual and snapshot testing questions with the reasons behind each choice."
+   }
+  ]
+ },
+ {
+  "title": "Accessibility testing",
+  "description": "The learner adds automated accessibility scans to the suite and knows their limits.",
+  "lectures": [
+   {
+    "num": "24.1",
+    "title": "What automated accessibility checks can and cannot find",
+    "description": "Explain what an automated scan proves and what still needs a person."
+   },
+   {
+    "num": "24.2",
+    "title": "Your first scan with @axe-core/playwright",
+    "description": "Scan a page with AxeBuilder and fail the test on violations."
+   },
+   {
+    "num": "24.3",
+    "title": "Scoping, known issues and an accessibility fixture",
+    "description": "Scan part of a page, handle known issues honestly and share one Axe setup through a fixture."
+   },
+   {
+    "num": "24.4",
+    "title": "Interview corner: accessibility testing",
+    "description": "Answer accessibility testing questions without overclaiming."
+   }
+  ]
+ },
+ {
+  "title": "Advanced browser features",
+  "description": "The learner meets the features that appear in fewer projects but decide whether Playwright fits a product: service workers, extensions, passkeys, component tests, library scripts and recordings.",
+  "lectures": [
+   {
+    "num": "25.1",
+    "title": "Service workers",
+    "description": "Wait for a service worker, see its requests and route them."
+   },
+   {
+    "num": "25.2",
+    "title": "Testing a Chrome extension",
+    "description": "Load an extension and test its popup and service worker."
+   },
+   {
+    "num": "25.3",
+    "title": "Passkeys and storage state extras",
+    "description": "Sign in with a virtual passkey and save state beyond cookies and local storage."
+   },
+   {
+    "num": "25.4",
+    "title": "Component testing with the stories model",
+    "description": "Test one component through a story and the built-in mount fixture."
+   },
+   {
+    "num": "25.5",
+    "title": "Library mode: Playwright without the test runner",
+    "description": "Write a plain script with the playwright package and say when that is the right choice."
+   },
+   {
+    "num": "25.6",
+    "title": "Recordings: video options and page.screencast",
+    "description": "Configure video recording and make an annotated recording with page.screencast."
+   },
+   {
+    "num": "25.7",
+    "title": "Awareness: WebView2 and Selenium Grid",
+    "description": "Say what Playwright can do with WebView2 apps and a Selenium Grid, and the limits."
+   },
+   {
+    "num": "25.8",
+    "title": "Interview corner: advanced browser features",
+    "description": "Give short, correct answers on the less common Playwright features."
+   }
+  ]
+ },
+ {
+  "title": "APIs and HTTP from zero",
+  "description": "The learner who has never called an API learns what a request and a response are made of.",
+  "lectures": [
+   {
+    "num": "26.1",
+    "title": "What an API is: REST and HTTP methods",
+    "description": "Explain what a REST API is and what GET, POST, PUT, PATCH and DELETE mean."
+   },
+   {
+    "num": "26.2",
+    "title": "Status codes, headers and JSON",
+    "description": "Read a response: status code family, key headers and a JSON body."
+   },
+   {
+    "num": "26.3",
+    "title": "How APIs know who you are: auth schemes",
+    "description": "Tell cookie sessions, bearer tokens and basic auth apart and say where each travels in a request."
+   },
+   {
+    "num": "26.4",
+    "title": "Reading Orderly's OpenAPI page, and what an API test proves",
+    "description": "Find an endpoint in the OpenAPI document, read its contract and send it once."
+   },
+   {
+    "num": "26.5",
+    "title": "Interview corner: APIs and HTTP",
+    "description": "Answer the basic HTTP and REST questions every tester is asked."
+   }
+  ]
+ },
+ {
+  "title": "APIRequestContext in depth",
+  "description": "The learner uses Playwright's own HTTP client for every kind of request and assertion.",
+  "lectures": [
+   {
+    "num": "27.1",
+    "title": "The request fixture, baseURL and extraHTTPHeaders",
+    "description": "Send a request with the built-in request fixture, with base address and headers set in config."
+   },
+   {
+    "num": "27.2",
+    "title": "Every verb and body: data, form, multipart, params",
+    "description": "Send GET, POST, PUT, PATCH and DELETE requests with the right body and query options."
+   },
+   {
+    "num": "27.3",
+    "title": "Response assertions, toBeOK and typed request.get<T>()",
+    "description": "Assert status, headers and body, with TypeScript types on the JSON."
+   },
+   {
+    "num": "27.4",
+    "title": "Isolated or shared: two kinds of request context",
+    "description": "Choose between a context that shares cookies with the browser and one with its own cookie jar."
+   },
+   {
+    "num": "27.5",
+    "title": "Cookies on a request context",
+    "description": "Read, add and clear cookies on an APIRequestContext."
+   },
+   {
+    "num": "27.6",
+    "title": "Timing and connection details: apiResponse.timing()",
+    "description": "Read how long a request took and where the time went."
+   },
+   {
+    "num": "27.7",
+    "title": "A separate API project with no browser",
+    "description": "Add an API project to the config that runs alone and starts no browser."
+   },
+   {
+    "num": "27.8",
+    "title": "A real public API: GitHub REST",
+    "description": "Run API tests against a production API you do not own, with a personal token."
+   },
+   {
+    "num": "27.9",
+    "title": "Interview corner: APIRequestContext",
+    "description": "Answer Playwright API testing questions with exact option names."
+   }
+  ]
+ },
+ {
+  "title": "Serious API testing",
+  "description": "The learner moves from \"the endpoint answers\" to tests that find real defects: auth, error paths, contracts, lists and data hygiene.",
+  "lectures": [
+   {
+    "num": "28.1",
+    "title": "Token and cookie auth in API tests",
+    "description": "Authenticate API tests with a bearer token and with a session cookie, per role."
+   },
+   {
+    "num": "28.2",
+    "title": "Negative tests: 409 and 422",
+    "description": "Write tests that expect the server to refuse, and check the error body."
+   },
+   {
+    "num": "28.3",
+    "title": "Concurrency rules: ETag, If-Match and the idempotency key",
+    "description": "Test lost-update protection and safe retries."
+   },
+   {
+    "num": "28.4",
+    "title": "Schema validation with Zod or ajv",
+    "description": "Check that a response matches the contract, field by field, in one assertion."
+   },
+   {
+    "num": "28.5",
+    "title": "Pagination, sorting and filtering",
+    "description": "Test list endpoints properly: pages, order, filters and edges."
+   },
+   {
+    "num": "28.6",
+    "title": "Test data builders with Faker, and cleanup",
+    "description": "Create valid test data with a builder, and leave the workspace clean."
+   },
+   {
+    "num": "28.7",
+    "title": "GraphQL requests",
+    "description": "Send GraphQL queries and mutations with the same request context and assert them correctly."
+   },
+   {
+    "num": "28.8",
+    "title": "Interview corner: serious API testing",
+    "description": "Answer the questions that show depth in API testing."
+   }
+  ]
+ },
+ {
+  "title": "UI and API together",
+  "description": "The learner combines both layers in one test: fast setup by API, real checks in the UI, and API checks behind UI actions.",
+  "lectures": [
+   {
+    "num": "29.1",
+    "title": "Seed by API, assert in the UI",
+    "description": "Create test data through the API and verify it in the browser."
+   },
+   {
+    "num": "29.2",
+    "title": "Act in the UI, assert by API: the audit log",
+    "description": "Perform an action in the browser and verify its effect through the API."
+   },
+   {
+    "num": "29.3",
+    "title": "Log in by API, reuse the session in the browser",
+    "description": "Sign in with one API call and start browser tests already signed in."
+   },
+   {
+    "num": "29.4",
+    "title": "Mocking by GraphQL operation",
+    "description": "Mock one GraphQL operation and let the others reach the server."
+   },
+   {
+    "num": "29.5",
+    "title": "Choosing the level for a check, with a real speed comparison",
+    "description": "Decide whether a check belongs at API level, UI level or both, and back it with measured times."
+   },
+   {
+    "num": "29.6",
+    "title": "Interview corner: UI and API together",
+    "description": "Explain hybrid testing and test-level choices in interview answers."
+   }
+  ]
+ },
+ {
+  "title": "How Playwright really works",
+  "description": "The learner can name every component that takes part in a test run and say what each one does, for a UI test and for an API test.",
+  "lectures": [
+   {
+    "num": "30.1",
+    "title": "The whole picture: who takes part in a test run",
+    "description": "Name the parts of a run (the command, the config, the test runner, worker processes, fixtures, the Playwright library, the browser, reporters) and what each is responsible for."
+   },
+   {
+    "num": "30.2",
+    "title": "From npx playwright test to a list of tests",
+    "description": "Explain what the runner does before any test starts: load the config, transform TypeScript, collect tests with testMatch, and multiply them by projects."
+   },
+   {
+    "num": "30.3",
+    "title": "The scheduler and worker processes",
+    "description": "Explain how tests are spread over worker processes: files in parallel, tests in a file in order in one worker, and what fullyParallel and workers change."
+   },
+   {
+    "num": "30.4",
+    "title": "One test's life: fixtures, hooks, body, teardown",
+    "description": "List, in order, what runs for one test: worker fixtures, beforeAll, test fixtures, beforeEach, the body, then teardown in reverse."
+   },
+   {
+    "num": "30.5",
+    "title": "Browser, context, page, frame: the object model",
+    "description": "Describe the four nested objects and which fixture gives each one: browser shared across tests in a worker, a fresh context and page per test, and frames inside a page."
+   },
+   {
+    "num": "30.6",
+    "title": "What happens on page.click()",
+    "description": "Describe the journey of one click: test code, the Playwright client, the server or driver, the browser, and the answer coming back, and say where auto-wait happens."
+   },
+   {
+    "num": "30.7",
+    "title": "Follow the request: one UI action, from a captured log",
+    "description": "Read a real debug log of one click and point to each hop from 30.6 in it."
+   },
+   {
+    "num": "30.8",
+    "title": "Follow the request: an API test, with no browser",
+    "description": "Explain how an API test runs: APIRequestContext sends HTTP(S) from Node.js without a page, and show it beside the UI test from 30.7."
+   },
+   {
+    "num": "30.9",
+    "title": "Where traces, videos, screenshots and reports come from",
+    "description": "Say which artifact is produced when: trace, video and screenshot during the test into the output directory, and reports at the end from reporter events."
+   },
+   {
+    "num": "30.10",
+    "title": "What a failure does to a worker",
+    "description": "Explain that any test failure discards the whole worker process with its browser, a new worker starts, and beforeAll runs again there."
+   },
+   {
+    "num": "30.11",
+    "title": "The same picture, stretched: remote browsers and sharded CI",
+    "description": "Redraw the map with the browser on another machine (browserType.connect(), run-server, connectOverCDP()), and with the suite split across machines by --shard."
+   },
+   {
+    "num": "30.12",
+    "title": "Interview corner: how Playwright works",
+    "description": "Answer the architecture questions an interviewer asks, in your own words, using the one map."
+   }
+  ]
+ },
+ {
+  "title": "Debugging and the trace viewer",
+  "description": "The learner gets one repeatable method for any failing test and learns to read a trace fully.",
+  "lectures": [
+   {
+    "num": "31.1",
+    "title": "A debugging method: reproduce, isolate, observe, fix, prove",
+    "description": "Apply five steps to any failure and pick the right tool for each: UI Mode or the VS Code debugger locally, the trace viewer for CI."
+   },
+   {
+    "num": "31.2",
+    "title": "Trace modes: all seven and where to use each",
+    "description": "Choose between 'off', 'on', 'retain-on-failure', 'retain-on-first-failure', 'retain-on-failure-and-retries', 'on-first-retry' and 'on-all-retries' for local runs and CI."
+   },
+   {
+    "num": "31.3",
+    "title": "Anatomy of a trace",
+    "description": "Use every panel: actions and timeline, Before, Action and After snapshots, Source, Call, Log, Errors, Console, Network, Attachments and Metadata, plus the aria view."
+   },
+   {
+    "num": "31.4",
+    "title": "Opening a trace: the report, show-trace, trace.playwright.dev",
+    "description": "Open a trace three ways: from the HTML report, with npx playwright show-trace, and by dropping the file on trace.playwright.dev."
+   },
+   {
+    "num": "31.5",
+    "title": "Lab 1: a bad locator and a strictness violation",
+    "description": "Diagnose \"element not found\" and \"strict mode violation\" from the trace alone and fix both the right way."
+   },
+   {
+    "num": "31.6",
+    "title": "Lab 2: a race with a toast and the wrong kind of assertion",
+    "description": "Spot a timing race and a non-retrying assertion in a trace, and replace both with web-first assertions."
+   },
+   {
+    "num": "31.7",
+    "title": "Lab 3: a network failure, a time-dependent test and a data collision",
+    "description": "Tell three non-locator causes apart from the trace: a failed request, a test that depends on today's date, and two tests fighting over the same data."
+   },
+   {
+    "num": "31.8",
+    "title": "Traces and debugging for agents: --debug=cli and npx playwright trace",
+    "description": "Know that a coding agent can pause a test with --debug=cli and read a trace from the terminal with npx playwright trace, and what that is for."
+   },
+   {
+    "num": "31.9",
+    "title": "Interview corner: debugging and traces",
+    "description": "Explain your debugging method and the trace viewer with a real failure as the example."
+   }
+  ]
+ },
+ {
+  "title": "Framework design",
+  "description": "The learner can explain what makes a test framework last for years and draw its layers with the one rule of each.",
+  "lectures": [
+   {
+    "num": "32.1",
+    "title": "What \"enterprise-grade\" means",
+    "description": "Define the three pressures a framework must survive: many people, many years, many environments."
+   },
+   {
+    "num": "32.2",
+    "title": "The layers and the one rule of each",
+    "description": "Name the layers (config and env, API clients, component and page objects, flows, fixtures, test data, custom matchers, utilities, tests) and state one rule for each."
+   },
+   {
+    "num": "32.3",
+    "title": "Dependency direction: who may import whom",
+    "description": "State the import rule: a layer may import from layers below it, never above, and tests import only from fixtures."
+   },
+   {
+    "num": "32.4",
+    "title": "Page objects, component objects, tasks and helper functions: honest trade-offs",
+    "description": "Compare four ways to organize UI code and say when each is the right choice."
+   },
+   {
+    "num": "32.5",
+    "title": "What goes wrong in real frameworks",
+    "description": "Recognize five common failures: god page objects, scattered assertions, sleeps, shared state, and inheritance chains."
+   },
+   {
+    "num": "32.6",
+    "title": "Folder structure and naming",
+    "description": "Lay out the repository so that the folder tells you the layer, and name files, classes, fixtures and tests by one convention."
+   },
+   {
+    "num": "32.7",
+    "title": "Interview corner: framework design",
+    "description": "Describe a framework design in two minutes: layers, rules, direction, and the trade-offs chosen."
+   }
+  ]
+ },
+ {
+  "title": "Building the framework layer by layer",
+  "description": "The learner builds the Orderly framework from the bottom layer up, one or two layers per lecture, every file taken from the course repo.",
+  "lectures": [
+   {
+    "num": "33.1",
+    "title": "Typed env and config with validation",
+    "description": "Build one module that reads the environment, validates it with a Zod schema and exports a typed object used by the config."
+   },
+   {
+    "num": "33.2",
+    "title": "A base API client",
+    "description": "Wrap APIRequestContext in a small client that sets the base URL and auth once and returns status and body in one shape."
+   },
+   {
+    "num": "33.3",
+    "title": "Resource clients typed from OpenAPI",
+    "description": "Add one client per resource (customers, orders, products) whose request and response types come from Orderly's OpenAPI document."
+   },
+   {
+    "num": "33.4",
+    "title": "Component objects 1: table and form",
+    "description": "Write a table component (find a row, read a cell, sort, page) and a form component (fill by label, submit, read errors) that any page can reuse."
+   },
+   {
+    "num": "33.5",
+    "title": "Component objects 2: modal, toast and date picker",
+    "description": "Add three components with tricky timing: a modal dialog, a toast that disappears, and a custom calendar."
+   },
+   {
+    "num": "33.6",
+    "title": "Page objects with constructor-assigned locators",
+    "description": "Write page objects that compose components and assign every locator inside the constructor."
+   },
+   {
+    "num": "33.7",
+    "title": "Flows: tasks that cross pages",
+    "description": "Write flows that get the app into a state across several pages, each wrapped in test.step, with no assertions about the thing under test."
+   },
+   {
+    "num": "33.8",
+    "title": "Fixtures as the wiring: mergeTests",
+    "description": "Expose pages, flows and API clients as fixtures in small modules and combine them with mergeTests into the one test every spec imports."
+   },
+   {
+    "num": "33.9",
+    "title": "A workspace per worker and auth per role",
+    "description": "Build a worker-scoped fixture that signs up one Orderly workspace per worker and resets it, plus fixtures that give a signed-in page for admin, manager and viewer."
+   },
+   {
+    "num": "33.10",
+    "title": "Data builders",
+    "description": "Write builders that return a valid customer or order with sensible defaults, let a test override one field, and can create it through the API."
+   },
+   {
+    "num": "33.11",
+    "title": "Custom matchers: expect.extend and mergeExpects",
+    "description": "Write a custom matcher for a domain check, type it, and combine matcher modules with mergeExpects."
+   },
+   {
+    "num": "33.12",
+    "title": "Logging and attachments",
+    "description": "Attach useful evidence to a test (API request and response, a downloaded file, a data snapshot) with testInfo.attach, and group actions with test.step."
+   },
+   {
+    "num": "33.13",
+    "title": "A tags and annotations policy, and a reporter hook-up point",
+    "description": "Define which tags exist and what each means, add issue annotations, and plug in a small custom reporter that reads them."
+   },
+   {
+    "num": "33.14",
+    "title": "Path aliases with tsconfig paths, and scripts",
+    "description": "Replace long relative imports with aliases through compilerOptions.paths, and add package scripts for the common runs."
+   },
+   {
+    "num": "33.15",
+    "title": "Interview corner: building the framework",
+    "description": "Explain how each layer is built and why, with the Orderly code as the reference."
+   }
+  ]
+ },
+ {
+  "title": "Automating the Orderly suite",
+  "description": "The learner uses the framework to automate Orderly feature by feature, starting each time from the feature and its scenarios, not from the code.",
+  "lectures": [
+   {
+    "num": "34.1",
+    "title": "From feature to scenarios to tests: customers",
+    "description": "Turn a feature into a short scenario list, pick what to automate at which level, and write the customers tests."
+   },
+   {
+    "num": "34.2",
+    "title": "Orders: forms, dates and a multi-page flow",
+    "description": "Automate order creation and editing, including the date picker and the time-zone aware due label."
+   },
+   {
+    "num": "34.3",
+    "title": "Files: upload and download",
+    "description": "Automate file upload (input and size-limit error) and downloads (CSV export and the invoice), and check the file content."
+   },
+   {
+    "num": "34.4",
+    "title": "Dashboard: live data and slow data",
+    "description": "Test the live order feed with a controlled WebSocket and the slow dashboard with retrying assertions, without sleeps."
+   },
+   {
+    "num": "34.5",
+    "title": "Roles: admin, manager and viewer",
+    "description": "Cover role-based behavior with the role fixtures, including one test with two roles in two contexts."
+   },
+   {
+    "num": "34.6",
+    "title": "The API suite",
+    "description": "Write the API tests for customers and orders: happy path, validation errors, conflicts, pagination, and schema checks."
+   },
+   {
+    "num": "34.7",
+    "title": "Hybrid tests: act in one place, check in the other",
+    "description": "Write tests that set up through the API and check in the UI, and tests that act in the UI and check through the API."
+   },
+   {
+    "num": "34.8",
+    "title": "Visual and accessibility suites, and the smoke and regression split",
+    "description": "Add a small visual suite and an accessibility suite as separate projects, then split everything into smoke and regression runs."
+   },
+   {
+    "num": "34.9",
+    "title": "Interview corner: automating a real application",
+    "description": "Explain how you go from a feature to a balanced set of tests, with Orderly as the worked example."
+   }
+  ]
+ },
+ {
+  "title": "Guardrails",
+  "description": "The learner adds automatic checks that keep the framework's rules true when many people and agents contribute.",
+  "lectures": [
+   {
+    "num": "35.1",
+    "title": "Type-check and lint: tsc --noEmit and ESLint",
+    "description": "Add tsc --noEmit, @typescript-eslint/no-floating-promises and eslint-plugin-playwright to the project and fix what they find."
+   },
+   {
+    "num": "35.2",
+    "title": "Architecture rules as lint: no locators in tests, no sleeps, no bare page",
+    "description": "Enforce three framework rules automatically: no locator calls in spec files, no waitForTimeout, and no direct page use in flows."
+   },
+   {
+    "num": "35.3",
+    "title": "Pre-commit and pull-request checks",
+    "description": "Run the quick checks before a commit and the full gate on every pull request: type-check, lint, architecture rules, --forbid-only, and the smoke tests."
+   },
+   {
+    "num": "35.4",
+    "title": "The code review checklist",
+    "description": "Review a test pull request against a short checklist that covers what tools cannot check."
+   },
+   {
+    "num": "35.5",
+    "title": "Docs in the repo: ARCHITECTURE, BEST-PRACTICES, ADOPTING",
+    "description": "Write three short documents that live beside the code: how the framework is built, the rules with a bad and a good example each, and how a new team adopts it."
+   },
+   {
+    "num": "35.6",
+    "title": "Interview corner: guardrails and quality gates",
+    "description": "Explain how you keep quality high in a test codebase that many people and agents change."
+   }
+  ]
+ },
+ {
+  "title": "GitHub Actions from zero",
+  "description": "The learner goes from \"tests run on my laptop\" to a workflow that starts Orderly, runs the suite on every pull request and keeps the report and traces.",
+  "lectures": [
+   {
+    "num": "36.1",
+    "title": "What CI is and what a runner is",
+    "description": "Explain what continuous integration does for a test suite and what a runner is."
+   },
+   {
+    "num": "36.2",
+    "title": "Workflow anatomy: the official workflow line by line",
+    "description": "Read and write the workflow that npm init playwright generates: triggers, one job, its steps."
+   },
+   {
+    "num": "36.3",
+    "title": "Starting Orderly in CI with webServer",
+    "description": "Let Playwright start the app before the tests and wait until it is ready."
+   },
+   {
+    "num": "36.4",
+    "title": "Artifacts: getting the report and traces out of the runner",
+    "description": "Upload the HTML report from CI, download it and open a trace from it."
+   },
+   {
+    "num": "36.5",
+    "title": "The github reporter and its matrix caveat",
+    "description": "Show failures as annotations on the pull request, and know when not to."
+   },
+   {
+    "num": "36.6",
+    "title": "Container jobs: the pinned Playwright image, and why not to cache browsers",
+    "description": "Run the job inside the official Playwright image with a tag that matches the installed package."
+   },
+   {
+    "num": "36.7",
+    "title": "Secrets and environments",
+    "description": "Pass credentials to a job without putting them in the repo, and know where they can leak."
+   },
+   {
+    "num": "36.8",
+    "title": "Time limits and schedules: globalTimeout, PR smoke, nightly regression",
+    "description": "Cap a run the right way and split the suite into a fast pull-request check and a full nightly run."
+   },
+   {
+    "num": "36.9",
+    "title": "Interview corner: GitHub Actions for Playwright",
+    "description": "Answer the common CI questions out loud, in order, from one mental picture."
+   }
+  ]
+ },
+ {
+  "title": "Sharding and parallel runs at scale",
+  "description": "The learner splits the Orderly suite across machines, merges the results into one report and can say what the split costs.",
+  "lectures": [
+   {
+    "num": "37.1",
+    "title": "Workers versus shards",
+    "description": "Tell apart parallelism inside one machine (workers) and across machines (shards)."
+   },
+   {
+    "num": "37.2",
+    "title": "--shard and how balancing works",
+    "description": "Run one shard of a suite and predict which tests land in it, with and without fullyParallel."
+   },
+   {
+    "num": "37.3",
+    "title": "Matrix sharding in GitHub Actions, and --pass-with-no-tests",
+    "description": "Run four shards as four parallel jobs from one workflow."
+   },
+   {
+    "num": "37.4",
+    "title": "The blob reporter and merge-reports",
+    "description": "Turn four shard results into one HTML report."
+   },
+   {
+    "num": "37.5",
+    "title": "Workers, runner size and cost",
+    "description": "Choose a workers value for a given runner and estimate what a sharded run costs."
+   },
+   {
+    "num": "37.6",
+    "title": "Measuring: the Speedboard and the perfetto reporter",
+    "description": "Find the slowest tests and see how busy each worker was."
+   },
+   {
+    "num": "37.7",
+    "title": "Publishing the merged report to GitHub Pages",
+    "description": "Give the team a link to the latest report instead of a zip."
+   },
+   {
+    "num": "37.8",
+    "title": "Interview corner: sharding and parallel runs",
+    "description": "Explain workers, shards, merging and cost in short spoken answers."
+   }
+  ]
+ },
+ {
+  "title": "Red builds: finding and fixing failures",
+  "description": "The learner gets a method for a failed CI run: sort it, read the trace, fix the cause, and keep flaky tests from hiding real bugs.",
+  "lectures": [
+   {
+    "num": "38.1",
+    "title": "The triage method: app bug, test bug, flaky, environment",
+    "description": "Sort any failed test into one of four buckets before touching code."
+   },
+   {
+    "num": "38.2",
+    "title": "Downloading and reading a CI trace",
+    "description": "Open the trace of a test that failed on a runner and find the failing moment."
+   },
+   {
+    "num": "38.3",
+    "title": "Run less, learn sooner: --last-failed and --only-changed",
+    "description": "Re-run only the failures, and run changed tests first on a pull request."
+   },
+   {
+    "num": "38.4",
+    "title": "A flaky-test policy: fail on flaky tests, quarantine tags, conditional retries",
+    "description": "Write down and enforce what the team does with a test that passes only on retry."
+   },
+   {
+    "num": "38.5",
+    "title": "Passes locally, fails in CI (1): timing, data, parallelism",
+    "description": "Recognise and fix the three most common causes that come from speed and shared state."
+   },
+   {
+    "num": "38.6",
+    "title": "Passes locally, fails in CI (2): viewport, fonts, time zone",
+    "description": "Recognise failures that come from the machine looking different, and pin those settings in config."
+   },
+   {
+    "num": "38.7",
+    "title": "Visual baselines in CI via Docker",
+    "description": "Create and update screenshot baselines in the same environment CI compares them in."
+   },
+   {
+    "num": "38.8",
+    "title": "Lab: fix four red runs end to end",
+    "description": "Take real failed runs from red to green using the method, without help."
+   },
+   {
+    "num": "38.9",
+    "title": "Interview corner: red builds",
+    "description": "Describe a debugging method for CI failures clearly and in order."
+   }
+  ]
+ },
+ {
+  "title": "Docker and other CI systems",
+  "description": "The learner runs the suite inside the official image on their own machine and carries the same idea to Jenkins, GitLab CI and Azure Pipelines exactly as the docs show.",
+  "lectures": [
+   {
+    "num": "39.1",
+    "title": "The Playwright image: what is inside, the recommended flags, a local run",
+    "description": "Run the Orderly suite in the official image on your own machine with the flags the docs recommend."
+   },
+   {
+    "num": "39.2",
+    "title": "Jenkins and GitLab CI, as the docs show them",
+    "description": "Read the documented Jenkins and GitLab CI setups and map each line to what you know from GitHub Actions."
+   },
+   {
+    "num": "39.3",
+    "title": "Azure Pipelines, as the docs show it",
+    "description": "Run the suite in Azure Pipelines and publish results in its test tab."
+   },
+   {
+    "num": "39.4",
+    "title": "Deployment-triggered runs against a preview URL",
+    "description": "Run the suite against a deployed copy of the app when a deployment succeeds."
+   },
+   {
+    "num": "39.5",
+    "title": "Interview corner: Docker and other CI systems",
+    "description": "Explain how the same suite runs in Docker and in any CI system."
+   }
+  ]
+ },
+ {
+  "title": "Reporters",
+  "description": "The learner picks the right built-in reporter for each audience and writes their own.",
+  "lectures": [
+   {
+    "num": "40.1",
+    "title": "The built-in reporters and when to use each",
+    "description": "Name the built-in reporters and choose one for a terminal, a CI log and a person."
+   },
+   {
+    "num": "40.2",
+    "title": "Several reporters at once, --add-reporter, and onlyFailures",
+    "description": "Run more than one reporter and keep big reports small."
+   },
+   {
+    "num": "40.3",
+    "title": "JUnit and JSON: output for other tools",
+    "description": "Produce machine-readable results that CI systems, dashboards and test-management tools accept."
+   },
+   {
+    "num": "40.4",
+    "title": "Writing a custom reporter with the Reporter API",
+    "description": "Write a reporter class that reacts to run events and prints a team-specific summary."
+   },
+   {
+    "num": "40.5",
+    "title": "A Slack notification from the custom reporter",
+    "description": "Post one short message to a Slack channel when the main-branch run ends."
+   },
+   {
+    "num": "40.6",
+    "title": "Interview corner: reporters",
+    "description": "Explain reporter choices and the Reporter API in a few sentences each."
+   }
+  ]
+ },
+ {
+  "title": "Allure reports",
+  "description": "The learner adds Allure to the Orderly suite, enriches results with steps and labels, and publishes a report with history from GitHub Actions.",
+  "lectures": [
+   {
+    "num": "41.1",
+    "title": "Allure Report 2 and Allure Report 3",
+    "description": "Tell the two Allure generations apart and pick one for a new project."
+   },
+   {
+    "num": "41.2",
+    "title": "Setting up allure-playwright",
+    "description": "Add the Allure reporter, generate a report and open it."
+   },
+   {
+    "num": "41.3",
+    "title": "Steps, labels and attachments",
+    "description": "Make an Allure test page readable by someone who did not write the test."
+   },
+   {
+    "num": "41.4",
+    "title": "History and trends, and their limits",
+    "description": "Show how results change over runs and know what the history can and cannot tell you."
+   },
+   {
+    "num": "41.5",
+    "title": "Publishing Allure to GitHub Pages from Actions",
+    "description": "Publish the Allure report on every main-branch run with history kept."
+   },
+   {
+    "num": "41.6",
+    "title": "Environment, categories, and Allure versus the HTML report",
+    "description": "Add run context to the report and decide which report a team needs."
+   },
+   {
+    "num": "41.7",
+    "title": "Interview corner: Allure",
+    "description": "Explain an Allure setup and its trade-offs without notes."
+   }
+  ]
+ },
+ {
+  "title": "Datadog Test Optimization",
+  "description": "The learner sends Orderly test results to Datadog and uses the flaky-test features that work with Playwright.",
+  "lectures": [
+   {
+    "num": "42.1",
+    "title": "What test observability is for",
+    "description": "Explain what a test-analytics product adds on top of reports."
+   },
+   {
+    "num": "42.2",
+    "title": "Setup: dd-trace in agentless mode on GitHub Actions",
+    "description": "Report Orderly test runs to Datadog from a GitHub-hosted runner."
+   },
+   {
+    "num": "42.3",
+    "title": "Flaky-test features that support Playwright",
+    "description": "Switch on the Datadog features that the docs confirm for Playwright and see them act on a flaky test."
+   },
+   {
+    "num": "42.4",
+    "title": "What is not supported, and what it costs",
+    "description": "State Datadog's limits for Playwright and its price before recommending it."
+   },
+   {
+    "num": "42.5",
+    "title": "Interview corner: test observability",
+    "description": "Discuss test analytics as a decision, with benefits, limits and cost."
+   }
+  ]
+ },
+ {
+  "title": "BrowserStack",
+  "description": "The learner runs the Orderly suite on BrowserStack's browsers and real mobile devices, including against an app on localhost.",
+  "lectures": [
+   {
+    "num": "43.1",
+    "title": "Why a cloud grid at all",
+    "description": "Say what a cloud grid gives you that Playwright's own browsers do not, and what it does not."
+   },
+   {
+    "num": "43.2",
+    "title": "The SDK and browserstack.yml: first run and the dashboard",
+    "description": "Run existing Orderly tests on BrowserStack without changing test code, and find the session afterwards."
+   },
+   {
+    "num": "43.3",
+    "title": "BrowserStack Local: reaching Orderly on localhost",
+    "description": "Test an app that is not on the public internet from a cloud browser."
+   },
+   {
+    "num": "43.4",
+    "title": "Real mobile browsers and parallel sessions",
+    "description": "Run Orderly on a real Android device and understand what parallel sessions you are paying for."
+   },
+   {
+    "num": "43.5",
+    "title": "Limits, version lag and cost",
+    "description": "List BrowserStack's limits for Playwright and its price before choosing it."
+   },
+   {
+    "num": "43.6",
+    "title": "Interview corner: cloud grids with BrowserStack",
+    "description": "Explain when and how to use a cloud grid with Playwright."
+   }
+  ]
+ },
+ {
+  "title": "Sauce Labs",
+  "description": "The learner runs Orderly on Sauce Labs and sees how its model differs from BrowserStack's.",
+  "lectures": [
+   {
+    "num": "44.1",
+    "title": "The saucectl model: your tests run inside Sauce",
+    "description": "Explain how saucectl runs Playwright and write its config file."
+   },
+   {
+    "num": "44.2",
+    "title": "Sauce Connect and getting results back",
+    "description": "Reach a local Orderly from Sauce and collect the run's files."
+   },
+   {
+    "num": "44.3",
+    "title": "Limits, version lag and cost",
+    "description": "List what does not work on Sauce with Playwright and what it costs."
+   },
+   {
+    "num": "44.4",
+    "title": "BrowserStack, Sauce Labs, Playwright Workspaces or self-hosted",
+    "description": "Compare four ways to get more browsers and pick one for a given team."
+   },
+   {
+    "num": "44.5",
+    "title": "Interview corner: Sauce Labs and choosing a grid",
+    "description": "Explain the Sauce model and defend a grid choice."
+   }
+  ]
+ },
+ {
+  "title": "Jira and TestRail",
+  "description": "The learner connects the Orderly suite to issue tracking and test management: links in the tests, bugs filed by a reporter, and results uploaded to Xray or Zephyr and TestRail.",
+  "lectures": [
+   {
+    "num": "45.1",
+    "title": "Linking tests to issues with annotations and tags",
+    "description": "Record on each test which requirement or bug it relates to, using Playwright's own features."
+   },
+   {
+    "num": "45.2",
+    "title": "A reporter that files and updates Jira bugs through REST",
+    "description": "Create one Jira bug for a new failure and update it on repeats, from a custom reporter."
+   },
+   {
+    "num": "45.3",
+    "title": "Xray or Zephyr: importing results from JUnit",
+    "description": "Upload a run's results into a Jira test-management app so test executions appear there."
+   },
+   {
+    "num": "45.4",
+    "title": "TestRail with trcli",
+    "description": "Upload a Playwright run to TestRail with the official command-line tool."
+   },
+   {
+    "num": "45.5",
+    "title": "Mapping tests to TestRail case IDs",
+    "description": "Make each result land on the right TestRail case, and avoid duplicates."
+   },
+   {
+    "num": "45.6",
+    "title": "Keeping test management in sync without depending on it",
+    "description": "Design the integration so the test suite never fails because a management tool did."
+   },
+   {
+    "num": "45.7",
+    "title": "What needs a paid plan",
+    "description": "Know the cost of each integration in this section before proposing it."
+   },
+   {
+    "num": "45.8",
+    "title": "Interview corner: Jira and TestRail",
+    "description": "Explain traceability and test-management integration clearly."
+   }
+  ]
+ },
+ {
+  "title": "AI basics for test engineers",
+  "description": "The learner gets a plain-words picture of what a coding agent is, what it reads and what it can touch.",
+  "lectures": [
+   {
+    "num": "46.1",
+    "title": "What an LLM and a coding agent are, in plain words",
+    "description": "Explain in two sentences what a language model is and what a coding agent adds on top of it."
+   },
+   {
+    "num": "46.2",
+    "title": "Context, rule files, tools and MCP in one picture",
+    "description": "Draw the picture: the model, its context, the rule files loaded into that context, and the tools (including MCP servers) it can call."
+   },
+   {
+    "num": "46.3",
+    "title": "What AI is good and bad at in testing, and the risks",
+    "description": "Name three testing jobs to hand to an agent, three to keep, and the three risks: invented or outdated APIs, false confidence, leaked secrets."
+   },
+   {
+    "num": "46.4",
+    "title": "Interview corner: AI basics for test engineers",
+    "description": "Answer the common opening questions about AI in testing in plain words."
+   }
+  ]
+ },
+ {
+  "title": "Playwright MCP",
+  "description": "The learner installs Playwright MCP, understands how an agent reads a page through accessibility snapshots, and knows the tool groups, profile modes and security limits.",
+  "lectures": [
+   {
+    "num": "47.1",
+    "title": "What Playwright MCP is",
+    "description": "Say what @playwright/mcp is and describe the four-step cycle: navigate, snapshot, interact, re-snapshot."
+   },
+   {
+    "num": "47.2",
+    "title": "Installing Playwright MCP in VS Code and Claude Code",
+    "description": "Add the server in VS Code and in Claude Code and confirm the agent can call it."
+   },
+   {
+    "num": "47.3",
+    "title": "Accessibility snapshots and refs, and when vision mode is needed",
+    "description": "Read a snapshot, explain a ref such as e5 or f1e12, and say when --caps=vision is worth it."
+   },
+   {
+    "num": "47.4",
+    "title": "The tool groups and --caps",
+    "description": "List the core tools that are always on and switch on an extra group with --caps."
+   },
+   {
+    "num": "47.5",
+    "title": "Profiles: persistent, --isolated, storage state, extension",
+    "description": "Choose the right profile mode for a task and start an agent session already signed in."
+   },
+   {
+    "num": "47.6",
+    "title": "Security notes: browser_run_code_unsafe and what is not a boundary",
+    "description": "List what Playwright MCP does not protect you from and set safe defaults for a team."
+   },
+   {
+    "num": "47.7",
+    "title": "Exploring Orderly with an agent: from a walk to a scenario list",
+    "description": "Have an agent walk one Orderly feature and write a scenario list with id, priority, type, steps and expected result, with no test code yet."
+   },
+   {
+    "num": "47.8",
+    "title": "Interview corner: Playwright MCP",
+    "description": "Answer MCP questions precisely: snapshots, refs, capabilities, profiles, limits."
+   }
+  ]
+ },
+ {
+  "title": "Playwright CLI and skills",
+  "description": "The learner sets up playwright-cli with its skills and uses it for what the docs recommend it for: coding agents working inside a codebase.",
+  "lectures": [
+   {
+    "num": "48.1",
+    "title": "Why the docs point coding agents at playwright-cli and skills",
+    "description": "Explain the docs' positioning: CLI plus skills for coding agents in large codebases, MCP for specialised agentic loops and exploratory automation."
+   },
+   {
+    "num": "48.2",
+    "title": "Installing the CLI and its skills",
+    "description": "Install playwright-cli, initialise the workspace and install the skills where the agent finds them."
+   },
+   {
+    "num": "48.3",
+    "title": "Sessions and snapshots",
+    "description": "Run named sessions side by side, read snapshot files, and watch sessions in the dashboard."
+   },
+   {
+    "num": "48.4",
+    "title": "Debugging a failing test with --debug=cli and npx playwright trace",
+    "description": "Let an agent attach to a paused failing test, step through it, and read a trace from the terminal."
+   },
+   {
+    "num": "48.5",
+    "title": "CLI or MCP: when to use each",
+    "description": "Pick CLI or MCP for a given task using four facts: token cost, default headed or headless, default profile, capability gating."
+   },
+   {
+    "num": "48.6",
+    "title": "Interview corner: Playwright CLI and skills",
+    "description": "Answer questions on the CLI, skills, sessions and agent-driven debugging."
+   }
+  ]
+ },
+ {
+  "title": "Test agents: planner, generator, healer",
+  "description": "The learner sets up Playwright's three test agents and runs each one against Orderly through our own fixtures.",
+  "lectures": [
+   {
+    "num": "49.1",
+    "title": "init-agents and what it writes",
+    "description": "Run npx playwright init-agents --loop=<client> and name every file it creates and what each is for."
+   },
+   {
+    "num": "49.2",
+    "title": "The seed test, using our fixtures",
+    "description": "Write a seed test that imports the framework's test so every agent starts signed in, on a reset workspace."
+   },
+   {
+    "num": "49.3",
+    "title": "Planner: from a request to a spec",
+    "description": "Give the planner a clear request and read the Markdown plan it saves under specs/."
+   },
+   {
+    "num": "49.4",
+    "title": "Generator: from the spec to tests",
+    "description": "Run the generator on the pruned plan and judge the tests it writes against our framework rules."
+   },
+   {
+    "num": "49.5",
+    "title": "Healer on a real failure, and \"skip if the app is broken\"",
+    "description": "Run the healer on a failing test and decide whether its patch, or its skip, is acceptable."
+   },
+   {
+    "num": "49.6",
+    "title": "Regenerating after upgrades, and honest limits",
+    "description": "State the upgrade rule for agent definitions and list what the test agents do not do for you."
+   },
+   {
+    "num": "49.7",
+    "title": "Interview corner: test agents",
+    "description": "Explain planner, generator and healer with inputs, outputs and risks."
+   }
+  ]
+ },
+ {
+  "title": "Teaching the AI your framework",
+  "description": "This is the core of the part.",
+  "lectures": [
+   {
+    "num": "50.1",
+    "title": "The project handbook: AGENTS.md and CLAUDE.md",
+    "description": "Explain what a rule file is, which agent reads which file, and why one handbook must be the single source."
+   },
+   {
+    "num": "50.2",
+    "title": "Writing the handbook: what belongs in it and what does not",
+    "description": "Write Orderly's handbook with five parts: what this repo is, commands, the layers table, the rules, and the definition of done."
+   },
+   {
+    "num": "50.3",
+    "title": "Skills as task recipes: the anatomy of a SKILL.md",
+    "description": "Write one skill with frontmatter (name, description) and numbered steps, and call it by name."
+   },
+   {
+    "num": "50.4",
+    "title": "Three skills for building: explore-app, write-test, add-page-object",
+    "description": "Read and run the three skills that take a feature from unknown to automated."
+   },
+   {
+    "num": "50.5",
+    "title": "Three skills for checking: review-test, triage-failure, map-framework",
+    "description": "Use the three read-only skills: review a diff, classify a failure, and map the framework for a newcomer."
+   },
+   {
+    "num": "50.6",
+    "title": "The same rules for Copilot and Cursor",
+    "description": "Give Copilot and Cursor users the same handbook without keeping three copies."
+   },
+   {
+    "num": "50.7",
+    "title": "Keeping rules and code in sync: lint the rules",
+    "description": "Add a check that fails the build when the handbook names a command, folder or skill that no longer exists."
+   },
+   {
+    "num": "50.8",
+    "title": "The same prompt, with and without the rule files",
+    "description": "Run one prompt twice on real sessions and compare the two diffs against the framework's checks."
+   },
+   {
+    "num": "50.9",
+    "title": "Interview corner: teaching the AI your framework",
+    "description": "Explain rule files, skills and rule linting as a system a team can maintain."
+   }
+  ]
+ },
+ {
+  "title": "AI writes framework and test code, under guardrails",
+  "description": "The agent now does real work in the Orderly framework: a UI test, a page object with its fixture, and API tests from the OpenAPI document.",
+  "lectures": [
+   {
+    "num": "51.1",
+    "title": "From scenario to test, inside our layers",
+    "description": "Hand the agent one scenario from the catalog and get a test that uses existing fixtures, page objects and data."
+   },
+   {
+    "num": "51.2",
+    "title": "The agent adds a page object and a fixture",
+    "description": "Let the agent extend the framework itself: a new page object, its fixture, and one test that proves it."
+   },
+   {
+    "num": "51.3",
+    "title": "The agent writes API tests from the OpenAPI document",
+    "description": "Point the agent at Orderly's OpenAPI document and get API tests that use our request fixtures and include negative cases."
+   },
+   {
+    "num": "51.4",
+    "title": "Review workflow: the agent's PR passes the same CI",
+    "description": "Take an agent's change through review: agent review first, then the pipeline, then a person."
+   },
+   {
+    "num": "51.5",
+    "title": "Agent-run triage of a red CI run, from traces",
+    "description": "Have the agent read a failed CI run's report and traces and write a short diagnosis: what failed, class, confidence, next step."
+   },
+   {
+    "num": "51.6",
+    "title": "Where a human must decide",
+    "description": "Name the decisions that stay with a person in every agent workflow."
+   },
+   {
+    "num": "51.7",
+    "title": "Cost and speed, measured on real sessions",
+    "description": "Read the token and time figures of the recorded sessions and apply five habits that keep cost down."
+   },
+   {
+    "num": "51.8",
+    "title": "Interview corner: AI under guardrails",
+    "description": "Describe an end-to-end agent workflow and its controls as you would to a hiring manager."
+   }
+  ]
+ },
+ {
+  "title": "Agents with Jira and GitHub",
+  "description": "The learner connects an agent to Jira through the Atlassian MCP server and to GitHub through the GitHub MCP server, and takes one ticket to a test plan and a pull request.",
+  "lectures": [
+   {
+    "num": "52.1",
+    "title": "Connecting the GitHub MCP and Atlassian MCP servers",
+    "description": "Add both servers to the agent, sign in, and limit what each may do."
+   },
+   {
+    "num": "52.2",
+    "title": "From ticket to test plan to PR",
+    "description": "Run the full chain on one story: read the ticket, write the scenario list, automate the approved scenarios, open a pull request that links the ticket."
+   },
+   {
+    "num": "52.3",
+    "title": "Guardrails, permissions and what stays human",
+    "description": "Write the permission policy for agents that can reach Jira and GitHub."
+   },
+   {
+    "num": "52.4",
+    "title": "Interview corner: agents with Jira and GitHub",
+    "description": "Explain a ticket-to-PR agent workflow, its permissions and its limits."
+   }
+  ]
+ },
+ {
+  "title": "Capstone",
+  "description": "The learner points their own suite at Orderly's buggy build and finds the planted defects without being told where they are.",
+  "lectures": [
+   {
+    "num": "53.1",
+    "title": "The brief and your test plan",
+    "description": "Understand the task and write a one-page plan: which features, which risks, UI or API for each, and what \"done\" means."
+   },
+   {
+    "num": "53.2",
+    "title": "Build: your suite against the buggy build",
+    "description": "Run the framework against the buggy build through configuration, add the missing tests, and separate real defects from test mistakes."
+   },
+   {
+    "num": "53.3",
+    "title": "CI and the defect report",
+    "description": "Run the capstone in GitHub Actions and write a defect report that a developer can act on."
+   },
+   {
+    "num": "53.4",
+    "title": "Presenting it on your CV and GitHub",
+    "description": "Turn the capstone into a public repository and three CV lines that an interviewer can check."
+   },
+   {
+    "num": "53.5",
+    "title": "Interview corner: your capstone",
+    "description": "Tell the capstone as a two-minute story: task, approach, what you found, what you learned."
+   }
+  ]
+ },
+ {
+  "title": "Interview preparation",
+  "description": "A question bank by theme, each question tied to the lecture that answers it.",
+  "lectures": [
+   {
+    "num": "54.1",
+    "title": "Question bank: Playwright fundamentals",
+    "description": "Answer the opening-round questions on what Playwright is and how a test runs, in under a minute each."
+   },
+   {
+    "num": "54.2",
+    "title": "Question bank: locators, waiting and assertions",
+    "description": "Answer the questions that separate people who copy selectors from people who understand auto-waiting."
+   },
+   {
+    "num": "54.3",
+    "title": "Question bank: runner, fixtures and parallelism",
+    "description": "Explain how the runner schedules tests and how fixtures give each test what it needs."
+   },
+   {
+    "num": "54.4",
+    "title": "Question bank: API testing",
+    "description": "Answer API-testing questions with Playwright's request contexts, including negative and hybrid cases."
+   },
+   {
+    "num": "54.5",
+    "title": "Question bank: architecture and framework design",
+    "description": "Explain how a test run works end to end and defend the design of your framework layer by layer."
+   },
+   {
+    "num": "54.6",
+    "title": "Question bank: CI, flaky tests and debugging",
+    "description": "Answer pipeline and flakiness questions with the current documented practice."
+   },
+   {
+    "num": "54.7",
+    "title": "Question bank: AI in testing",
+    "description": "Answer AI questions with specifics from Part 10: what the tools do, where they fail, how you control them."
+   },
+   {
+    "num": "54.8",
+    "title": "Live-coding practice and how to talk about your framework",
+    "description": "Follow a method for a timed live-coding task and give a structured two-minute tour of your framework."
+   }
+  ]
+ }
+]
