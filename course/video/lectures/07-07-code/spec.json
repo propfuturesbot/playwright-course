@@ -1,0 +1,138 @@
+{
+ "lecture": "07-07",
+ "title": "Strictness, and why first() and nth() are the wrong fix",
+ "file": "strictness.spec.ts",
+ "code_from": "course/lessons/07-07-strictness-and-why-first-and-nth-are-the-wrong-fix/strictness.spec.ts",
+ "voice": "lectures/07-07-code/voice",
+ "narration": "lectures/07-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/07-07-code/run/run.mp4",
+   "terminal": "lectures/07-07-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/07-07-code/run/record.config.ts"
+  },
+  "unscoped": {
+   "video": "lectures/07-07-code/run/run-unscoped.mp4",
+   "terminal": "lectures/07-07-code/run/run-unscoped-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/07-07-code/run/record-unscoped.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in, open Customers"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 13,
+     "text": "getByRole('button', { name: 'Actions for' })",
+     "note": "one per row"
+    },
+    {
+     "line": 16,
+     "text": "toHaveCount(10)",
+     "note": "counting is fine"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 17,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 22,
+     "text": "filter({ hasText: 'Blake Birch' })",
+     "note": "Blake Birch's row"
+    },
+    {
+     "line": 23,
+     "text": "row.getByRole('button', { name: 'Actions for' })",
+     "note": "the button in that row"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/customers');\n});\n\ntest('every row has its own actions button', async ({ page }) => {\n  const actions = page.getByRole('button', { name: 'Actions for' });\n\n  // Counting many elements is fine. Strictness is for actions.\n  await expect(actions).toHaveCount(10);\n});\n\ntest('open the menu of one row', async ({ page }) => {\n  const row = page\n    .getByRole('row')\n    .filter({ hasText: 'Blake Birch' });\n  await page.getByRole('button', { name: 'Actions for' }).click();\n\n  const menu = page.getByRole('menu', {\n    name: 'Actions for Blake Birch',\n  });\n  await expect(\n    menu.getByRole('menuitem', { name: 'Delete' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    23,
+    23
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "getByRole('button', { name: 'Actions for' })",
+     "note": "the whole page"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "unscoped"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "unscoped",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/customers');\n});\n\ntest('every row has its own actions button', async ({ page }) => {\n  const actions = page.getByRole('button', { name: 'Actions for' });\n\n  // Counting many elements is fine. Strictness is for actions.\n  await expect(actions).toHaveCount(10);\n});\n\ntest('open the menu of one row', async ({ page }) => {\n  const row = page\n    .getByRole('row')\n    .filter({ hasText: 'Blake Birch' });\n  await row.getByRole('button', { name: 'Actions for' }).click();\n\n  const menu = page.getByRole('menu', {\n    name: 'Actions for Blake Birch',\n  });\n  await expect(\n    menu.getByRole('menuitem', { name: 'Delete' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    23,
+    23
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "getByRole('button', { name: 'Actions for' })",
+     "note": "scoped to one row"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c10",
+   "kind": "remember",
+   "heading": "Strictness",
+   "points": [
+    "Acting on many matches fails on purpose",
+    "Counting many elements is fine",
+    "Fix it by scoping or filtering",
+    "first() and nth() hide the ambiguity"
+   ]
+  }
+ ]
+}

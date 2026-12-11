@@ -1,0 +1,14 @@
+npx playwright test -c course/video/lectures/07-07-code/run/record-unscoped.config.ts
+
+Running 2 tests using 1 worker
+
+  ✘  2 [chromium] › course/lessons/07-07-strictness-and-why-first-and-nth-are-the-wrong-fix/strictness-unscoped.spec.ts:19:1 › open the menu of one row (1.3s)
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Actions for' }) resolved to 10 elements:
+        1) <button type="button" class="icon-button" aria-haspopup="menu" aria-expanded="false" id="customer-actions-cus_001" aria-label="Actions for Avery Abbot">…</button> aka getByRole('button', { name: 'Actions for Avery Abbot' })
+        2) <button type="button" class="icon-button" aria-haspopup="menu" aria-expanded="false" id="customer-actions-cus_051" aria-label="Actions for Avery Calloway">…</button> aka getByRole('button', { name: 'Actions for Avery Calloway' })
+        3) <button type="button" class="icon-button" aria-haspopup="menu" aria-expanded="false" id="customer-actions-cus_041" aria-label="Actions for Avery Ellery">…</button> aka getByRole('button', { name: 'Actions for Avery Ellery' })
+        ...
+
+  1 failed
+  1 passed (2.7s)

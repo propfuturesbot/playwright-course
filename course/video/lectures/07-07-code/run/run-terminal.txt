@@ -1,0 +1,8 @@
+npx playwright test -c course/video/lectures/07-07-code/run/record.config.ts
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/07-07-strictness-and-why-first-and-nth-are-the-wrong-fix/strictness.spec.ts:12:1 › every row has its own actions button (840ms)
+  ✓  2 [chromium] › course/lessons/07-07-strictness-and-why-first-and-nth-are-the-wrong-fix/strictness.spec.ts:19:1 › open the menu of one row (1.3s)
+
+  2 passed (2.9s)

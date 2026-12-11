@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Every test here signs in and opens the customers page, so that goes in a beforeEach hook."
+  },
+  {
+   "id": "c02",
+   "text": "The first test counts the Actions buttons, one per row. Ten of them. Counting many elements is fine: strictness only kicks in when you act on an element."
+  },
+  {
+   "id": "c03",
+   "text": "The second test opens one row's menu. We find the row for Blake Birch, click the Actions button inside that row, and expect the menu to offer Delete."
+  },
+  {
+   "id": "c04",
+   "text": "Now let's break it on purpose. Search the whole page for the Actions button, instead of the one row."
+  },
+  {
+   "id": "c05",
+   "text": "Run it."
+  },
+  {
+   "id": "c06",
+   "text": "Strict mode violation. The locator matched ten buttons, and Playwright refuses to guess which one to click. It even lists every match for us."
+  },
+  {
+   "id": "c07",
+   "text": "You could silence it with first or nth, but that just clicks whichever button happens to be first, and the day the table is sorted, it's the wrong customer. The real fix is the one we had: scope it to Blake Birch's row."
+  },
+  {
+   "id": "c08",
+   "text": "Back to the scoped version, and run it again."
+  },
+  {
+   "id": "c09",
+   "text": "Both pass, and the menu belongs to the right customer."
+  },
+  {
+   "id": "c10",
+   "text": "So: strictness protects you from acting on the wrong element. When you hit it, make the locator more specific, by scoping or filtering, rather than reaching for first or nth. Next, lists and tables."
+  }
+ ]
+}

@@ -1,0 +1,391 @@
+{
+ "title": "07-07",
+ "file": "strictness.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/07-07-strictness-and-why-first-and-nth-are-the-wrong-fix/strictness.spec.ts",
+ "code_sha256": "c0e5c4406fe2503fb6e776e7250fbba6b4945a6f16901b03a73c54e90134af92",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/customers');\n});\n\ntest('every row has its own actions button', async ({ page }) => {\n  const actions = page.getByRole('button', { name: 'Actions for' });\n\n  // Counting many elements is fine. Strictness is for actions.\n  await expect(actions).toHaveCount(10);\n});\n\ntest('open the menu of one row', async ({ page }) => {\n  const row = page\n    .getByRole('row')\n    .filter({ hasText: 'Blake Birch' });\n  await row.getByRole('button', { name: 'Actions for' }).click();\n\n  const menu = page.getByRole('menu', {\n    name: 'Actions for Blake Birch',\n  });\n  await expect(\n    menu.getByRole('menuitem', { name: 'Delete' }),\n  ).toBeVisible();\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 07-07-strictness-and-why-first-and-nth-are-the-wrong-fix",
+  "          notes.md",
+  "          strictness.spec.ts",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in, open Customers"
+    }
+   ],
+   "audio": "07-07/voice/c01.mp3",
+   "duration": 16.073
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 13,
+     "text": "getByRole('button', { name: 'Actions for' })",
+     "note": "one per row"
+    },
+    {
+     "line": 16,
+     "text": "toHaveCount(10)",
+     "note": "counting is fine"
+    }
+   ],
+   "audio": "07-07/voice/c02.mp3",
+   "duration": 14.218
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 17,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 22,
+     "text": "filter({ hasText: 'Blake Birch' })",
+     "note": "Blake Birch's row"
+    },
+    {
+     "line": 23,
+     "text": "row.getByRole('button', { name: 'Actions for' })",
+     "note": "the button in that row"
+    }
+   ],
+   "audio": "07-07/voice/c03.mp3",
+   "duration": 14.545
+  },
+  {
+   "id": "c04",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/customers');\n});\n\ntest('every row has its own actions button', async ({ page }) => {\n  const actions = page.getByRole('button', { name: 'Actions for' });\n\n  // Counting many elements is fine. Strictness is for actions.\n  await expect(actions).toHaveCount(10);\n});\n\ntest('open the menu of one row', async ({ page }) => {\n  const row = page\n    .getByRole('row')\n    .filter({ hasText: 'Blake Birch' });\n  await page.getByRole('button', { name: 'Actions for' }).click();\n\n  const menu = page.getByRole('menu', {\n    name: 'Actions for Blake Birch',\n  });\n  await expect(\n    menu.getByRole('menuitem', { name: 'Delete' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    23,
+    23
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "getByRole('button', { name: 'Actions for' })",
+     "note": "the whole page"
+    }
+   ],
+   "audio": "07-07/voice/c04.mp3",
+   "duration": 5.526
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "audio": "07-07/voice/c05.mp3",
+   "duration": 0.697,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-07/run/unscoped.mp4",
+     "frames": 392,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-07-code/run/record-unscoped.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  2 [chromium] › course/lessons/07-07-strictness-and-why-first-and-nth-are-the-wrong-fix/strictness-unscoped.spec.ts:19:1 › open the menu of one row (1.3s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Actions for' }) resolved to 10 elements:",
+      "tone": "bad"
+     },
+     {
+      "text": "        1) <button type=\"button\" class=\"icon-button\" aria-haspopup=\"menu\" aria-expanded=\"false\" id=\"customer-actions-cus_001\" aria-label=\"Actions for Avery Abbot\">…</button> aka getByRole('button', { name: 'Actions for Avery Abbot' })",
+      "tone": "plain"
+     },
+     {
+      "text": "        2) <button type=\"button\" class=\"icon-button\" aria-haspopup=\"menu\" aria-expanded=\"false\" id=\"customer-actions-cus_051\" aria-label=\"Actions for Avery Calloway\">…</button> aka getByRole('button', { name: 'Actions for Avery Calloway' })",
+      "tone": "plain"
+     },
+     {
+      "text": "        3) <button type=\"button\" class=\"icon-button\" aria-haspopup=\"menu\" aria-expanded=\"false\" id=\"customer-actions-cus_041\" aria-label=\"Actions for Avery Ellery\">…</button> aka getByRole('button', { name: 'Actions for Avery Ellery' })",
+      "tone": "plain"
+     },
+     {
+      "text": "        ...",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 passed (2.7s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-unscoped-terminal.txt"
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "07-07/voice/c06.mp3",
+   "duration": 8.591,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-07/run/unscoped.mp4",
+     "frames": 392,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 32
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-07-code/run/record-unscoped.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  2 [chromium] › course/lessons/07-07-strictness-and-why-first-and-nth-are-the-wrong-fix/strictness-unscoped.spec.ts:19:1 › open the menu of one row (1.3s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Actions for' }) resolved to 10 elements:",
+      "tone": "bad"
+     },
+     {
+      "text": "        1) <button type=\"button\" class=\"icon-button\" aria-haspopup=\"menu\" aria-expanded=\"false\" id=\"customer-actions-cus_001\" aria-label=\"Actions for Avery Abbot\">…</button> aka getByRole('button', { name: 'Actions for Avery Abbot' })",
+      "tone": "plain"
+     },
+     {
+      "text": "        2) <button type=\"button\" class=\"icon-button\" aria-haspopup=\"menu\" aria-expanded=\"false\" id=\"customer-actions-cus_051\" aria-label=\"Actions for Avery Calloway\">…</button> aka getByRole('button', { name: 'Actions for Avery Calloway' })",
+      "tone": "plain"
+     },
+     {
+      "text": "        3) <button type=\"button\" class=\"icon-button\" aria-haspopup=\"menu\" aria-expanded=\"false\" id=\"customer-actions-cus_041\" aria-label=\"Actions for Avery Ellery\">…</button> aka getByRole('button', { name: 'Actions for Avery Ellery' })",
+      "tone": "plain"
+     },
+     {
+      "text": "        ...",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     },
+     {
+      "text": "  1 passed (2.7s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-unscoped-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/customers');\n});\n\ntest('every row has its own actions button', async ({ page }) => {\n  const actions = page.getByRole('button', { name: 'Actions for' });\n\n  // Counting many elements is fine. Strictness is for actions.\n  await expect(actions).toHaveCount(10);\n});\n\ntest('open the menu of one row', async ({ page }) => {\n  const row = page\n    .getByRole('row')\n    .filter({ hasText: 'Blake Birch' });\n  await row.getByRole('button', { name: 'Actions for' }).click();\n\n  const menu = page.getByRole('menu', {\n    name: 'Actions for Blake Birch',\n  });\n  await expect(\n    menu.getByRole('menuitem', { name: 'Delete' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    23,
+    23
+   ],
+   "marks": [
+    {
+     "line": 23,
+     "text": "getByRole('button', { name: 'Actions for' })",
+     "note": "scoped to one row"
+    }
+   ],
+   "audio": "07-07/voice/c07.mp3",
+   "duration": 12.632
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "audio": "07-07/voice/c08.mp3",
+   "duration": 2.322,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-07/run/pass.mp4",
+     "frames": 95,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-07-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-07-strictness-and-why-first-and-nth-are-the-wrong-fix/strictness.spec.ts:12:1 › every row has its own actions button (840ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/07-07-strictness-and-why-first-and-nth-are-the-wrong-fix/strictness.spec.ts:19:1 › open the menu of one row (1.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (2.9s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "audio": "07-07/voice/c09.mp3",
+   "duration": 2.879,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-07/run/pass.mp4",
+     "frames": 95,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 81
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-07-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-07-strictness-and-why-first-and-nth-are-the-wrong-fix/strictness.spec.ts:12:1 › every row has its own actions button (840ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/07-07-strictness-and-why-first-and-nth-are-the-wrong-fix/strictness.spec.ts:19:1 › open the menu of one row (1.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (2.9s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c10",
+   "kind": "remember",
+   "heading": "Strictness",
+   "points": [
+    "Acting on many matches fails on purpose",
+    "Counting many elements is fine",
+    "Fix it by scoping or filtering",
+    "first() and nth() hide the ambiguity"
+   ],
+   "audio": "07-07/voice/c10.mp3",
+   "duration": 11.703
+  }
+ ],
+ "preview": false
+}
