@@ -1,0 +1,7 @@
+npx playwright test -c course/video/lectures/11-03-code/run/record-broken.config.ts
+Running 1 test using 1 worker
+Archive this project?
+  ✘  1 [chromium] › course/lessons/11-03-native-dialogs-and-beforeunload/dialogs.spec.ts:25:3 › dialogs practice page › a listener accepts the confirm (14.2s)
+    Error: locator.click: Test timeout of 8000ms exceeded.
+        - performing click action
+  1 failed

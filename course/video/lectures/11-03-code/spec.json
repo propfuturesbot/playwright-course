@@ -1,0 +1,220 @@
+{
+ "lecture": "11-03",
+ "title": "Native dialogs and beforeunload",
+ "file": "dialogs.spec.ts",
+ "code_from": "course/lessons/11-03-native-dialogs-and-beforeunload/dialogs.spec.ts",
+ "voice": "lectures/11-03-code/voice",
+ "narration": "lectures/11-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/11-03-code/run/run.mp4",
+   "terminal": "lectures/11-03-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/11-03-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/11-03-code/run/run-broken.mp4",
+   "terminal": "lectures/11-03-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/11-03-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 0,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 5,
+     "text": "test.describe('dialogs practice page'",
+     "note": "a group of tests"
+    },
+    {
+     "line": 11,
+     "text": "playground/dialogs"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 13,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 18,
+     "text": "showConfirm.click()"
+    },
+    {
+     "line": 21,
+     "text": "'Confirm result: Dismissed'",
+     "note": "no listener: dismissed"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 24,
+   "showLines": 38,
+   "marks": [
+    {
+     "line": 27,
+     "text": "page.on('dialog', (dialog) => dialog.accept())",
+     "note": "accept every dialog"
+    },
+    {
+     "line": 35,
+     "text": "'Confirm result: Accepted'"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 38,
+   "showLines": 47,
+   "marks": [
+    {
+     "line": 41,
+     "text": "page.once('dialog'",
+     "note": "just the next one"
+    },
+    {
+     "line": 43,
+     "text": "dialog.accept('Spring launch')"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 47,
+   "showLines": 55,
+   "marks": [
+    {
+     "line": 51,
+     "text": "expect(questions).toEqual(["
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 55,
+   "showLines": 66,
+   "marks": [
+    {
+     "line": 58,
+     "text": "'Ask before leaving this page'",
+     "note": "turn the guard on"
+    },
+    {
+     "line": 62,
+     "text": "page.on('dialog'"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "type",
+   "cps": 32,
+   "typeFrom": 66,
+   "showLines": 72,
+   "marks": [
+    {
+     "line": 67,
+     "text": "page.close({ runBeforeUnload: true })",
+     "note": "run the leave check"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "type",
+   "cps": 34,
+   "typeFrom": 72,
+   "showLines": 90,
+   "marks": [
+    {
+     "line": 82,
+     "text": "page.once('dialog', (dialog) => dialog.accept())"
+    },
+    {
+     "line": 89,
+     "text": "toContainText('Customer deleted')"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c11",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\nimport { createWorkspace } from '../_shared/workspace';\n\ntest.describe('dialogs practice page', () => {\n  test.beforeEach(async ({ page }) => {\n    await signIn(page, {\n      email: 'admin@orderly.test',\n      password: 'orderly123',\n    });\n    await page.goto('http://localhost:4100/playground/dialogs');\n  });\n\n  test('no listener: Playwright dismisses', async ({ page }) => {\n    const showConfirm = page.getByRole('button', {\n      name: 'Show confirm',\n    });\n    await showConfirm.click();\n\n    await expect(page.getByText('Confirm result:')).toHaveText(\n      'Confirm result: Dismissed',\n    );\n  });\n\n  test('a listener accepts the confirm', async ({ page }) => {\n    // Register before the click that opens the dialog.\n    page.on('dialog', (dialog) => console.log(dialog.message()));\n\n    const showConfirm = page.getByRole('button', {\n      name: 'Show confirm',\n    });\n    await showConfirm.click();\n\n    await expect(page.getByText('Confirm result:')).toHaveText(\n      'Confirm result: Accepted',\n    );\n  });\n\n  test('answer one prompt, read its text', async ({ page }) => {\n    const questions: string[] = [];\n    page.once('dialog', (dialog) => {\n      questions.push(dialog.message());\n      return dialog.accept('Spring launch');\n    });\n\n    await page.getByRole('button', { name: 'Show prompt' }).click();\n\n    await expect(page.getByText('Prompt result:')).toHaveText(\n      'Prompt result: Answered \"Spring launch\"',\n    );\n    expect(questions).toEqual([\n      'What should we call this project?',\n    ]);\n  });\n\n  test('the leave-page guard asks first', async ({ page }) => {\n    await page\n      .getByRole('switch', { name: 'Ask before leaving this page' })\n      .click();\n\n    let asked = 0;\n    page.on('dialog', (dialog) => {\n      asked += 1;\n      return dialog.accept();\n    });\n    // Runs the page's beforeunload handler; does not wait.\n    await page.close({ runBeforeUnload: true });\n\n    await expect.poll(() => asked).toBe(1);\n    await expect.poll(() => page.isClosed()).toBe(true);\n  });\n});\n\ntest('delete a customer after the confirm', async ({\n  page,\n  request,\n}) => {\n  const users = await createWorkspace(request);\n  await signIn(page, users.admin);\n  await page.goto('http://localhost:4100/customers/cus_021');\n\n  page.once('dialog', (dialog) => dialog.accept());\n  await page\n    .getByRole('button', { name: 'Delete customer' })\n    .click();\n\n  await expect(\n    page.getByRole('status', { name: 'Notifications' }),\n  ).toContainText('Customer deleted');\n});\n",
+   "focus": [
+    27,
+    27
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "page.on('dialog', (dialog) => "
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c13",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c14",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\nimport { createWorkspace } from '../_shared/workspace';\n\ntest.describe('dialogs practice page', () => {\n  test.beforeEach(async ({ page }) => {\n    await signIn(page, {\n      email: 'admin@orderly.test',\n      password: 'orderly123',\n    });\n    await page.goto('http://localhost:4100/playground/dialogs');\n  });\n\n  test('no listener: Playwright dismisses', async ({ page }) => {\n    const showConfirm = page.getByRole('button', {\n      name: 'Show confirm',\n    });\n    await showConfirm.click();\n\n    await expect(page.getByText('Confirm result:')).toHaveText(\n      'Confirm result: Dismissed',\n    );\n  });\n\n  test('a listener accepts the confirm', async ({ page }) => {\n    // Register before the click that opens the dialog.\n    page.on('dialog', (dialog) => dialog.accept());\n\n    const showConfirm = page.getByRole('button', {\n      name: 'Show confirm',\n    });\n    await showConfirm.click();\n\n    await expect(page.getByText('Confirm result:')).toHaveText(\n      'Confirm result: Accepted',\n    );\n  });\n\n  test('answer one prompt, read its text', async ({ page }) => {\n    const questions: string[] = [];\n    page.once('dialog', (dialog) => {\n      questions.push(dialog.message());\n      return dialog.accept('Spring launch');\n    });\n\n    await page.getByRole('button', { name: 'Show prompt' }).click();\n\n    await expect(page.getByText('Prompt result:')).toHaveText(\n      'Prompt result: Answered \"Spring launch\"',\n    );\n    expect(questions).toEqual([\n      'What should we call this project?',\n    ]);\n  });\n\n  test('the leave-page guard asks first', async ({ page }) => {\n    await page\n      .getByRole('switch', { name: 'Ask before leaving this page' })\n      .click();\n\n    let asked = 0;\n    page.on('dialog', (dialog) => {\n      asked += 1;\n      return dialog.accept();\n    });\n    // Runs the page's beforeunload handler; does not wait.\n    await page.close({ runBeforeUnload: true });\n\n    await expect.poll(() => asked).toBe(1);\n    await expect.poll(() => page.isClosed()).toBe(true);\n  });\n});\n\ntest('delete a customer after the confirm', async ({\n  page,\n  request,\n}) => {\n  const users = await createWorkspace(request);\n  await signIn(page, users.admin);\n  await page.goto('http://localhost:4100/customers/cus_021');\n\n  page.once('dialog', (dialog) => dialog.accept());\n  await page\n    .getByRole('button', { name: 'Delete customer' })\n    .click();\n\n  await expect(\n    page.getByRole('status', { name: 'Notifications' }),\n  ).toContainText('Customer deleted');\n});\n",
+   "focus": [
+    27,
+    27
+   ],
+   "marks": [
+    {
+     "line": 27,
+     "text": "page.on('dialog', (dialog) => "
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "kind": "remember",
+   "heading": "Native dialogs",
+   "points": [
+    "No listener: dismissed",
+    "Listen before the click",
+    "Always accept or dismiss",
+    "runBeforeUnload for leave guards"
+   ]
+  }
+ ]
+}

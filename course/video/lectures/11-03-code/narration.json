@@ -1,0 +1,64 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Native dialogs: the browser's own alert, confirm and prompt boxes. The first four tests share a setup, grouped with test describe: sign in and open the dialogs playground."
+  },
+  {
+   "id": "c02",
+   "text": "With no listener at all, Playwright dismisses every dialog for you. So clicking Show confirm gives: confirm result, dismissed."
+  },
+  {
+   "id": "c03",
+   "text": "To answer it yourself, register a dialog listener before the click that opens it. This one accepts every dialog, and the result says accepted."
+  },
+  {
+   "id": "c04",
+   "text": "page once handles just the next dialog. Here it saves the question the prompt asked, and answers it with Spring launch."
+  },
+  {
+   "id": "c05",
+   "text": "Then we check both: the answer the page got, and the question the prompt asked."
+  },
+  {
+   "id": "c06",
+   "text": "The leave-page guard is the browser asking: are you sure you want to leave? We switch it on, and register a listener that counts and accepts."
+  },
+  {
+   "id": "c07",
+   "text": "Closing the page with run before unload set runs that check. Then expect poll waits until the question was asked once, and the page is closed."
+  },
+  {
+   "id": "c08",
+   "text": "The last test deletes a customer, which is saved, so it uses its own workspace. page once accepts the confirm, and a notification says customer deleted."
+  },
+  {
+   "id": "c09",
+   "text": "Let's run all five."
+  },
+  {
+   "id": "c10",
+   "text": "Five passes. Notice you never saw a dialog on screen: Playwright handled each one for the test."
+  },
+  {
+   "id": "c11",
+   "text": "Now a listener that only logs the question, without answering it."
+  },
+  {
+   "id": "c12",
+   "text": "Run it."
+  },
+  {
+   "id": "c13",
+   "text": "The question is printed, archive this project, and then the test just hangs. The click is stuck, performing click action, because the dialog is still open and nobody answered it. Once you add a listener, you must accept or dismiss."
+  },
+  {
+   "id": "c14",
+   "text": "Put accept back."
+  },
+  {
+   "id": "c15",
+   "text": "So: without a listener, dialogs are dismissed. Register a listener before the click, and always accept or dismiss in it. Use page once for a single dialog, and run before unload to test the leave-page guard. Next, HTML modals, which are not dialogs."
+  }
+ ]
+}
