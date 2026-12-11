@@ -1,0 +1,18 @@
+npx playwright test -c course/video/lectures/09-02-code/run/record-overlay.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/09-02-which-action-waits-for-what-and-reading-a-timeout/wait-for-what.spec.ts:11:1 › click waits for an overlay to go away (2.3s)
+
+    TimeoutError: locator.click: Timeout 1000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Send report' })
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - <div class="cover-overlay" data-testid="cover-overlay">Loading...</div> intercepts pointer events
+
+      14 |   await page
+      15 |     .getByRole('button', { name: 'Send report' })
+    > 16 |     .click({ timeout: 1000 });
+
+  1 failed

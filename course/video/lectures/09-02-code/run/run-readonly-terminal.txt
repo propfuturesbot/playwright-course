@@ -1,0 +1,17 @@
+npx playwright test -c course/video/lectures/09-02-code/run/record-readonly.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/09-02-which-action-waits-for-what-and-reading-a-timeout/wait-for-what.spec.ts:32:1 › a read-only field is not editable (3.4s)
+
+    TimeoutError: locator.fill: Timeout 2000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Due date')
+      - attempting fill action
+        2 × waiting for element to be visible, enabled and editable
+          - element is not editable
+
+      35 |   const dueDate = page.getByLabel('Due date');
+    > 36 |   await dueDate.fill('2026-02-02', { timeout: 2000 });
+
+  1 failed

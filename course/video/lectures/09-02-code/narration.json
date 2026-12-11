@@ -1,0 +1,60 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Every action waits for something before it acts. Let's see what, and then how to read a timeout when the wait runs out. Every test signs in first."
+  },
+  {
+   "id": "c02",
+   "text": "A click waits until the button is visible, stable, enabled, and would really receive the click. On the waiting playground, an overlay covers Send report for two seconds, so this click waits it out."
+  },
+  {
+   "id": "c03",
+   "text": "fill waits for something different: a field that's visible, enabled and editable. The nickname box is inert for two seconds, and fill simply waits until it can type."
+  },
+  {
+   "id": "c04",
+   "text": "And some fields are never editable. The due date is read-only, because users pick it from a calendar. So the test checks it's not editable, and opens the calendar, like a user would."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run all three, and watch each action wait for its moment."
+  },
+  {
+   "id": "c06",
+   "text": "Three passes, without a single sleep in the code."
+  },
+  {
+   "id": "c07",
+   "text": "Now let's make it fail on purpose. Try to fill the read-only due date, with a short timeout so we don't wait long."
+  },
+  {
+   "id": "c08",
+   "text": "Run that test."
+  },
+  {
+   "id": "c09",
+   "text": "A timeout error. Read the call log from the top: it found the Due date field, tried to fill it, waited for it to be visible, enabled and editable, and the last line says why it never went ahead: element is not editable."
+  },
+  {
+   "id": "c10",
+   "text": "Second experiment: the overlay click, but giving up after one second, before the overlay is gone."
+  },
+  {
+   "id": "c11",
+   "text": "Run it."
+  },
+  {
+   "id": "c12",
+   "text": "Another timeout, and the call log names the culprit: the button is visible, enabled and stable, but the cover overlay intercepts pointer events. The log tells you what the action was waiting for."
+  },
+  {
+   "id": "c13",
+   "text": "Put the test back the way it was."
+  },
+  {
+   "id": "c14",
+   "text": "So: each action waits for its own checks, click for a stable element that receives the click, fill for an editable field. When one times out, read the call log; its last lines say what it was waiting for. Next, navigation, waitForURL and hydration."
+  }
+ ]
+}

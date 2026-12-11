@@ -1,0 +1,634 @@
+{
+ "title": "09-02",
+ "file": "wait-for-what.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/09-02-which-action-waits-for-what-and-reading-a-timeout/wait-for-what.spec.ts",
+ "code_sha256": "9aa7e9bd922687b009dbb7ec26b5325088abd761dcee41b7d35146541e9af2d2",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('click waits for an overlay to go away', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  await page.getByRole('button', { name: 'Send report' }).click();\n\n  await expect(page.getByText('Report sent')).toBeVisible();\n});\n\ntest('fill waits for an inert region to wake up', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  const nickname = page.getByLabel('Nickname');\n  await nickname.fill('Robin');\n  await page.getByRole('button', { name: 'Save nickname' }).click();\n\n  await expect(nickname).toHaveValue('Robin');\n  await expect(page.getByText('Nickname saved')).toBeVisible();\n});\n\ntest('a read-only field is not editable', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/new');\n\n  const dueDate = page.getByLabel('Due date');\n  await expect(dueDate).not.toBeEditable();\n\n  // Users pick this date with the calendar, so the test does too.\n  await page.getByRole('button', { name: 'Open calendar' }).click();\n  await expect(\n    page.getByRole('dialog', { name: 'Choose date' }),\n  ).toBeVisible();\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 09-02-which-action-waits-for-what-and-reading-a-timeout",
+  "          notes.md",
+  "          wait-for-what.spec.ts",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ],
+   "audio": "09-02/voice/c01.mp3",
+   "duration": 9.055
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 14,
+     "text": "name: 'Send report' }).click()",
+     "note": "waits out the overlay"
+    }
+   ],
+   "audio": "09-02/voice/c02.mp3",
+   "duration": 12.074
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 17,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 25,
+     "text": "nickname.fill('Robin')",
+     "note": "waits until editable"
+    }
+   ],
+   "audio": "09-02/voice/c03.mp3",
+   "duration": 15.491
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 30,
+   "showLines": 43,
+   "marks": [
+    {
+     "line": 36,
+     "text": "not.toBeEditable()",
+     "note": "read-only on purpose"
+    },
+    {
+     "line": 39,
+     "text": "name: 'Open calendar'"
+    }
+   ],
+   "audio": "09-02/voice/c04.mp3",
+   "duration": 16.873
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "audio": "09-02/voice/c05.mp3",
+   "duration": 3.344,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "09-02/run/pass.mp4",
+     "frames": 342,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/09-02-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/09-02-which-action-waits-for-what-and-reading-a-timeout/wait-for-what.spec.ts:11:1 › click waits for an overlay to go away (3.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/09-02-which-action-waits-for-what-and-reading-a-timeout/wait-for-what.spec.ts:19:1 › fill waits for an inert region to wake up (3.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/09-02-which-action-waits-for-what-and-reading-a-timeout/wait-for-what.spec.ts:32:1 › a read-only field is not editable (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (8.7s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "09-02/voice/c06.mp3",
+   "duration": 2.879,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "09-02/run/pass.mp4",
+     "frames": 342,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 111
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/09-02-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 3 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/09-02-which-action-waits-for-what-and-reading-a-timeout/wait-for-what.spec.ts:11:1 › click waits for an overlay to go away (3.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/09-02-which-action-waits-for-what-and-reading-a-timeout/wait-for-what.spec.ts:19:1 › fill waits for an inert region to wake up (3.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/09-02-which-action-waits-for-what-and-reading-a-timeout/wait-for-what.spec.ts:32:1 › a read-only field is not editable (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  3 passed (8.7s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('click waits for an overlay to go away', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  await page.getByRole('button', { name: 'Send report' }).click();\n\n  await expect(page.getByText('Report sent')).toBeVisible();\n});\n\ntest('fill waits for an inert region to wake up', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  const nickname = page.getByLabel('Nickname');\n  await nickname.fill('Robin');\n  await page.getByRole('button', { name: 'Save nickname' }).click();\n\n  await expect(nickname).toHaveValue('Robin');\n  await expect(page.getByText('Nickname saved')).toBeVisible();\n});\n\ntest('a read-only field is not editable', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/new');\n\n  const dueDate = page.getByLabel('Due date');\n  await dueDate.fill('2026-02-02', { timeout: 2000 });\n\n  // Users pick this date with the calendar, so the test does too.\n  await page.getByRole('button', { name: 'Open calendar' }).click();\n  await expect(\n    page.getByRole('dialog', { name: 'Choose date' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    36,
+    36
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "await"
+    }
+   ],
+   "audio": "09-02/voice/c07.mp3",
+   "duration": 5.433
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "audio": "09-02/voice/c08.mp3",
+   "duration": 0.882,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "09-02/run/readonly.mp4",
+     "frames": 242,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/09-02-code/run/record-readonly.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/09-02-which-action-waits-for-what-and-reading-a-timeout/wait-for-what.spec.ts:32:1 › a read-only field is not editable (3.4s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    TimeoutError: locator.fill: Timeout 2000ms exceeded.",
+      "tone": "plain"
+     },
+     {
+      "text": "    Call log:",
+      "tone": "plain"
+     },
+     {
+      "text": "      - waiting for getByLabel('Due date')",
+      "tone": "plain"
+     },
+     {
+      "text": "      - attempting fill action",
+      "tone": "plain"
+     },
+     {
+      "text": "        2 × waiting for element to be visible, enabled and editable",
+      "tone": "plain"
+     },
+     {
+      "text": "          - element is not editable",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "      35 |   const dueDate = page.getByLabel('Due date');",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 36 |   await dueDate.fill('2026-02-02', { timeout: 2000 });",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-readonly-terminal.txt"
+   }
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "audio": "09-02/voice/c09.mp3",
+   "duration": 12.91,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "09-02/run/readonly.mp4",
+     "frames": 242,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 37
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/09-02-code/run/record-readonly.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/09-02-which-action-waits-for-what-and-reading-a-timeout/wait-for-what.spec.ts:32:1 › a read-only field is not editable (3.4s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    TimeoutError: locator.fill: Timeout 2000ms exceeded.",
+      "tone": "plain"
+     },
+     {
+      "text": "    Call log:",
+      "tone": "plain"
+     },
+     {
+      "text": "      - waiting for getByLabel('Due date')",
+      "tone": "plain"
+     },
+     {
+      "text": "      - attempting fill action",
+      "tone": "plain"
+     },
+     {
+      "text": "        2 × waiting for element to be visible, enabled and editable",
+      "tone": "plain"
+     },
+     {
+      "text": "          - element is not editable",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "      35 |   const dueDate = page.getByLabel('Due date');",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 36 |   await dueDate.fill('2026-02-02', { timeout: 2000 });",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-readonly-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c10",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('click waits for an overlay to go away', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  await page\n    .getByRole('button', { name: 'Send report' })\n    .click({ timeout: 1000 });\n\n  await expect(page.getByText('Report sent')).toBeVisible();\n});\n\ntest('fill waits for an inert region to wake up', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  const nickname = page.getByLabel('Nickname');\n  await nickname.fill('Robin');\n  await page.getByRole('button', { name: 'Save nickname' }).click();\n\n  await expect(nickname).toHaveValue('Robin');\n  await expect(page.getByText('Nickname saved')).toBeVisible();\n});\n\ntest('a read-only field is not editable', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/new');\n\n  const dueDate = page.getByLabel('Due date');\n  await expect(dueDate).not.toBeEditable();\n\n  // Users pick this date with the calendar, so the test does too.\n  await page.getByRole('button', { name: 'Open calendar' }).click();\n  await expect(\n    page.getByRole('dialog', { name: 'Choose date' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    14,
+    16
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "await page"
+    }
+   ],
+   "audio": "09-02/voice/c10.mp3",
+   "duration": 5.759
+  },
+  {
+   "id": "c11",
+   "kind": "run",
+   "audio": "09-02/voice/c11.mp3",
+   "duration": 0.604,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "09-02/run/overlay.mp4",
+     "frames": 240,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/09-02-code/run/record-overlay.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/09-02-which-action-waits-for-what-and-reading-a-timeout/wait-for-what.spec.ts:11:1 › click waits for an overlay to go away (2.3s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    TimeoutError: locator.click: Timeout 1000ms exceeded.",
+      "tone": "plain"
+     },
+     {
+      "text": "    Call log:",
+      "tone": "plain"
+     },
+     {
+      "text": "      - waiting for getByRole('button', { name: 'Send report' })",
+      "tone": "plain"
+     },
+     {
+      "text": "      - attempting click action",
+      "tone": "plain"
+     },
+     {
+      "text": "        2 × waiting for element to be visible, enabled and stable",
+      "tone": "plain"
+     },
+     {
+      "text": "          - <div class=\"cover-overlay\" data-testid=\"cover-overlay\">Loading...</div> intercepts pointer events",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "      14 |   await page",
+      "tone": "plain"
+     },
+     {
+      "text": "      15 |     .getByRole('button', { name: 'Send report' })",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 16 |     .click({ timeout: 1000 });",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-overlay-terminal.txt"
+   }
+  },
+  {
+   "id": "c12",
+   "kind": "run",
+   "audio": "09-02/voice/c12.mp3",
+   "duration": 12.539,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "09-02/run/overlay.mp4",
+     "frames": 240,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 29
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/09-02-code/run/record-overlay.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✘  1 [chromium] › course/lessons/09-02-which-action-waits-for-what-and-reading-a-timeout/wait-for-what.spec.ts:11:1 › click waits for an overlay to go away (2.3s)",
+      "tone": "bad"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "    TimeoutError: locator.click: Timeout 1000ms exceeded.",
+      "tone": "plain"
+     },
+     {
+      "text": "    Call log:",
+      "tone": "plain"
+     },
+     {
+      "text": "      - waiting for getByRole('button', { name: 'Send report' })",
+      "tone": "plain"
+     },
+     {
+      "text": "      - attempting click action",
+      "tone": "plain"
+     },
+     {
+      "text": "        2 × waiting for element to be visible, enabled and stable",
+      "tone": "plain"
+     },
+     {
+      "text": "          - <div class=\"cover-overlay\" data-testid=\"cover-overlay\">Loading...</div> intercepts pointer events",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "      14 |   await page",
+      "tone": "plain"
+     },
+     {
+      "text": "      15 |     .getByRole('button', { name: 'Send report' })",
+      "tone": "plain"
+     },
+     {
+      "text": "    > 16 |     .click({ timeout: 1000 });",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 failed",
+      "tone": "bad"
+     }
+    ],
+    "pending": "run-overlay-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c13",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('click waits for an overlay to go away', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  await page.getByRole('button', { name: 'Send report' }).click();\n\n  await expect(page.getByText('Report sent')).toBeVisible();\n});\n\ntest('fill waits for an inert region to wake up', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  const nickname = page.getByLabel('Nickname');\n  await nickname.fill('Robin');\n  await page.getByRole('button', { name: 'Save nickname' }).click();\n\n  await expect(nickname).toHaveValue('Robin');\n  await expect(page.getByText('Nickname saved')).toBeVisible();\n});\n\ntest('a read-only field is not editable', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/new');\n\n  const dueDate = page.getByLabel('Due date');\n  await expect(dueDate).not.toBeEditable();\n\n  // Users pick this date with the calendar, so the test does too.\n  await page.getByRole('button', { name: 'Open calendar' }).click();\n  await expect(\n    page.getByRole('dialog', { name: 'Choose date' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "await page"
+    }
+   ],
+   "audio": "09-02/voice/c13.mp3",
+   "duration": 1.858
+  },
+  {
+   "id": "c14",
+   "kind": "remember",
+   "heading": "Waiting and timeouts",
+   "points": [
+    "Each action waits for its checks",
+    "click: stable, receives the click",
+    "fill: editable",
+    "Read the call log's last lines"
+   ],
+   "audio": "09-02/voice/c14.mp3",
+   "duration": 15.697
+  }
+ ],
+ "preview": false
+}

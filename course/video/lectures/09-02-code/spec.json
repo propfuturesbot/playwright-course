@@ -1,0 +1,177 @@
+{
+ "lecture": "09-02",
+ "title": "Which action waits for what, and reading a timeout",
+ "file": "wait-for-what.spec.ts",
+ "code_from": "course/lessons/09-02-which-action-waits-for-what-and-reading-a-timeout/wait-for-what.spec.ts",
+ "voice": "lectures/09-02-code/voice",
+ "narration": "lectures/09-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/09-02-code/run/run.mp4",
+   "terminal": "lectures/09-02-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/09-02-code/run/record.config.ts"
+  },
+  "readonly": {
+   "video": "lectures/09-02-code/run/run-readonly.mp4",
+   "terminal": "lectures/09-02-code/run/run-readonly-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/09-02-code/run/record-readonly.config.ts"
+  },
+  "overlay": {
+   "video": "lectures/09-02-code/run/run-overlay.mp4",
+   "terminal": "lectures/09-02-code/run/run-overlay-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/09-02-code/run/record-overlay.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 10,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 14,
+     "text": "name: 'Send report' }).click()",
+     "note": "waits out the overlay"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 17,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 25,
+     "text": "nickname.fill('Robin')",
+     "note": "waits until editable"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 30,
+   "showLines": 43,
+   "marks": [
+    {
+     "line": 36,
+     "text": "not.toBeEditable()",
+     "note": "read-only on purpose"
+    },
+    {
+     "line": 39,
+     "text": "name: 'Open calendar'"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('click waits for an overlay to go away', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  await page.getByRole('button', { name: 'Send report' }).click();\n\n  await expect(page.getByText('Report sent')).toBeVisible();\n});\n\ntest('fill waits for an inert region to wake up', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  const nickname = page.getByLabel('Nickname');\n  await nickname.fill('Robin');\n  await page.getByRole('button', { name: 'Save nickname' }).click();\n\n  await expect(nickname).toHaveValue('Robin');\n  await expect(page.getByText('Nickname saved')).toBeVisible();\n});\n\ntest('a read-only field is not editable', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/new');\n\n  const dueDate = page.getByLabel('Due date');\n  await dueDate.fill('2026-02-02', { timeout: 2000 });\n\n  // Users pick this date with the calendar, so the test does too.\n  await page.getByRole('button', { name: 'Open calendar' }).click();\n  await expect(\n    page.getByRole('dialog', { name: 'Choose date' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    36,
+    36
+   ],
+   "marks": [
+    {
+     "line": 36,
+     "text": "await"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "readonly"
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "readonly",
+   "continue": true
+  },
+  {
+   "id": "c10",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('click waits for an overlay to go away', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  await page\n    .getByRole('button', { name: 'Send report' })\n    .click({ timeout: 1000 });\n\n  await expect(page.getByText('Report sent')).toBeVisible();\n});\n\ntest('fill waits for an inert region to wake up', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  const nickname = page.getByLabel('Nickname');\n  await nickname.fill('Robin');\n  await page.getByRole('button', { name: 'Save nickname' }).click();\n\n  await expect(nickname).toHaveValue('Robin');\n  await expect(page.getByText('Nickname saved')).toBeVisible();\n});\n\ntest('a read-only field is not editable', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/new');\n\n  const dueDate = page.getByLabel('Due date');\n  await expect(dueDate).not.toBeEditable();\n\n  // Users pick this date with the calendar, so the test does too.\n  await page.getByRole('button', { name: 'Open calendar' }).click();\n  await expect(\n    page.getByRole('dialog', { name: 'Choose date' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    14,
+    16
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "await page"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "run",
+   "run": "overlay"
+  },
+  {
+   "id": "c12",
+   "kind": "run",
+   "run": "overlay",
+   "continue": true
+  },
+  {
+   "id": "c13",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n});\n\ntest('click waits for an overlay to go away', async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  await page.getByRole('button', { name: 'Send report' }).click();\n\n  await expect(page.getByText('Report sent')).toBeVisible();\n});\n\ntest('fill waits for an inert region to wake up', async ({\n  page,\n}) => {\n  await page.goto('http://localhost:4100/playground/waiting');\n\n  const nickname = page.getByLabel('Nickname');\n  await nickname.fill('Robin');\n  await page.getByRole('button', { name: 'Save nickname' }).click();\n\n  await expect(nickname).toHaveValue('Robin');\n  await expect(page.getByText('Nickname saved')).toBeVisible();\n});\n\ntest('a read-only field is not editable', async ({ page }) => {\n  await page.goto('http://localhost:4100/orders/new');\n\n  const dueDate = page.getByLabel('Due date');\n  await expect(dueDate).not.toBeEditable();\n\n  // Users pick this date with the calendar, so the test does too.\n  await page.getByRole('button', { name: 'Open calendar' }).click();\n  await expect(\n    page.getByRole('dialog', { name: 'Choose date' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    14,
+    14
+   ],
+   "marks": [
+    {
+     "line": 14,
+     "text": "await page"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "kind": "remember",
+   "heading": "Waiting and timeouts",
+   "points": [
+    "Each action waits for its checks",
+    "click: stable, receives the click",
+    "fill: editable",
+    "Read the call log's last lines"
+   ]
+  }
+ ]
+}
