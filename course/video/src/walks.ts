@@ -3,11 +3,15 @@ import type { Walk } from './scenes/CodeWalk';
 import w06_01 from '../lectures/06-01-code/walk.json';
 import w06_02 from '../lectures/06-02-code/walk.json';
 import w06_03 from '../lectures/06-03-code/walk.json';
+import w06_07 from '../lectures/06-07-code/walk.json';
 import w07_02 from '../lectures/07-02-code/walk.json';
+import w07_04 from '../lectures/07-04-code/walk.json';
 
 export const walks: { id: string; walk: Walk }[] = [
   { id: '06-01', walk: w06_01 as unknown as Walk },
   { id: '06-02', walk: w06_02 as unknown as Walk },
   { id: '06-03', walk: w06_03 as unknown as Walk },
+  { id: '06-07', walk: w06_07 as unknown as Walk },
   { id: '07-02', walk: w07_02 as unknown as Walk },
+  { id: '07-04', walk: w07_04 as unknown as Walk },
 ];

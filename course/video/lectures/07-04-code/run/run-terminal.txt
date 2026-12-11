@@ -1,0 +1,8 @@
+npx playwright test -c course/video/lectures/07-04-code/run/record.config.ts
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/07-04-getbytestid-and-testidattribute/test-id.spec.ts:7:1 › a test id where there is no role and no label (834ms)
+  ✓  2 [chromium] › course/lessons/07-04-getbytestid-and-testidattribute/test-id.spec.ts:15:1 › a test id for the card, a role for the button (1.2s)
+
+  2 passed (3.3s)

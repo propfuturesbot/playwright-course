@@ -1,0 +1,227 @@
+{
+ "title": "06-07",
+ "file": "customers-after.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/06-07-test-describe-and-hooks-first-look/customers-after.spec.ts",
+ "code_sha256": "d672415b8270c99495839a07042d4ce802ad5ee2b844e623ef850b3ec1969222",
+ "code": "import { test, expect } from '@playwright/test';\n\n// After: the group has a name, and the hook signs in for us.\n\ntest.describe('Customers', () => {\n  test.beforeEach(async ({ page }) => {\n    await page.goto('http://localhost:4100/login');\n    await page.getByLabel('Email').fill('admin@orderly.test');\n    await page.getByLabel('Password').fill('orderly123');\n    await page.getByRole('button', { name: 'Sign in' }).click();\n    await page.getByRole('link', { name: 'Customers' }).click();\n  });\n\n  test('shows a seeded customer', async ({ page }) => {\n    const table = page.getByRole('table', { name: 'Customers' });\n    await expect(\n      table.getByRole('link', { name: 'Avery Abbot' }),\n    ).toBeVisible();\n  });\n\n  test('search narrows the table', async ({ page }) => {\n    await page.getByLabel('Search customers').fill('Abbot');\n\n    const table = page.getByRole('table', { name: 'Customers' });\n    await expect(\n      table.getByRole('link', { name: 'Imani Abbot' }),\n    ).toBeVisible();\n    await expect(\n      table.getByRole('link', { name: 'Avery Calloway' }),\n    ).toBeHidden();\n  });\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 06-07-test-describe-and-hooks-first-look",
+  "          before-all.spec.ts",
+  "          customers-after.spec.ts",
+  "          customers-before.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 5,
+   "marks": [
+    {
+     "line": 5,
+     "text": "test.describe('Customers'",
+     "note": "a named group"
+    }
+   ],
+   "audio": "06-07/voice/c01.mp3",
+   "duration": 10.077
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 5,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 6,
+     "text": "test.beforeEach",
+     "note": "runs before every test"
+    },
+    {
+     "line": 10,
+     "text": "getByRole('button', { name: 'Sign in' })",
+     "note": "signs in"
+    },
+    {
+     "line": 11,
+     "text": "getByRole('link', { name: 'Customers' })",
+     "note": "opens Customers"
+    }
+   ],
+   "audio": "06-07/voice/c02.mp3",
+   "duration": 13.455
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 17,
+     "text": "'Avery Abbot'",
+     "note": "from the seed data"
+    }
+   ],
+   "audio": "06-07/voice/c03.mp3",
+   "duration": 12.964
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 19,
+   "showLines": 32,
+   "marks": [
+    {
+     "line": 22,
+     "text": "getByLabel('Search customers')",
+     "note": "search for Abbot"
+    },
+    {
+     "line": 26,
+     "text": "'Imani Abbot'",
+     "note": "still in the table"
+    },
+    {
+     "line": 30,
+     "text": "toBeHidden()",
+     "note": "filtered out"
+    }
+   ],
+   "audio": "06-07/voice/c04.mp3",
+   "duration": 14.873
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "audio": "06-07/voice/c05.mp3",
+   "duration": 1.068,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "06-07/run/pass.mp4",
+     "frames": 222,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/06-07-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/06-07-test-describe-and-hooks-first-look/customers-after.spec.ts:14:3 › Customers › shows a seeded customer (2.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/06-07-test-describe-and-hooks-first-look/customers-after.spec.ts:21:3 › Customers › search narrows the table (3.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (7.0s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "audio": "06-07/voice/c06.mp3",
+   "duration": 6.502,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "06-07/run/pass.mp4",
+     "frames": 222,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 43
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/06-07-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/06-07-test-describe-and-hooks-first-look/customers-after.spec.ts:14:3 › Customers › shows a seeded customer (2.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/06-07-test-describe-and-hooks-first-look/customers-after.spec.ts:21:3 › Customers › search narrows the table (3.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (7.0s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Groups and hooks",
+   "points": [
+    "describe groups related tests under a name",
+    "beforeEach runs before every test in the group",
+    "beforeAll runs once per worker",
+    "Fixtures will do this sign-in better, later"
+   ],
+   "audio": "06-07/voice/c07.mp3",
+   "duration": 17.833
+  }
+ ],
+ "preview": false
+}

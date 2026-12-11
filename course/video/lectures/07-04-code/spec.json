@@ -1,0 +1,28 @@
+{
+ "lecture": "07-04",
+ "title": "getByTestId and testIdAttribute",
+ "file": "test-id.spec.ts",
+ "code_from": "course/lessons/07-04-getbytestid-and-testidattribute/test-id.spec.ts",
+ "voice": "lectures/07-04-code/voice",
+ "narration": "lectures/07-04-code/narration.json",
+ "shots": [],
+ "runs": {"pass": {"video": "lectures/07-04-code/run/run.mp4", "terminal": "lectures/07-04-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/07-04-code/run/record.config.ts"}},
+ "steps": [
+  {"id": "c01", "kind": "type", "typeFrom": 0, "showLines": 5, "marks": [
+    {"line": 4, "text": "http://localhost:4100/playground/locators", "note": "the locator playground"}]},
+  {"id": "c02", "kind": "type", "typeFrom": 5, "showLines": 13, "marks": [
+    {"line": 10, "text": "getByTestId('build-info')", "note": "reads data-testid"},
+    {"line": 11, "text": "'Build 0.1.0'", "note": "no role, no label"}]},
+  {"id": "c03", "kind": "type", "cps": 30, "typeFrom": 13, "showLines": 24, "marks": [
+    {"line": 18, "text": "getByTestId('product-card-chr-210')", "note": "the card, by test id"},
+    {"line": 19, "text": "getByRole('button', { name: 'Add to cart' })", "note": "the button, by role"},
+    {"line": 22, "text": "'Cart: 1 item (Task chair)'", "note": "the cart line"}]},
+  {"id": "c04", "kind": "run", "run": "pass"},
+  {"id": "c05", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c06", "kind": "remember", "heading": "Test ids: the fallback", "points": [
+    "getByTestId reads data-testid by default",
+    "Change it with testIdAttribute under use",
+    "Role and text first, a test id when nothing else fits"]}
+ ]
+}

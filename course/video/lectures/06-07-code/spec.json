@@ -1,0 +1,32 @@
+{
+ "lecture": "06-07",
+ "title": "test.describe and hooks, first look",
+ "file": "customers-after.spec.ts",
+ "code_from": "course/lessons/06-07-test-describe-and-hooks-first-look/customers-after.spec.ts",
+ "voice": "lectures/06-07-code/voice",
+ "narration": "lectures/06-07-code/narration.json",
+ "shots": [],
+ "runs": {"pass": {"video": "lectures/06-07-code/run/run.mp4", "terminal": "lectures/06-07-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/06-07-code/run/record.config.ts"}},
+ "steps": [
+  {"id": "c01", "kind": "type", "typeFrom": 0, "showLines": 5, "marks": [
+    {"line": 5, "text": "test.describe('Customers'", "note": "a named group"}]},
+  {"id": "c02", "kind": "type", "cps": 30, "typeFrom": 5, "showLines": 12, "marks": [
+    {"line": 6, "text": "test.beforeEach", "note": "runs before every test"},
+    {"line": 10, "text": "getByRole('button', { name: 'Sign in' })", "note": "signs in"},
+    {"line": 11, "text": "getByRole('link', { name: 'Customers' })", "note": "opens Customers"}]},
+  {"id": "c03", "kind": "type", "typeFrom": 12, "showLines": 19, "marks": [
+    {"line": 17, "text": "'Avery Abbot'", "note": "from the seed data"}]},
+  {"id": "c04", "kind": "type", "cps": 30, "typeFrom": 19, "showLines": 32, "marks": [
+    {"line": 22, "text": "getByLabel('Search customers')", "note": "search for Abbot"},
+    {"line": 26, "text": "'Imani Abbot'", "note": "still in the table"},
+    {"line": 30, "text": "toBeHidden()", "note": "filtered out"}]},
+  {"id": "c05", "kind": "run", "run": "pass"},
+  {"id": "c06", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c07", "kind": "remember", "heading": "Groups and hooks", "points": [
+    "describe groups related tests under a name",
+    "beforeEach runs before every test in the group",
+    "beforeAll runs once per worker",
+    "Fixtures will do this sign-in better, later"]}
+ ]
+}

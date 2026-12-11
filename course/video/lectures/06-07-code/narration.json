@@ -1,0 +1,9 @@
+{"lines": [
+ {"id": "c01", "text": "Here are our two customer tests, rewritten. Before, both of them repeated the same five sign-in lines. Now they live together in a group, test dot describe, named Customers."},
+ {"id": "c02", "text": "Inside the group, test dot beforeEach runs before every test. It gets its own fresh page, just like a test does, and here it signs in and opens the customers page. Think of laying the table before every meal."},
+ {"id": "c03", "text": "So the first test starts right on the customers page. All it has to do is check that Avery Abbot is in the table."},
+ {"id": "c04", "text": "The second test searches for Abbot, then expects Imani Abbot to be there and Avery Calloway to be hidden. There isn't a single sign-in line left in the tests themselves."},
+ {"id": "c05", "text": "Let's run the group."},
+ {"id": "c06", "text": "The browser signs in before each test, and both pass. Notice the group name, Customers, in front of each test name."},
+ {"id": "c07", "text": "So: describe groups related tests under a name, beforeEach runs before every test in the group, and beforeAll runs once per worker, for one-time setup. Later in the course, fixtures will do this sign-in even better. Next up, the interview corner for this section."}
+]}

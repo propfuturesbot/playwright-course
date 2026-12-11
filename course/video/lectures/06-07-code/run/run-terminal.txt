@@ -1,0 +1,8 @@
+npx playwright test -c course/video/lectures/06-07-code/run/record.config.ts
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/06-07-test-describe-and-hooks-first-look/customers-after.spec.ts:14:3 › Customers › shows a seeded customer (2.9s)
+  ✓  2 [chromium] › course/lessons/06-07-test-describe-and-hooks-first-look/customers-after.spec.ts:21:3 › Customers › search narrows the table (3.3s)
+
+  2 passed (7.0s)

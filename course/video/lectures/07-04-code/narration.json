@@ -1,0 +1,8 @@
+{"lines": [
+ {"id": "c01", "text": "Both tests start on Orderly's locator playground, so a beforeEach hook opens it for them."},
+ {"id": "c02", "text": "The first one checks the build number in the corner. It has no role and no label a user could name, so this is where a test id fits. getByTestId reads the data-testid attribute by default, like a serial number sticker under a chair."},
+ {"id": "c03", "text": "The second test mixes the two. Every product card has the same Add to cart button, so we pick the card by its test id, then the button inside it by role and name, and check the cart line."},
+ {"id": "c04", "text": "Let's run both."},
+ {"id": "c05", "text": "Two passes, and the cart shows one task chair."},
+ {"id": "c06", "text": "So, getByTestId reads data-testid by default. If your team uses another attribute, set testIdAttribute under use in the config. And keep test ids as the fallback, because users never see them. Next, we'll narrow locators down with filter."}
+]}

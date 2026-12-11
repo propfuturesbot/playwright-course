@@ -1,0 +1,205 @@
+{
+ "title": "07-04",
+ "file": "test-id.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/07-04-getbytestid-and-testidattribute/test-id.spec.ts",
+ "code_sha256": "fe8388a7c3b95bfad604ee04c2c86a26e78fbab9113fc1883aef7dffa72267f4",
+ "code": "import { test, expect } from '@playwright/test';\n\ntest.beforeEach(async ({ page }) => {\n  await page.goto('http://localhost:4100/playground/locators');\n});\n\ntest('a test id where there is no role and no label', async ({\n  page,\n}) => {\n  await expect(page.getByTestId('build-info')).toHaveText(\n    'Build 0.1.0',\n  );\n});\n\ntest('a test id for the card, a role for the button', async ({\n  page,\n}) => {\n  const chair = page.getByTestId('product-card-chr-210');\n  await chair.getByRole('button', { name: 'Add to cart' }).click();\n\n  await expect(page.getByText('Cart:')).toHaveText(\n    'Cart: 1 item (Task chair)',\n  );\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 07-04-getbytestid-and-testidattribute",
+  "          data-qa.spec.ts",
+  "          notes.md",
+  "          test-id.spec.ts",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 5,
+   "marks": [
+    {
+     "line": 4,
+     "text": "http://localhost:4100/playground/locators",
+     "note": "the locator playground"
+    }
+   ],
+   "audio": "07-04/voice/c01.mp3",
+   "duration": 9.255
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 5,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 10,
+     "text": "getByTestId('build-info')",
+     "note": "reads data-testid"
+    },
+    {
+     "line": 11,
+     "text": "'Build 0.1.0'",
+     "note": "no role, no label"
+    }
+   ],
+   "audio": "07-04/voice/c02.mp3",
+   "duration": 13.932
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 13,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 18,
+     "text": "getByTestId('product-card-chr-210')",
+     "note": "the card, by test id"
+    },
+    {
+     "line": 19,
+     "text": "getByRole('button', { name: 'Add to cart' })",
+     "note": "the button, by role"
+    },
+    {
+     "line": 22,
+     "text": "'Cart: 1 item (Task chair)'",
+     "note": "the cart line"
+    }
+   ],
+   "audio": "07-04/voice/c03.mp3",
+   "duration": 11.709
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "audio": "07-04/voice/c04.mp3",
+   "duration": 1.068,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-04/run/pass.mp4",
+     "frames": 110,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-04-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-04-getbytestid-and-testidattribute/test-id.spec.ts:7:1 › a test id where there is no role and no label (834ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/07-04-getbytestid-and-testidattribute/test-id.spec.ts:15:1 › a test id for the card, a role for the button (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (3.3s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "audio": "07-04/voice/c05.mp3",
+   "duration": 2.786,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "07-04/run/pass.mp4",
+     "frames": 110,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 43
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/07-04-code/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 2 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/07-04-getbytestid-and-testidattribute/test-id.spec.ts:7:1 › a test id where there is no role and no label (834ms)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/07-04-getbytestid-and-testidattribute/test-id.spec.ts:15:1 › a test id for the card, a role for the button (1.2s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  2 passed (3.3s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt",
+    "continued": true
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Test ids: the fallback",
+   "points": [
+    "getByTestId reads data-testid by default",
+    "Change it with testIdAttribute under use",
+    "Role and text first, a test id when nothing else fits"
+   ],
+   "audio": "07-04/voice/c06.mp3",
+   "duration": 15.325
+  }
+ ],
+ "preview": false
+}
