@@ -1,0 +1,8 @@
+npx playwright test -c course/video/lectures/10-07-code/run/record.config.ts
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/10-07-expect-configure-and-assertion-timeouts/report-timeouts.spec.ts:15:1 › one assertion with its own timeout (3.6s)
+  ✓  2 [chromium] › course/lessons/10-07-expect-configure-and-assertion-timeouts/report-timeouts.spec.ts:22:1 › a slowExpect for the slow parts (4.6s)
+
+  2 passed (8.9s)

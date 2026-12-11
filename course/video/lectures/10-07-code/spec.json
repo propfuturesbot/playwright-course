@@ -1,0 +1,145 @@
+{
+ "lecture": "10-07",
+ "title": "expect.configure and assertion timeouts",
+ "file": "report-timeouts.spec.ts",
+ "code_from": "course/lessons/10-07-expect-configure-and-assertion-timeouts/report-timeouts.spec.ts",
+ "voice": "lectures/10-07-code/voice",
+ "narration": "lectures/10-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/10-07-code/run/run.mp4",
+   "terminal": "lectures/10-07-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/10-07-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/10-07-code/run/run-broken.mp4",
+   "terminal": "lectures/10-07-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/10-07-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 6,
+   "marks": [
+    {
+     "line": 5,
+     "text": "expect.configure({ timeout: 10_000 })",
+     "note": "a slow expect"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 6,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 12,
+     "text": "localhost:4100/dashboard"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 14,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 19,
+     "text": "toBeVisible({ timeout: 10_000 })",
+     "note": "just this check"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 21,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 23,
+     "text": "slowExpect(",
+     "note": "the slow parts only"
+    },
+    {
+     "line": 28,
+     "text": "await expect("
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\n// For the slow dashboard only: wait up to 10 seconds.\nconst slowExpect = expect.configure({ timeout: 10_000 });\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/dashboard');\n});\n\ntest('one assertion with its own timeout', async ({ page }) => {\n  const report = page.getByRole('table', {\n    name: 'Sales by category',\n  });\n  await expect(report).toBeVisible({ timeout: 2_000 });\n});\n\ntest('a slowExpect for the slow parts', async ({ page }) => {\n  await slowExpect(page.getByTestId('report-status')).toHaveText(\n    'Report status: Ready',\n  );\n\n  // Everything else keeps the 5 second default.\n  await expect(\n    page.getByRole('heading', { name: 'Dashboard' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    19,
+    19
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "toBeVisible({ timeout: "
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c10",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\n// For the slow dashboard only: wait up to 10 seconds.\nconst slowExpect = expect.configure({ timeout: 10_000 });\n\ntest.beforeEach(async ({ page }) => {\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('http://localhost:4100/dashboard');\n});\n\ntest('one assertion with its own timeout', async ({ page }) => {\n  const report = page.getByRole('table', {\n    name: 'Sales by category',\n  });\n  await expect(report).toBeVisible({ timeout: 10_000 });\n});\n\ntest('a slowExpect for the slow parts', async ({ page }) => {\n  await slowExpect(page.getByTestId('report-status')).toHaveText(\n    'Report status: Ready',\n  );\n\n  // Everything else keeps the 5 second default.\n  await expect(\n    page.getByRole('heading', { name: 'Dashboard' }),\n  ).toBeVisible();\n});\n",
+   "focus": [
+    19,
+    19
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "toBeVisible({ timeout: "
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "remember",
+   "heading": "Assertion timeouts",
+   "points": [
+    "Five seconds by default",
+    "One check: its own timeout",
+    "A group: expect.configure",
+    "Whole run: config, with care"
+   ]
+  }
+ ]
+}

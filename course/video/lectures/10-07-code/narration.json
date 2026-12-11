@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Assertion timeouts. By default, an assertion keeps trying for five seconds. Orderly's sales report can take longer, so here are three ways to give it more time, from narrowest to widest."
+  },
+  {
+   "id": "c02",
+   "text": "Every test signs in and opens the dashboard."
+  },
+  {
+   "id": "c03",
+   "text": "The narrowest: one assertion with its own timeout. Only this check waits up to ten seconds."
+  },
+  {
+   "id": "c04",
+   "text": "In the middle: expect configure makes a slow expect, with a ten second timeout, that you use only for the slow parts. Every other assertion keeps the five second default. And the widest is a timeout in the config file, for every assertion in the run. Use that one with care: it also hides slow pages."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run both tests."
+  },
+  {
+   "id": "c06",
+   "text": "Two passes. The report took a few seconds, and the longer timeouts gave it room."
+  },
+  {
+   "id": "c07",
+   "text": "Now cut that first timeout down to two seconds."
+  },
+  {
+   "id": "c08",
+   "text": "Run it."
+  },
+  {
+   "id": "c09",
+   "text": "It fails after two seconds: the table isn't there yet. The timeout line tells you how long it waited. The report just needs a bit more time than that."
+  },
+  {
+   "id": "c10",
+   "text": "Put ten seconds back."
+  },
+  {
+   "id": "c11",
+   "text": "So: keep the default where you can. Give one slow check its own timeout, use expect configure for a group of slow checks, and raise the config-wide timeout only with care. Next, value matchers and asymmetric matchers."
+  }
+ ]
+}
