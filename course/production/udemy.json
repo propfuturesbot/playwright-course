@@ -393,7 +393,10 @@
    "id": 60061325
   },
   "10.8": {
-   "id": 60061327
+   "id": 60061327,
+   "sha256": "2db8e0f90299d2de1810fa13a6fe5ec29ea16dfb1610a67bafded6c7d85181d0",
+   "made_with": "CourseSmith explanation (script c2ad9f2b-687f-47d7-a88a-6cb6d6dc4510, motioncraft) + code walk lectures/10-08-code (real pass + real matcher diff) + closing card, join.py",
+   "owner_review": "pending"
   },
   "10.9": {
    "id": 60061329
