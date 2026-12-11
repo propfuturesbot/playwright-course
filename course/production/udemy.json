@@ -272,7 +272,10 @@
    "owner_review": "pending"
   },
   "8.4": {
-   "id": 60061287
+   "id": 60061287,
+   "sha256": "fa6ae04770925448c5e376b0c5abdadbb144b892a8713833016b607e3831814e",
+   "made_with": "CourseSmith explanation (script 8c297ceb-94ff-458c-ae3b-9c7cdfaabc74, motioncraft) + code walk lectures/08-04-code (real pass + real selectOption-on-combobox failure) + closing card, join.py",
+   "owner_review": "pending"
   },
   "8.5": {
    "id": 60061289
