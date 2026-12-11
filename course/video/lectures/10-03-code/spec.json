@@ -1,0 +1,141 @@
+{
+ "lecture": "10-03",
+ "title": "Page assertions and toBeOK",
+ "file": "page-assertions.spec.ts",
+ "code_from": "course/lessons/10-03-page-assertions-and-tobeok/page-assertions.spec.ts",
+ "voice": "lectures/10-03-code/voice",
+ "narration": "lectures/10-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/10-03-code/run/run.mp4",
+   "terminal": "lectures/10-03-code/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/10-03-code/run/record.config.ts"
+  },
+  "broken": {
+   "video": "lectures/10-03-code/run/run-broken.mp4",
+   "terminal": "lectures/10-03-code/run/run-broken-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/10-03-code/run/record-broken.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 9,
+     "text": "toHaveURL('http://localhost:4100/dashboard')",
+     "note": "the exact address"
+    },
+    {
+     "line": 10,
+     "text": "toHaveURL(/\\/dashboard$/)",
+     "note": "or a pattern"
+    },
+    {
+     "line": 11,
+     "text": "toHaveTitle('Dashboard \u00b7 Orderly')"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 12,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 18,
+     "text": "'http://localhost:4100/login?next=%2Fcustomers'",
+     "note": "sent to sign in"
+    },
+    {
+     "line": 20,
+     "text": "toHaveTitle('Sign in \u00b7 Orderly')"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 21,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 27,
+     "text": "toBeOK()",
+     "note": "a status in the 200s"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\n\ntest('signing in lands on the dashboard', async ({ page }) => {\n  await page.goto('http://localhost:4100/login');\n  await page.getByLabel('Email').fill('admin@orderly.test');\n  await page.getByLabel('Password').fill('orderly123');\n  await page.getByRole('button', { name: 'Sign in' }).click();\n\n  expect(page.url()).toBe('http://localhost:4100/dashboard');\n  await expect(page).toHaveURL(/\\/dashboard$/);\n  await expect(page).toHaveTitle('Dashboard \u00b7 Orderly');\n});\n\ntest('a guest is sent to the sign-in page', async ({ page }) => {\n  await page.goto('http://localhost:4100/customers');\n\n  await expect(page).toHaveURL(\n    'http://localhost:4100/login?next=%2Fcustomers',\n  );\n  await expect(page).toHaveTitle('Sign in \u00b7 Orderly');\n});\n\ntest('the health endpoint answers OK', async ({ page }) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/health',\n  );\n  await expect(response).toBeOK();\n});\n",
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "('http://localhost:4100/dashboard')"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "broken"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "broken",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "edit",
+   "code": "import { test, expect } from '@playwright/test';\n\ntest('signing in lands on the dashboard', async ({ page }) => {\n  await page.goto('http://localhost:4100/login');\n  await page.getByLabel('Email').fill('admin@orderly.test');\n  await page.getByLabel('Password').fill('orderly123');\n  await page.getByRole('button', { name: 'Sign in' }).click();\n\n  await expect(page).toHaveURL('http://localhost:4100/dashboard');\n  await expect(page).toHaveURL(/\\/dashboard$/);\n  await expect(page).toHaveTitle('Dashboard \u00b7 Orderly');\n});\n\ntest('a guest is sent to the sign-in page', async ({ page }) => {\n  await page.goto('http://localhost:4100/customers');\n\n  await expect(page).toHaveURL(\n    'http://localhost:4100/login?next=%2Fcustomers',\n  );\n  await expect(page).toHaveTitle('Sign in \u00b7 Orderly');\n});\n\ntest('the health endpoint answers OK', async ({ page }) => {\n  const response = await page.request.get(\n    'http://localhost:4100/api/health',\n  );\n  await expect(response).toBeOK();\n});\n",
+   "focus": [
+    9,
+    9
+   ],
+   "marks": [
+    {
+     "line": 9,
+     "text": "('http://localhost:4100/dashboard')"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "remember",
+   "heading": "Page assertions",
+   "points": [
+    "toHaveURL and toHaveTitle",
+    "toBeOK for responses",
+    "Don't read the address once",
+    "Waiting beats reading early"
+   ]
+  }
+ ]
+}

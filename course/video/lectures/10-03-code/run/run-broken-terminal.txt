@@ -1,0 +1,15 @@
+npx playwright test -c course/video/lectures/10-03-code/run/record-broken.config.ts
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › course/lessons/10-03-page-assertions-and-tobeok/page-assertions.spec.ts:3:1 › signing in lands on the dashboard (314ms)
+
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: "http://localhost:4100/dashboard"
+    Received: "http://localhost:4100/login"
+
+       7 |   await page.getByRole('button', { name: 'Sign in' }).click();
+       8 |
+    >  9 |   expect(page.url()).toBe('http://localhost:4100/dashboard');
+
+  1 failed

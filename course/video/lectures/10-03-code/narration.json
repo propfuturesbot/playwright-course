@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Assertions on the page itself. Sign in through the form, and then check where we landed: toHaveURL with the exact address, or with a pattern, and toHaveTitle for the browser tab's title."
+  },
+  {
+   "id": "c02",
+   "text": "A guest who opens the customers page is sent to sign in, with the page they wanted kept in the address. Two page assertions prove it."
+  },
+  {
+   "id": "c03",
+   "text": "And for an API response, toBeOK checks the status is in the two hundreds. Here, the health endpoint."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run all three."
+  },
+  {
+   "id": "c05",
+   "text": "Three passes, each assertion waiting for the page to get there."
+  },
+  {
+   "id": "c06",
+   "text": "Now the tempting shortcut: read the address once, and compare it."
+  },
+  {
+   "id": "c07",
+   "text": "Run it, at full speed this time."
+  },
+  {
+   "id": "c08",
+   "text": "It fails in a third of a second. Received: the login page. The click returned before the app moved on, and the address was read just once, at that moment. Notice there's no timeout line: nothing was retried."
+  },
+  {
+   "id": "c09",
+   "text": "Put the web-first assertion back."
+  },
+  {
+   "id": "c10",
+   "text": "So: check the page with toHaveURL and toHaveTitle, check responses with toBeOK, and don't read the address once and compare it. Assertions that wait beat values read too early. Next, negation, and the expect await is visible trap."
+  }
+ ]
+}

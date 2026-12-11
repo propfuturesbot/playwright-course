@@ -1,0 +1,9 @@
+npx playwright test -c course/video/lectures/10-03-code/run/record.config.ts
+
+Running 3 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/10-03-page-assertions-and-tobeok/page-assertions.spec.ts:3:1 › signing in lands on the dashboard (2.3s)
+  ✓  2 [chromium] › course/lessons/10-03-page-assertions-and-tobeok/page-assertions.spec.ts:14:1 › a guest is sent to the sign-in page (690ms)
+  ✓  3 [chromium] › course/lessons/10-03-page-assertions-and-tobeok/page-assertions.spec.ts:23:1 › the health endpoint answers OK (159ms)
+
+  3 passed (4.3s)
