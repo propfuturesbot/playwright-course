@@ -4,5 +4,6 @@
  "created": "2026-12-10",
  "topics": 54,
  "lessons": 402,
- "note": "Created through the app's own API (POST /courses, /courses/{id}/topics, /topics/{id}/subtopics) from a signed-in browser tab. Lesson ids are not stored here yet: list them with GET /courses/{id}/topics and each topic's subtopics, keyed by the 'N.M' prefix of the title."
+ "note": "Created through the app's own API (POST /courses, /courses/{id}/topics, /topics/{id}/subtopics) from a signed-in browser tab. Lesson ids are not stored here yet: list them with GET /courses/{id}/topics and each topic's subtopics, keyed by the 'N.M' prefix of the title.",
+ "title": "Playwright Test Automation: Basics to Mastery"
 }

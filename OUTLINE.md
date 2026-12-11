@@ -1,4 +1,4 @@
-# Playwright with TypeScript, zero to expert: course outline (Phase 2, for review)
+# Playwright Test Automation: Basics to Mastery: course outline
 
 Status: draft for the owner's approval, 2026-12-10. Nothing has been created in CourseSmith, GitHub or AWS.
 Research behind it: [PHASE-1-RESEARCH-REPORT.md](PHASE-1-RESEARCH-REPORT.md). Format and rules every lecture follows:
@@ -140,7 +140,7 @@ scripted now; demo scripts would be drafted with gaps and finalised after the ru
 3. Paid tools: will you open trials or plans for Datadog, BrowserStack, Sauce Labs, TestRail (and Xray or Zephyr)?
    Any you decline becomes a short docs-based overview or is dropped.
 4. Order of work: the proposal above, or strict scripts-first.
-5. Course title (options in `research/02-udemy-competitors.md`).
+5. Course title: decided, "Playwright Test Automation: Basics to Mastery".
 
 ## Decisions recorded (2026-12-10)
 
@@ -149,4 +149,4 @@ scripted now; demo scripts would be drafted with gaps and finalised after the ru
 - Order of work: code first, then scripts. App and framework for sections 1 to 12 are built and green locally before
   any CourseSmith script; then three pilot films for review. No GitHub repo until the owner says so.
 - Paid tools: the owner will open trials or plans for BrowserStack, Sauce Labs, Datadog and TestRail at recording time.
-- Still open: course title.
+- Course title: "Playwright Test Automation: Basics to Mastery" (chosen 2026-12-10).
