@@ -15,7 +15,9 @@
    "id": 60061173
   },
   "1.4": {
-   "id": 60061175
+   "id": 60061175,
+   "uploaded": "s3://course-video-830749667050/lectures/01-04/",
+   "sha256": "3fba9c513dc19ea3cf10c5cfa6740df70550ebdd5ef195238879cd012709b41f"
   },
   "1.5": {
    "id": 60061177
@@ -40,7 +42,9 @@
    "sha256": "f5aada9f916533968b305ef9a302686d20a0bb4b7815596b8ba8f262b62e5e94"
   },
   "2.5": {
-   "id": 60061189
+   "id": 60061189,
+   "uploaded": "s3://course-video-830749667050/lectures/02-05/",
+   "sha256": "57fb60ebc9e46b722e2af4ba45cbcf0deb1096b03b87f93c5e44bb535d119821"
   },
   "2.6": {
    "id": 60061191
