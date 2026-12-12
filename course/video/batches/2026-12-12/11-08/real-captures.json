@@ -1,0 +1,581 @@
+{
+  "timebase": "Seconds from the first frame of each delivered part. Fractional endpoints include shot dissolves. Screen boxes are normalized x, y, width, height.",
+  "stretches": [
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 0,
+      "end": 2.0833,
+      "asset": "reel/public/real/dashboard.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Genuine Chrome window on the signed-in Orderly dashboard",
+      "sha256": "a82b4a8d2192f4350846bfafa2deff43abae35e87f6e97e1c2050a76a4952a85"
+    },
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 1.7333,
+      "end": 9.25,
+      "asset": "reel/public/real/dashboard.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Genuine Chrome window on the signed-in Orderly dashboard",
+      "sha256": "a82b4a8d2192f4350846bfafa2deff43abae35e87f6e97e1c2050a76a4952a85"
+    },
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 8.9,
+      "end": 11.8833,
+      "asset": "reel/public/real/dashboard-sales.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual dashboard scrolled naturally to the Sales by category table",
+      "sha256": "51a7f81136b82e6d57770fe1fef6c65a666935f7a682694cb67fa4a3b8134367"
+    },
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 11.5333,
+      "end": 20.55,
+      "asset": "reel/public/real/dashboard.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Genuine Chrome window on the signed-in Orderly dashboard",
+      "sha256": "a82b4a8d2192f4350846bfafa2deff43abae35e87f6e97e1c2050a76a4952a85"
+    },
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 20.2,
+      "end": 26.2,
+      "asset": "reel/public/real/dashboard-sales.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual dashboard scrolled naturally to the Sales by category table",
+      "sha256": "51a7f81136b82e6d57770fe1fef6c65a666935f7a682694cb67fa4a3b8134367"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 26.2,
+      "end": 31.8,
+      "asset": "reel/public/real/raw-window.png",
+      "kind": "Original viewport PNG in the photographic gate",
+      "screen_box": [
+        0.13,
+        0.13,
+        0.65,
+        0.58
+      ],
+      "source": "Original screenshot returned by the passing Playwright page screenshot call",
+      "sha256": "96f854fdd16217eac84fc3c72b143a7a4d911725a0e0112c2f6f7566a51bb8ef"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 31.7667,
+      "end": 54.5,
+      "asset": "reel/public/real/raw-full.png",
+      "kind": "Original full-page PNG fed through the photographic gate",
+      "screen_box": [
+        0.13,
+        0.13,
+        0.65,
+        0.58
+      ],
+      "source": "Original full-page PNG returned by the passing Playwright page screenshot call",
+      "sha256": "543c040064ba84d262ec195be497dd61608fb83fce31829c1ac1a7c70553d7c3"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 39.3333,
+      "end": 54.5,
+      "asset": "reel/public/real/raw-table.png",
+      "kind": "Intact element PNG on the separate order-detail print",
+      "screen_box": [
+        0.51,
+        0.26,
+        0.37,
+        0.21
+      ],
+      "source": "Original locator screenshot of the Line items table",
+      "sha256": "0a95f3d11eb8aab62f694676762bfbdbed671ca4b9a5a0ca378e941e00809390"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 81.4667,
+      "end": 86.8833,
+      "asset": "reel/public/real/viewport-file.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Visible-area PNG opened in a Chrome tab from the real passing test output",
+      "sha256": "1677380f80333a8ded442f1c98480082705bc16981ac88f6001b911be44b7f90"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 86.5333,
+      "end": 88.1833,
+      "asset": "reel/public/real/full-file.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Full-page PNG opened in a Chrome tab from the same test output",
+      "sha256": "c3f1d737045055d8faf1ca39512498cd2d441576fee0c6c41237978573b97458"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 87.8333,
+      "end": 90.4167,
+      "asset": "reel/public/real/element-file.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual single-element Line items PNG opened in Chrome",
+      "sha256": "60fcfc46805bfe2675459e5735dcfc3f33f836eed2290dc8341752545f8842cc"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 90.0667,
+      "end": 94.0167,
+      "asset": "reel/public/real/report-attachment.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Passing HTML report with the attached Line items table visible",
+      "sha256": "fb2454d1718655e984b0e4f0fd7c0b4b838ea684542a47ab699000999822b6d6"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 93.6667,
+      "end": 96.3167,
+      "asset": "reel/public/real/element-file.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual single-element Line items PNG opened in Chrome",
+      "sha256": "60fcfc46805bfe2675459e5735dcfc3f33f836eed2290dc8341752545f8842cc"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 95.9667,
+      "end": 106.7,
+      "asset": "reel/public/real/report-attachment.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Passing HTML report with the attached Line items table visible",
+      "sha256": "fb2454d1718655e984b0e4f0fd7c0b4b838ea684542a47ab699000999822b6d6"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 106.7,
+      "end": 108.9,
+      "asset": "reel/public/real/report-video.png",
+      "kind": "Entire native window",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual retained failure video embedded in the browser HTML report",
+      "sha256": "cbd0e7c924731c5d963c7933515c12f8ac6e001cc3e0893ff5bccb0f56caa035"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 108.9,
+      "end": 112.6833,
+      "asset": "reel/public/real/report-video.mp4",
+      "kind": "Native report or tool playback",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual retained failure video embedded in the browser HTML report",
+      "sha256": "84e6c79cd10f8da62820bafea1b1c6d73e34aff3d899eed75a9e609cbacf1d34"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 112.3333,
+      "end": 113.9833,
+      "asset": "reel/public/real/report-failed.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Failing HTML report, mismatch on Sales by region",
+      "sha256": "43dd9c96c48a02060993176aeb2856e51faa1d51cc05d87639ae53507a02d417"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 113.6333,
+      "end": 122.7833,
+      "asset": "reel/public/real/dashboard-sales.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual dashboard scrolled naturally to the Sales by category table",
+      "sha256": "51a7f81136b82e6d57770fe1fef6c65a666935f7a682694cb67fa4a3b8134367"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 122.4333,
+      "end": 127.6833,
+      "asset": "reel/public/real/report-video.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual retained failure video embedded in the browser HTML report",
+      "sha256": "cbd0e7c924731c5d963c7933515c12f8ac6e001cc3e0893ff5bccb0f56caa035"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 127.3333,
+      "end": 132.4833,
+      "asset": "reel/public/real/report-failed.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Failing HTML report, mismatch on Sales by region",
+      "sha256": "43dd9c96c48a02060993176aeb2856e51faa1d51cc05d87639ae53507a02d417"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 132.1333,
+      "end": 138.7333,
+      "asset": "reel/public/real/report-video.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual retained failure video embedded in the browser HTML report",
+      "sha256": "cbd0e7c924731c5d963c7933515c12f8ac6e001cc3e0893ff5bccb0f56caa035"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 138.7333,
+      "end": 141.2167,
+      "asset": "reel/public/real/docs-screenshots.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/screenshots",
+      "sha256": "2945c27f9bee0c213cb3c3d4d0334a16d91f16c4c7ee849831b361cac5ce647d"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 140.8667,
+      "end": 142.5167,
+      "asset": "reel/public/real/docs-videos.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/videos",
+      "sha256": "261d07d533a6549f4884849cc19944d1d68d341f4ef11a32cd1193f715cf25dd"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 142.1667,
+      "end": 146.95,
+      "asset": "reel/public/real/docs-video-options.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/api/class-testoptions#test-options-video",
+      "sha256": "37fa3f3407c5d8629dbcd241e1ee8283d3dc08ebe2488a605b3090cb9ea39ff6"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 146.6,
+      "end": 151.8167,
+      "asset": "reel/public/real/docs-video-options-last.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/api/class-testoptions#test-options-video",
+      "sha256": "0e08d9126c9f53d05fdb5bba807f1a590e0ebecbb81eb1d2913d0c8731f6d581"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 151.4667,
+      "end": 158.75,
+      "asset": "reel/public/real/docs-videos.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/videos",
+      "sha256": "261d07d533a6549f4884849cc19944d1d68d341f4ef11a32cd1193f715cf25dd"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 158.4,
+      "end": 161.2833,
+      "asset": "reel/public/real/docs-traces.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/best-practices",
+      "sha256": "09ca589538386cafe2a05a7f1d5182d859bf139b7b09eb4d4cd3415816a3f67f"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 160.9333,
+      "end": 171.3833,
+      "asset": "reel/public/real/docs-video-options.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/api/class-testoptions#test-options-video",
+      "sha256": "37fa3f3407c5d8629dbcd241e1ee8283d3dc08ebe2488a605b3090cb9ea39ff6"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 171.0333,
+      "end": 173.0333,
+      "asset": "reel/public/real/docs-screenshots.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/screenshots",
+      "sha256": "2945c27f9bee0c213cb3c3d4d0334a16d91f16c4c7ee849831b361cac5ce647d"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 0,
+      "end": 4.9,
+      "asset": "reel/public/real/raw-window.png",
+      "kind": "Entire original image or uncropped window in the evidence file",
+      "screen_box": [
+        0.34,
+        0.135,
+        0.56,
+        0.56
+      ],
+      "source": "Original screenshot returned by the passing Playwright page screenshot call",
+      "sha256": "96f854fdd16217eac84fc3c72b143a7a4d911725a0e0112c2f6f7566a51bb8ef"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 4.9,
+      "end": 7.6333,
+      "asset": "reel/public/real/raw-full.png",
+      "kind": "Entire original image or uncropped window in the evidence file",
+      "screen_box": [
+        0.34,
+        0.135,
+        0.56,
+        0.56
+      ],
+      "source": "Original full-page PNG returned by the passing Playwright page screenshot call",
+      "sha256": "543c040064ba84d262ec195be497dd61608fb83fce31829c1ac1a7c70553d7c3"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 7.6333,
+      "end": 13.6,
+      "asset": "reel/public/real/raw-table.png",
+      "kind": "Entire original image or uncropped window in the evidence file",
+      "screen_box": [
+        0.34,
+        0.135,
+        0.56,
+        0.56
+      ],
+      "source": "Original locator screenshot of the Line items table",
+      "sha256": "0a95f3d11eb8aab62f694676762bfbdbed671ca4b9a5a0ca378e941e00809390"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 13.6,
+      "end": 22.7667,
+      "asset": "reel/public/real/report-video.png",
+      "kind": "Entire original image or uncropped window in the evidence file",
+      "screen_box": [
+        0.34,
+        0.135,
+        0.56,
+        0.56
+      ],
+      "source": "Actual retained failure video embedded in the browser HTML report",
+      "sha256": "cbd0e7c924731c5d963c7933515c12f8ac6e001cc3e0893ff5bccb0f56caa035"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 22.7667,
+      "end": 26.0333,
+      "asset": "reel/public/real/docs-traces.png",
+      "kind": "Entire original image or uncropped window in the evidence file",
+      "screen_box": [
+        0.34,
+        0.135,
+        0.56,
+        0.56
+      ],
+      "source": "https://playwright.dev/docs/best-practices",
+      "sha256": "09ca589538386cafe2a05a7f1d5182d859bf139b7b09eb4d4cd3415816a3f67f"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 26.0333,
+      "end": 38.0,
+      "asset": "reel/public/real/report-video.png",
+      "kind": "Entire original image or uncropped window in the evidence file",
+      "screen_box": [
+        0.34,
+        0.135,
+        0.56,
+        0.56
+      ],
+      "source": "Actual retained failure video embedded in the browser HTML report",
+      "sha256": "cbd0e7c924731c5d963c7933515c12f8ac6e001cc3e0893ff5bccb0f56caa035"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 38.0,
+      "end": 40.4333,
+      "asset": "reel/public/real/raw-window.png",
+      "kind": "Entire original image or uncropped window in the evidence file",
+      "screen_box": [
+        0.34,
+        0.135,
+        0.56,
+        0.56
+      ],
+      "source": "Original screenshot returned by the passing Playwright page screenshot call",
+      "sha256": "96f854fdd16217eac84fc3c72b143a7a4d911725a0e0112c2f6f7566a51bb8ef"
+    }
+  ]
+}

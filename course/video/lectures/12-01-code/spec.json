@@ -1,0 +1,122 @@
+{
+ "lecture": "12-01",
+ "file": "create-customer.spec.ts",
+ "code_from": "course/lessons/12-01-codegen-in-depth-with-emulation-and-auth-flags/create-customer.spec.ts",
+ "voice": "batches/2026-12-12/12-01/voice",
+ "narration": "batches/2026-12-12/12-01/code-narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/12-01/run/run.mp4",
+   "terminal": "lectures/12-01/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/12-01/run/record.config.ts"
+  }
+ },
+ "title": "Codegen in depth, with emulation and auth flags",
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 34,
+   "typeFrom": 0,
+   "showLines": 7,
+   "marks": [
+    {
+     "line": 7,
+     "text": "{ page, request }",
+     "note": "two fixtures"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 7,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 8,
+     "text": "createWorkspace(request)",
+     "note": "fresh data"
+    },
+    {
+     "line": 9,
+     "text": "signIn(page, users.admin)"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 12,
+     "text": "getByLabel('Name')",
+     "note": "found by its label"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 13,
+     "text": "getByLabel('Email')"
+    },
+    {
+     "line": 14,
+     "text": "getByLabel('Company')"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 14,
+   "showLines": 16,
+   "marks": [
+    {
+     "line": 15,
+     "text": "getByRole('button', { name: 'Save' })",
+     "note": "role and name"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "typeFrom": 16,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 18,
+     "text": "getByRole('heading', { name: 'Noor Haddad' })",
+     "note": "this customer"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "type",
+   "typeFrom": 19,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 22,
+     "text": "toContainText('Customer saved')",
+     "note": "the confirmation"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass"
+  }
+ ]
+}

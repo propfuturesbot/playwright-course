@@ -1,0 +1,581 @@
+{
+  "timebase": "Seconds from the first frame of each delivered part. Fractional endpoints include shot dissolves. Screen boxes are normalized x, y, width, height.",
+  "stretches": [
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 0,
+      "end": 0.9833,
+      "asset": "reel/public/real/customer-form.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Full native Google Chrome window on the real New customer form, signed into a new disposable Orderly workspace.",
+      "sha256": "423257e6898ed0626f57b4acd41c5ba5bfced28360e96fa27b8c8b5838090274"
+    },
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 0.6333,
+      "end": 8.3833,
+      "asset": "reel/public/real/recorder-saved.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual saved customer heading and Customer saved notification, with recorded role-based assertions.",
+      "sha256": "7b7cd80e750b935dc659f53959801f3d15d318aba80add88b92ae08d5a65c368"
+    },
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 8.0333,
+      "end": 15.4167,
+      "asset": "reel/public/real/customer-form.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Full native Google Chrome window on the real New customer form, signed into a new disposable Orderly workspace.",
+      "sha256": "423257e6898ed0626f57b4acd41c5ba5bfced28360e96fa27b8c8b5838090274"
+    },
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 15.0667,
+      "end": 20.3167,
+      "asset": "reel/public/real/recorder-saved.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual saved customer heading and Customer saved notification, with recorded role-based assertions.",
+      "sha256": "7b7cd80e750b935dc659f53959801f3d15d318aba80add88b92ae08d5a65c368"
+    },
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 19.9667,
+      "end": 23.85,
+      "asset": "reel/public/real/customer-form.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Full native Google Chrome window on the real New customer form, signed into a new disposable Orderly workspace.",
+      "sha256": "423257e6898ed0626f57b4acd41c5ba5bfced28360e96fa27b8c8b5838090274"
+    },
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 23.5,
+      "end": 26.7333,
+      "asset": "reel/public/real/recorder-saved.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual saved customer heading and Customer saved notification, with recorded role-based assertions.",
+      "sha256": "7b7cd80e750b935dc659f53959801f3d15d318aba80add88b92ae08d5a65c368"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 26.7333,
+      "end": 30.0833,
+      "asset": "reel/public/real/recorder-start.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Complete real Codegen browser and actual Playwright Inspector, before recording the form.",
+      "sha256": "48c2f7bbd46117f8b8f95c83dcd88ddd3240dcf6204745ee1550f2bd1341fa0b"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 29.7333,
+      "end": 32.1833,
+      "asset": "reel/public/real/recorder-name.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Inspector recording the Name field in the Codegen browser.",
+      "sha256": "4ef43642e429dd2a8cc32951ca04809536c1656ca281e5c6facd7883190c82d0"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 31.8333,
+      "end": 37.45,
+      "asset": "reel/public/real/recorder-name.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Inspector recording the Name field in the Codegen browser.",
+      "sha256": "4ef43642e429dd2a8cc32951ca04809536c1656ca281e5c6facd7883190c82d0"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 37.1,
+      "end": 45.6833,
+      "asset": "reel/public/real/recorder-company.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Inspector recording the Company field and the approved demo email.",
+      "sha256": "c49ea657f0d2cd60608ba64004b11d3656a8f4a6de34dd9314515375e2deb8c6"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 45.3333,
+      "end": 48.7833,
+      "asset": "reel/public/real/recorder-saved.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual saved customer heading and Customer saved notification, with recorded role-based assertions.",
+      "sha256": "7b7cd80e750b935dc659f53959801f3d15d318aba80add88b92ae08d5a65c368"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 48.4333,
+      "end": 56.5333,
+      "asset": "reel/public/real/recorder-saved.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual saved customer heading and Customer saved notification, with recorded role-based assertions.",
+      "sha256": "7b7cd80e750b935dc659f53959801f3d15d318aba80add88b92ae08d5a65c368"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 87.1667,
+      "end": 89.45,
+      "asset": "reel/public/real/recorder-start.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Complete real Codegen browser and actual Playwright Inspector, before recording the form.",
+      "sha256": "48c2f7bbd46117f8b8f95c83dcd88ddd3240dcf6204745ee1550f2bd1341fa0b"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 89.1,
+      "end": 90.3833,
+      "asset": "reel/public/real/recorder-name.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Inspector recording the Name field in the Codegen browser.",
+      "sha256": "4ef43642e429dd2a8cc32951ca04809536c1656ca281e5c6facd7883190c82d0"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 90.0333,
+      "end": 91.6167,
+      "asset": "reel/public/real/recorder-company.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Inspector recording the Company field and the approved demo email.",
+      "sha256": "c49ea657f0d2cd60608ba64004b11d3656a8f4a6de34dd9314515375e2deb8c6"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 91.2667,
+      "end": 96.05,
+      "asset": "reel/public/real/recorder-saved.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual saved customer heading and Customer saved notification, with recorded role-based assertions.",
+      "sha256": "7b7cd80e750b935dc659f53959801f3d15d318aba80add88b92ae08d5a65c368"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 95.7,
+      "end": 98.55,
+      "asset": "reel/public/real/assert-visibility.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Both real windows after save, at the native Assert visibility tool.",
+      "sha256": "f26f3b78dc7ffb355619c627d4b4acd137249871169b0f984981e3182a7053d6"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 98.2,
+      "end": 101.7833,
+      "asset": "reel/public/real/assert-text.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Both real windows, at the native Assert text tool.",
+      "sha256": "2b0d591a0d00f4be9df6c758a6541dc2b3c6c9862691662c4f87f625bc1c8a59"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 101.4333,
+      "end": 107.7833,
+      "asset": "reel/public/real/assert-value.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Both real windows, at the native Assert value tool.",
+      "sha256": "3ae66ebc0eddf5b9e6c6c591da81c584aea432c222360a311ab41f7666a2aa9d"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 107.4333,
+      "end": 111.9167,
+      "asset": "reel/public/real/recorder-saved.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual saved customer heading and Customer saved notification, with recorded role-based assertions.",
+      "sha256": "7b7cd80e750b935dc659f53959801f3d15d318aba80add88b92ae08d5a65c368"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 111.5667,
+      "end": 117.05,
+      "asset": "reel/public/real/recorder-name.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Inspector recording the Name field in the Codegen browser.",
+      "sha256": "4ef43642e429dd2a8cc32951ca04809536c1656ca281e5c6facd7883190c82d0"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 116.7,
+      "end": 117.9,
+      "asset": "reel/public/real/recorder-saved.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual saved customer heading and Customer saved notification, with recorded role-based assertions.",
+      "sha256": "7b7cd80e750b935dc659f53959801f3d15d318aba80add88b92ae08d5a65c368"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 117.9,
+      "end": 120.75,
+      "asset": "reel/public/real/docs-emulation.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/codegen",
+      "sha256": "44d71c88eae3fdc54927717a7055baf8273444cb5cb1c6fb860606f1dca55493"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 120.4,
+      "end": 125.6833,
+      "asset": "reel/public/real/docs-devices-example.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/codegen#emulate-devices",
+      "sha256": "60035c9220c8796f54454c1cd11f1362fa6376a23898a57e88cd980cf90a3d10"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 125.3333,
+      "end": 131.55,
+      "asset": "reel/public/real/docs-viewport.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/codegen#emulate-viewport-size",
+      "sha256": "4e8937940e3359464ce6f750e67af0f8fb7ed825a8c6d2f6150e2ff6e98cc821"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 131.2,
+      "end": 132.6833,
+      "asset": "reel/public/real/docs-color.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/codegen#emulate-color-scheme",
+      "sha256": "e05040c73e50d72c5c18ffab8cb1fb999aa4e77cc69447cca5c524f027b601bf"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 132.3333,
+      "end": 141.3167,
+      "asset": "reel/public/real/docs-location.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/codegen#emulate-geolocation-language-and-timezone",
+      "sha256": "8b051e51ccefed6706d5af9d4e00a7eef17865e90aba80d516b46f4b5db15a5f"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 140.9667,
+      "end": 145.25,
+      "asset": "reel/public/real/docs-viewport.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/codegen#emulate-viewport-size",
+      "sha256": "4e8937940e3359464ce6f750e67af0f8fb7ed825a8c6d2f6150e2ff6e98cc821"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 144.9,
+      "end": 149.8333,
+      "asset": "reel/public/real/docs-devices-example.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/codegen#emulate-devices",
+      "sha256": "60035c9220c8796f54454c1cd11f1362fa6376a23898a57e88cd980cf90a3d10"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 149.8333,
+      "end": 153.15,
+      "asset": "reel/public/real/docs-auth.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/codegen",
+      "sha256": "548baba6f513e83797d015c8b7e7b768735f76838b46e9ff976b00f5802e6987"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 152.8,
+      "end": 155.1167,
+      "asset": "reel/public/real/docs-auth.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/codegen",
+      "sha256": "548baba6f513e83797d015c8b7e7b768735f76838b46e9ff976b00f5802e6987"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 154.7667,
+      "end": 160.9167,
+      "asset": "reel/public/real/docs-load.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/codegen#load-authenticated-state",
+      "sha256": "43970e868659ccc019096b88221f7ecbf6112a75fb2abcf718267fbf0dbd1c31"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 160.5667,
+      "end": 162.55,
+      "asset": "reel/public/real/docs-auth.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/codegen",
+      "sha256": "548baba6f513e83797d015c8b7e7b768735f76838b46e9ff976b00f5802e6987"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 162.2,
+      "end": 167.15,
+      "asset": "reel/public/real/docs-http.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/codegen#authenticate-with-http-credentials",
+      "sha256": "a9b7f56f65b3faf4bb54ae2beba3b9662d041cecaf5fee13ea602559148bfe4e"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 166.8,
+      "end": 178.95,
+      "asset": "reel/public/real/customer-form.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Full native Google Chrome window on the real New customer form, signed into a new disposable Orderly workspace.",
+      "sha256": "423257e6898ed0626f57b4acd41c5ba5bfced28360e96fa27b8c8b5838090274"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 178.6,
+      "end": 182.4,
+      "asset": "reel/public/real/terminal-result.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Real 1.66 CLI executed the edited course test. Its original shell PTY was recorded losslessly as an asciicast and opened in the official Asciinema player on a full Chrome for Testing window in the isolated Xvfb desktop on this Mac.",
+      "sha256": "9ac06f839b4cd2efedababf0cb790701227643f76e48c3cedd97b7c6ad2428f0"
+    }
+  ]
+}

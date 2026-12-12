@@ -1,0 +1,141 @@
+{
+ "lecture": "12-02",
+ "file": "customers.spec.ts",
+ "code_from": "course/lessons/12-02-ui-mode-panels-and-watch-mode/customers.spec.ts",
+ "voice": "batches/2026-12-12/12-02/voice",
+ "narration": "batches/2026-12-12/12-02/code-narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/12-02/run/run.mp4",
+   "terminal": "lectures/12-02/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/video/lectures/12-02/run/record.config.ts"
+  }
+ },
+ "title": "UI mode: panels and watch mode",
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 34,
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.describe('Customers'",
+     "note": "one group"
+    },
+    {
+     "line": 5,
+     "text": "test.beforeEach",
+     "note": "sign in, open the list"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 13,
+     "text": "{ tag: '@smoke' }",
+     "note": "smoke tag"
+    },
+    {
+     "line": 17,
+     "text": "'Showing 1 to 10 of 60 customers'"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 20,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 22,
+     "text": "getByLabel('Search customers')"
+    },
+    {
+     "line": 24,
+     "text": "getByRole('table', { name: 'Customers' })",
+     "note": "scoped to the table"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 24,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 26,
+     "text": "table.getByRole('link', { name: 'Imani Abbot' })",
+     "note": "just this link"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 29,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 30,
+     "text": "{ tag: '@filters' }"
+    },
+    {
+     "line": 33,
+     "text": "selectOption('Lead')"
+    },
+    {
+     "line": 36,
+     "text": "'Showing 1 to 10 of 12 customers'"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "typeFrom": 39,
+   "showLines": 45,
+   "marks": [
+    {
+     "line": 41,
+     "text": "getByRole('button', { name: 'Next' })"
+    },
+    {
+     "line": 43,
+     "text": "'Page 2 of 6'"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "explain",
+   "showLines": 45,
+   "focus": [
+    21,
+    28
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "'search narrows the table'",
+     "note": "watch this one"
+    }
+   ]
+  }
+ ]
+}

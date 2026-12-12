@@ -1,0 +1,186 @@
+{
+ "title": "12-01",
+ "file": "create-customer.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/12-01-codegen-in-depth-with-emulation-and-auth-flags/create-customer.spec.ts",
+ "code_sha256": "df14111aaafac3a67ba98883175488858484f62cd4e902043465ba4f6dcca303",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\nimport { createWorkspace } from '../_shared/workspace';\n\n// Where the codegen draft ends up after cleaning: sign-in moved\n// to a helper, one clear name, and a check that the save worked.\ntest('create a customer', async ({ page, request }) => {\n  const users = await createWorkspace(request);\n  await signIn(page, users.admin);\n\n  await page.goto('http://localhost:4100/customers/new');\n  await page.getByLabel('Name').fill('Noor Haddad');\n  await page.getByLabel('Email').fill('noor.haddad@example.test');\n  await page.getByLabel('Company').fill('Cedar Row Studio');\n  await page.getByRole('button', { name: 'Save' }).click();\n\n  await expect(\n    page.getByRole('heading', { name: 'Noor Haddad' }),\n  ).toBeVisible();\n  await expect(\n    page.getByRole('status', { name: 'Notifications' }),\n  ).toContainText('Customer saved');\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 12-01-codegen-in-depth-with-emulation-and-auth-flags",
+  "          create-customer.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 7,
+   "marks": [
+    {
+     "line": 7,
+     "text": "{ page, request }",
+     "note": "two fixtures"
+    }
+   ],
+   "audio": "12-01/voice/c01.mp3",
+   "duration": 11.645
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 7,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 8,
+     "text": "createWorkspace(request)",
+     "note": "fresh data"
+    },
+    {
+     "line": 9,
+     "text": "signIn(page, users.admin)"
+    }
+   ],
+   "audio": "12-01/voice/c02.mp3",
+   "duration": 10.542
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 12,
+     "text": "getByLabel('Name')",
+     "note": "found by its label"
+    }
+   ],
+   "audio": "12-01/voice/c03.mp3",
+   "duration": 8.916
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 13,
+     "text": "getByLabel('Email')"
+    },
+    {
+     "line": 14,
+     "text": "getByLabel('Company')"
+    }
+   ],
+   "audio": "12-01/voice/c04.mp3",
+   "duration": 7.755
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 14,
+   "showLines": 16,
+   "marks": [
+    {
+     "line": 15,
+     "text": "getByRole('button', { name: 'Save' })",
+     "note": "role and name"
+    }
+   ],
+   "audio": "12-01/voice/c05.mp3",
+   "duration": 8.452
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "typeFrom": 16,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 18,
+     "text": "getByRole('heading', { name: 'Noor Haddad' })",
+     "note": "this customer"
+    }
+   ],
+   "audio": "12-01/voice/c06.mp3",
+   "duration": 9.613
+  },
+  {
+   "id": "c07",
+   "kind": "type",
+   "typeFrom": 19,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 22,
+     "text": "toContainText('Customer saved')",
+     "note": "the confirmation"
+    }
+   ],
+   "audio": "12-01/voice/c07.mp3",
+   "duration": 8.499
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "audio": "12-01/voice/c08.mp3",
+   "duration": 13.886,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "12-01/run/pass.mp4",
+     "frames": 126,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/12-01/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 1 test using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/12-01-codegen-in-depth-with-emulation-and-auth-flags/create-customer.spec.ts:7:1 › create a customer (4.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  1 passed (16.9s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  }
+ ],
+ "preview": false
+}

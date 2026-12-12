@@ -1,0 +1,217 @@
+{
+ "title": "12-02",
+ "file": "customers.spec.ts",
+ "project": "playwright-course",
+ "status": "Playwright 1.66.0",
+ "code_from": "course/lessons/12-02-ui-mode-panels-and-watch-mode/customers.spec.ts",
+ "code_sha256": "3721b72bc3fa90fec5c656c41ccdbbfa58d8a73cffdf9a24cdbb68e031783df0",
+ "code": "import { test, expect } from '@playwright/test';\nimport { signIn } from '../_shared/sign-in';\n\ntest.describe('Customers', () => {\n  test.beforeEach(async ({ page }) => {\n    await signIn(page, {\n      email: 'admin@orderly.test',\n      password: 'orderly123',\n    });\n    await page.goto('http://localhost:4100/customers');\n  });\n\n  test('lists ten of sixty', { tag: '@smoke' }, async ({\n    page,\n  }) => {\n    await expect(page.getByText('Showing')).toHaveText(\n      'Showing 1 to 10 of 60 customers',\n    );\n  });\n\n  test('search narrows the table', async ({ page }) => {\n    await page.getByLabel('Search customers').fill('Abbot');\n\n    const table = page.getByRole('table', { name: 'Customers' });\n    await expect(\n      table.getByRole('link', { name: 'Imani Abbot' }),\n    ).toBeVisible();\n  });\n\n  test('filter by status', { tag: '@filters' }, async ({\n    page,\n  }) => {\n    await page.getByLabel('Status').selectOption('Lead');\n\n    await expect(page.getByText('Showing')).toHaveText(\n      'Showing 1 to 10 of 12 customers',\n    );\n  });\n\n  test('the next page', async ({ page }) => {\n    await page.getByRole('button', { name: 'Next' }).click();\n\n    await expect(page.getByText('Page 2 of 6')).toBeVisible();\n  });\n});\n",
+ "tree": [
+  "▾ PLAYWRIGHT-COURSE",
+  "  ▸ app",
+  "  ▾ course",
+  "    ▾ lessons",
+  "      ▾ 12-02-ui-mode-panels-and-watch-mode",
+  "          customers.spec.ts",
+  "          notes.md",
+  "  ▸ docs",
+  "  ▸ outline",
+  "  ▸ research"
+ ],
+ "shots": [],
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.describe('Customers'",
+     "note": "one group"
+    },
+    {
+     "line": 5,
+     "text": "test.beforeEach",
+     "note": "sign in, open the list"
+    }
+   ],
+   "audio": "12-02/voice/c01.mp3",
+   "duration": 11.388
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 13,
+     "text": "{ tag: '@smoke' }",
+     "note": "smoke tag"
+    },
+    {
+     "line": 17,
+     "text": "'Showing 1 to 10 of 60 customers'"
+    }
+   ],
+   "audio": "12-02/voice/c02.mp3",
+   "duration": 11.0
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 20,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 22,
+     "text": "getByLabel('Search customers')"
+    },
+    {
+     "line": 24,
+     "text": "getByRole('table', { name: 'Customers' })",
+     "note": "scoped to the table"
+    }
+   ],
+   "audio": "12-02/voice/c03.mp3",
+   "duration": 10.836
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 24,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 26,
+     "text": "table.getByRole('link', { name: 'Imani Abbot' })",
+     "note": "just this link"
+    }
+   ],
+   "audio": "12-02/voice/c04.mp3",
+   "duration": 10.495
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 29,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 30,
+     "text": "{ tag: '@filters' }"
+    },
+    {
+     "line": 33,
+     "text": "selectOption('Lead')"
+    },
+    {
+     "line": 36,
+     "text": "'Showing 1 to 10 of 12 customers'"
+    }
+   ],
+   "audio": "12-02/voice/c05.mp3",
+   "duration": 14.218
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "typeFrom": 39,
+   "showLines": 45,
+   "marks": [
+    {
+     "line": 41,
+     "text": "getByRole('button', { name: 'Next' })"
+    },
+    {
+     "line": 43,
+     "text": "'Page 2 of 6'"
+    }
+   ],
+   "audio": "12-02/voice/c06.mp3",
+   "duration": 10.673
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "audio": "12-02/voice/c07.mp3",
+   "duration": 12.167,
+   "shots": [
+    {
+     "label": "BROWSER",
+     "video": "12-02/run/pass.mp4",
+     "frames": 294,
+     "vw": 1280,
+     "vh": 720,
+     "startFrom": 0
+    }
+   ],
+   "run": {
+    "terminal": [
+     {
+      "text": "npx playwright test -c course/video/lectures/12-02/run/record.config.ts",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "Running 4 tests using 1 worker",
+      "tone": "plain"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  ✓  1 [chromium] › course/lessons/12-02-ui-mode-panels-and-watch-mode/customers.spec.ts:13:3 › Customers › lists ten of sixty @smoke (5.9s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  2 [chromium] › course/lessons/12-02-ui-mode-panels-and-watch-mode/customers.spec.ts:21:3 › Customers › search narrows the table (1.6s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  3 [chromium] › course/lessons/12-02-ui-mode-panels-and-watch-mode/customers.spec.ts:30:3 › Customers › filter by status @filters (1.3s)",
+      "tone": "ok"
+     },
+     {
+      "text": "  ✓  4 [chromium] › course/lessons/12-02-ui-mode-panels-and-watch-mode/customers.spec.ts:40:3 › Customers › the next page (1.5s)",
+      "tone": "ok"
+     },
+     {
+      "text": "",
+      "tone": "plain"
+     },
+     {
+      "text": "  4 passed (25.8s)",
+      "tone": "ok"
+     }
+    ],
+    "pending": "run-terminal.txt"
+   }
+  },
+  {
+   "id": "c08",
+   "kind": "explain",
+   "showLines": 45,
+   "focus": [
+    21,
+    28
+   ],
+   "marks": [
+    {
+     "line": 21,
+     "text": "'search narrows the table'",
+     "note": "watch this one"
+    }
+   ],
+   "audio": "12-02/voice/c08.mp3",
+   "duration": 12.028
+  }
+ ],
+ "preview": false
+}

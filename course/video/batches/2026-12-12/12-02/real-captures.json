@@ -1,0 +1,869 @@
+{
+  "timebase": "Seconds from the first frame of each delivered part. Fractional endpoints include shot dissolves. Screen boxes are normalized x, y, width, height.",
+  "stretches": [
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 0,
+      "end": 9.1833,
+      "asset": "reel/public/real/customers.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Signed-in Orderly customer table in a complete 1920\u00d71080 Chrome for Testing window. Neutral fixture account labels and naturally narrow email column.",
+      "sha256": "4dd77e76bbe29dc77c08e41705cab253eee5d4cab7130c3bab8b9436a3295719"
+    },
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 8.8333,
+      "end": 15.5833,
+      "asset": "reel/public/real/customers-next.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Same real Orderly window, on Page 2 after clicking Next.",
+      "sha256": "150b889199a21ea284e5966a9cdddd1128c219da5320b1084aaa06da69b7002c"
+    },
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 15.2333,
+      "end": 19.2833,
+      "asset": "reel/public/real/ui-actions.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Real action list after the successful Next page test. Selected action is Click on Next.",
+      "sha256": "da84b43208ef1f8ae12d88928edc1ce8aa81ee0cfc09b6cc64e0f804c0bf4177"
+    },
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 18.9333,
+      "end": 21.7167,
+      "asset": "reel/public/real/ui-before.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "The actual Before snapshot of the selected Next click; its genuine popped-out snapshot is open in the right-hand browser.",
+      "sha256": "14940c1b660e33a8246540e6625dd8100d1835a6cae12b8317b3da061f4e3a7d"
+    },
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 21.3667,
+      "end": 25.65,
+      "asset": "reel/public/real/ui-after.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "After snapshot from that exact click. As the table loads asynchronously the click boundary may still show page one.",
+      "sha256": "5c55ef719f09787109a957da7b51fa7d2fbd59973a66e6198bb2315647c914e8"
+    },
+    {
+      "part": "A",
+      "scene": "A1",
+      "start": 25.3,
+      "end": 27.9,
+      "asset": "reel/public/real/ui-list.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Expanded native runner test list, beside the live Orderly page.",
+      "sha256": "c45390d58f02d2a00e3954f86a67e90e71fce57fd31f9ba213464dad72629150"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 27.9,
+      "end": 34.4833,
+      "asset": "reel/public/real/ui-list.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Expanded native runner test list, beside the live Orderly page.",
+      "sha256": "c45390d58f02d2a00e3954f86a67e90e71fce57fd31f9ba213464dad72629150"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 34.1333,
+      "end": 38.15,
+      "asset": "reel/public/real/ui-name.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Real UI name filter set to next.",
+      "sha256": "8d24b3695a8c0b3b278bf035914d5928d2abf7fbadacf723034f95d74a7aed02"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 37.8,
+      "end": 40.4167,
+      "asset": "reel/public/real/ui-tags.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Real UI name filter set to the smoke tag.",
+      "sha256": "f88364cc3f6c48d9b00b852788bcc1dd331edf3daf964a4c03250e0c81ce3eb7"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 40.0667,
+      "end": 41.1167,
+      "asset": "reel/public/real/ui-filters.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Open status and project filters in Playwright UI mode.",
+      "sha256": "52c97cdd3a952f68e0f097f3493db1c02216f4a7054e8049f15efa0f0556194e"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 40.7667,
+      "end": 45.9833,
+      "asset": "reel/public/real/ui-project.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "The genuine project filter showing the Chromium project configured for this capture.",
+      "sha256": "c31cf4fc6fd7639a2cecfc273723aa7758ebf32eb8ad42f08d68233b1e25c121"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 45.6333,
+      "end": 50.55,
+      "asset": "reel/public/real/ui-actions.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Real action list after the successful Next page test. Selected action is Click on Next.",
+      "sha256": "da84b43208ef1f8ae12d88928edc1ce8aa81ee0cfc09b6cc64e0f804c0bf4177"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 50.2,
+      "end": 51.0167,
+      "asset": "reel/public/real/ui-before.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "The actual Before snapshot of the selected Next click; its genuine popped-out snapshot is open in the right-hand browser.",
+      "sha256": "14940c1b660e33a8246540e6625dd8100d1835a6cae12b8317b3da061f4e3a7d"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 50.6667,
+      "end": 56.15,
+      "asset": "reel/public/real/ui-after.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "After snapshot from that exact click. As the table loads asynchronously the click boundary may still show page one.",
+      "sha256": "5c55ef719f09787109a957da7b51fa7d2fbd59973a66e6198bb2315647c914e8"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 55.8,
+      "end": 58.4167,
+      "asset": "reel/public/real/ui-after.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "After snapshot from that exact click. As the table loads asynchronously the click boundary may still show page one.",
+      "sha256": "5c55ef719f09787109a957da7b51fa7d2fbd59973a66e6198bb2315647c914e8"
+    },
+    {
+      "part": "A",
+      "scene": "A2",
+      "start": 58.0667,
+      "end": 60.7,
+      "asset": "reel/public/real/ui-page-two.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "The following visibility assertion\u2019s snapshot. Its recorded page displays Page 2 of 6, beside the runner.",
+      "sha256": "fc36c8134fd49f8dddbce936f3ac72ed559435362387f70cd623d788f73cfa01"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 84.7333,
+      "end": 87.55,
+      "asset": "reel/public/real/ui-actions.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Real action list after the successful Next page test. Selected action is Click on Next.",
+      "sha256": "da84b43208ef1f8ae12d88928edc1ce8aa81ee0cfc09b6cc64e0f804c0bf4177"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 87.2,
+      "end": 93.85,
+      "asset": "reel/public/real/ui-popout.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Actual native Open snapshot command, with the genuine generated snapshot URL opened in the window to the right of the runner.",
+      "sha256": "5c55ef719f09787109a957da7b51fa7d2fbd59973a66e6198bb2315647c914e8"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 93.5,
+      "end": 99.35,
+      "asset": "reel/public/real/ui-picker.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Native Pick locator hovering the Rows per page dropdown in the recorded page.",
+      "sha256": "a5f153b46fd41d905ed28d8e10d2cf630e84589ebed6ec052f63674e85683ed1"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 99.0,
+      "end": 101.45,
+      "asset": "reel/public/real/ui-selected.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Native locator playground showing the actual suggestion and ARIA snapshot for Rows per page.",
+      "sha256": "4b8c46efe885860e80073466e35ea95b20c108714c32c7eaa9ac84fc11fece32"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 101.1,
+      "end": 103.95,
+      "asset": "reel/public/real/ui-source.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Native Source tab, scrolled to the real Next-button action in this lesson.",
+      "sha256": "902d3d904d467df283f5ff9dda08da13bfb55b703a9d4adcb335ad913cca9957"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 103.6,
+      "end": 105.4167,
+      "asset": "reel/public/real/ui-call.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Native Call pane for the Next click.",
+      "sha256": "51b76f88b63f210fe8617e510e8ae3be009f2a9d82d330b6bc0e07c33371a63f"
+    },
+    {
+      "part": "A",
+      "scene": "A4",
+      "start": 105.0667,
+      "end": 113.0333,
+      "asset": "reel/public/real/ui-log.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Native action Log pane for the Next click.",
+      "sha256": "b0f4d0b16ab5fe30effe3dbec5dedc019c82f608633d6938ab0d8e3a273dfdd5"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 113.0333,
+      "end": 118.25,
+      "asset": "reel/public/real/ui-console.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Native Console pane for this actual run.",
+      "sha256": "cef6a375650e4ca57fcb38ea860e56b722b1416ca8ef67e7bc941b4280fd3542"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 117.9,
+      "end": 120.75,
+      "asset": "reel/public/real/ui-network.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Native Network panel with this test\u2019s real requests.",
+      "sha256": "3a66cc356fad3b45b8989da5cd075b778b65cd61e352c53c59adfc75351aacc9"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 120.4,
+      "end": 122.65,
+      "asset": "reel/public/real/ui-errors.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Native Errors pane in a passed run.",
+      "sha256": "b6cd7b307f42026e1f33d0704da9e3b68cfe6a9a5dabe85524c364fd046c4412"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 122.3,
+      "end": 125.8833,
+      "asset": "reel/public/real/ui-attachments.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Native Attachments pane for the actual run.",
+      "sha256": "65dfc8f96696c0900df3655d56dd8c1179e837bafeb27b0e92f56cd9c6750082"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 125.5333,
+      "end": 128.5167,
+      "asset": "reel/public/real/ui-watch.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Eye turned on for the Next test in the actual UI.",
+      "sha256": "e08008de9a9fda730b222a6a92c31d5126344ceb717b97bbaf5bd391e7420744"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 128.1667,
+      "end": 129.6,
+      "asset": "reel/public/real/ui-watch.png",
+      "kind": "Entire native window",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Eye turned on for the Next test in the actual UI.",
+      "sha256": "e08008de9a9fda730b222a6a92c31d5126344ceb717b97bbaf5bd391e7420744"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 129.6,
+      "end": 134.0333,
+      "asset": "reel/public/real/ui-watch.mp4",
+      "kind": "Native report or tool playback",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Natural timing from screen samples of the actual watch, save, queued, running, passing sequence.",
+      "sha256": "394e9db26275f75741ea30a9ec26be86380dfee5ebd918938ba23aa4cf54d543"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 134.0333,
+      "end": 136.1833,
+      "asset": "reel/public/real/ui-watch.png",
+      "kind": "Entire native window",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Eye turned on for the Next test in the actual UI.",
+      "sha256": "e08008de9a9fda730b222a6a92c31d5126344ceb717b97bbaf5bd391e7420744"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 135.8333,
+      "end": 141.4833,
+      "asset": "reel/public/real/ui-rerun.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Observed green run after a save to the isolated real Next locator.",
+      "sha256": "4d6abfaa71592f9a6107a788e09d970967ea691206e8fc16260205f2c2db3701"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 141.1333,
+      "end": 142.05,
+      "asset": "reel/public/real/ui-two-eyes.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Two actual per-test eye toggles selected.",
+      "sha256": "e823af214c6f464bead27c7105cce04925ef5e1302ab9776b317f3b14685b18f"
+    },
+    {
+      "part": "A",
+      "scene": "A5",
+      "start": 141.7,
+      "end": 144.4,
+      "asset": "reel/public/real/ui-watch-all.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "The actual Watch all control at top of the test list.",
+      "sha256": "ba3a69ebaf7707828aac62274fd524370901deb7f9fe9deceff92960708df908"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 144.4,
+      "end": 150.45,
+      "asset": "reel/public/real/docs-ui.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/test-ui-mode",
+      "sha256": "467175b7bed3c7a570a2381d12a129ea0bdd17cc80d7590fa086dd9d9a3bdeb2"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 150.1,
+      "end": 157.7833,
+      "asset": "reel/public/real/docs-setup.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "https://playwright.dev/docs/test-ui-mode",
+      "sha256": "c2776ad4566d18602d2af7ea623bcc99716c3982aed4d70c11e457868668c79f"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 157.4333,
+      "end": 164.85,
+      "asset": "reel/public/real/ui-actions.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Real action list after the successful Next page test. Selected action is Click on Next.",
+      "sha256": "da84b43208ef1f8ae12d88928edc1ce8aa81ee0cfc09b6cc64e0f804c0bf4177"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 164.5,
+      "end": 171.6167,
+      "asset": "reel/public/real/ui-actions.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Real action list after the successful Next page test. Selected action is Click on Next.",
+      "sha256": "da84b43208ef1f8ae12d88928edc1ce8aa81ee0cfc09b6cc64e0f804c0bf4177"
+    },
+    {
+      "part": "A",
+      "scene": "A6",
+      "start": 171.2667,
+      "end": 172.0,
+      "asset": "reel/public/real/ui-tags.png",
+      "kind": "Entire native window or actual side-by-side windows",
+      "screen_box": [
+        0.065,
+        0.001,
+        0.871,
+        0.872
+      ],
+      "source": "Real UI name filter set to the smoke tag.",
+      "sha256": "f88364cc3f6c48d9b00b852788bcc1dd331edf3daf964a4c03250e0c81ce3eb7"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 0,
+      "end": 6.2133,
+      "asset": "reel/public/real/ui-list.png",
+      "kind": "Entire actual window pair mounted in the replay desk",
+      "screen_box": [
+        0.068,
+        0.119,
+        0.67,
+        0.67
+      ],
+      "source": "Expanded native runner test list, beside the live Orderly page.",
+      "sha256": "c45390d58f02d2a00e3954f86a67e90e71fce57fd31f9ba213464dad72629150"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 5.5333,
+      "end": 7.1133,
+      "asset": "reel/public/real/ui-actions.png",
+      "kind": "Entire actual window pair mounted in the replay desk",
+      "screen_box": [
+        0.068,
+        0.119,
+        0.67,
+        0.67
+      ],
+      "source": "Real action list after the successful Next page test. Selected action is Click on Next.",
+      "sha256": "da84b43208ef1f8ae12d88928edc1ce8aa81ee0cfc09b6cc64e0f804c0bf4177"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 6.4333,
+      "end": 7.6133,
+      "asset": "reel/public/real/ui-before.png",
+      "kind": "Entire actual window pair mounted in the replay desk",
+      "screen_box": [
+        0.068,
+        0.119,
+        0.67,
+        0.67
+      ],
+      "source": "The actual Before snapshot of the selected Next click; its genuine popped-out snapshot is open in the right-hand browser.",
+      "sha256": "14940c1b660e33a8246540e6625dd8100d1835a6cae12b8317b3da061f4e3a7d"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 6.9333,
+      "end": 12.58,
+      "asset": "reel/public/real/ui-after.png",
+      "kind": "Entire actual window pair mounted in the replay desk",
+      "screen_box": [
+        0.068,
+        0.119,
+        0.67,
+        0.67
+      ],
+      "source": "After snapshot from that exact click. As the table loads asynchronously the click boundary may still show page one.",
+      "sha256": "5c55ef719f09787109a957da7b51fa7d2fbd59973a66e6198bb2315647c914e8"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 11.9,
+      "end": 13.5467,
+      "asset": "reel/public/real/ui-source.png",
+      "kind": "Entire actual window pair mounted in the replay desk",
+      "screen_box": [
+        0.068,
+        0.119,
+        0.67,
+        0.67
+      ],
+      "source": "Native Source tab, scrolled to the real Next-button action in this lesson.",
+      "sha256": "902d3d904d467df283f5ff9dda08da13bfb55b703a9d4adcb335ad913cca9957"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 12.8667,
+      "end": 15.18,
+      "asset": "reel/public/real/ui-log.png",
+      "kind": "Entire actual window pair mounted in the replay desk",
+      "screen_box": [
+        0.068,
+        0.119,
+        0.67,
+        0.67
+      ],
+      "source": "Native action Log pane for the Next click.",
+      "sha256": "b0f4d0b16ab5fe30effe3dbec5dedc019c82f608633d6938ab0d8e3a273dfdd5"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 14.5,
+      "end": 16.5467,
+      "asset": "reel/public/real/ui-network.png",
+      "kind": "Entire actual window pair mounted in the replay desk",
+      "screen_box": [
+        0.068,
+        0.119,
+        0.67,
+        0.67
+      ],
+      "source": "Native Network panel with this test\u2019s real requests.",
+      "sha256": "3a66cc356fad3b45b8989da5cd075b778b65cd61e352c53c59adfc75351aacc9"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 15.8667,
+      "end": 19.78,
+      "asset": "reel/public/real/ui-watch.png",
+      "kind": "Entire actual window pair mounted in the replay desk",
+      "screen_box": [
+        0.068,
+        0.119,
+        0.67,
+        0.67
+      ],
+      "source": "Eye turned on for the Next test in the actual UI.",
+      "sha256": "e08008de9a9fda730b222a6a92c31d5126344ceb717b97bbaf5bd391e7420744"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 19.1,
+      "end": 21.68,
+      "asset": "reel/public/real/ui-rerun.png",
+      "kind": "Entire actual window pair mounted in the replay desk",
+      "screen_box": [
+        0.068,
+        0.119,
+        0.67,
+        0.67
+      ],
+      "source": "Observed green run after a save to the isolated real Next locator.",
+      "sha256": "4d6abfaa71592f9a6107a788e09d970967ea691206e8fc16260205f2c2db3701"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 21.0,
+      "end": 26.3133,
+      "asset": "reel/public/real/docs-setup.png",
+      "kind": "Entire actual window pair mounted in the replay desk",
+      "screen_box": [
+        0.068,
+        0.119,
+        0.67,
+        0.67
+      ],
+      "source": "https://playwright.dev/docs/test-ui-mode",
+      "sha256": "c2776ad4566d18602d2af7ea623bcc99716c3982aed4d70c11e457868668c79f"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 25.6333,
+      "end": 28.98,
+      "asset": "reel/public/real/ui-popout.png",
+      "kind": "Entire actual window pair mounted in the replay desk",
+      "screen_box": [
+        0.068,
+        0.119,
+        0.67,
+        0.67
+      ],
+      "source": "Actual native Open snapshot command, with the genuine generated snapshot URL opened in the window to the right of the runner.",
+      "sha256": "5c55ef719f09787109a957da7b51fa7d2fbd59973a66e6198bb2315647c914e8"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 28.3,
+      "end": 30.48,
+      "asset": "reel/public/real/ui-watch.png",
+      "kind": "Entire actual window pair mounted in the replay desk",
+      "screen_box": [
+        0.068,
+        0.119,
+        0.67,
+        0.67
+      ],
+      "source": "Eye turned on for the Next test in the actual UI.",
+      "sha256": "e08008de9a9fda730b222a6a92c31d5126344ceb717b97bbaf5bd391e7420744"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 29.8,
+      "end": 35.38,
+      "asset": "reel/public/real/ui-watch-all.png",
+      "kind": "Entire actual window pair mounted in the replay desk",
+      "screen_box": [
+        0.068,
+        0.119,
+        0.67,
+        0.67
+      ],
+      "source": "The actual Watch all control at top of the test list.",
+      "sha256": "ba3a69ebaf7707828aac62274fd524370901deb7f9fe9deceff92960708df908"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 34.7,
+      "end": 37.38,
+      "asset": "reel/public/real/ui-after.png",
+      "kind": "Entire actual window pair mounted in the replay desk",
+      "screen_box": [
+        0.068,
+        0.119,
+        0.67,
+        0.67
+      ],
+      "source": "After snapshot from that exact click. As the table loads asynchronously the click boundary may still show page one.",
+      "sha256": "5c55ef719f09787109a957da7b51fa7d2fbd59973a66e6198bb2315647c914e8"
+    },
+    {
+      "part": "D",
+      "scene": "D1",
+      "start": 36.7,
+      "end": 39.4,
+      "asset": "reel/public/real/ui-list.png",
+      "kind": "Entire actual window pair mounted in the replay desk",
+      "screen_box": [
+        0.068,
+        0.119,
+        0.67,
+        0.67
+      ],
+      "source": "Expanded native runner test list, beside the live Orderly page.",
+      "sha256": "c45390d58f02d2a00e3954f86a67e90e71fce57fd31f9ba213464dad72629150"
+    }
+  ]
+}

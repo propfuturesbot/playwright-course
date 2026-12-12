@@ -1,0 +1,7 @@
+npx playwright test -c course/video/lectures/11-08/run/record.config.ts
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › course/lessons/11-08-screenshots-and-videos-the-basics/screenshots.spec.ts:15:1 › three kinds of screenshot (4.9s)
+
+  1 passed (6.2s)

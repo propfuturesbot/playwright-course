@@ -1,0 +1,42 @@
+{
+ "video": "run.mp4",
+ "size": [
+  1280,
+  720
+ ],
+ "fps": 30,
+ "tests": [
+  {
+   "test": "lists ten of sixty",
+   "file": "customers.spec.ts",
+   "line": 13,
+   "status": "passed",
+   "start": 0.0,
+   "duration": 3.84
+  },
+  {
+   "test": "search narrows the table",
+   "file": "customers.spec.ts",
+   "line": 21,
+   "status": "passed",
+   "start": 3.84,
+   "duration": 2.4
+  },
+  {
+   "test": "filter by status",
+   "file": "customers.spec.ts",
+   "line": 30,
+   "status": "passed",
+   "start": 6.24,
+   "duration": 1.64
+  },
+  {
+   "test": "the next page",
+   "file": "customers.spec.ts",
+   "line": 40,
+   "status": "passed",
+   "start": 7.88,
+   "duration": 1.92
+  }
+ ]
+}

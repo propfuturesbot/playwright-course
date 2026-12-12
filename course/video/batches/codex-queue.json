@@ -1,0 +1,1055 @@
+{
+ "note": "Codex queue. Work top to bottom; a lecture is done when course/video/batches/codex/<id>/DONE exists. Claude Code adds demo lectures here once their lesson code is written and verified.",
+ "lectures": [
+  {
+   "num": "6.4",
+   "id": "06-04",
+   "title": "Running tests from the command line",
+   "type": "demo",
+   "mode": "code",
+   "minutes": 6.0,
+   "outline": "outline/part-01-foundations.md",
+   "lesson": "course/lessons/06-04-running-tests-from-the-command-line"
+  },
+  {
+   "num": "6.5",
+   "id": "06-05",
+   "title": "The HTML report and reading a failure message",
+   "type": "demo",
+   "mode": "code",
+   "minutes": 7.0,
+   "outline": "outline/part-01-foundations.md",
+   "lesson": "course/lessons/06-05-the-html-report-and-reading-a-failure-message"
+  },
+  {
+   "num": "6.6",
+   "id": "06-06",
+   "title": "UI mode and codegen: first look",
+   "type": "demo",
+   "mode": "code",
+   "minutes": 7.0,
+   "outline": "outline/part-01-foundations.md",
+   "lesson": "course/lessons/06-06-ui-mode-and-codegen-first-look"
+  },
+  {
+   "num": "7.11",
+   "id": "07-11",
+   "title": "Picking locators with the tools",
+   "type": "demo",
+   "mode": "code",
+   "minutes": 5.0,
+   "outline": "outline/part-02-core-ui.md",
+   "lesson": "course/lessons/07-11-picking-locators-with-the-tools"
+  },
+  {
+   "num": "12.3",
+   "id": "12-03",
+   "title": "The Inspector and `page.pause()`",
+   "type": "demo",
+   "mode": "code",
+   "minutes": 6.0,
+   "outline": "outline/part-02-core-ui.md",
+   "lesson": "course/lessons/12-03-the-inspector-and-page-pause"
+  },
+  {
+   "num": "12.4",
+   "id": "12-04",
+   "title": "The VS Code extension: run, debug, pick locator, record at cursor",
+   "type": "demo",
+   "mode": "code",
+   "minutes": 6.0,
+   "outline": "outline/part-02-core-ui.md",
+   "lesson": "course/lessons/12-04-the-vs-code-extension-run-debug-pick-locator-record-at-cursor"
+  },
+  {
+   "num": "12.5",
+   "id": "12-05",
+   "title": "`PWDEBUG=console` and `DEBUG=pw:api`",
+   "type": "demo",
+   "mode": "code",
+   "minutes": 5.0,
+   "outline": "outline/part-02-core-ui.md",
+   "lesson": "course/lessons/12-05-pwdebug-console-and-debug-pw-api"
+  },
+  {
+   "num": "13.3",
+   "id": "13-03",
+   "title": "A tour of the `use` options",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "13.7",
+   "id": "13-07",
+   "title": "Interview corner: Configuration",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "14.7",
+   "id": "14-07",
+   "title": "Interview corner: Organising tests",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "15.1",
+   "id": "15-01",
+   "title": "Why fixtures beat hooks",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "15.10",
+   "id": "15-10",
+   "title": "Interview corner: Fixtures",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "16.1",
+   "id": "16-01",
+   "title": "What a project is",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "16.3",
+   "id": "16-03",
+   "title": "Branded channels, Chrome for Testing and the headless shell",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "16.8",
+   "id": "16-08",
+   "title": "Interview corner: Projects, browsers and emulation",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "17.1",
+   "id": "17-01",
+   "title": "Browser contexts: the unit of isolation",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "17.2",
+   "id": "17-02",
+   "title": "Workers are operating-system processes",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "17.7",
+   "id": "17-07",
+   "title": "Interview corner: Isolation, parallelism and locks",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "18.1",
+   "id": "18-01",
+   "title": "The timeout map",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "18.3",
+   "id": "18-03",
+   "title": "Retries and the worker-restart model",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "18.5",
+   "id": "18-05",
+   "title": "`retryStrategy` and conditional retry rules",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "18.8",
+   "id": "18-08",
+   "title": "Interview corner: Timeouts, retries and flaky tests",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "19.5",
+   "id": "19-05",
+   "title": "Interview corner: Data-driven tests",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 4.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "20.1",
+   "id": "20-01",
+   "title": "`storageState`: log in once, reuse everywhere",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "20.8",
+   "id": "20-08",
+   "title": "Interview corner: Authentication",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-03-test-runner.md",
+   "lesson": null
+  },
+  {
+   "num": "21.9",
+   "id": "21-09",
+   "title": "When to mock and when not to",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-04-network-advanced-api.md",
+   "lesson": null
+  },
+  {
+   "num": "21.10",
+   "id": "21-10",
+   "title": "Interview corner: network control",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-04-network-advanced-api.md",
+   "lesson": null
+  },
+  {
+   "num": "22.6",
+   "id": "22-06",
+   "title": "Interview corner: time, browser APIs and page scripts",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-04-network-advanced-api.md",
+   "lesson": null
+  },
+  {
+   "num": "23.8",
+   "id": "23-08",
+   "title": "Interview corner: visual testing and aria snapshots",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-04-network-advanced-api.md",
+   "lesson": null
+  },
+  {
+   "num": "24.1",
+   "id": "24-01",
+   "title": "What automated accessibility checks can and cannot find",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-04-network-advanced-api.md",
+   "lesson": null
+  },
+  {
+   "num": "24.4",
+   "id": "24-04",
+   "title": "Interview corner: accessibility testing",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-04-network-advanced-api.md",
+   "lesson": null
+  },
+  {
+   "num": "25.7",
+   "id": "25-07",
+   "title": "Awareness: WebView2 and Selenium Grid",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-04-network-advanced-api.md",
+   "lesson": null
+  },
+  {
+   "num": "25.8",
+   "id": "25-08",
+   "title": "Interview corner: advanced browser features",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-04-network-advanced-api.md",
+   "lesson": null
+  },
+  {
+   "num": "26.1",
+   "id": "26-01",
+   "title": "What an API is: REST and HTTP methods",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-04-network-advanced-api.md",
+   "lesson": null
+  },
+  {
+   "num": "26.2",
+   "id": "26-02",
+   "title": "Status codes, headers and JSON",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-04-network-advanced-api.md",
+   "lesson": null
+  },
+  {
+   "num": "26.3",
+   "id": "26-03",
+   "title": "How APIs know who you are: auth schemes",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-04-network-advanced-api.md",
+   "lesson": null
+  },
+  {
+   "num": "26.5",
+   "id": "26-05",
+   "title": "Interview corner: APIs and HTTP",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-04-network-advanced-api.md",
+   "lesson": null
+  },
+  {
+   "num": "27.9",
+   "id": "27-09",
+   "title": "Interview corner: APIRequestContext",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-04-network-advanced-api.md",
+   "lesson": null
+  },
+  {
+   "num": "28.8",
+   "id": "28-08",
+   "title": "Interview corner: serious API testing",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-04-network-advanced-api.md",
+   "lesson": null
+  },
+  {
+   "num": "29.6",
+   "id": "29-06",
+   "title": "Interview corner: UI and API together",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-04-network-advanced-api.md",
+   "lesson": null
+  },
+  {
+   "num": "30.1",
+   "id": "30-01",
+   "title": "The whole picture: who takes part in a test run",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-06-architecture-framework.md",
+   "lesson": null
+  },
+  {
+   "num": "30.6",
+   "id": "30-06",
+   "title": "What happens on `page.click()`",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 7.0,
+   "outline": "outline/part-06-architecture-framework.md",
+   "lesson": null
+  },
+  {
+   "num": "30.12",
+   "id": "30-12",
+   "title": "Interview corner: how Playwright works",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-06-architecture-framework.md",
+   "lesson": null
+  },
+  {
+   "num": "31.1",
+   "id": "31-01",
+   "title": "A debugging method: reproduce, isolate, observe, fix, prove",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-06-architecture-framework.md",
+   "lesson": null
+  },
+  {
+   "num": "31.9",
+   "id": "31-09",
+   "title": "Interview corner: debugging and traces",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-06-architecture-framework.md",
+   "lesson": null
+  },
+  {
+   "num": "32.1",
+   "id": "32-01",
+   "title": "What \"enterprise-grade\" means",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-06-architecture-framework.md",
+   "lesson": null
+  },
+  {
+   "num": "32.2",
+   "id": "32-02",
+   "title": "The layers and the one rule of each",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 7.0,
+   "outline": "outline/part-06-architecture-framework.md",
+   "lesson": null
+  },
+  {
+   "num": "32.3",
+   "id": "32-03",
+   "title": "Dependency direction: who may import whom",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-06-architecture-framework.md",
+   "lesson": null
+  },
+  {
+   "num": "32.4",
+   "id": "32-04",
+   "title": "Page objects, component objects, tasks and helper functions: honest trade-offs",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 7.0,
+   "outline": "outline/part-06-architecture-framework.md",
+   "lesson": null
+  },
+  {
+   "num": "32.5",
+   "id": "32-05",
+   "title": "What goes wrong in real frameworks",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-06-architecture-framework.md",
+   "lesson": null
+  },
+  {
+   "num": "32.7",
+   "id": "32-07",
+   "title": "Interview corner: framework design",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-06-architecture-framework.md",
+   "lesson": null
+  },
+  {
+   "num": "33.15",
+   "id": "33-15",
+   "title": "Interview corner: building the framework",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-06-architecture-framework.md",
+   "lesson": null
+  },
+  {
+   "num": "34.9",
+   "id": "34-09",
+   "title": "Interview corner: automating a real application",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-06-architecture-framework.md",
+   "lesson": null
+  },
+  {
+   "num": "35.4",
+   "id": "35-04",
+   "title": "The code review checklist",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-06-architecture-framework.md",
+   "lesson": null
+  },
+  {
+   "num": "35.6",
+   "id": "35-06",
+   "title": "Interview corner: guardrails and quality gates",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-06-architecture-framework.md",
+   "lesson": null
+  },
+  {
+   "num": "36.1",
+   "id": "36-01",
+   "title": "What CI is and what a runner is",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "36.9",
+   "id": "36-09",
+   "title": "Interview corner: GitHub Actions for Playwright",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "37.1",
+   "id": "37-01",
+   "title": "Workers versus shards",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "37.8",
+   "id": "37-08",
+   "title": "Interview corner: sharding and parallel runs",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "38.1",
+   "id": "38-01",
+   "title": "The triage method: app bug, test bug, flaky, environment",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "38.9",
+   "id": "38-09",
+   "title": "Interview corner: red builds",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "39.5",
+   "id": "39-05",
+   "title": "Interview corner: Docker and other CI systems",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "40.6",
+   "id": "40-06",
+   "title": "Interview corner: reporters",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "41.1",
+   "id": "41-01",
+   "title": "Allure Report 2 and Allure Report 3",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "41.7",
+   "id": "41-07",
+   "title": "Interview corner: Allure",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "42.1",
+   "id": "42-01",
+   "title": "What test observability is for",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "42.5",
+   "id": "42-05",
+   "title": "Interview corner: test observability",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "43.1",
+   "id": "43-01",
+   "title": "Why a cloud grid at all",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "43.5",
+   "id": "43-05",
+   "title": "Limits, version lag and cost",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "43.6",
+   "id": "43-06",
+   "title": "Interview corner: cloud grids with BrowserStack",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "44.3",
+   "id": "44-03",
+   "title": "Limits, version lag and cost",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "44.4",
+   "id": "44-04",
+   "title": "BrowserStack, Sauce Labs, Playwright Workspaces or self-hosted",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "44.5",
+   "id": "44-05",
+   "title": "Interview corner: Sauce Labs and choosing a grid",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "45.6",
+   "id": "45-06",
+   "title": "Keeping test management in sync without depending on it",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "45.7",
+   "id": "45-07",
+   "title": "What needs a paid plan",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "45.8",
+   "id": "45-08",
+   "title": "Interview corner: Jira and TestRail",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-08-ci-reporting-integrations.md",
+   "lesson": null
+  },
+  {
+   "num": "46.1",
+   "id": "46-01",
+   "title": "What an LLM and a coding agent are, in plain words",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "46.2",
+   "id": "46-02",
+   "title": "Context, rule files, tools and MCP in one picture",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "46.3",
+   "id": "46-03",
+   "title": "What AI is good and bad at in testing, and the risks",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "46.4",
+   "id": "46-04",
+   "title": "Interview corner: AI basics for test engineers",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "47.1",
+   "id": "47-01",
+   "title": "What Playwright MCP is",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "47.6",
+   "id": "47-06",
+   "title": "Security notes: `browser_run_code_unsafe` and what is not a boundary",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "47.8",
+   "id": "47-08",
+   "title": "Interview corner: Playwright MCP",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "48.1",
+   "id": "48-01",
+   "title": "Why the docs point coding agents at `playwright-cli` and skills",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "48.5",
+   "id": "48-05",
+   "title": "CLI or MCP: when to use each",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "48.6",
+   "id": "48-06",
+   "title": "Interview corner: Playwright CLI and skills",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "49.6",
+   "id": "49-06",
+   "title": "Regenerating after upgrades, and honest limits",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "49.7",
+   "id": "49-07",
+   "title": "Interview corner: test agents",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "50.1",
+   "id": "50-01",
+   "title": "The project handbook: `AGENTS.md` and `CLAUDE.md`",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "50.9",
+   "id": "50-09",
+   "title": "Interview corner: teaching the AI your framework",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "51.6",
+   "id": "51-06",
+   "title": "Where a human must decide",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "51.8",
+   "id": "51-08",
+   "title": "Interview corner: AI under guardrails",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "52.3",
+   "id": "52-03",
+   "title": "Guardrails, permissions and what stays human",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "52.4",
+   "id": "52-04",
+   "title": "Interview corner: agents with Jira and GitHub",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "53.1",
+   "id": "53-01",
+   "title": "The brief and your test plan",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 6.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "53.4",
+   "id": "53-04",
+   "title": "Presenting it on your CV and GitHub",
+   "type": "concept",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "53.5",
+   "id": "53-05",
+   "title": "Interview corner: your capstone",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 5.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "54.1",
+   "id": "54-01",
+   "title": "Question bank: Playwright fundamentals",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 7.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "54.2",
+   "id": "54-02",
+   "title": "Question bank: locators, waiting and assertions",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 7.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "54.3",
+   "id": "54-03",
+   "title": "Question bank: runner, fixtures and parallelism",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 7.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "54.4",
+   "id": "54-04",
+   "title": "Question bank: API testing",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 7.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "54.5",
+   "id": "54-05",
+   "title": "Question bank: architecture and framework design",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 7.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "54.6",
+   "id": "54-06",
+   "title": "Question bank: CI, flaky tests and debugging",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 7.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "54.7",
+   "id": "54-07",
+   "title": "Question bank: AI in testing",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 7.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  },
+  {
+   "num": "54.8",
+   "id": "54-08",
+   "title": "Live-coding practice and how to talk about your framework",
+   "type": "interview",
+   "mode": "nocode",
+   "minutes": 7.0,
+   "outline": "outline/part-10-ai-capstone-interview.md",
+   "lesson": null
+  }
+ ]
+}

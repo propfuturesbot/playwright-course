@@ -1,0 +1,39 @@
+{
+  "voice": "Tej_voice, ElevenLabs voice id HRs5R8FwJBHvsw52nKMv, model eleven_multilingual_v2, speed 0.95, the same settings as part A",
+  "note": "One clip per line, file name = id + .mp3, same voice and pace as part A. Spoken words exactly as written.",
+  "lines": [
+    {
+      "id": "c01",
+      "text": "Here is the edited test, called create a customer. The request fixture helps set up the data. The page fixture drives the visible customer journey."
+    },
+    {
+      "id": "c02",
+      "text": "First we ask the course helper for a fresh workspace, then use its administrator to sign in. Every run starts with its own data, so creating this customer again won't collide with a previous run."
+    },
+    {
+      "id": "c03",
+      "text": "Now we open the new customer form. The first line finds the Name field by its label and fills in the sample customer's name. That's the name the test is going to look for after saving."
+    },
+    {
+      "id": "c04",
+      "text": "The next two lines fill Email and Company by their labels. Both are ordinary form actions. Neither one establishes that the customer was created."
+    },
+    {
+      "id": "c05",
+      "text": "The Save button is found by role and by its accessible name. Clicking it submits the form. Now the test switches from doing the work to checking the outcome."
+    },
+    {
+      "id": "c06",
+      "text": "The first expectation looks for a visible heading with the name we just entered. That checks that this particular customer appears on the resulting page."
+    },
+    {
+      "id": "c07",
+      "text": "The second expectation checks the status region for the words Customer saved. One check identifies the customer, and the other checks the confirmation message."
+    },
+    {
+      "id": "c08",
+      "text": "Now run the edited file. It passes, and because it creates its own workspace first, it passes every time you run it. The recording options and the saved sign-in we talked about belong to codegen; this test only needs the helpers at the top.",
+      "text_before_review": "Now run the edited file. This is the one test the course notes verified as passing. The recording options and saved sign in we discussed belong to the recording session. This test uses the helpers you saw at the top."
+    }
+  ]
+}

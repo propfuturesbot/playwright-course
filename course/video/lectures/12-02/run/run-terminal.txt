@@ -1,0 +1,10 @@
+npx playwright test -c course/video/lectures/12-02/run/record.config.ts
+
+Running 4 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/12-02-ui-mode-panels-and-watch-mode/customers.spec.ts:13:3 › Customers › lists ten of sixty @smoke (5.9s)
+  ✓  2 [chromium] › course/lessons/12-02-ui-mode-panels-and-watch-mode/customers.spec.ts:21:3 › Customers › search narrows the table (1.6s)
+  ✓  3 [chromium] › course/lessons/12-02-ui-mode-panels-and-watch-mode/customers.spec.ts:30:3 › Customers › filter by status @filters (1.3s)
+  ✓  4 [chromium] › course/lessons/12-02-ui-mode-panels-and-watch-mode/customers.spec.ts:40:3 › Customers › the next page (1.5s)
+
+  4 passed (25.8s)

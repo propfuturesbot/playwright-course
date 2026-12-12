@@ -1,0 +1,3 @@
+# Codex outputs: the films live in S3 (s3://course-video-830749667050/lectures/<id>/parts/); the reel working folders stay local.
+*.mp4
+reel/

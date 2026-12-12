@@ -1,0 +1,41 @@
+{
+  "voice": "Tej_voice, ElevenLabs voice id HRs5R8FwJBHvsw52nKMv, model eleven_multilingual_v2, speed 0.95, the same settings as part A",
+  "note": "One clip per line, file name = id + .mp3, same voice and pace as part A. Spoken words exactly as written.",
+  "lines": [
+    {
+      "id": "c01",
+      "text": "All four tests live in the Customers group. Before each one, the shared hook signs in with the demo administrator and opens the customer list. That's why each test can start from that page."
+    },
+    {
+      "id": "c02",
+      "text": "The first test carries the smoke tag. It reads the Showing message and checks the complete text. On this list of sample customers the first page shows one through ten out of sixty customers."
+    },
+    {
+      "id": "c03",
+      "text": "The second test fills the search field using its label. Then it finds the table by its role and by the name Customers, so the next lookup is scoped to that table."
+    },
+    {
+      "id": "c04",
+      "text": "Inside the table, the test looks for the link with the expected customer's name and checks that it's visible. It doesn't count the rows. It only needs Imani Abbot's link to be visible inside that table.",
+      "text_before_review": "Inside the table, the test looks for the link with the expected customer's name and checks that it's visible. It doesn't count the search results or require that there's just one."
+    },
+    {
+      "id": "c05",
+      "text": "The third test has the filters tag. It selects Lead in the Status field, then checks the count message again. The expected first page still shows ten entries, but the matching total is now twelve."
+    },
+    {
+      "id": "c06",
+      "text": "The last test clicks the Next button. It checks for the text Page two of six, so changing the page is part of the expected outcome."
+    },
+    {
+      "id": "c07",
+      "text": "Now run these four tests. All four pass. The two tags sit on the list and the status tests, so you can run just those groups, and you can still pick the search and pagination tests directly by name.",
+      "text_before_review": "Now run these four tests. The course notes record four passes for this file. The two tags are on the list and status tests. The search and pagination tests can still be picked directly by name."
+    },
+    {
+      "id": "c08",
+      "text": "For watch mode, click the eye beside the search test. Now every time you save a change to that test, UI mode runs it again on its own. The four tests we just read are the lesson's original file.",
+      "text_before_review": "For watch mode, use the eye beside the search test. The notes describe editing its expected link in a working copy and saving it. That edit is part of the demonstration. The four tests we just read are the original lesson."
+    }
+  ]
+}

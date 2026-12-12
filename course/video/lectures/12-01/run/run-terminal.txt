@@ -1,0 +1,7 @@
+npx playwright test -c course/video/lectures/12-01/run/record.config.ts
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › course/lessons/12-01-codegen-in-depth-with-emulation-and-auth-flags/create-customer.spec.ts:7:1 › create a customer (4.9s)
+
+  1 passed (16.9s)

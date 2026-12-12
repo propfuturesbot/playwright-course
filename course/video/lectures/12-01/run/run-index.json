@@ -1,0 +1,18 @@
+{
+ "video": "run.mp4",
+ "size": [
+  1280,
+  720
+ ],
+ "fps": 30,
+ "tests": [
+  {
+   "test": "create a customer",
+   "file": "create-customer.spec.ts",
+   "line": 7,
+   "status": "passed",
+   "start": 0.0,
+   "duration": 4.24
+  }
+ ]
+}

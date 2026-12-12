@@ -458,7 +458,11 @@
    "owner_review": "pending"
   },
   "11.8": {
-   "id": 60061347
+   "id": 60061347,
+   "sha256": "8db550e71f541b9d3deefddbf445d24546754571267fe6d02c1e6eb96c761412",
+   "made_with": "Codex explanation + summary (Keyframes full-visual, batches/2026-12-12/11-08) + code walk lectures/11-08-code (cut before its recap) , join.py",
+   "owner_review": "pending",
+   "uploaded": "s3://course-video-830749667050/lectures/11-08/"
   },
   "11.9": {
    "id": 60061349,
@@ -468,10 +472,18 @@
    "owner_review": "pending"
   },
   "12.1": {
-   "id": 60061351
+   "id": 60061351,
+   "sha256": "27152628b571fb4ba1201637729843cdc76e3e919f9583c6b2fe52fa2518bce9",
+   "made_with": "Codex explanation + summary (Keyframes full-visual, batches/2026-12-12/12-01) + code walk lectures/12-01-code (EC2 real run, narration fact-checked), join.py",
+   "owner_review": "pending",
+   "uploaded": "s3://course-video-830749667050/lectures/12-01/"
   },
   "12.2": {
-   "id": 60061353
+   "id": 60061353,
+   "sha256": "1e33685aa0ac398ae59efe2d1fb1923caa169e3ff1cdc901e5d401af3801fd72",
+   "made_with": "Codex explanation + summary (Keyframes full-visual, batches/2026-12-12/12-02) + code walk lectures/12-02-code (EC2 real run, narration fact-checked), join.py",
+   "owner_review": "pending",
+   "uploaded": "s3://course-video-830749667050/lectures/12-02/"
   },
   "12.3": {
    "id": 60061355

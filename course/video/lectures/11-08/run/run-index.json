@@ -1,0 +1,19 @@
+{
+ "video": "run.mp4",
+ "size": [
+  1280,
+  720
+ ],
+ "fps": 30,
+ "tests": [
+  {
+   "test": "three kinds of screenshot",
+   "file": "screenshots.spec.ts",
+   "line": 15,
+   "status": "passed",
+   "start": 0.0,
+   "duration": 5.56
+  }
+ ],
+ "recorded_from": "a copy whose only change is video: 'on' (see recording-copy.diff)"
+}

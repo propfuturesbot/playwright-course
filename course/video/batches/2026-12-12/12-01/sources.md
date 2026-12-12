@@ -1,0 +1,17 @@
+# Sources for 12.1, Codegen in depth
+
+Checked December 12, 2026 against official documentation, the installed Playwright 1.66.0 command line, the [unmodified lesson spec](../../../../lessons/12-01-codegen-in-depth-with-emulation-and-auth-flags/create-customer.spec.ts) and its [run notes](../../../../lessons/12-01-codegen-in-depth-with-emulation-and-auth-flags/notes.md). The example field values are deliberately unspoken. The live recorder demonstrates the workflow with public test data. The edited test uses its own source fixtures.
+
+| Scene or clips | Evidence |
+|---|---|
+| A1, A2, A3, D1 | Official generator opens a browser and Inspector, recommends role, text and test ID locators, and refines ambiguous locators. The form fields, Save button, resulting customer heading and notification are in spec lines 11–22. [Generate tests](https://playwright.dev/docs/codegen-intro#recording-a-test) |
+| A4 | Choose a toolbar assertion, then the target. Visibility tests visibility, text checks containment, value checks the field value. The edited test checks a heading and a status notification. [Recording a test](https://playwright.dev/docs/codegen#recording-a-test) |
+| A5, D1 | The guide and local CLI list device, viewport size, color scheme, time zone, geolocation and language. Device presets set viewport size and user agent among their properties. [Emulation](https://playwright.dev/docs/codegen#emulation) |
+| A6, D1 | Save and load storage state are recording-session options. The auth file may contain sensitive information. Loader supports cookies and other browser storage. A separate user-data directory can preserve a dedicated test browser profile. HTTP authentication credentials are a separate CLI option, not used in the Orderly lesson. [Preserve authenticated state](https://playwright.dev/docs/codegen#preserve-authenticated-state) · [Use a user data directory](https://playwright.dev/docs/codegen#preserve-authenticated-state) |
+| c01, c02 | Spec lines 1–11 request a separate workspace via [workspace helper](../../../../lessons/_shared/workspace.ts), then sign in its administrator via [sign-in helper](../../../../lessons/_shared/sign-in.ts). This avoids reusing prior customer data. |
+| c03, c04, c05 | Spec lines 11–15. Original labels are Name, Email and Company. Original button is Save. No literal customer identifier is spoken. |
+| c06, c07, c08 | Spec lines 17–23 compare the entered name to a visible heading and inspect the Notifications status text. The original run is documented in notes lines 29–35. Recording flags are not executed by the spec. |
+
+The installed `node_modules/playwright/cli.js --version` returned 1.66.0. The real `codegen --help` includes `--device`, `--viewport-size`, `--color-scheme`, `--timezone`, `--geolocation`, `--lang`, `--save-storage`, `--load-storage`, `--user-data-dir` and `--http-credentials`. In particular, use `--viewport-size`, the spelling in the guide’s example and the actual CLI. These literal flags appear only in documentation or genuine tool captures. No draft locator is claimed to be the exact output of a recording unless visible in that recording.
+
+The dictation-machine analogy uses ordinary recording, playback and transcription. The voice recorder captures sound; the person plays it back and writes the draft on paper. The lesson does not attribute a transcription feature to the pictured microcassette recorder. [Analogy drawing note](reel/evidence/analogy/design.md)

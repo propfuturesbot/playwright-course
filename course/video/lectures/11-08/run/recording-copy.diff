@@ -1,0 +1,4 @@
+6c6
+< test.use({ video: 'retain-on-failure' });
+---
+> test.use({ video: 'on' });
