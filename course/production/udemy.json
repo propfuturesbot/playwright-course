@@ -332,7 +332,7 @@
    "sha256": "5d7dcd10b4d2dac74497f9bd59e81b74e6c1e839d3e0af5b215969ba4a635a7d",
    "made_with": "CourseSmith explanation (script f8cf5e65-f50d-4a1c-af34-4f01ae9cf40f, motioncraft) + code walk lectures/09-03-code (real pass + real click-before-hydration failure) + closing card, join.py",
    "owner_review": "pending",
-   "note": "first upload failed Udemy processing; re-uploaded same file"
+   "note": "Udemy processing failed twice with the same file (sha 5d7dcd10...); clean re-encode ready (sha e2d484d8..., scratchpad cs-09-03cs/final-v3.mp4), not uploaded yet"
   },
   "9.4": {
    "id": 60061307,
@@ -452,7 +452,10 @@
    "owner_review": "pending"
   },
   "11.7": {
-   "id": 60061345
+   "id": 60061345,
+   "sha256": "427d4450991d3b546d5fa86226b27884d3dcd1558fa6391266b78d501797bb0c",
+   "made_with": "CourseSmith explanation (script 77280958-2ce3-4397-ab27-bcd28491c461, motioncraft) + code walk lectures/11-07-code (real runs) + closing card, join.py",
+   "owner_review": "pending"
   },
   "11.8": {
    "id": 60061347
