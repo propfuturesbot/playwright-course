@@ -11,8 +11,8 @@ test('every button on the order form has a name', async ({
   const users = await createWorkspace(page.request);
   await signIn(page, users.admin);
   await page.goto('/orders/new');
-
   const form = page.getByRole('form', { name: 'Order' });
+  await form.getByRole('button', { name: 'Place order' }).waitFor();
   const buttons = await form.getByRole('button').all();
   expect(buttons.length).toBeGreaterThan(0);
   for (const button of buttons) {

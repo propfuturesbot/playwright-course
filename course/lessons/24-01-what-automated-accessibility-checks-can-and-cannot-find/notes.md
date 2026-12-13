@@ -53,3 +53,5 @@ snapshot really checks the order.
   and `toMatchAriaSnapshot` (playwright.dev/docs/aria-snapshots); the order form's roles and names from a real
   snapshot of `/orders/new`.
 - Open: an axe scan needs `@axe-core/playwright` and Orderly's planned clean and problem pages (24.2).
+- Resolved (2026-12-13): the first test waits for "Place order" before it lists the form's buttons; on a
+  fresh run `all()` once found 0 buttons because it does not wait.

@@ -72,3 +72,5 @@ repeat passed, the second could not save (the email already exists in the worksp
   button "Save"; the saved customer's page has the name as its heading. Login page: "Email", "Password",
   "Sign in"; the dashboard heading "Dashboard".
 - Open: the duplicate-email message the form shows on the failing repeat was not captured. TODO(recording).
+- Resolved (2026-12-13): the tests delete the customers they create (afterEach), so the shared demo workspace
+  stays at its seed of 60 for later tests in the same run that count customers.

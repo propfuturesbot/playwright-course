@@ -53,3 +53,5 @@ None.
   receipt. Narrate it as the receipt.
 - Resolved (2026-12-13): the product page now lists related products, each with its own "Add to cart"; the
   test clicks the button inside the product's region "Notebook A5".
+- Resolved (2026-12-13): the session-storage test buys in its own fresh workspace (signed in, the store sells
+  from the caller's workspace), so its order and customer do not change the shared demo data.

@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { signIn } from '../_shared/sign-in';
+import { createWorkspace } from '../_shared/workspace';
 
 // The receipt lives in this tab's session storage.
 async function buyANotebook(page: Page) {
@@ -28,6 +30,10 @@ test('session storage is saved and restored by hand', async ({
   page,
   browser,
 }) => {
+  // Signed in, the store sells from our own fresh workspace, so
+  // the order and its customer never touch the shared demo data.
+  const users = await createWorkspace(page.request);
+  await signIn(page, users.admin);
   await buyANotebook(page);
   await expect(page.getByText('Paid $4.50')).toBeVisible();
   const receiptUrl = page.url();
