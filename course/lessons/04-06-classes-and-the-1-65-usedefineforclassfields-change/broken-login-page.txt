@@ -1,0 +1,23 @@
+import type { Page } from '@playwright/test';
+
+// The short form many tutorials show. Since 1.65 it throws:
+// field initializers run before the constructor body.
+export class LoginPage {
+  readonly email = this.page.getByLabel('Email');
+  readonly password = this.page.getByLabel('Password');
+  readonly signInButton = this.page.getByRole('button', {
+    name: 'Sign in',
+  });
+
+  constructor(private readonly page: Page) {}
+
+  async goto() {
+    await this.page.goto('/login');
+  }
+
+  async signIn(email: string, password: string) {
+    await this.email.fill(email);
+    await this.password.fill(password);
+    await this.signInButton.click();
+  }
+}

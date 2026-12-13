@@ -1,0 +1,33 @@
+import path from 'node:path';
+import { test as base, chromium } from '@playwright/test';
+import type { BrowserContext } from '@playwright/test';
+
+const pathToExtension = path.join(__dirname, 'orderly-helper');
+
+export const test = base.extend<{
+  context: BrowserContext;
+  extensionId: string;
+}>({
+  // Extensions need a persistent context in bundled Chromium.
+  context: async ({}, use) => {
+    const context = await chromium.launchPersistentContext('', {
+      channel: 'chromium',
+      args: [
+        `--disable-extensions-except=${pathToExtension}`,
+        `--load-extension=${pathToExtension}`,
+      ],
+    });
+    await use(context);
+    await context.close();
+  },
+  extensionId: async ({ context }, use) => {
+    let [serviceWorker] = context.serviceWorkers();
+    if (!serviceWorker) {
+      serviceWorker = await context.waitForEvent('serviceworker');
+    }
+    const extensionId = serviceWorker.url().split('/')[2];
+    await use(extensionId);
+  },
+});
+
+export const expect = test.expect;

@@ -1,0 +1,61 @@
+id,name,email,phone,company,country,status,tier,createdAt
+cus_001,Avery Abbot,avery.abbot@example.test,+1 555 0100,Bluefern Supply,US,active,standard,2025-10-17T09:00:00.000Z
+cus_051,Avery Calloway,avery.calloway@example.test,+1 555 0150,Granite Peak Tools,DE,active,standard,2025-12-31T09:00:00.000Z
+cus_041,Avery Ellery,avery.ellery@example.test,+1 555 0140,Lanternworks,US,active,standard,2025-12-16T09:00:00.000Z
+cus_031,Avery Garrow,avery.garrow@example.test,+1 555 0130,Bluefern Supply,BR,active,standard,2025-12-01T09:00:00.000Z
+cus_021,Avery Ingram,avery.ingram@example.test,+1 555 0120,Granite Peak Tools,IN,active,standard,2025-11-16T09:00:00.000Z
+cus_011,Avery Kestrel,avery.kestrel@example.test,+1 555 0110,Lanternworks,DE,active,standard,2025-11-01T09:00:00.000Z
+cus_002,Blake Birch,blake.birch@example.test,+1 555 0101,Copperline Works,GB,active,standard,2025-10-18T09:00:00.000Z
+cus_052,Blake Draper,blake.draper@example.test,+1 555 0151,Harborlight Travel,FR,active,gold,2026-01-01T09:00:00.000Z
+cus_042,Blake Fenwick,blake.fenwick@example.test,+1 555 0141,Mossbank Textiles,GB,active,standard,2025-12-17T09:00:00.000Z
+cus_032,Blake Holloway,blake.holloway@example.test,+1 555 0131,Copperline Works,CA,active,gold,2025-12-02T09:00:00.000Z
+cus_022,Blake Jessop,blake.jessop@example.test,+1 555 0121,Harborlight Travel,JP,active,standard,2025-11-17T09:00:00.000Z
+cus_012,Blake Lowry,blake.lowry@example.test,+1 555 0111,Mossbank Textiles,FR,active,gold,2025-11-02T09:00:00.000Z
+cus_013,Carmen Abbot,carmen.abbot@example.test,+1 555 0112,Northgate Robotics,IN,active,standard,2025-11-04T09:00:00.000Z
+cus_003,Carmen Calloway,carmen.calloway@example.test,+1 555 0102,Driftwood Labs,DE,active,standard,2025-10-20T09:00:00.000Z
+cus_053,Carmen Ellery,carmen.ellery@example.test,+1 555 0152,Ironwood Freight,IN,active,standard,2026-01-03T09:00:00.000Z
+cus_043,Carmen Garrow,carmen.garrow@example.test,+1 555 0142,Northgate Robotics,DE,active,standard,2025-12-19T09:00:00.000Z
+cus_033,Carmen Ingram,carmen.ingram@example.test,+1 555 0132,Driftwood Labs,US,active,standard,2025-12-04T09:00:00.000Z
+cus_023,Carmen Kestrel,carmen.kestrel@example.test,+1 555 0122,Ironwood Freight,BR,active,standard,2025-11-19T09:00:00.000Z
+cus_014,Dana Birch,dana.birch@example.test,+1 555 0113,Oakhollow Farms,JP,inactive,standard,2025-11-05T09:00:00.000Z
+cus_004,Dana Draper,dana.draper@example.test,+1 555 0103,Emberfield Foods,FR,inactive,gold,2025-10-21T09:00:00.000Z
+cus_054,Dana Fenwick,dana.fenwick@example.test,+1 555 0153,Juniper Health,JP,inactive,standard,2026-01-04T09:00:00.000Z
+cus_044,Dana Holloway,dana.holloway@example.test,+1 555 0143,Oakhollow Farms,FR,inactive,gold,2025-12-20T09:00:00.000Z
+cus_034,Dana Jessop,dana.jessop@example.test,+1 555 0133,Emberfield Foods,GB,inactive,standard,2025-12-05T09:00:00.000Z
+cus_024,Dana Lowry,dana.lowry@example.test,+1 555 0123,Juniper Health,CA,inactive,gold,2025-11-20T09:00:00.000Z
+cus_025,Elliot Abbot,elliot.abbot@example.test,+1 555 0124,Kitefield Media,US,lead,standard,2025-11-22T09:00:00.000Z
+cus_015,Elliot Calloway,elliot.calloway@example.test,+1 555 0114,Pinecrest Studio,BR,lead,standard,2025-11-07T09:00:00.000Z
+cus_005,Elliot Ellery,elliot.ellery@example.test,+1 555 0104,Foxglove Print,IN,lead,standard,2025-10-23T09:00:00.000Z
+cus_055,Elliot Garrow,elliot.garrow@example.test,+1 555 0154,Kitefield Media,BR,lead,standard,2026-01-06T09:00:00.000Z
+cus_045,Elliot Ingram,elliot.ingram@example.test,+1 555 0144,Pinecrest Studio,IN,lead,standard,2025-12-22T09:00:00.000Z
+cus_035,Elliot Kestrel,elliot.kestrel@example.test,+1 555 0134,Foxglove Print,DE,lead,standard,2025-12-07T09:00:00.000Z
+cus_026,Farah Birch,farah.birch@example.test,+1 555 0125,Lanternworks,GB,active,standard,2025-11-23T09:00:00.000Z
+cus_016,Farah Draper,farah.draper@example.test,+1 555 0115,Bluefern Supply,CA,active,gold,2025-11-08T09:00:00.000Z
+cus_006,Farah Fenwick,farah.fenwick@example.test,+1 555 0105,Granite Peak Tools,JP,active,standard,2025-10-24T09:00:00.000Z
+cus_056,Farah Holloway,farah.holloway@example.test,+1 555 0155,Lanternworks,CA,active,gold,2026-01-07T09:00:00.000Z
+cus_046,Farah Jessop,farah.jessop@example.test,+1 555 0145,Bluefern Supply,JP,active,standard,2025-12-23T09:00:00.000Z
+cus_036,Farah Lowry,farah.lowry@example.test,+1 555 0135,Granite Peak Tools,FR,active,gold,2025-12-08T09:00:00.000Z
+cus_037,Glenn Abbot,glenn.abbot@example.test,+1 555 0136,Harborlight Travel,IN,active,standard,2025-12-10T09:00:00.000Z
+cus_027,Glenn Calloway,glenn.calloway@example.test,+1 555 0126,Mossbank Textiles,DE,active,standard,2025-11-25T09:00:00.000Z
+cus_017,Glenn Ellery,glenn.ellery@example.test,+1 555 0116,Copperline Works,US,active,standard,2025-11-10T09:00:00.000Z
+cus_007,Glenn Garrow,glenn.garrow@example.test,+1 555 0106,Harborlight Travel,BR,active,standard,2025-10-26T09:00:00.000Z
+cus_057,Glenn Ingram,glenn.ingram@example.test,+1 555 0156,Mossbank Textiles,US,active,standard,2026-01-09T09:00:00.000Z
+cus_047,Glenn Kestrel,glenn.kestrel@example.test,+1 555 0146,Copperline Works,BR,active,standard,2025-12-25T09:00:00.000Z
+cus_038,Harper Birch,harper.birch@example.test,+1 555 0137,Ironwood Freight,JP,active,standard,2025-12-11T09:00:00.000Z
+cus_028,Harper Draper,harper.draper@example.test,+1 555 0127,Northgate Robotics,FR,active,gold,2025-11-26T09:00:00.000Z
+cus_018,Harper Fenwick,harper.fenwick@example.test,+1 555 0117,Driftwood Labs,GB,active,standard,2025-11-11T09:00:00.000Z
+cus_008,Harper Holloway,harper.holloway@example.test,+1 555 0107,Ironwood Freight,CA,active,gold,2025-10-27T09:00:00.000Z
+cus_058,Harper Jessop,harper.jessop@example.test,+1 555 0157,Northgate Robotics,GB,active,standard,2026-01-10T09:00:00.000Z
+cus_048,Harper Lowry,harper.lowry@example.test,+1 555 0147,Driftwood Labs,CA,active,gold,2025-12-26T09:00:00.000Z
+cus_049,Imani Abbot,imani.abbot@example.test,+1 555 0148,Emberfield Foods,US,inactive,standard,2025-12-28T09:00:00.000Z
+cus_039,Imani Calloway,imani.calloway@example.test,+1 555 0138,Juniper Health,BR,inactive,standard,2025-12-13T09:00:00.000Z
+cus_029,Imani Ellery,imani.ellery@example.test,+1 555 0128,Oakhollow Farms,IN,inactive,standard,2025-11-28T09:00:00.000Z
+cus_019,Imani Garrow,imani.garrow@example.test,+1 555 0118,Emberfield Foods,DE,inactive,standard,2025-11-13T09:00:00.000Z
+cus_009,Imani Ingram,imani.ingram@example.test,+1 555 0108,Juniper Health,US,inactive,standard,2025-10-29T09:00:00.000Z
+cus_059,Imani Kestrel,imani.kestrel@example.test,+1 555 0158,Oakhollow Farms,DE,inactive,standard,2026-01-12T09:00:00.000Z
+cus_050,Jonas Birch,jonas.birch@example.test,+1 555 0149,Foxglove Print,GB,lead,platinum,2025-12-29T09:00:00.000Z
+cus_040,Jonas Draper,jonas.draper@example.test,+1 555 0139,Kitefield Media,CA,lead,platinum,2025-12-14T09:00:00.000Z
+cus_030,Jonas Fenwick,jonas.fenwick@example.test,+1 555 0129,Pinecrest Studio,JP,lead,platinum,2025-11-29T09:00:00.000Z
+cus_020,Jonas Holloway,jonas.holloway@example.test,+1 555 0119,Foxglove Print,FR,lead,platinum,2025-11-14T09:00:00.000Z
+cus_010,Jonas Jessop,jonas.jessop@example.test,+1 555 0109,Kitefield Media,GB,lead,platinum,2025-10-30T09:00:00.000Z
+cus_060,Jonas Lowry,jonas.lowry@example.test,+1 555 0159,Pinecrest Studio,FR,lead,platinum,2026-01-13T09:00:00.000Z

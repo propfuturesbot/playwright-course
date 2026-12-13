@@ -39,12 +39,25 @@ def main():
         sys.exit("tej_voice: remove [tags]: eleven_multilingual_v2 reads them aloud")
     req = urllib.request.Request(URL, data=json.dumps({**BODY, "text": text}).encode(), method="POST",
                                  headers={"xi-api-key": key(), "Content-Type": "application/json", "Accept": "audio/mpeg"})
-    try:
-        with urllib.request.urlopen(req, timeout=180) as r:
-            audio = r.read()
-            chars = r.headers.get("x-character-count") or r.headers.get("character-cost")
-    except urllib.error.HTTPError as e:
-        sys.exit(f"tej_voice: ElevenLabs answered {e.code}: {e.read().decode(errors='replace')[:300]}")
+    # Many workers voice at once: a 429 (too many concurrent requests / rate limit) or a 5xx is retried with
+    # backoff (up to ~6 minutes). Any other error, or the last retry, stops with the provider's message.
+    import random, time
+    for attempt in range(9):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                audio = r.read()
+                chars = r.headers.get("x-character-count") or r.headers.get("character-cost")
+            break
+        except urllib.error.HTTPError as e:
+            if (e.code == 429 or e.code >= 500) and attempt < 8:
+                time.sleep(min(60, 2 ** attempt) + random.uniform(0, 3))
+                continue
+            sys.exit(f"tej_voice: ElevenLabs answered {e.code}: {e.read().decode(errors='replace')[:300]}")
+        except (urllib.error.URLError, TimeoutError) as e:
+            if attempt < 8:
+                time.sleep(min(60, 2 ** attempt) + random.uniform(0, 3))
+                continue
+            sys.exit(f"tej_voice: ElevenLabs request failed: {e}")
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_bytes(audio)
     d = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(a.out)],

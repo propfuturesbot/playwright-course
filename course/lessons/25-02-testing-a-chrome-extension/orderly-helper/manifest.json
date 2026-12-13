@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Orderly helper",
+  "version": "1.0.0",
+  "description": "A small sample extension for the course.",
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html" }
+}

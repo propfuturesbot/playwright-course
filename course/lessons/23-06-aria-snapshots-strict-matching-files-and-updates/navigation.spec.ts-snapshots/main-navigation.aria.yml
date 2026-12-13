@@ -1,0 +1,17 @@
+- navigation "Main":
+  - list:
+    - listitem:
+      - link "Dashboard":
+        - /url: /dashboard
+    - listitem:
+      - link "Customers":
+        - /url: /customers
+    - listitem:
+      - link "Orders":
+        - /url: /orders
+    - listitem:
+      - link "Tasks":
+        - /url: /tasks
+    - listitem:
+      - link "Playground":
+        - /url: /playground
