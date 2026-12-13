@@ -1,0 +1,50 @@
+# Lesson 41.5: run the tests, carry the Allure history over
+# from the gh-pages branch, generate, publish to gh-pages.
+# Allure 3's own recipe keeps no history: the restore and save
+# steps below are this course's build, not an official recipe.
+name: 'Lesson 41.5: Allure to GitHub Pages'
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: allure-pages
+  cancel-in-progress: false
+env:
+  L: course/lessons/41-05-publishing-allure-to-github-pages-from-actions
+jobs:
+  allure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - run: npm ci --prefix app && npm run build --prefix app
+      - run: npx playwright install --with-deps chromium
+      - name: Restore the history file from gh-pages
+        continue-on-error: true
+        run: |
+          git fetch --depth=1 origin gh-pages
+          git show origin/gh-pages:history.jsonl > $L/history.jsonl
+      - name: Run the tests
+        run: npx playwright test -c $L/pages.config.ts
+      - name: Generate the Allure report
+        if: ${{ !cancelled() }}
+        working-directory: ${{ env.L }}
+        run: |
+          npx allure generate allure-results
+          cp history.jsonl allure-report/history.jsonl
+      - name: Publish to the gh-pages branch
+        if: ${{ !cancelled() }}
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ${{ env.L }}/allure-report
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: allure-report
+          path: ${{ env.L }}/allure-report/
+          retention-days: 30

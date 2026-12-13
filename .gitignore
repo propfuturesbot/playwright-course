@@ -33,3 +33,6 @@ course/video/lectures/*/run/results*/
 # saucectl lessons (44.x): local JUnit output and downloaded artifacts
 course/lessons/44-*/junit.xml
 course/lessons/44-*/artifacts/
+
+# Allure history files written by the 41.x lessons
+course/lessons/41-*/history.jsonl
