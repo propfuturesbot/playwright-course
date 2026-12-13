@@ -2,11 +2,11 @@
  "lines": [
   {
    "id": "c01",
-   "text": "Here are the lab's red runs, for real, on GitHub Actions. I started this workflow by hand. Three jobs: two red, one green. The fourth planned run, a planted app bug, isn't built yet, so the lab has three."
+   "text": "Here are the lab's four red runs, for real, on GitHub Actions. I started this workflow by hand. Three jobs: the first runs three red files, the second breaks the environment, and the third is the green proof."
   },
   {
    "id": "c02",
-   "text": "The first job ran the lab config. In its log: second test adds Lena expected 201 and received 409, on the try and on the retry. And export the customers hit the thirty second timeout, waiting for a link named Export CSV, twice."
+   "text": "The first job ran the lab config. In its log: second test adds Lena expected 201 and received 409, on the try and on the retry. Export the customers hit the thirty second timeout, waiting for a link named Export CSV, twice. And two of a product cost twice its price expected nine hundred and received four hundred fifty, twice."
   },
   {
    "id": "c03",
@@ -34,18 +34,26 @@
   },
   {
    "id": "c09",
-   "text": "The proof: the green proof job ran fixed dot spec on GitHub Actions. Three passed."
+   "text": "And run four. Back in the report, two of a product cost twice its price. Expected nine hundred, received four hundred fifty. That's one unit's price for two."
   },
   {
    "id": "c10",
-   "text": "And the trace viewer docs cover tracing on CI, the same setting this lab uses: a trace on the first retry."
+   "text": "This file runs on Orderly's buggy build, through the x orderly build header. It orders two of a product and expects the line total to be twice the price. The app charged for one. The test is right, so we don't change it. That's an app bug, and the fix is a bug report, with the trace attached."
   },
   {
    "id": "c11",
-   "text": "So, remember. Sort every red run first: a test bug, a data problem, the environment, or the app. Replay the retry's trace. A retry won't fix a data collision. And prove the fix with a green run."
+   "text": "The proof for our own fixes: the green proof job ran fixed dot spec on GitHub Actions. Three passed."
   },
   {
    "id": "c12",
+   "text": "And the trace viewer docs cover tracing on CI, the same setting this lab uses: a trace on the first retry."
+  },
+  {
+   "id": "c13",
+   "text": "So, remember. Sort every red run first: a test bug, a data problem, the environment, or the app. A retry won't fix a data collision. An app bug gets a bug report, not a test change. And prove your fixes with a green run."
+  },
+  {
+   "id": "c14",
    "text": "Next up, the Playwright Docker image. Thanks for watching, and I'll see you in the next one."
   }
  ]

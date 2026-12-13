@@ -11,7 +11,7 @@
   "args": [
    "38-08/"
   ],
-  "cmd": "gh run view 49126842090 --log"
+  "cmd": "gh run view 49140603027 --log"
  },
  "runs": {
   "ci": {
@@ -104,31 +104,50 @@
    }
   },
   {
-   "id": "c09",
+   "kind": "run",
+   "run": "lab",
+   "beat": "app-bug",
+   "id": "c09"
+  },
+  {
+   "kind": "method",
+   "showLines": 29,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "expect(order.lines[0].lineTotal).toBe(product.price * 2);",
+    "text": "price.red.ts runs on Orderly's buggy build and checks that two of a product cost twice its price."
+   },
+   "id": "c10"
+  },
+  {
+   "id": "c11",
    "kind": "run",
    "run": "ci",
    "beat": "green"
   },
   {
-   "id": "c10",
+   "id": "c12",
    "kind": "run",
    "run": "ci",
    "beat": "docs",
    "continue": true
   },
   {
-   "id": "c11",
+   "id": "c13",
    "kind": "remember",
    "heading": "Red to green",
    "points": [
     "Sort it: test, data, environment or app",
-    "Replay the trace of the retry",
     "A retry won't fix a data collision",
-    "Prove the fix with a green run"
+    "An app bug gets a report, not a test change",
+    "Prove your fixes with a green run"
    ]
   },
   {
-   "id": "c12",
+   "id": "c14",
    "kind": "outro",
    "next": "The Playwright image"
   }

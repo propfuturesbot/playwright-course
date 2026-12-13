@@ -1,21 +1,27 @@
-gh run view 49126842090 --log | grep -E 'Running [0-9]|✓  [0-9]|✘  [0-9]|passed|failed|Expected:|Received:|waiting for getByRole|Timed out' | cut -f1,3 | sed -E 's/\t[0-9T:.-]+Z /\t/'
-green-proof	Running 3 tests using 1 worker
-green-proof	  ✓  1 [chromium] › course/lessons/38-08-lab-fix-four-red-runs-end-to-end/fixed.spec.ts:8:1 › export the customers (391ms)
-green-proof	  ✓  2 [chromium] › course/lessons/38-08-lab-fix-four-red-runs-end-to-end/fixed.spec.ts:21:3 › first test adds Lena (184ms)
-green-proof	  ✓  3 [chromium] › course/lessons/38-08-lab-fix-four-red-runs-end-to-end/fixed.spec.ts:21:3 › second test adds Lena (163ms)
-green-proof	  3 passed (2.3s)
-red-runs-1-and-2	Running 3 tests using 2 workers
-red-runs-1-and-2	  ✓  1 course/lessons/38-08-lab-fix-four-red-runs-end-to-end/collision.red.ts:9:3 › first test adds Lena (292ms)
-red-runs-1-and-2	  ✘  2 course/lessons/38-08-lab-fix-four-red-runs-end-to-end/collision.red.ts:9:3 › second test adds Lena (273ms)
-red-runs-1-and-2	  ✘  4 course/lessons/38-08-lab-fix-four-red-runs-end-to-end/collision.red.ts:9:3 › second test adds Lena (retry #1) (265ms)
-red-runs-1-and-2	  ✘  3 course/lessons/38-08-lab-fix-four-red-runs-end-to-end/locator.red.ts:5:1 › export the customers (30.0s)
-red-runs-1-and-2	  ✘  5 course/lessons/38-08-lab-fix-four-red-runs-end-to-end/locator.red.ts:5:1 › export the customers (retry #1) (30.1s)
-red-runs-1-and-2	    Expected: 201
-red-runs-1-and-2	    Received: 409
-red-runs-1-and-2	    Expected: 201
-red-runs-1-and-2	    Received: 409
-red-runs-1-and-2	      - waiting for getByRole('link', { name: 'Export CSV' })
-red-runs-1-and-2	      - waiting for getByRole('link', { name: 'Export CSV' })
-red-runs-1-and-2	  2 failed
-red-runs-1-and-2	  1 passed (1.0m)
+gh run view 49140603027 --log | grep -E 'Running [0-9]|✓  [0-9]|✘  [0-9]|passed|failed|Expected:|Received:|waiting for getByRole|Timed out' | cut -f1,3 | sed -E 's/	[0-9T:.-]+Z /	/'
 red-run-3	Error: Timed out waiting 15000ms from config.webServer.
+green-proof	Running 3 tests using 1 worker
+green-proof	  ✓  1 [chromium] › course/lessons/38-08-lab-fix-four-red-runs-end-to-end/fixed.spec.ts:8:1 › export the customers (384ms)
+green-proof	  ✓  2 [chromium] › course/lessons/38-08-lab-fix-four-red-runs-end-to-end/fixed.spec.ts:21:3 › first test adds Lena (165ms)
+green-proof	  ✓  3 [chromium] › course/lessons/38-08-lab-fix-four-red-runs-end-to-end/fixed.spec.ts:21:3 › second test adds Lena (148ms)
+green-proof	  3 passed (2.2s)
+red-runs-1-2-and-4	Running 4 tests using 2 workers
+red-runs-1-2-and-4	  ✓  1 course/lessons/38-08-lab-fix-four-red-runs-end-to-end/collision.red.ts:9:3 › first test adds Lena (154ms)
+red-runs-1-2-and-4	  ✘  2 course/lessons/38-08-lab-fix-four-red-runs-end-to-end/collision.red.ts:9:3 › second test adds Lena (210ms)
+red-runs-1-2-and-4	  ✘  4 course/lessons/38-08-lab-fix-four-red-runs-end-to-end/collision.red.ts:9:3 › second test adds Lena (retry #1) (158ms)
+red-runs-1-2-and-4	  ✘  5 course/lessons/38-08-lab-fix-four-red-runs-end-to-end/price.red.ts:8:1 › two of a product cost twice its price (75ms)
+red-runs-1-2-and-4	  ✘  6 course/lessons/38-08-lab-fix-four-red-runs-end-to-end/price.red.ts:8:1 › two of a product cost twice its price (retry #1) (88ms)
+red-runs-1-2-and-4	  ✘  3 course/lessons/38-08-lab-fix-four-red-runs-end-to-end/locator.red.ts:5:1 › export the customers (30.0s)
+red-runs-1-2-and-4	  ✘  7 course/lessons/38-08-lab-fix-four-red-runs-end-to-end/locator.red.ts:5:1 › export the customers (retry #1) (30.0s)
+red-runs-1-2-and-4	    Expected: 201
+red-runs-1-2-and-4	    Received: 409
+red-runs-1-2-and-4	    Expected: 201
+red-runs-1-2-and-4	    Received: 409
+red-runs-1-2-and-4	      - waiting for getByRole('link', { name: 'Export CSV' })
+red-runs-1-2-and-4	      - waiting for getByRole('link', { name: 'Export CSV' })
+red-runs-1-2-and-4	    Expected: 900
+red-runs-1-2-and-4	    Received: 450
+red-runs-1-2-and-4	    Expected: 900
+red-runs-1-2-and-4	    Received: 450
+red-runs-1-2-and-4	  3 failed
+red-runs-1-2-and-4	  1 passed (1.0m)
