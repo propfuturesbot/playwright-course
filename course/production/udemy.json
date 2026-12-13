@@ -135,7 +135,11 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "4.5": {
-   "id": 60061217
+   "id": 60061217,
+   "sha256": "a713602eb47c38fc498f7ba61791723cb112c8f4392afe87cd4236fecaa79a14",
+   "made_with": "CourseSmith/Gemini explanation (script aebde329-840b-410b-bffe-cc211f4430c1, motioncraft sticky-notes, intro card trimmed) + code walk lectures/04-05-code, built by EC2 worker --cs mode (s3://course-video-830749667050/lectures/04-05/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "4.6": {
    "id": 60061219
