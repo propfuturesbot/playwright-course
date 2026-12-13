@@ -5,7 +5,12 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: '.',
   retries: 0,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  // Next to this file, where the CI workflow uploads them from.
+  outputDir: './test-results',
+  reporter: [
+    ['list'],
+    ['html', { open: 'never', outputFolder: './playwright-report' }],
+  ],
   use: {
     baseURL: 'http://localhost:4100',
     trace: 'on',
