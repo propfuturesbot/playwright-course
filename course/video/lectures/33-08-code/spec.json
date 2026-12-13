@@ -1,0 +1,141 @@
+{
+ "lecture": "33-08",
+ "title": "Fixtures as the wiring: mergeTests",
+ "file": "orders.spec.ts",
+ "code_from": "course/lessons/33-08-fixtures-as-the-wiring-mergetests/orders.spec.ts",
+ "voice": "lectures/33-08-code/voice",
+ "narration": "lectures/33-08-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/33-08/run/run.mp4",
+   "terminal": "lectures/33-08/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 1,
+   "marks": [
+    {
+     "line": 1,
+     "text": "from './fixtures'",
+     "note": "one import for everything"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 1,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "export const test = mergeTests(pagesTest, apiTest, flowsTest);",
+    "text": "fixtures/index.ts merges the three fixture modules once and re-exports test and expect."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 1,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "export const test = base.extend<{ users: WorkspaceUsers }>({",
+    "text": "fixtures/workspace.ts: a fresh workspace per test, and a page already signed in as its admin."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 1,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "customersPage: async ({ page }, use) => {",
+    "text": "fixtures/pages.ts builds each page object from that page; api.ts and flows.ts do the same."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 1,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 4,
+     "text": "api,",
+     "note": "asked for by name"
+    },
+    {
+     "line": 5,
+     "text": "customersPage,",
+     "note": "no new in the test"
+    },
+    {
+     "line": 11,
+     "text": "toBe(201)",
+     "note": "created by API"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 19,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 22,
+     "text": "placeOrder,",
+     "note": "the flow as a fixture"
+    },
+    {
+     "line": 25,
+     "text": "placeOrder.forNewCustomer(",
+     "note": "one named step"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Fixtures as the wiring",
+   "points": [
+    "Small fixture modules on one base",
+    "mergeTests combines them once",
+    "Specs ask for what they need by name",
+    "Fixtures are lazy"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "A workspace per worker and auth per role"
+  }
+ ]
+}

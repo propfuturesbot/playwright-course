@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "One shared account makes parallel tests collide, and signing in through the form every time is slow. So here are two kinds of fixtures. Worker fixtures: the workspace and one auth file per role. Test fixtures: a reset, an admin page and a viewer page. The worker types go in the second generic of extend."
+  },
+  {
+   "id": "c02",
+   "text": "The workspace fixture makes its own API context from playwright, creates a fresh workspace named after the worker's parallel index, and hands it over. When the worker ends, the workspace is deleted. Scope worker makes it once per worker."
+  },
+  {
+   "id": "c03",
+   "text": "Auth files signs in each role through the API, once per worker, and saves its storage state to a file under playwright dot auth, which git ignores."
+  },
+  {
+   "id": "c04",
+   "text": "Before every test, an automatic fixture resets the worker's workspace to the seed. Admin page and viewer page each open their own context from those files, already signed in, with no login form."
+  },
+  {
+   "id": "c05",
+   "text": "One test asks for both roles side by side. The viewer presses Delete customer, and the server refuses: you do not have permission to do that. The admin reloads and still sees Avery Abbot."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "All four pass. This run uses one worker, so all four tests share one workspace. The header shows its name. One test renames customer one's company, and the next still sees Bluefern Supply, because the reset put the seed back. And the viewer is refused."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Scope worker gives one workspace per worker. Reset it to the seed before each test. Save a storage state per role, so nobody fills the login form. And two roles can sit side by side in one test."
+  },
+  {
+   "id": "c09",
+   "text": "Next, data builders. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

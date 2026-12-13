@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's the date test. It signs in to a fresh workspace. The due label is counted from today, so we pin today to the seed day with page dot clock dot set fixed time. Then order ORD-1033 shows Due in 3 days, on every run, on any date."
+  },
+  {
+   "id": "c02",
+   "text": "The network file has two tests. One checks the customers table shows Avery Abbot. The other turns on Orderly's fault switch on purpose: it waits for the customers call, expects a five hundred, and the alert Customers failed to load. Then it switches the fault off, clicks Try again, and the table is back."
+  },
+  {
+   "id": "c03",
+   "text": "The notes file saves two different notes on the same customer. Each test gets a workspace of its own. Signed in to the shared demo workspace instead, with several workers, seven of ten runs failed: Orderly refused the second save with, someone else changed this customer."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All five pass. The table loads, the five hundred is shown and recovered, the label is due in three days, and both notes save."
+  },
+  {
+   "id": "c06",
+   "text": "Now delete the fixed clock. The test fails: the Due in 3 days cell isn't found. The snapshot shows the row on the real date. When the notes were written it said overdue by three hundred twenty-eight days, and that number grows every day."
+  },
+  {
+   "id": "c07",
+   "text": "Put the clock back."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. A failed API call shows up in the network. A label that depends on today needs a fixed clock. Two tests editing one customer need a workspace each. And retrying hides these causes, so fix them."
+  },
+  {
+   "id": "c09",
+   "text": "Next, traces and debugging for agents. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

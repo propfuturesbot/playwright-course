@@ -1,0 +1,158 @@
+{
+ "lecture": "33-12",
+ "title": "Logging and attachments",
+ "file": "attachments.spec.ts",
+ "code_from": "course/lessons/33-12-logging-and-attachments/attachments.spec.ts",
+ "voice": "lectures/33-12-code/voice",
+ "narration": "lectures/33-12-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/33-12/run/run.mp4",
+   "terminal": "lectures/33-12/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 2,
+   "marks": [
+    {
+     "line": 2,
+     "text": "from './fixtures'",
+     "note": "our own test"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 2,
+   "focus": [
+    2,
+    2
+   ],
+   "method": {
+    "signature": "async post(path: string, data: object)",
+    "text": "api-client.ts logs every call and attaches the request and body of any refused response."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 2,
+   "focus": [
+    2,
+    2
+   ],
+   "method": {
+    "signature": "if (testInfo.status !== testInfo.expectedStatus) {",
+    "text": "fixtures.ts: an automatic fixture attaches the call log only when the test didn't end as expected."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 2,
+   "showLines": 18,
+   "marks": [
+    {
+     "line": 7,
+     "text": "test.step(",
+     "note": "named in the report"
+    },
+    {
+     "line": 16,
+     "text": "toBe(422)",
+     "note": "refused on purpose"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 18,
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 26,
+     "text": "page.waitForEvent('download')",
+     "note": "before the click"
+    },
+    {
+     "line": 29,
+     "text": "testInfo.outputPath('customers.csv')",
+     "note": "the test's own folder"
+    },
+    {
+     "line": 34,
+     "text": "testInfo.attach('customers.csv'",
+     "note": "into the report"
+    },
+    {
+     "line": 40,
+     "text": "toHaveLength(61)",
+     "note": "a header plus sixty rows"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "  expect(status).toBe(422);",
+    "  expect(status).toBe(201);"
+   ],
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 16,
+     "text": "toBe(201)",
+     "note": "wrong on purpose"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "edit",
+   "edit": [
+    "  expect(status).toBe(201);",
+    "  expect(status).toBe(422);"
+   ],
+   "showLines": 41
+  },
+  {
+   "id": "c10",
+   "kind": "remember",
+   "heading": "Logging and attachments",
+   "points": [
+    "Attach evidence, don't console.log it",
+    "The client attaches refused responses",
+    "An auto fixture attaches on failure",
+    "attach a file with { path }"
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "outro",
+   "next": "A tags and annotations policy"
+  }
+ ]
+}

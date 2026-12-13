@@ -1,0 +1,120 @@
+{
+ "lecture": "31-07",
+ "title": "Lab 3: a network failure, a time-dependent test and a data collision",
+ "file": "due-date.spec.ts",
+ "code_from": "course/lessons/31-07-lab-3-a-network-failure-a-time-dependent-test-and-a-data-collision/due-date.spec.ts",
+ "voice": "lectures/31-07-code/voice",
+ "narration": "lectures/31-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/31-07/run/run.mp4",
+   "terminal": "lectures/31-07/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 18,
+   "marks": [
+    {
+     "line": 6,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 11,
+     "text": "page.clock.setFixedTime",
+     "note": "today is the seed day"
+    },
+    {
+     "line": 16,
+     "text": "'Due in 3 days'",
+     "note": "true only that day"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 18,
+   "focus": [
+    12,
+    12
+   ],
+   "method": {
+    "signature": "localStorage.setItem('orderly.fail', '500')",
+    "text": "network-failure.spec.ts turns on Orderly's fault switch on purpose and checks what the page shows."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 18,
+   "focus": [
+    6,
+    7
+   ],
+   "method": {
+    "signature": "const users = await createWorkspace(request);",
+    "text": "customer-notes.spec.ts saves two notes on the same customer, each test in a workspace of its own."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "  await page.clock.setFixedTime(new Date('2026-01-15T10:00:00Z'));\n",
+    ""
+   ],
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 11,
+     "text": "page.goto('/orders')",
+     "note": "today is really today"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "on any date.\n  await page.goto('/orders');",
+    "on any date.\n  await page.clock.setFixedTime(new Date('2026-01-15T10:00:00Z'));\n  await page.goto('/orders');"
+   ],
+   "showLines": 18
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Three failures that look random",
+   "points": [
+    "A 500 from the API: check the network",
+    "A date in the label: fix the clock",
+    "Two tests, one customer: a workspace each",
+    "Retrying hides causes; fix them"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Traces and debugging for agents"
+  }
+ ]
+}

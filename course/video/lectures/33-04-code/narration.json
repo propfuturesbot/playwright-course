@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Tables repeat on every back-office page, so here's one table component. It takes the table's root locator, and every locator starts from it, so two tables on a page never mix. The pager is passed in too, because the pagination bar sits outside the table."
+  },
+  {
+   "id": "c02",
+   "text": "Row finds the row whose row header is that name, with filter and has. Cell reads the header titles, finds the column's index, and takes that cell of the row."
+  },
+  {
+   "id": "c03",
+   "text": "Sort by clicks the sort button inside a column header. Next page clicks Next in the pager."
+  },
+  {
+   "id": "c04",
+   "text": "The form component is even smaller. It takes the form's root, finds each field by its visible label, fills a set of values, and submits with a named button, Save by default."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Both pass. In the table, Avery Abbot's email cell is avery dot abbot at example dot test. Sorting by Name makes it descending, and Avery Abbot leaves the first page. Next page shows page two of six. In the form, an empty save shows Name is required and Email is required, as each field's accessible description. A bad email shows Enter a valid email address. Then it saves, and Noor Haddad's page opens."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Build every locator from the component's root. Find rows by their row header with filter and has. Find fields by their visible label. And an inline error is the field's accessible description."
+  },
+  {
+   "id": "c08",
+   "text": "Next, modal, toast and date picker. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

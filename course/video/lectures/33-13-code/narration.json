@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Tags invented on the fly are useless within a quarter. So tags come from a policy. This test carries the smoke tag in its details object. It signs in as a viewer and expects the Dashboard heading."
+  },
+  {
+   "id": "c02",
+   "text": "The policy file lists the only two tags. Smoke: fast, read-only checks, on every pull request. Regression: everything else, nightly. And one annotation type: issue."
+  },
+  {
+   "id": "c03",
+   "text": "The customers list test is smoke too. The third is regression, with an issue annotation: viewers see Delete customer, the API refuses. The viewer presses it, and the toast says you do not have permission to do that."
+  },
+  {
+   "id": "c04",
+   "text": "The tag reporter reads them. On test end it counts only a test's last attempt, per tag, and warns about any tag not in the policy. On end it prints one summary line."
+  },
+  {
+   "id": "c05",
+   "text": "And the hook-up point is the reporter array in tags config. Later integrations get one line there."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "All three pass. This run uses a plain config, without the tag reporter. With tags config, the same three tests end with one line: smoke, two passed, regression, one passed."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Write down which tags exist and what they mean. Put tags and annotations in the details object. A reporter reads them on test end. And the reporter array is where later integrations plug in."
+  },
+  {
+   "id": "c09",
+   "text": "Next, path aliases and scripts. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

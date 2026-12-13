@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Console dot log output gets lost in a parallel run. An attachment stays with its test, in the report. This spec imports test and expect from our own fixtures file."
+  },
+  {
+   "id": "c02",
+   "text": "Its API client keeps a log of every call. And when a response is refused, it attaches the request and the body to the test that made the call, with test dot info dot attach."
+  },
+  {
+   "id": "c03",
+   "text": "The fixtures file adds an automatic fixture. It runs for every test, and after the test it attaches the call log, api calls dot json, only if the test didn't end as expected."
+  },
+  {
+   "id": "c04",
+   "text": "The first test creates a customer with a bad email, inside a named step, and expects a four twenty-two, a validation error. The client attaches that refused response."
+  },
+  {
+   "id": "c05",
+   "text": "The second test exports the customers. It waits for the download, saves it in the test's output folder, and attaches it as customers dot csv. Then the file must have sixty-one lines: a header and sixty customers."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "Both pass. The list reporter doesn't print attachments. They're in the HTML report: the refused post with its body, and the CSV."
+  },
+  {
+   "id": "c08",
+   "text": "Now make the first test fail: expect two oh one. Expected two oh one, received four twenty-two. This time the test didn't end as expected, so the automatic fixture attaches the call log too."
+  },
+  {
+   "id": "c09",
+   "text": "Put it back."
+  },
+  {
+   "id": "c10",
+   "text": "So, remember. Attach evidence instead of logging it. The client attaches refused responses. An automatic fixture adds the call log only on failure. And attach a downloaded file by its path."
+  },
+  {
+   "id": "c11",
+   "text": "Next, a tags and annotations policy. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

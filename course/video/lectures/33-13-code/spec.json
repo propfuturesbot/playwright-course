@@ -1,0 +1,122 @@
+{
+ "lecture": "33-13",
+ "title": "A tags and annotations policy, and a reporter hook-up point",
+ "file": "tagged.spec.ts",
+ "code_from": "course/lessons/33-13-a-tags-and-annotations-policy-and-a-reporter-hook-up-point/tagged.spec.ts",
+ "voice": "lectures/33-13-code/voice",
+ "narration": "lectures/33-13-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/33-13/run/run.mp4",
+   "terminal": "lectures/33-13/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 16,
+   "marks": [
+    {
+     "line": 5,
+     "text": "{ tag: '@smoke' }",
+     "note": "a tag from the policy"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    5,
+    5
+   ],
+   "method": {
+    "signature": "export const TAG_POLICY: Record<string, string> = {",
+    "text": "tag-policy.ts lists the only two tags, @smoke and @regression, and one annotation type, issue."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 16,
+   "showLines": 51,
+   "marks": [
+    {
+     "line": 32,
+     "text": "tag: '@regression'",
+     "note": "may change data"
+    },
+    {
+     "line": 34,
+     "text": "type: 'issue'",
+     "note": "links a known problem"
+    },
+    {
+     "line": 49,
+     "text": "You do not have permission to do that.",
+     "note": "the API refuses"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 51,
+   "focus": [
+    29,
+    37
+   ],
+   "method": {
+    "signature": "onTestEnd(test: TestCase, result: TestResult)",
+    "text": "tag-reporter.ts counts each test's last attempt per tag and warns about tags not in the policy."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 51,
+   "focus": [
+    29,
+    37
+   ],
+   "method": {
+    "signature": "reporter: [['list'], ['./tag-reporter.ts']],",
+    "text": "tags.config.ts is the hook-up point: later integrations get one line in this array."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Tags and a reporter hook",
+   "points": [
+    "A written policy: which tags, what they mean",
+    "Tags and annotations in the details object",
+    "A reporter reads them at onTestEnd",
+    "The reporter array is the hook-up point"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Path aliases with tsconfig paths, and scripts"
+  }
+ ]
+}

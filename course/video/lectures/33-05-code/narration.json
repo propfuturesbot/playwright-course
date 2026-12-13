@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Sleeps creep in around modals, toasts and calendars. So each gets a component that does its own waiting. Before each test we sign in to a fresh workspace and fix today with set fixed time, because the calendar opens on today. Fill order picks Avery Abbot and a product."
+  },
+  {
+   "id": "c02",
+   "text": "The first test picks a due date next month, February the third, and the field shows Tuesday, February 3, 2026."
+  },
+  {
+   "id": "c03",
+   "text": "Pick opens the calendar and moves month by month until the title matches. After each click it waits for the month title to change. Then it clicks the day by its full name and waits for the field's data value. No sleeps."
+  },
+  {
+   "id": "c04",
+   "text": "The second test places an order: confirm in the Place order dialog, then the toast, Order ORD-1041 placed, is shown, and then it's gone. The third cancels the dialog and stays on the new order form."
+  },
+  {
+   "id": "c05",
+   "text": "Confirm clicks the button and returns only when the dialog is really hidden."
+  },
+  {
+   "id": "c06",
+   "text": "And the toast lives four seconds, so expect gone waits for it to be hidden with a ten second timeout, instead of the five second default."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "All three pass. The order test is the slow one, because it waits for the toast to go."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. The wait lives inside the component. A modal returns when it's hidden. A toast is checked while it's there, and after it's gone. And a date picker needs a fixed today."
+  },
+  {
+   "id": "c10",
+   "text": "Next, page objects with constructor-assigned locators. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

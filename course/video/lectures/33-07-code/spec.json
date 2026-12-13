@@ -1,0 +1,130 @@
+{
+ "lecture": "33-07",
+ "title": "Flows: tasks that cross pages",
+ "file": "place-order-flow.ts",
+ "code_from": "course/lessons/33-07-flows-tasks-that-cross-pages/flows/place-order-flow.ts",
+ "voice": "lectures/33-07-code/voice",
+ "narration": "lectures/33-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/33-07/run/run.mp4",
+   "terminal": "lectures/33-07/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 9,
+     "text": "asserts nothing",
+     "note": "checks belong to tests"
+    },
+    {
+     "line": 11,
+     "text": "export class PlaceOrderFlow",
+     "note": "a flow, not a test"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 17,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 24,
+     "text": "test.step(title",
+     "note": "one named step"
+    },
+    {
+     "line": 28,
+     "text": "waitForURL(/\\/customers\\/cus_\\d+$/)",
+     "note": "wait, don't check"
+    },
+    {
+     "line": 32,
+     "text": "orders.place(customer.name, productId)",
+     "note": "page two"
+    },
+    {
+     "line": 34,
+     "text": "return this.page.url().split('/').pop()!",
+     "note": "the new order's id"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 37,
+   "focus": [
+    30,
+    32
+   ],
+   "method": {
+    "signature": "async place(customerName: string, productId: string)",
+    "text": "new-order-page.ts picks the customer and product, clicks Place order and confirms in the modal."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 37,
+   "showLines": 63,
+   "marks": [
+    {
+     "line": 42,
+     "text": "placeOrderByApi(",
+     "note": "same state, no pages"
+    },
+    {
+     "line": 48,
+     "text": "api.post<Created>(",
+     "note": "the base API client"
+    },
+    {
+     "line": 58,
+     "text": "if (order.status !== 201) {",
+     "note": "setup failed, stop"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Flows",
+   "points": [
+    "A flow gets the app into a state",
+    "One test.step, one line in the report",
+    "Waits, but asserts nothing",
+    "Use the API when the UI isn't the point"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Fixtures as the wiring: mergeTests"
+  }
+ ]
+}

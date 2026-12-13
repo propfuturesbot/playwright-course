@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Every new teammate retyped the same setup: create a customer, then open a new order. So it becomes a flow. A flow gets the app into a state. It waits for each page, but it asserts nothing. The checks belong to the test."
+  },
+  {
+   "id": "c02",
+   "text": "For new customer wraps everything in one test step, Place an order for a new customer. It creates the customer on one page, waits for the customer's URL, then places the order on the next page and waits again. A step returns what its body returns, so the flow hands back the new order's id."
+  },
+  {
+   "id": "c03",
+   "text": "The page objects do the clicking. Place picks the customer, selects the product, clicks Place order, and confirms through the modal component."
+  },
+  {
+   "id": "c04",
+   "text": "And the same state through the API, with no pages at all: create the customer, then a placed order. If the order isn't created, it throws. That's not a check of the feature. A failed setup just stops here."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Both pass. Through the UI, the order id is ord zero four one, and its status shows Placed. Through the API, the order page shows Order ORD-1041, Placed. The test did the checking, not the flow."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. A flow gets the app into a state. Wrap it in one test step. It waits, but it doesn't assert. And reach the same state through the API when the journey isn't what you're testing."
+  },
+  {
+   "id": "c08",
+   "text": "Next, fixtures as the wiring, with merge tests. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

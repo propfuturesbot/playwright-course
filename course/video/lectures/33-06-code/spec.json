@@ -1,0 +1,125 @@
+{
+ "lecture": "33-06",
+ "title": "Page objects with constructor-assigned locators",
+ "file": "customers-page.ts",
+ "code_from": "course/lessons/33-06-page-objects-with-constructor-assigned-locators/pages/customers-page.ts",
+ "voice": "lectures/33-06-code/voice",
+ "narration": "lectures/33-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/33-06/run/run.mp4",
+   "terminal": "lectures/33-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 2,
+     "text": "TableComponent",
+     "note": "the table component"
+    },
+    {
+     "line": 8,
+     "text": "readonly page: Page;",
+     "note": "declared, not yet set"
+    },
+    {
+     "line": 11,
+     "text": "readonly table: TableComponent;",
+     "note": "a component inside"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 13,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 15,
+     "text": "this.page = page;",
+     "note": "set first"
+    },
+    {
+     "line": 16,
+     "text": "this.heading = page.getByRole('heading', {",
+     "note": "assigned in the constructor"
+    },
+    {
+     "line": 23,
+     "text": "new TableComponent(",
+     "note": "the customers table"
+    },
+    {
+     "line": 28,
+     "text": "getByRole('search', { name: 'Customer filters' })",
+     "note": "the search form"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 30,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 37,
+     "text": "this.filters.fill({ 'Search customers': text })",
+     "note": "fill by label"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 39,
+   "focus": [
+    36,
+    38
+   ],
+   "method": {
+    "signature": "await customers.search('Avery');",
+    "text": "customers-page.spec.ts searches through the page object and opens the new customer form."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Page objects",
+   "points": [
+    "Compose components, add page-level locators",
+    "Assign every locator in the constructor",
+    "Field initializers can throw since 1.65",
+    "Same as the docs' POM example"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Flows: tasks that cross pages"
+  }
+ ]
+}

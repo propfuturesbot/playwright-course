@@ -1,0 +1,130 @@
+{
+ "lecture": "33-02",
+ "title": "A base API client",
+ "file": "api-client.ts",
+ "code_from": "course/lessons/33-02-a-base-api-client/api/api-client.ts",
+ "voice": "lectures/33-02-code/voice",
+ "narration": "lectures/33-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/33-02/run/run.mp4",
+   "terminal": "lectures/33-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 9,
+     "text": "export type ApiResult",
+     "note": "one shape for every call"
+    },
+    {
+     "line": 10,
+     "text": "status: number;",
+     "note": "the status stays visible"
+    },
+    {
+     "line": 16,
+     "text": "private readonly context: APIRequestContext;",
+     "note": "one request context"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 20,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 26,
+     "text": "request.newContext({",
+     "note": "its own context"
+    },
+    {
+     "line": 27,
+     "text": "baseURL,",
+     "note": "set once"
+    },
+    {
+     "line": 28,
+     "text": "extraHTTPHeaders: { Authorization: `Bearer ${token}` }",
+     "note": "the token, set once"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 31,
+   "showLines": 60,
+   "marks": [
+    {
+     "line": 34,
+     "text": "this.read<T>(await this.context.get(path))",
+     "note": "no headers here"
+    },
+    {
+     "line": 50,
+     "text": "await this.context.dispose();",
+     "note": "clean up"
+    },
+    {
+     "line": 58,
+     "text": "return { status: response.status(), body };",
+     "note": "status and body"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 60,
+   "focus": [
+    22,
+    25
+   ],
+   "method": {
+    "signature": "api = await ApiClient.create(baseURL!, users.admin.token);",
+    "text": "api-client.spec.ts builds the client before each test with a fresh workspace's admin token."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "A base API client",
+   "points": [
+    "Base URL and token set once",
+    "Every call returns status and body",
+    "Tests still see the status code",
+    "Dispose the context when done"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Resource clients typed from OpenAPI"
+  }
+ ]
+}

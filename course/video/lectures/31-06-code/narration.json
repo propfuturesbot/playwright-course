@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "This test gets a fresh workspace and signs in. It opens a new order, picks Avery Abbot and a notebook, clicks Place order, and confirms in the Place order dialog."
+  },
+  {
+   "id": "c02",
+   "text": "Orderly's toast lives for four seconds. So we check it right after the click that shows it, in the Notifications region, with an assertion that retries: to contain text, Order ORD-1041 placed. Then the status reads Placed."
+  },
+  {
+   "id": "c03",
+   "text": "Then a slow next step. Orderly's delay switch makes every API call take four and a half seconds. We click Mark paid and give the Paid status a ten second timeout."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "It passes. The toast is caught while it's there, the order is placed, and after the slow call it's paid."
+  },
+  {
+   "id": "c06",
+   "text": "Now the wrong kind of assertion. Is visible reads the page once and never retries. Right after the click, the API hasn't answered yet, so there's no toast. Repeated ten times, it failed ten times out of ten: expected true, received false."
+  },
+  {
+   "id": "c07",
+   "text": "Put the web-first assertion back."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Is visible reads the page once. A web-first assertion retries until it's true. Check a short-lived toast right after the click that shows it. And repeat each shows a flaky check quickly."
+  },
+  {
+   "id": "c09",
+   "text": "Next, lab three: a network failure, a date, and a data collision. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

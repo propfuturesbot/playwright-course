@@ -1,0 +1,130 @@
+{
+ "lecture": "33-04",
+ "title": "Component objects 1: table and form",
+ "file": "table.ts",
+ "code_from": "course/lessons/33-04-component-objects-1-table-and-form/components/table.ts",
+ "voice": "lectures/33-04-code/voice",
+ "narration": "lectures/33-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/33-04/run/run.mp4",
+   "terminal": "lectures/33-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 11,
+     "text": "outside the table",
+     "note": "the pagination bar"
+    },
+    {
+     "line": 12,
+     "text": "constructor(root: Locator, pager: Locator)",
+     "note": "built from a root"
+    },
+    {
+     "line": 14,
+     "text": "root.getByRole('row')",
+     "note": "rows inside this table"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 17,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 21,
+     "text": "this.rows.filter({",
+     "note": "filter with has"
+    },
+    {
+     "line": 22,
+     "text": "getByRole('rowheader'",
+     "note": "the row's name cell"
+    },
+    {
+     "line": 31,
+     "text": "allInnerTexts()",
+     "note": "read the header titles"
+    },
+    {
+     "line": 38,
+     "text": ".nth(index)",
+     "note": "the column's position"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 39,
+   "showLines": 54,
+   "marks": [
+    {
+     "line": 47,
+     "text": "getByRole('button', { name: column })",
+     "note": "the header's sort button"
+    },
+    {
+     "line": 52,
+     "text": "name: 'Next'",
+     "note": "page forward"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 54,
+   "focus": [
+    5,
+    9
+   ],
+   "method": {
+    "signature": "async fill(values: Record<string, string>): Promise<void>",
+    "text": "form.ts: FormComponent takes a form's root and fills each field by its visible label."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Table and form components",
+   "points": [
+    "Build every locator from a root",
+    "Rows by row header, with filter({ has })",
+    "Fields by their visible label",
+    "Errors are accessible descriptions"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Component objects 2: modal, toast and date picker"
+  }
+ ]
+}

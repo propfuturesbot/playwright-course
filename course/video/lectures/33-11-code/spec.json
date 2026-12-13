@@ -1,0 +1,166 @@
+{
+ "lecture": "33-11",
+ "title": "Custom matchers: expect.extend and mergeExpects",
+ "file": "matchers.spec.ts",
+ "code_from": "course/lessons/33-11-custom-matchers-expect-extend-and-mergeexpects/matchers.spec.ts",
+ "voice": "lectures/33-11-code/voice",
+ "narration": "lectures/33-11-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/33-11/run/run.mp4",
+   "terminal": "lectures/33-11/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 4,
+   "marks": [
+    {
+     "line": 1,
+     "text": "from './expect'",
+     "note": "the merged expect"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 4,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "export const expect = mergeExpects(apiExpect, uiExpect);",
+    "text": "expect.ts merges the two matcher modules once; it's the only expect the spec imports."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 4,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "async toBeValidationError(response: APIResponse, field: string)",
+    "text": "api-matchers.ts passes on a 422 with the code validation_error and a message on that field."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 4,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 13,
+     "text": "toBeValidationError('email')",
+     "note": "one name for the check"
+    },
+    {
+     "line": 19,
+     "text": "not.toBeValidationError('email')",
+     "note": "the opposite check"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 20,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 27,
+     "text": "'ORD-1001'",
+     "note": "a draft in the seed"
+    },
+    {
+     "line": 29,
+     "text": "toShowOrderStatus('Draft')",
+     "note": "the domain check"
+    },
+    {
+     "line": 30,
+     "text": "not.toShowOrderStatus('Paid')",
+     "note": "the opposite"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "method",
+   "showLines": 31,
+   "focus": [
+    29,
+    30
+   ],
+   "method": {
+    "signature": "async toShowOrderStatus(row: Locator, status: string, options?: { timeout?: number })",
+    "text": "ui-matchers.ts checks the row's status cell with a web-first toHaveText, so it retries."
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "edit",
+   "edit": [
+    "  await expect(row).not.toShowOrderStatus('Paid');",
+    "  await expect(row).toShowOrderStatus('Paid');"
+   ],
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 30,
+     "text": "toShowOrderStatus('Paid')",
+     "note": "wrong on purpose"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "edit",
+   "edit": [
+    "  await expect(row).toShowOrderStatus('Paid');",
+    "  await expect(row).not.toShowOrderStatus('Paid');"
+   ],
+   "showLines": 31
+  },
+  {
+   "id": "c11",
+   "kind": "remember",
+   "heading": "Custom matchers",
+   "points": [
+    "expect.extend: one name for a domain check",
+    "Return pass, message and name",
+    "Read this.isNot so .not works",
+    "mergeExpects combines the modules"
+   ]
+  },
+  {
+   "id": "c12",
+   "kind": "outro",
+   "next": "Logging and attachments"
+  }
+ ]
+}

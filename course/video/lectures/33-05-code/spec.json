@@ -1,0 +1,156 @@
+{
+ "lecture": "33-05",
+ "title": "Component objects 2: modal, toast and date picker",
+ "file": "order-components.spec.ts",
+ "code_from": "course/lessons/33-05-component-objects-2-modal-toast-and-date-picker/order-components.spec.ts",
+ "voice": "lectures/33-05-code/voice",
+ "narration": "lectures/33-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/33-05/run/run.mp4",
+   "terminal": "lectures/33-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 13,
+     "text": "page.clock.setFixedTime",
+     "note": "the calendar opens on today"
+    },
+    {
+     "line": 14,
+     "text": "'/orders/new'",
+     "note": "the order form"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 24,
+   "showLines": 34,
+   "marks": [
+    {
+     "line": 26,
+     "text": "new DatePicker(page, 'Due date')",
+     "note": "found by its label"
+    },
+    {
+     "line": 28,
+     "text": "pick('2026-02-03')",
+     "note": "next month"
+    },
+    {
+     "line": 31,
+     "text": "'Tuesday, February 3, 2026'",
+     "note": "the field shows it"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 34,
+   "focus": [
+    28,
+    28
+   ],
+   "method": {
+    "signature": "async pick(iso: string): Promise<void>",
+    "text": "date-picker.ts moves month by month, waiting for the title to change, then clicks the day and waits for the field."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 34,
+   "showLines": 56,
+   "marks": [
+    {
+     "line": 40,
+     "text": "new ConfirmModal(page, 'Place order?')",
+     "note": "the named dialog"
+    },
+    {
+     "line": 45,
+     "text": "expectShown",
+     "note": "while it's there"
+    },
+    {
+     "line": 46,
+     "text": "expectGone",
+     "note": "after it's gone"
+    },
+    {
+     "line": 53,
+     "text": ".cancel()",
+     "note": "close without saving"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 56,
+   "focus": [
+    40,
+    42
+   ],
+   "method": {
+    "signature": "async confirm(button: string): Promise<void>",
+    "text": "modal.ts clicks the button, then waits until the dialog is hidden."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "method",
+   "showLines": 56,
+   "focus": [
+    45,
+    46
+   ],
+   "method": {
+    "signature": "async expectGone(text: string | RegExp): Promise<void>",
+    "text": "toast.ts waits for the message to be hidden, with a ten second timeout."
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Components with tricky timing",
+   "points": [
+    "The wait lives inside the component",
+    "Modal: return when it's hidden",
+    "Toast: shown, then gone",
+    "Date picker: fix today with the clock"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Page objects with constructor-assigned locators"
+  }
+ ]
+}

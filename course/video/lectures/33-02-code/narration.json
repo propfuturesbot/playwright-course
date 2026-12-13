@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Calling request dot post in every test repeats the headers and the parsing. So here's one thin client. Every call answers in the same shape, Api Result: a status and a body. The status is kept, so a test can still check a four twenty-two on purpose. The client holds one request context."
+  },
+  {
+   "id": "c02",
+   "text": "Create makes that context with request dot new context. The base URL and the bearer token go in here, once, as extra HTTP headers."
+  },
+  {
+   "id": "c03",
+   "text": "Get, post, put and delete just pass the path, and no call repeats a header. Dispose closes the context. And read turns every response into the same status and body."
+  },
+  {
+   "id": "c04",
+   "text": "The spec makes a fresh workspace before each test and builds the client with its admin token. The base URL comes from the config, not from a literal. After each test, it disposes the client."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "All three pass. The health endpoint answers two hundred and ok. A customer without an email is a four twenty-two, a validation error on the email field. And slash api slash me answers with the admin, so the token went with the call."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Set the base URL and the token once. Every call returns a status and a body. Tests still see the status code. And dispose the context when you're done."
+  },
+  {
+   "id": "c08",
+   "text": "Next, resource clients typed from OpenAPI. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

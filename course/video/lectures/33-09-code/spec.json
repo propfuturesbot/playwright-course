@@ -1,0 +1,159 @@
+{
+ "lecture": "33-09",
+ "title": "A workspace per worker and auth per role",
+ "file": "fixtures.ts",
+ "code_from": "course/lessons/33-09-a-workspace-per-worker-and-auth-per-role/fixtures.ts",
+ "voice": "lectures/33-09-code/voice",
+ "narration": "lectures/33-09-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/33-09/run/run.mp4",
+   "terminal": "lectures/33-09/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 34,
+   "marks": [
+    {
+     "line": 18,
+     "text": "type WorkerFixtures",
+     "note": "once per worker"
+    },
+    {
+     "line": 22,
+     "text": "type TestFixtures",
+     "note": "once per test"
+    },
+    {
+     "line": 34,
+     "text": "base.extend<TestFixtures, WorkerFixtures>",
+     "note": "worker types second"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 34,
+   "showLines": 57,
+   "marks": [
+    {
+     "line": 37,
+     "text": "{ playwright }",
+     "note": "worker-scoped too"
+    },
+    {
+     "line": 42,
+     "text": "workerInfo.parallelIndex",
+     "note": "named per worker"
+    },
+    {
+     "line": 48,
+     "text": "api.delete('/api/test/workspace'",
+     "note": "teardown when it ends"
+    },
+    {
+     "line": 55,
+     "text": "{ scope: 'worker' }",
+     "note": "one per worker"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 57,
+   "showLines": 81,
+   "marks": [
+    {
+     "line": 62,
+     "text": "for (const role of ['admin', 'manager', 'viewer'] as const)",
+     "note": "every role"
+    },
+    {
+     "line": 67,
+     "text": "api.post('/api/auth/login'",
+     "note": "sign in by API"
+    },
+    {
+     "line": 74,
+     "text": "api.storageState({ path: files[role] })",
+     "note": "saved to a file"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 81,
+   "showLines": 110,
+   "marks": [
+    {
+     "line": 85,
+     "text": "request.post('/api/test/reset'",
+     "note": "back to the seed"
+    },
+    {
+     "line": 92,
+     "text": "{ auto: true }",
+     "note": "runs for every test"
+    },
+    {
+     "line": 97,
+     "text": "storageState: authFiles.admin",
+     "note": "already signed in"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 110,
+   "focus": [
+    103,
+    109
+   ],
+   "method": {
+    "signature": "test('admin and viewer side by side', async ({ adminPage, viewerPage }) => {",
+    "text": "customers.spec.ts asks for both pages: the viewer is refused a delete, the admin still sees the customer."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Isolation per worker and role",
+   "points": [
+    "scope worker: one workspace per worker",
+    "Reset to the seed before each test",
+    "Storage state per role, no login form",
+    "Two roles, two contexts, one test"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Data builders"
+  }
+ ]
+}

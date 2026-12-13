@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's the page object for the customers page, already fixed. Every locator starts from a role. The New customer link is found by its real label, New customer. And the table is found by its name, Customers."
+  },
+  {
+   "id": "c02",
+   "text": "Actions for takes a customer's name. It starts inside the table, takes the rows, filters them down to the one with that name, and only then finds its Actions for button. One row, one button."
+  },
+  {
+   "id": "c03",
+   "text": "The lab spec uses it twice. The first test clicks New customer and expects the New customer heading. The second opens the actions of Avery Abbot and expects the Edit menu item."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass. The new customer form opens, and Avery Abbot's menu shows Edit. Now let's see the two mistakes this file was fixed from."
+  },
+  {
+   "id": "c06",
+   "text": "First, a label that doesn't exist: Add customer. The click doesn't fail straight away. It waits, until the test timeout, and the call log says: waiting for get by role link, name Add customer. Nothing ever matched. A longer timeout would only make it wait longer. The fix is the real label."
+  },
+  {
+   "id": "c07",
+   "text": "Put the real label back."
+  },
+  {
+   "id": "c08",
+   "text": "Second, a button locator that isn't scoped to a row. Now it fails at once, before any waiting: a strict mode violation. The locator resolved to ten elements, one Actions for button per row, from Avery Abbot down to Blake Holloway. Dot first would hide that, and the docs don't recommend it. Scope the locator to the row instead."
+  },
+  {
+   "id": "c09",
+   "text": "Put the scoped version back."
+  },
+  {
+   "id": "c10",
+   "text": "So, remember. No match means the call log waits and then times out. Too many matches is a strict mode violation, straight away. Fix the label, not the timeout. And scope the locator to the row, don't reach for dot first."
+  },
+  {
+   "id": "c11",
+   "text": "Next, lab two: a race with a toast. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

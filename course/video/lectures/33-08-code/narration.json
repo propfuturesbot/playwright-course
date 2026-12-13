@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "New customers page of page in every test is construction noise. And one giant fixtures file becomes a merge conflict magnet. So this spec imports test and expect from one place: the fixtures folder."
+  },
+  {
+   "id": "c02",
+   "text": "Its index file merges three small modules with merge tests, once, and re-exports test and expect."
+  },
+  {
+   "id": "c03",
+   "text": "All three build on one shared base. It makes a fresh workspace per test, and overrides page so it's already signed in as that workspace's admin."
+  },
+  {
+   "id": "c04",
+   "text": "The pages module builds each page object from that page. The API module builds the client with the admin's token, and the flows module builds the place order flow."
+  },
+  {
+   "id": "c05",
+   "text": "Now a test just asks by name: api and customers page. It creates Noor Haddad through the API, expects a two oh one, then searches the customers page and expects Noor's row."
+  },
+  {
+   "id": "c06",
+   "text": "The second test asks for place order and page, runs the flow for a new customer, and expects the status Placed. Fixtures are lazy, so the first test never builds the flow, and this one never builds the API client."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "Both pass. The customer made by API shows in the table, and the order for a new customer is placed."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Write small fixture modules on one shared base. Merge tests combines them once. A spec asks for what it needs by name. And fixtures are lazy, so nothing unused gets built."
+  },
+  {
+   "id": "c10",
+   "text": "Next, a workspace per worker, and auth per role. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

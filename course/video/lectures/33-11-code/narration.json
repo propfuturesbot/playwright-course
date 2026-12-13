@@ -1,0 +1,52 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The team checked validation errors five different ways. A custom matcher gives one name and one failure message. This spec imports its expect from our own expect file."
+  },
+  {
+   "id": "c02",
+   "text": "That file merges two matcher modules with merge expects, once."
+  },
+  {
+   "id": "c03",
+   "text": "The API module adds to be validation error. It passes on a four twenty-two with the code validation error and a message on that field. Like every matcher, it returns pass, a message and a name, and it reads this dot is not, so dot not works."
+  },
+  {
+   "id": "c04",
+   "text": "The first test posts a customer with a bad email and expects a validation error on email. Then a good email, and dot not: no validation error."
+  },
+  {
+   "id": "c05",
+   "text": "The second test opens the orders, finds the row for ORD-1001, a draft in every seeded workspace, and expects it to show Draft, and not Paid."
+  },
+  {
+   "id": "c06",
+   "text": "The UI module adds to show order status. It checks the row's status cell with a web-first to have text inside, so it retries."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "Both pass. The bad email is a validation error, the good one isn't, and the order row shows its status."
+  },
+  {
+   "id": "c09",
+   "text": "Now drop the not. The matcher waits first, like a web-first assertion, then fails with its own message: to show order status, expected Paid, received Draft."
+  },
+  {
+   "id": "c10",
+   "text": "Put the not back."
+  },
+  {
+   "id": "c11",
+   "text": "So, remember. Expect dot extend gives a domain check one name. Return pass, a message and a name. Read this dot is not, so dot not works. And merge expects combines the modules into one expect."
+  },
+  {
+   "id": "c12",
+   "text": "Next, logging and attachments. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

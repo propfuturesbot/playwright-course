@@ -1,0 +1,151 @@
+{
+ "lecture": "31-05",
+ "title": "Lab 1: a bad locator and a strictness violation",
+ "file": "customers-page.ts",
+ "code_from": "course/lessons/31-05-lab-1-a-bad-locator-and-a-strictness-violation/customers-page.ts",
+ "voice": "lectures/31-05-code/voice",
+ "narration": "lectures/31-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/31-05/run/run.mp4",
+   "terminal": "lectures/31-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 17,
+     "text": "name: 'New customer',",
+     "note": "the label users see"
+    },
+    {
+     "line": 19,
+     "text": "getByRole('table', { name: 'Customers' })",
+     "note": "the table by name"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 21,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 28,
+     "text": "return this.table",
+     "note": "start inside the table"
+    },
+    {
+     "line": 30,
+     "text": ".filter({ hasText: name })",
+     "note": "one row only"
+    },
+    {
+     "line": 31,
+     "text": "/^Actions for/",
+     "note": "that row's button"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 33,
+   "focus": [
+    27,
+    31
+   ],
+   "method": {
+    "signature": "await customers.actionsFor('Avery Abbot').click();",
+    "text": "customers-lab.spec.ts has two tests: one clicks New customer, one opens the actions of Avery Abbot."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "      name: 'New customer',",
+    "      name: 'Add customer',"
+   ],
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 17,
+     "text": "'Add customer'",
+     "note": "no such link"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "      name: 'Add customer',",
+    "      name: 'New customer',"
+   ],
+   "showLines": 33
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "    return this.table\n      .getByRole('row')\n      .filter({ hasText: name })\n      .getByRole('button', { name: /^Actions for/ });",
+    "    return this.page.getByRole('button', { name: /Actions for/ });"
+   ],
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 28,
+     "text": "this.page.getByRole('button'",
+     "note": "the whole page"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "edit",
+   "edit": [
+    "    return this.page.getByRole('button', { name: /Actions for/ });",
+    "    return this.table\n      .getByRole('row')\n      .filter({ hasText: name })\n      .getByRole('button', { name: /^Actions for/ });"
+   ],
+   "showLines": 33
+  },
+  {
+   "id": "c10",
+   "kind": "remember",
+   "heading": "Two locator failures",
+   "points": [
+    "No match: the call log waits, then times out",
+    "Too many matches: a strict mode violation",
+    "Fix the label, not the timeout",
+    "Scope to the row, don't reach for first()"
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "outro",
+   "next": "Lab 2: a race with a toast"
+  }
+ ]
+}

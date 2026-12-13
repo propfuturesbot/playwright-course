@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The customers page object composes the two components we built: a table and a form. The fields are only declared here. Nothing is assigned yet."
+  },
+  {
+   "id": "c02",
+   "text": "Everything is assigned in the constructor. Why? Since version one sixty-five, Playwright follows use define for class fields. A field initializer that reads the constructor's page runs before page is set, and it throws: cannot read properties of undefined, reading get by role. In the constructor it's safe. Then the heading, the New customer link, the table component, and a form component on the Customer filters search form."
+  },
+  {
+   "id": "c03",
+   "text": "Go to opens the page. Search fills the Search customers field, through the form component."
+  },
+  {
+   "id": "c04",
+   "text": "The spec searches for Avery and expects Avery Abbot's row and page one of one. The second test clicks the New customer link and lands on the new customer form."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Both pass. The search finds Avery Abbot on a single page, and the link opens the form."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. A page object composes components and adds a few page-level locators. Assign every locator in the constructor. A field initializer that reads a constructor parameter can throw since one sixty-five. And the constructor way is what the docs do."
+  },
+  {
+   "id": "c08",
+   "text": "Next, flows: tasks that cross pages. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

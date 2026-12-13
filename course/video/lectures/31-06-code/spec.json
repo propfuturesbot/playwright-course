@@ -1,0 +1,127 @@
+{
+ "lecture": "31-06",
+ "title": "Lab 2: a race with a toast and the wrong kind of assertion",
+ "file": "order-toast.spec.ts",
+ "code_from": "course/lessons/31-06-lab-2-a-race-with-a-toast-and-the-wrong-kind-of-assertion/order-toast.spec.ts",
+ "voice": "lectures/31-06-code/voice",
+ "narration": "lectures/31-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/31-06/run/run.mp4",
+   "terminal": "lectures/31-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 9,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 22,
+     "text": "getByRole('dialog', { name: 'Place order?' })",
+     "note": "confirm in the dialog"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 25,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 28,
+     "text": "getByRole('status', {",
+     "note": "the toast region"
+    },
+    {
+     "line": 31,
+     "text": "toContainText('Order ORD-1041 placed')",
+     "note": "retries until it's there"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 33,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 36,
+     "text": "'orderly.delay', '4500'",
+     "note": "every call slowed"
+    },
+    {
+     "line": 40,
+     "text": "timeout: 10_000",
+     "note": "room for the slow call"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "  await expect(toasts).toContainText('Order ORD-1041 placed');",
+    "  expect(\n    await toasts.getByText('Order ORD-1041 placed').isVisible(),\n  ).toBe(true);"
+   ],
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 32,
+     "text": "isVisible()",
+     "note": "reads the page once"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "  expect(\n    await toasts.getByText('Order ORD-1041 placed').isVisible(),\n  ).toBe(true);",
+    "  await expect(toasts).toContainText('Order ORD-1041 placed');"
+   ],
+   "showLines": 42
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Toasts and timing",
+   "points": [
+    "isVisible() reads the page once",
+    "A web-first assertion retries",
+    "Check a toast right after its click",
+    "--repeat-each shows a flake fast"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Lab 3: network, time and data"
+  }
+ ]
+}
