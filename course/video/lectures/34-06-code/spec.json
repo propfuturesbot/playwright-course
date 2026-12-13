@@ -1,0 +1,182 @@
+{
+ "lecture": "34-06",
+ "title": "The API suite",
+ "file": "api.spec.ts",
+ "code_from": "course/lessons/34-06-the-api-suite/api.spec.ts",
+ "voice": "lectures/34-06-code/voice",
+ "narration": "lectures/34-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/34-06/run/run.mp4",
+   "terminal": "lectures/34-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 4,
+     "text": "from './api-expect'",
+     "note": "our extended expect"
+    },
+    {
+     "line": 6,
+     "text": "customerShape, pageShape",
+     "note": "the expected shapes"
+    },
+    {
+     "line": 15,
+     "text": "users.admin.token",
+     "note": "a bearer token"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    15,
+    15
+   ],
+   "method": {
+    "signature": "create(data: Body)",
+    "text": "clients.ts has one thin client per API, one method per endpoint, sending the bearer token, with no assertions inside."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 17,
+   "showLines": 53,
+   "marks": [
+    {
+     "line": 26,
+     "text": "toBe(201)",
+     "note": "two oh one, created"
+    },
+    {
+     "line": 28,
+     "text": "toEqual(customerShape)",
+     "note": "the whole shape"
+    },
+    {
+     "line": 30,
+     "text": "headers()['location']",
+     "note": "its new address"
+    },
+    {
+     "line": 41,
+     "text": "toHaveErrorCode(422, 'validation_error')",
+     "note": "status and code"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 53,
+   "focus": [
+    41,
+    41
+   ],
+   "method": {
+    "signature": "async toHaveErrorCode(response: APIResponse, status: number, code: string)",
+    "text": "api-expect.ts extends expect with one custom matcher that checks the status and the error code together."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 53,
+   "showLines": 87,
+   "marks": [
+    {
+     "line": 58,
+     "text": "{ tier: 'gold' }, etag",
+     "note": "first update wins"
+    },
+    {
+     "line": 65,
+     "text": "412, 'precondition_failed'",
+     "note": "the stale one"
+    },
+    {
+     "line": 70,
+     "text": "page: 3,",
+     "note": "the third page"
+    },
+    {
+     "line": 82,
+     "text": "toHaveLength(10)",
+     "note": "ten left over"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 87,
+   "showLines": 121,
+   "marks": [
+    {
+     "line": 94,
+     "text": "new OrdersClient(",
+     "note": "the orders client"
+    },
+    {
+     "line": 101,
+     "text": "discountPercent: 10",
+     "note": "ten percent off"
+    },
+    {
+     "line": 109,
+     "text": "total: 34020",
+     "note": "computed by the server"
+    },
+    {
+     "line": 115,
+     "text": "move('ord_001', 'shipped')",
+     "note": "draft to shipped"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "The API suite",
+   "points": [
+    "Check the body and the errors, not only the status",
+    "Thin clients, no assertions inside",
+    "Shapes catch a wrong type or a missing field",
+    "A custom matcher for status and error code"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Hybrid tests: act in one place, check in the other"
+  }
+ ]
+}

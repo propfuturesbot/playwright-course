@@ -1,0 +1,122 @@
+{
+ "lecture": "34-07",
+ "title": "Hybrid tests: act in one place, check in the other",
+ "file": "hybrid.spec.ts",
+ "code_from": "course/lessons/34-07-hybrid-tests-act-in-one-place-check-in-the-other/hybrid.spec.ts",
+ "voice": "lectures/34-07-code/voice",
+ "narration": "lectures/34-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/34-07/run/run.mp4",
+   "terminal": "lectures/34-07/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 5,
+     "text": "type Order",
+     "note": "what the API returns"
+    },
+    {
+     "line": 13,
+     "text": "signIn(page, users.admin)",
+     "note": "one sign-in"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 15,
+   "showLines": 45,
+   "marks": [
+    {
+     "line": 21,
+     "text": "test.step('API: create it'",
+     "note": "act by API"
+    },
+    {
+     "line": 26,
+     "text": "status: 'placed'",
+     "note": "a placed order"
+    },
+    {
+     "line": 33,
+     "text": "test.step('UI: find it on the orders page'",
+     "note": "check in the UI"
+    },
+    {
+     "line": 41,
+     "text": "toContainText('Avery Ingram')",
+     "note": "the right customer"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 45,
+   "showLines": 78,
+   "marks": [
+    {
+     "line": 49,
+     "text": "test.step('UI: delete Avery Ingram'",
+     "note": "act in the UI"
+    },
+    {
+     "line": 51,
+     "text": "dialog.accept()",
+     "note": "accept the confirm"
+    },
+    {
+     "line": 62,
+     "text": "toBe(404)",
+     "note": "gone from the API"
+    },
+    {
+     "line": 72,
+     "text": "method: 'DELETE',",
+     "note": "in the audit log"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Hybrid tests",
+   "points": [
+    "Act through one door, check through the other",
+    "page.request shares the page's sign-in",
+    "Name each step for the door it uses",
+    "UI proves the screen, API proves the data"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Visual and accessibility suites, and the smoke and regression split"
+  }
+ ]
+}

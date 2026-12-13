@@ -1,0 +1,159 @@
+{
+ "lecture": "34-05",
+ "title": "Roles: admin, manager and viewer",
+ "file": "roles.spec.ts",
+ "code_from": "course/lessons/34-05-roles-admin-manager-and-viewer/roles.spec.ts",
+ "voice": "lectures/34-05-code/voice",
+ "narration": "lectures/34-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/34-05/run/run.mp4",
+   "terminal": "lectures/34-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 5,
+   "marks": [
+    {
+     "line": 1,
+     "text": "from './role-fixtures'",
+     "note": "our own test"
+    },
+    {
+     "line": 4,
+     "text": "'/customers/cus_021'",
+     "note": "Avery Ingram"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 5,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "adminPage: async ({ browser, users }, use) => {",
+    "text": "role-fixtures.ts makes one fresh workspace per test and one signed-in page per role, each in its own browser context."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 5,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 9,
+     "text": "viewerPage: page",
+     "note": "the viewer's page"
+    },
+    {
+     "line": 12,
+     "text": "dialog.accept()",
+     "note": "accept the confirm"
+    },
+    {
+     "line": 20,
+     "text": "toBe(403)",
+     "note": "the server refuses"
+    },
+    {
+     "line": 23,
+     "text": "'You do not have permission to do that.'",
+     "note": "the UI says so"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 28,
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 33,
+     "text": "viewerPage.request.delete(",
+     "note": "the viewer, by API"
+    },
+    {
+     "line": 38,
+     "text": "code: 'forbidden'",
+     "note": "the error code"
+    },
+    {
+     "line": 44,
+     "text": "toBe(200)",
+     "note": "the admin may"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 46,
+   "showLines": 69,
+   "marks": [
+    {
+     "line": 48,
+     "text": "adminPage,",
+     "note": "two roles"
+    },
+    {
+     "line": 49,
+     "text": "managerPage,",
+     "note": "two contexts"
+    },
+    {
+     "line": 59,
+     "text": "fill('Ingram Freight')",
+     "note": "the admin edits"
+    },
+    {
+     "line": 65,
+     "text": "managerPage.reload()",
+     "note": "the manager reloads"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Roles",
+   "points": [
+    "One signed-in page per role, as fixtures",
+    "Each role gets its own browser context",
+    "Check each difference once, in the UI and the API",
+    "Two roles can share one test"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "The API suite"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's the roles spec. Test and expect come from our role fixtures, not straight from Playwright. And every test uses one customer, Avery Ingram, who has no orders, so an admin may delete that customer."
+  },
+  {
+   "id": "c02",
+   "text": "The fixtures make one fresh workspace per test, and one signed-in page per role: admin page, manager page and viewer page. Each one has its own browser context, so its own cookies."
+  },
+  {
+   "id": "c03",
+   "text": "First, the viewer. The UI doesn't hide the delete button from a viewer, so the viewer presses Delete customer and accepts the browser's confirm. We wait for the DELETE call: it answers four oh three. The toast says You do not have permission to do that, and Avery Ingram is still there."
+  },
+  {
+   "id": "c04",
+   "text": "The same refusal, checked at the API. The viewer's DELETE is four oh three, with the error code forbidden. Right next to it, the admin's DELETE is two hundred. One difference, checked once."
+  },
+  {
+   "id": "c05",
+   "text": "The last test uses two roles at once. The manager opens the customer and sees Granite Peak Tools. The admin, in another context, changes the company to Ingram Freight and saves. The manager reloads, and sees Ingram Freight."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "All three pass. The viewer is refused in the UI and at the API, and the admin's change shows up for the manager."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Make one signed-in page per role, as fixtures. Each role gets its own browser context. Check each difference once, in the UI and at the API, instead of copying every test three times. And two roles can share one test."
+  },
+  {
+   "id": "c09",
+   "text": "Next, the API suite. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

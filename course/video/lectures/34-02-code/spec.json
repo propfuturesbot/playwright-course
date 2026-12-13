@@ -1,0 +1,143 @@
+{
+ "lecture": "34-02",
+ "title": "Orders: forms, dates and a multi-page flow",
+ "file": "orders.spec.ts",
+ "code_from": "course/lessons/34-02-orders-forms-dates-and-a-multi-page-flow/orders.spec.ts",
+ "voice": "lectures/34-02-code/voice",
+ "narration": "lectures/34-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/34-02/run/run.mp4",
+   "terminal": "lectures/34-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 16,
+   "marks": [
+    {
+     "line": 8,
+     "text": "new Date('2026-01-15T12:00:00Z')",
+     "note": "the seed day"
+    },
+    {
+     "line": 13,
+     "text": "users.manager",
+     "note": "signed in as manager"
+    },
+    {
+     "line": 14,
+     "text": "page.clock.setFixedTime(today)",
+     "note": "today, pinned"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    8,
+    8
+   ],
+   "method": {
+    "signature": "async create(request: APIRequestContext): Promise<Customer>",
+    "text": "CustomerBuilder has sensible defaults and saves the customer with a POST to the customers API."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 16,
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 25,
+     "text": "create(page.request)",
+     "note": "setup through the API"
+    },
+    {
+     "line": 27,
+     "text": "new OrderFlow(page).place({",
+     "note": "only the order in UI"
+    },
+    {
+     "line": 31,
+     "text": "'Sunday, January 18, 2026'",
+     "note": "the calendar day"
+    },
+    {
+     "line": 40,
+     "text": "getByText('Due in 3 days')",
+     "note": "same on every run"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 44,
+   "focus": [
+    27,
+    32
+   ],
+   "method": {
+    "signature": "async place(order: NewOrder): Promise<void>",
+    "text": "OrderFlow wraps each part of the order form in a test.step, so the report reads like the scenario."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 44,
+   "showLines": 66,
+   "marks": [
+    {
+     "line": 47,
+     "text": "timezoneId: 'Pacific/Kiritimati'",
+     "note": "already January sixteenth"
+    },
+    {
+     "line": 63,
+     "text": "getByText('Due in 3 days')",
+     "note": "still UTC days"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Orders with dates",
+   "points": [
+    "Set up through the API, act in the UI",
+    "A builder changes only what a test needs",
+    "page.clock.setFixedTime pins today",
+    "timezoneId changes the browser only"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Files: upload and download"
+  }
+ ]
+}

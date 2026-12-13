@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The team's wiki went stale, so the docs move into the repo, beside the code. Three short files: Architecture, with the layers and a where does it go table. Best practices, each rule with a bad and a good example. And Adopting, the steps a new team follows. A doc that names a deleted file is the first sign it's stale. So this check reads all three."
+  },
+  {
+   "id": "c02",
+   "text": "The helper finds every path in a doc, a backticked word with a slash or a file ending. Then it keeps the ones that exist neither next to the doc nor from the repo root."
+  },
+  {
+   "id": "c03",
+   "text": "One test per doc. It needs no browser, it only reads files. Each doc must name at least one path, and the list of missing paths must be empty."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass, one per doc. Every file the docs name still exists."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Keep the docs beside the code, so they change in the same pull request. Three files: architecture, best practices, and adopting. And a check that fails when a doc names a file that isn't there."
+  },
+  {
+   "id": "c07",
+   "text": "Next, the interview corner: guardrails and quality gates. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

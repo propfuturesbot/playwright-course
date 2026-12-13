@@ -1,0 +1,132 @@
+{
+ "lecture": "34-03",
+ "title": "Files: upload and download",
+ "file": "files.spec.ts",
+ "code_from": "course/lessons/34-03-files-upload-and-download/files.spec.ts",
+ "voice": "lectures/34-03-code/voice",
+ "narration": "lectures/34-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/34-03/run/run.mp4",
+   "terminal": "lectures/34-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 18,
+     "text": "'/customers/cus_021'",
+     "note": "a customer's page"
+    },
+    {
+     "line": 22,
+     "text": "setInputFiles({",
+     "note": "a file in memory"
+    },
+    {
+     "line": 25,
+     "text": "Buffer.from(text)",
+     "note": "the content we know"
+    },
+    {
+     "line": 29,
+     "text": "'File uploaded'",
+     "note": "the toast"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 30,
+   "showLines": 45,
+   "marks": [
+    {
+     "line": 36,
+     "text": "page.waitForEvent('download')",
+     "note": "wait before the click"
+    },
+    {
+     "line": 38,
+     "text": "await downloadPromise",
+     "note": "then take it"
+    },
+    {
+     "line": 42,
+     "text": "download.saveAs(saved)",
+     "note": "save it"
+    },
+    {
+     "line": 43,
+     "text": "toBe(text)",
+     "note": "same content"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 45,
+   "showLines": 87,
+   "marks": [
+    {
+     "line": 53,
+     "text": "Buffer.alloc(2 * 1024 * 1024 + 1)",
+     "note": "one byte too big"
+    },
+    {
+     "line": 57,
+     "text": "'scan.pdf is larger than 2 MB.'",
+     "note": "the size error"
+    },
+    {
+     "line": 73,
+     "text": "testInfo.attach('customers.csv'",
+     "note": "into the report"
+    },
+    {
+     "line": 80,
+     "text": "toBe(await api.text())",
+     "note": "same as the API"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Files",
+   "points": [
+    "Check what's inside, not only that it arrived",
+    "Start waiting for the download before the click",
+    "setInputFiles takes a buffer: no file on disk",
+    "Attach the file to the report"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Dashboard: live data and slow data"
+  }
+ ]
+}

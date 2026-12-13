@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "API tests are quick, and precise about what broke. But only if they check bodies and errors, not just status codes. Expect comes from our own file, with one extra matcher. The shapes come from another. And before each test, a fresh workspace and a customers client with the admin's bearer token."
+  },
+  {
+   "id": "c02",
+   "text": "The clients are thin: one per API, one method per endpoint, and each sends the bearer token. There are no assertions inside. The tests do the checking."
+  },
+  {
+   "id": "c03",
+   "text": "Create returns two oh one. Then the body must equal the customer shape, so a wrong type or a missing field fails. The name is right and it's version one, and the location header points at the new customer. A bad email is a four twenty-two that names the email field. And a duplicate email is a four oh nine."
+  },
+  {
+   "id": "c04",
+   "text": "That's our custom matcher, to have error code. It checks the status and the error code together, and its message says what was expected and what came back."
+  },
+  {
+   "id": "c05",
+   "text": "A stale update: read customer one with its etag, update it once, then try again with the same etag. The second one is refused with four twelve. Then paging: page three of twenty-five. Sixty customers in total, so the last page has ten, and every one of them must match the customer shape."
+  },
+  {
+   "id": "c06",
+   "text": "Orders, with their own client. Two task chairs with ten percent off: the server computes the subtotal and the total, in cents. And order one is a draft. A draft can't jump to shipped, so that's a four oh nine, illegal status transition."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "All seven pass, and no browser was needed. Create, validation, duplicate, stale update, paging, the total, and the illegal status move."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Check the body and the errors, not only the status code. Keep clients thin, with no assertions inside. A shape catches a wrong type or a missing field. And a custom matcher checks the status and the error code together."
+  },
+  {
+   "id": "c10",
+   "text": "Next, hybrid tests: act in one place, check in the other. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "lecture": "35-05",
+ "title": "Docs in the repo: ARCHITECTURE, BEST-PRACTICES, ADOPTING",
+ "file": "docs-check.spec.ts",
+ "code_from": "course/lessons/35-05-docs-in-the-repo-architecture-best-practices-adopting/docs-check.spec.ts",
+ "voice": "lectures/35-05-code/voice",
+ "narration": "lectures/35-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/35-05/run/run.mp4",
+   "terminal": "lectures/35-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 5,
+     "text": "join(__dirname, '..', '..', '..')",
+     "note": "the repo root"
+    },
+    {
+     "line": 7,
+     "text": "'ARCHITECTURE.md'",
+     "note": "how it's built"
+    },
+    {
+     "line": 8,
+     "text": "'BEST-PRACTICES.md'",
+     "note": "the rules"
+    },
+    {
+     "line": 9,
+     "text": "'ADOPTING.md'",
+     "note": "how to start"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 11,
+   "focus": [
+    3,
+    3
+   ],
+   "method": {
+    "signature": "export function missingPaths(doc: string, repo: string): string[]",
+    "text": "doc-paths.ts finds every backticked path in a doc and keeps the ones found neither beside the doc nor from the repo root."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 11,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 13,
+     "text": "for (const name of docs)",
+     "note": "one test per doc"
+    },
+    {
+     "line": 17,
+     "text": "toBeGreaterThan(0)",
+     "note": "at least one path"
+    },
+    {
+     "line": 18,
+     "text": "toEqual([])",
+     "note": "nothing missing"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Docs in the repo",
+   "points": [
+    "Docs live beside the code",
+    "They change in the same pull request",
+    "Architecture, best practices, adopting",
+    "A check fails when a doc names a missing file"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: guardrails and quality gates"
+  }
+ ]
+}

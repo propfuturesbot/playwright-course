@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orders need a customer and a date, so setup matters here. Before each test we get a fresh workspace and sign in as the manager. Then page dot clock dot set fixed time pins the browser's today to January fifteenth, the day the database is seeded for. Timers keep running, but today never moves."
+  },
+  {
+   "id": "c02",
+   "text": "The customer comes from a builder. It has sensible defaults, so a test changes only what it cares about, and create saves it with a POST to the customers API."
+  },
+  {
+   "id": "c03",
+   "text": "Here's the first test. The builder makes Mara Quill through page dot request, which carries the page's session cookie. That's the chopped ingredients. Only the cooking happens in the UI: the order flow places an order for two task chairs, due on Sunday, January eighteenth. Then we expect the order heading, a total of three hundred seventy-eight dollars, and Due in three days, with the absolute date in its title."
+  },
+  {
+   "id": "c04",
+   "text": "The order flow does the UI part, and wraps each piece in a test step: open the form, pick the customer, add the line, choose the due date in the calendar, and place the order. So the report reads like the scenario."
+  },
+  {
+   "id": "c05",
+   "text": "The second test runs far east of UTC, in Kiritimati, where it's already two in the morning on January sixteenth. Same order flow, a bookshelf this time, same due day. And the label still says Due in three days, because it counts days in UTC."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "Both pass. The manager places the order due in three days, and the far east time zone gives the same label."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Set up through the API, and use the UI only for the steps you're testing. A builder lets each test change only what it needs. Page dot clock dot set fixed time pins today. And time zone ID changes the browser's time zone, nothing else."
+  },
+  {
+   "id": "c09",
+   "text": "Next, files: upload and download. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

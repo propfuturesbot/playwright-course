@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A UI test proves the screen changed, not that the data was saved. An API test proves the data, not that a user can see it. So these tests use both doors. And one sign-in serves both: sign in puts the session cookie in the page's context, and page dot request uses that same context."
+  },
+  {
+   "id": "c02",
+   "text": "The first test acts through the API. A step called API create it posts an order for Avery Ingram, one task chair, placed, and returns the order. Then a UI step opens the orders page, finds the row by the order number, and expects Avery Ingram and Placed."
+  },
+  {
+   "id": "c03",
+   "text": "The second test goes the other way. In the UI, delete Avery Ingram and accept the browser's confirm. Then the API: the customer is four oh four. And the audit log, read through the API, holds the DELETE of that customer with status two hundred. Each step's name says which door it uses."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass. The order made through the API shows in the table, and the customer deleted in the UI is gone from the API and in the audit log."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Act through one door, and check through the other. Page dot request shares the page's sign-in. Name each step for the door it uses. The UI proves what the user sees, and the API proves what was saved."
+  },
+  {
+   "id": "c07",
+   "text": "Next, the visual and accessibility suites, and the smoke and regression split. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Each test gets a fresh workspace and signs in as the admin. The first one opens a customer's Files tab and uploads a file. But there's no file on disk: set input files takes a name, a MIME type and a buffer, built from a line of text we know. Then we wait for File uploaded."
+  },
+  {
+   "id": "c02",
+   "text": "Now download it again. We start waiting for the download event before the click, or the event can be missed. Click Download, then await the promise. Check the suggested file name, save it into the test's output folder, and read it back. The content must be exactly the text we uploaded."
+  },
+  {
+   "id": "c03",
+   "text": "The second test sends a file one byte over two megabytes, and expects the alert, scan dot PDF is larger than two megabytes, and still no files. The third exports customers as CSV, the same way: wait, click, save. It attaches the file to the report, then compares it with the API's export, byte for byte. A header row and sixty customers make sixty-one rows."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass. The uploaded file comes back with the same content, the big file is refused, and the CSV matches the API."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Check what's inside the file, not only that one arrived. Start waiting for the download before the click. Set input files takes a buffer, so you don't need a file on disk. And attach the file to the report, so you can see it."
+  },
+  {
+   "id": "c07",
+   "text": "Next, the dashboard: live data and slow data. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "lecture": "34-01",
+ "title": "From feature to scenarios to tests: customers",
+ "file": "customers.spec.ts",
+ "code_from": "course/lessons/34-01-from-feature-to-scenarios-to-tests-customers/customers.spec.ts",
+ "voice": "lectures/34-01-code/voice",
+ "narration": "lectures/34-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/34-01/run/run.mp4",
+   "terminal": "lectures/34-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 4,
+     "text": "CustomersTable",
+     "note": "the table component"
+    },
+    {
+     "line": 5,
+     "text": "CustomerForm",
+     "note": "the form component"
+    },
+    {
+     "line": 11,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 12,
+     "text": "signIn(page, users.admin)",
+     "note": "signed in by API"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 14,
+   "showLines": 47,
+   "marks": [
+    {
+     "line": 16,
+     "text": "tag: '@smoke'",
+     "note": "a smoke scenario"
+    },
+    {
+     "line": 28,
+     "text": "name: 'Noor Haddad', level: 1",
+     "note": "lands on its page"
+    },
+    {
+     "line": 32,
+     "text": "'Customer saved'",
+     "note": "the toast"
+    },
+    {
+     "line": 40,
+     "text": "fill('Lanternworks')",
+     "note": "search by company"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 47,
+   "showLines": 78,
+   "marks": [
+    {
+     "line": 53,
+     "text": "sortBy('Name')",
+     "note": "click the header"
+    },
+    {
+     "line": 57,
+     "text": "'aria-sort'",
+     "note": "the sort state"
+    },
+    {
+     "line": 60,
+     "text": "'Jonas Lowry'",
+     "note": "last by name"
+    },
+    {
+     "line": 67,
+     "text": "openActions('Avery Ingram')",
+     "note": "the row's menu"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 78,
+   "showLines": 120,
+   "marks": [
+    {
+     "line": 89,
+     "text": "select('Avery Garrow')",
+     "note": "two rows selected"
+    },
+    {
+     "line": 95,
+     "text": "'Delete 2 customers?'",
+     "note": "confirm in the dialog"
+    },
+    {
+     "line": 115,
+     "text": "toHaveAccessibleDescription(",
+     "note": "the error on the field"
+    },
+    {
+     "line": 118,
+     "text": "toHaveURL('/customers/new')",
+     "note": "never saved"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Feature, scenarios, tests",
+   "points": [
+    "Start from behaviour, not from buttons",
+    "Write the scenario list first",
+    "One test per scenario, named for it",
+    "Pick the level: UI or API"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Orders: forms, dates and a multi-page flow"
+  }
+ ]
+}

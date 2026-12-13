@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "We didn't start from the page. We started from the customers feature, and wrote the scenarios first: create, search, sort, edit, bulk delete, and a bad email. Each one we automate in the UI becomes one test here. Two small components do the clicking: the customers table and the customer form. And before each test, we get a fresh workspace from the test API and sign in through the API, so the order of the tests doesn't matter."
+  },
+  {
+   "id": "c02",
+   "text": "Each test is named for a behaviour, not a button. An admin creates a customer: fill the form, save, and we land on Noor Haddad's page with Customer saved. Search finds customers by company: four customers work at Lanternworks, so the row count says four of four, and Farah Birch is one of them."
+  },
+  {
+   "id": "c03",
+   "text": "Sorting: click the Name header twice. The header's aria sort says descending, and the first name is now Jonas Lowry, the last one alphabetically. Editing starts from the row's actions menu: Edit, a new company name, save, and the page shows Ingram and Daughters."
+  },
+  {
+   "id": "c04",
+   "text": "Bulk delete selects Avery Ingram and Avery Garrow. Neither has orders, so both can go. Delete, confirm in the dialog, and two customers deleted. And the last scenario: a badly formed email. The error, Enter a valid email address, is linked to the email field, so we check the field's accessible description. And we're still on the new customer page."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "All six pass. Create, search, sort, edit, bulk delete and the bad email, each in its own fresh workspace."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Start from the behaviour, not from what's clickable. Write the scenario list first. Give each scenario one test, named for what it proves. And pick the level for each: some belong in the UI, some in the API."
+  },
+  {
+   "id": "c08",
+   "text": "Next, orders: forms, dates and a multi-page flow. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
