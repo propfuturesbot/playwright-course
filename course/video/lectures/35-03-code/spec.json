@@ -1,0 +1,138 @@
+{
+ "lecture": "35-03",
+ "title": "Pre-commit and pull-request checks",
+ "file": "gate.config.ts",
+ "code_from": "course/lessons/35-03-pre-commit-and-pull-request-checks/gate.config.ts",
+ "voice": "lectures/35-03-code/voice",
+ "narration": "lectures/35-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/35-03/run/run.mp4",
+   "terminal": "lectures/35-03/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/35-03-pre-commit-and-pull-request-checks/gate.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 3,
+     "text": "The pull-request gate",
+     "note": "the gate's own config"
+    },
+    {
+     "line": 7,
+     "text": "forbidOnly: !!process.env.CI",
+     "note": "test.only fails on CI"
+    },
+    {
+     "line": 8,
+     "text": "retries: process.env.CI ? 2 : 0",
+     "note": "retries only on CI"
+    },
+    {
+     "line": 9,
+     "text": "grep: /@smoke/",
+     "note": "just the smoke tests"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 11,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 15,
+     "text": "devices['Desktop Chrome']",
+     "note": "one Chromium project"
+    },
+    {
+     "line": 26,
+     "text": "reuseExistingServer",
+     "note": "reuse a running Orderly"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 28,
+   "focus": [
+    6,
+    9
+   ],
+   "method": {
+    "signature": "test('the customers list opens', {",
+    "text": "smoke.spec.ts has two tests tagged smoke: the dashboard opens, and the customers list opens."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 28,
+   "focus": [
+    5,
+    9
+   ],
+   "method": {
+    "signature": "npx playwright test --list --forbid-only > /dev/null",
+    "text": "hooks/pre-commit runs the type-check, the lint, and a list of the tests with forbid only, before every commit."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 28,
+   "focus": [
+    5,
+    9
+   ],
+   "method": {
+    "signature": "- name: Smoke tests (forbidOnly is on in CI)",
+    "text": "pull-request.yml runs the type-check, the lint, the lesson rules, then this gate on every pull request."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Two checkpoints",
+   "points": [
+    "Pre-commit: type-check, lint, --list --forbid-only",
+    "Pull request: the full gate on a clean runner",
+    "forbidOnly: !!process.env.CI stops a leftover test.only",
+    "Only the smoke tests run in the gate"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "The code review checklist"
+  }
+ ],
+ "record": {
+  "config": "course/lessons/35-03-pre-commit-and-pull-request-checks/gate.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/35-03-pre-commit-and-pull-request-checks/gate.config.ts",
+  "expect_fail": false
+ }
+}

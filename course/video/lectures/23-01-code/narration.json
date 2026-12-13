@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A redesign can quietly break a button, and no assertion will notice. So we take photos. Before each test we open the sign-in page, wait for its heading, and park the mouse off the page, so no hover effect ends up in the picture."
+  },
+  {
+   "id": "c02",
+   "text": "Three tests. The first has no name, so Playwright makes one from the test title, a counter, the project and the platform. The second is named sign-in. The third photographs one part of the page, the Demo accounts region. The very first run fails with: a snapshot doesn't exist, writing actual. That writes the reference into a snapshots folder next to the spec. Ours are already there."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "All three pass. Each picture matched its reference. Playwright takes screenshots until two in a row match, then compares that one with the stored picture."
+  },
+  {
+   "id": "c05",
+   "text": "Now plant a layout change: push the main heading four pixels to the right. The named test fails: seven hundred thirty-seven pixels are different. It's a spot the difference puzzle, and Playwright spotted it."
+  },
+  {
+   "id": "c06",
+   "text": "Take it out again."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. The first run writes the reference, and fails. Later runs compare against it. The file names carry the project and the platform. And park the mouse before you take the photo."
+  },
+  {
+   "id": "c08",
+   "text": "Next, baselines per platform, and why CI and Docker must match. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

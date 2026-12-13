@@ -1,0 +1,153 @@
+{
+ "lecture": "30-02",
+ "title": "From npx playwright test to a list of tests",
+ "file": "collect.config.ts",
+ "code_from": "course/lessons/30-02-from-npx-playwright-test-to-a-list-of-tests/collect.config.ts",
+ "voice": "lectures/30-02-code/voice",
+ "narration": "lectures/30-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/30-02/run/run.mp4",
+   "terminal": "lectures/30-02/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/30-02-from-npx-playwright-test-to-a-list-of-tests/collect.config.ts --workers=2"
+  }
+ },
+ "record": {
+  "config": "course/lessons/30-02-from-npx-playwright-test-to-a-list-of-tests/collect.config.ts",
+  "args": [
+   "--workers=2"
+  ],
+  "cmd": "npx playwright test -c course/lessons/30-02-from-npx-playwright-test-to-a-list-of-tests/collect.config.ts --workers=2",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 4,
+     "text": "config loaded",
+     "note": "prints its process id"
+    },
+    {
+     "line": 7,
+     "text": "testDir: '.'",
+     "note": "where to look"
+    },
+    {
+     "line": 11,
+     "text": "name: 'setup'",
+     "note": "the setup project"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 11,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 14,
+     "text": "testMatch: /.*\\.test\\.ts/",
+     "note": "test files only"
+    },
+    {
+     "line": 16,
+     "text": "dependencies: ['setup']",
+     "note": "after setup"
+    },
+    {
+     "line": 19,
+     "text": "name: 'firefox'",
+     "note": "the same files again"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 24,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 34,
+     "text": "stdout: 'pipe'",
+     "note": "show Orderly's log"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 37,
+   "focus": [
+    8,
+    8
+   ],
+   "method": {
+    "signature": "export default async function globalSetup()",
+    "text": "global-setup.ts runs once, before any test, in the runner process, and prints its process id."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "edit": [
+    "name: 'chromium',\n      testMatch: /.*\\.test\\.ts/,",
+    "name: 'chromium',\n      testMatch: /.*\\.spec\\.ts/,"
+   ],
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 14,
+     "text": "testMatch: /.*\\.spec\\.ts/",
+     "note": "wrong on purpose"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "name: 'chromium',\n      testMatch: /.*\\.spec\\.ts/,",
+    "name: 'chromium',\n      testMatch: /.*\\.test\\.ts/,"
+   ],
+   "showLines": 37
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Collection",
+   "points": [
+    "The runner loads the config, then collects",
+    "Tests are files times projects",
+    "Dependencies put setup first",
+    "--list shows what was collected"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "The scheduler and worker processes"
+  }
+ ]
+}

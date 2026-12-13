@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Snapshots aren't only pictures. To match snapshot stores text or binary data. Before each test we sign in. The first test starts waiting for the download, clicks Export CSV, and reads the file. Then expect the CSV to match snapshot customers dot txt. Sixty-one lines, stable because the seed is pinned, and committed in the snapshots folder."
+  },
+  {
+   "id": "c02",
+   "text": "The dashboard gets two facts, not a photocopy. The Customers group contains sixty. And once the slow sales report arrives, after about three seconds, the total row says thirteen thousand two hundred thirty-four dollars and nineteen cents."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "Both pass. The export matched the stored file, and the dashboard showed both facts."
+  },
+  {
+   "id": "c05",
+   "text": "Now the photocopy: a test that snapshots the dashboard's whole text. Its first run wrote the file, and three more runs all passed. But the stored text is the loading screen: loading sales report. It's green, and it proves nothing. A photocopy shows nothing changed, not that the original was right."
+  },
+  {
+   "id": "c06",
+   "text": "Delete it."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. To match snapshot stores text or binary data. It's good for stable output, like an export from pinned data. A green snapshot can prove nothing. And live pages deserve explicit assertions."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, the interview corner on visual testing and aria snapshots. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

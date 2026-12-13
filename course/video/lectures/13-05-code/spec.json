@@ -1,0 +1,157 @@
+{
+ "lecture": "13-05",
+ "title": "webServer: let the run start Orderly",
+ "file": "webserver.config.ts",
+ "code_from": "course/lessons/13-05-webserver-let-the-run-start-orderly/webserver.config.ts",
+ "voice": "lectures/13-05-code/voice",
+ "narration": "lectures/13-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/13-05/run/run.mp4",
+   "terminal": "lectures/13-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 5,
+     "text": "testMatch: 'health.spec.ts'",
+     "note": "just the health tests"
+    },
+    {
+     "line": 7,
+     "text": "baseURL",
+     "note": "where Orderly answers"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 8,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 9,
+     "text": "name: 'Orderly'",
+     "note": "the log prefix"
+    },
+    {
+     "line": 10,
+     "text": "command: 'npm start'",
+     "note": "how to start it"
+    },
+    {
+     "line": 11,
+     "text": "cwd: '../../../app'",
+     "note": "from the app folder"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 15,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 17,
+     "text": "url:",
+     "note": "ready when this answers"
+    },
+    {
+     "line": 20,
+     "text": "(?<orderly_url>\\S+)",
+     "note": "becomes ORDERLY_URL"
+    },
+    {
+     "line": 21,
+     "text": "stdout: 'pipe'",
+     "note": "show the server log"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 21,
+   "showLines": 27,
+   "marks": [
+    {
+     "line": 23,
+     "text": "reuseExistingServer: !process.env.CI",
+     "note": "reuse one locally"
+    },
+    {
+     "line": 25,
+     "text": "gracefulShutdown",
+     "note": "SIGTERM before a kill"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 27,
+   "focus": [
+    20,
+    20
+   ],
+   "method": {
+    "signature": "test('the wait group became ORDERLY_URL', async ({ page }) => { ... })",
+    "text": "health.spec.ts checks /api/health, then opens the sign-in page at process.env.ORDERLY_URL."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "method",
+   "showLines": 27,
+   "focus": [
+    8,
+    8
+   ],
+   "method": {
+    "signature": "webServer: [{ name: 'Shop', ... }, { name: 'Back office copy', ... }]",
+    "text": "two-servers.config.ts starts two Orderly processes, on 4100 and 4101."
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "webServer",
+   "points": [
+    "One command starts Orderly, waits, then stops it",
+    "url or a wait line says it's ready",
+    "Reuse a running server, except on CI",
+    "An array starts several servers"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Environment variables and CLI flags"
+  }
+ ]
+}

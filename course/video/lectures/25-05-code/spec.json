@@ -1,0 +1,125 @@
+{
+ "lecture": "25-05",
+ "title": "Library mode: Playwright without the test runner",
+ "file": "dashboard-picture.mjs",
+ "code_from": "course/lessons/25-05-library-mode-playwright-without-the-test-runner/dashboard-picture.mjs",
+ "voice": "lectures/25-05-code/voice",
+ "narration": "lectures/25-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/25-05/run/run.mp4",
+   "terminal": "lectures/25-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 3,
+     "text": "from 'playwright'",
+     "note": "the library, not the runner"
+    },
+    {
+     "line": 9,
+     "text": "slowMo: 100",
+     "note": "slowed down a little"
+    },
+    {
+     "line": 11,
+     "text": "browser.newContext()",
+     "note": "a fresh, empty context"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 27,
+   "marks": [
+    {
+     "line": 15,
+     "text": "context.request.post(",
+     "note": "sign in, no form"
+    },
+    {
+     "line": 25,
+     "text": ".waitFor()",
+     "note": "wait by hand"
+    },
+    {
+     "line": 26,
+     "text": "page.screenshot(",
+     "note": "the morning picture"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 27,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 30,
+     "text": "context.close()",
+     "note": "clean up yourself"
+    },
+    {
+     "line": 31,
+     "text": "browser.close()",
+     "note": "close the browser too"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 31,
+   "focus": [
+    21,
+    26
+   ],
+   "method": {
+    "signature": "test('the dashboard report loads', async ({ page }, testInfo) => {",
+    "text": "dashboard-picture.spec.ts takes the same steps as a test, with fixtures, a real assertion and automatic cleanup."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Library mode",
+   "points": [
+    "playwright is the library, @playwright/test the runner",
+    "No web-first assertions, fixtures or retries",
+    "Close the context and browser yourself",
+    "Right for jobs with nothing to assert"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Recordings: video options and page.screencast"
+  }
+ ]
+}

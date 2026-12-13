@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The first person into Orderly's suite now signs in for everyone, and the rest walk straight to the dashboard. At the top, the auth file: user dot json, in the playwright dot auth folder, which git ignores."
+  },
+  {
+   "id": "c02",
+   "text": "The setup file is a normal test, imported as setup. It signs in on the login page, waits for the URL to reach the dashboard, because the cookie is set once the app has moved on. Then it saves the context's storage state to that file."
+  },
+  {
+   "id": "c03",
+   "text": "The setup project matches setup files. The chromium project matches test files, loads the saved state with storage state, and runs only after setup. Older tutorials log in inside global setup. That code gets no report entry, no trace and no fixtures, and ignores options like headless. A setup project is a normal test, with all of them."
+  },
+  {
+   "id": "c04",
+   "text": "And the tests never log in. They open the dashboard or the customers list and start signed in."
+  },
+  {
+   "id": "c05",
+   "text": "The web server block starts Orderly, or reuses one that's already running."
+  },
+  {
+   "id": "c06",
+   "text": "Now forget the saved state: delete the storage state line. Setup still passes. But the dashboard test lands on the login page instead: expected the URL to end in dashboard, received login, question mark, next equals dashboard."
+  },
+  {
+   "id": "c07",
+   "text": "Put it back."
+  },
+  {
+   "id": "c08",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c09",
+   "text": "Setup runs first and signs in once. Then both chromium tests start signed in: the dashboard, and the customers list."
+  },
+  {
+   "id": "c10",
+   "text": "So, remember. A setup test signs in and saves the storage state. Browser projects load it with storage state, and depend on setup. As a normal test, setup gets a report entry, a trace and fixtures, which global setup doesn't. And UI mode doesn't run the setup project by default, so turn it on once in the filters."
+  },
+  {
+   "id": "c11",
+   "text": "Next, one account per worker. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

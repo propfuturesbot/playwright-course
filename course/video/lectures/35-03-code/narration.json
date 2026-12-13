@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Someone merged a focused test on a busy Friday. So Orderly's pull requests get a gate nobody can skip. This is the gate's config. Forbid only is on when CI is set, so a leftover test dot only fails the whole run there. Retries are two on CI, none locally. And grep keeps it to the smoke tests."
+  },
+  {
+   "id": "c02",
+   "text": "One Chromium project. The web server block starts Orderly with a fresh in-memory database, or reuses one that's already running."
+  },
+  {
+   "id": "c03",
+   "text": "The smoke spec has two tagged tests. Change the second to test dot only, and with CI set, the run stops before any test: an item focused with only is not allowed, due to the forbid only option. Without CI, the same file quietly runs one test of two. That's how a focused test slips into a commit."
+  },
+  {
+   "id": "c04",
+   "text": "Think of airport security. A quick check at the door, the full scan before the gate. The quick check is a plain git pre-commit hook. It type-checks, lints, and lists the tests with forbid only, without running them. You turn it on once per clone with git config core hooks path."
+  },
+  {
+   "id": "c05",
+   "text": "The full scan is the pull request workflow. On a clean runner it type-checks, lints, checks the lesson and architecture rules, installs Chromium, and runs this gate. The runner sets CI, so forbid only is on."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "Two tests, both tagged smoke, and both pass. The dashboard opens for a signed-in admin, and the customers list opens."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Before a commit: type-check, lint, and list with forbid only. On the pull request: the full gate on a clean runner. Forbid only on CI stops a leftover test dot only. And the gate runs just the smoke tests."
+  },
+  {
+   "id": "c09",
+   "text": "Next, the code review checklist. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

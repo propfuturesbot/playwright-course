@@ -1,0 +1,118 @@
+{
+ "lecture": "23-07",
+ "title": "toMatchSnapshot, and when snapshot tests help or hurt",
+ "file": "snapshots.spec.ts",
+ "code_from": "course/lessons/23-07-tomatchsnapshot-and-when-snapshot-tests-help-or-hurt/snapshots.spec.ts",
+ "voice": "lectures/23-07-code/voice",
+ "narration": "lectures/23-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/23-07/run/run.mp4",
+   "terminal": "lectures/23-07/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 14,
+     "text": "page.waitForEvent('download')",
+     "note": "before the click"
+    },
+    {
+     "line": 15,
+     "text": "'Export CSV'",
+     "note": "the export button"
+    },
+    {
+     "line": 19,
+     "text": "toMatchSnapshot('customers.txt')",
+     "note": "a text snapshot"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 20,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 28,
+     "text": "toContainText('60')",
+     "note": "fact one"
+    },
+    {
+     "line": 34,
+     "text": "'$13,234.19'",
+     "note": "fact two"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "edit": [
+    "  expect(csv).toMatchSnapshot('customers.txt');\n});",
+    "  expect(csv).toMatchSnapshot('customers.txt');\n});\n\ntest('the dashboard photocopy', async ({ page }) => {\n  await page.goto('/dashboard');\n  const text = await page.getByRole('main').innerText();\n  expect(text).toMatchSnapshot('dashboard.txt');\n});"
+   ],
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 22,
+     "text": "test('the dashboard photocopy'",
+     "note": "a photocopy test"
+    },
+    {
+     "line": 25,
+     "text": "toMatchSnapshot('dashboard.txt')",
+     "note": "the whole page's text"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "  expect(csv).toMatchSnapshot('customers.txt');\n});\n\ntest('the dashboard photocopy', async ({ page }) => {\n  await page.goto('/dashboard');\n  const text = await page.getByRole('main').innerText();\n  expect(text).toMatchSnapshot('dashboard.txt');\n});",
+    "  expect(csv).toMatchSnapshot('customers.txt');\n});"
+   ],
+   "showLines": 37
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "When snapshots help",
+   "points": [
+    "toMatchSnapshot stores text or binary data",
+    "Good for stable output, like a pinned export",
+    "A green snapshot can prove nothing",
+    "Use explicit assertions for live pages"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Interview corner: visual testing and aria snapshots"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's orders page has a moving part: the due labels change every day. The tempting fix is to loosen everything. It's better to hide the moving part and keep the rest strict. Before each test we sign in. Open orders fixes the browser's date with set fixed time, opens the orders page, waits for the table, and parks the mouse."
+  },
+  {
+   "id": "c02",
+   "text": "Each of these tests runs on two days. The first masks the due cells: mask takes a list of locators, and they're painted over in the picture, like tape over a ticking clock. The second uses a style path, a stylesheet applied only while the screenshot is taken. So on the sixteenth, the picture still matches the one from the fifteenth."
+  },
+  {
+   "id": "c03",
+   "text": "The stylesheet is a single rule: the due class, the span of each due label, set to hidden."
+  },
+  {
+   "id": "c04",
+   "text": "The last test keeps everything visible, with a small allowance. Threshold runs from zero, strict, to one, lax, and its default is zero point two. Max diff pixels isn't set by default. Here, twenty pixels may differ. The lesson's tuning config sets the same two options for every screenshot, under expect."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "All five pass. Masked on both days, styled on both days, and the strict one on the fifteenth."
+  },
+  {
+   "id": "c07",
+   "text": "Now leave the labels visible on another day: change the strict test to the sixteenth. It fails: one thousand and eight pixels are different. A small allowance still catches the changed labels."
+  },
+  {
+   "id": "c08",
+   "text": "Put the fifteenth back."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Hide what moves, and keep the rest strict. Mask paints over the locators you give it. Style path hides elements with CSS. And keep threshold and max diff pixels small."
+  },
+  {
+   "id": "c10",
+   "text": "Next, WebP and the update snapshots modes. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

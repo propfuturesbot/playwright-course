@@ -1,0 +1,131 @@
+{
+ "lecture": "35-01",
+ "title": "Type-check and lint: tsc --noEmit and ESLint",
+ "file": "customer-search.spec.ts",
+ "code_from": "course/lessons/35-01-type-check-and-lint-tsc-noemit-and-eslint/customer-search.spec.ts",
+ "voice": "lectures/35-01-code/voice",
+ "narration": "lectures/35-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/35-01/run/run.mp4",
+   "terminal": "lectures/35-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 5,
+     "text": "tsc for types, ESLint for awaits",
+     "note": "two checks, one file"
+    },
+    {
+     "line": 10,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 14,
+     "text": "const query: string",
+     "note": "a typed value"
+    },
+    {
+     "line": 15,
+     "text": "await page.getByLabel",
+     "note": "the await matters"
+    },
+    {
+     "line": 18,
+     "text": "'Showing 1 to 4 of 4 customers'",
+     "note": "four Driftwood customers"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 20,
+   "focus": [
+    14,
+    15
+   ],
+   "method": {
+    "signature": "'@typescript-eslint/no-floating-promises': 'error',",
+    "text": "lint.eslint.config.mjs turns on this type-aware rule, plus the Playwright plugin's recommended config for spec files."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "  const query: string = 'Driftwood';\n  await page.getByLabel('Search customers').fill(query);",
+    "  const query: number = 'Driftwood';\n  page.getByLabel('Search customers').fill(query);"
+   ],
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 14,
+     "text": "const query: number",
+     "note": "wrong on purpose"
+    },
+    {
+     "line": 15,
+     "text": "page.getByLabel('Search customers').fill(query);",
+     "note": "no await here"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "  const query: number = 'Driftwood';\n  page.getByLabel('Search customers').fill(query);",
+    "  const query: string = 'Driftwood';\n  await page.getByLabel('Search customers').fill(query);"
+   ],
+   "showLines": 20
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Type-check and lint",
+   "points": [
+    "Playwright runs TypeScript but does not type-check it",
+    "tsc --noEmit catches the type errors",
+    "no-floating-promises catches a missing await",
+    "Both run before a test ever does"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Architecture rules as lint"
+  }
+ ]
+}

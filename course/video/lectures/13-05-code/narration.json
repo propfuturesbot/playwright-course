@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's a config that lets the run start Orderly by itself. Test match picks just the health spec, and base URL points at port 4100, where Orderly will answer."
+  },
+  {
+   "id": "c02",
+   "text": "Now the web server block. Name is Orderly, so the server's log lines get that prefix. The command is npm start, run in the app folder, with an in-memory database and a fixed seed date."
+  },
+  {
+   "id": "c03",
+   "text": "How does Playwright know Orderly is ready? The url: when health answers with a 2xx, a 3xx, or 400 to 403. Or the wait: a regular expression on Orderly's own log line, whichever comes first. Its named group, orderly url, reaches the tests as an environment variable. And standard out pipe shows us those log lines."
+  },
+  {
+   "id": "c04",
+   "text": "Reuse existing server is on everywhere but CI, so on a laptop an Orderly you already started gets reused. And graceful shutdown sends SIGTERM first, so Orderly can close its database before it's killed."
+  },
+  {
+   "id": "c05",
+   "text": "The health spec has two tests. One asks for slash api slash health and expects status ok. The other opens the sign-in page at process dot env dot ORDERLY URL, the value the wait group captured, and skips if it isn't there."
+  },
+  {
+   "id": "c06",
+   "text": "Need two servers? Web server also takes an array. This other config starts two Orderly processes, the second one on port 4101, and both must be ready before any test runs."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "Orderly's own log lines come first, each with the Orderly prefix, including the line the wait was watching for. Then both tests pass: health says ok, and the sign-in page opens on the captured address. One catch: if Orderly was already running, it's reused, there's no log line to read, so that second test skips."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. One command starts Orderly, waits for it, runs the tests and stops it. The url, or a wait on a log line, says when it's ready. Reuse a running server locally, but not on CI. And an array starts several servers."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, environment variables, dot env files, and the command-line flags that override config. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

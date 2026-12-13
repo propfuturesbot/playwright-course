@@ -1,0 +1,113 @@
+{
+ "lecture": "23-01",
+ "title": "How toHaveScreenshot works",
+ "file": "sign-in-page.spec.ts",
+ "code_from": "course/lessons/23-01-how-tohavescreenshot-works/sign-in-page.spec.ts",
+ "voice": "lectures/23-01-code/voice",
+ "narration": "lectures/23-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/23-01/run/run.mp4",
+   "terminal": "lectures/23-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 4,
+     "text": "page.goto('/login')",
+     "note": "the public sign-in page"
+    },
+    {
+     "line": 9,
+     "text": "page.mouse.move(-1, -1)",
+     "note": "no hover effects"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 13,
+     "text": "toHaveScreenshot()",
+     "note": "an automatic name"
+    },
+    {
+     "line": 17,
+     "text": "toHaveScreenshot('sign-in.png')",
+     "note": "a named one"
+    },
+    {
+     "line": 24,
+     "text": "toHaveScreenshot('demo-accounts.png')",
+     "note": "one part of the page"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "edit": [
+    "test('a named screenshot', async ({ page }) => {",
+    "test('a named screenshot', async ({ page }) => {\n  await page.addStyleTag({ content: 'h1 { margin-left: 4px }' });"
+   ],
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 17,
+     "text": "page.addStyleTag",
+     "note": "a planted change"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "test('a named screenshot', async ({ page }) => {\n  await page.addStyleTag({ content: 'h1 { margin-left: 4px }' });",
+    "test('a named screenshot', async ({ page }) => {"
+   ],
+   "showLines": 25
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "toHaveScreenshot",
+   "points": [
+    "The first run writes the reference and fails",
+    "Later runs compare against it",
+    "Names carry the project and platform",
+    "Park the mouse before the photo"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Baselines per platform"
+  }
+ ]
+}

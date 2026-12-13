@@ -1,0 +1,150 @@
+{
+ "lecture": "23-03",
+ "title": "Tuning the comparison: maxDiffPixels, threshold, stylePath, masking",
+ "file": "orders-page.spec.ts",
+ "code_from": "course/lessons/23-03-tuning-the-comparison-maxdiffpixels-threshold-stylepath-masking/orders-page.spec.ts",
+ "voice": "lectures/23-03-code/voice",
+ "narration": "lectures/23-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/23-03/run/run.mp4",
+   "terminal": "lectures/23-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 14,
+     "text": "async function openOrders(page: Page, today: string)",
+     "note": "a chosen day"
+    },
+    {
+     "line": 15,
+     "text": "page.clock.setFixedTime",
+     "note": "fix the browser's date"
+    },
+    {
+     "line": 19,
+     "text": "page.mouse.move(-1, -1)",
+     "note": "park the mouse"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 20,
+   "showLines": 38,
+   "marks": [
+    {
+     "line": 22,
+     "text": "['2026-01-15', '2026-01-16']",
+     "note": "two days"
+    },
+    {
+     "line": 26,
+     "text": "mask: [",
+     "note": "tape over the labels"
+    },
+    {
+     "line": 35,
+     "text": "stylePath: path.join(__dirname, 'hide-due-dates.css')",
+     "note": "hide them with CSS"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 38,
+   "focus": [
+    30,
+    37
+   ],
+   "method": {
+    "signature": ".due { visibility: hidden; }",
+    "text": "hide-due-dates.css hides each due label while the screenshot is taken."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 38,
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 43,
+     "text": "threshold: 0.1",
+     "note": "how different a pixel"
+    },
+    {
+     "line": 44,
+     "text": "maxDiffPixels: 20",
+     "note": "a small allowance"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "  await openOrders(page, '2026-01-15');",
+    "  await openOrders(page, '2026-01-16');"
+   ],
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 41,
+     "text": "'2026-01-16'",
+     "note": "another day"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "  await openOrders(page, '2026-01-16');",
+    "  await openOrders(page, '2026-01-15');"
+   ],
+   "showLines": 46
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Tuning the comparison",
+   "points": [
+    "Hide what moves, keep the rest strict",
+    "mask paints over locators",
+    "stylePath hides elements with CSS",
+    "Keep threshold and maxDiffPixels small"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "WebP and the update snapshots modes"
+  }
+ ]
+}

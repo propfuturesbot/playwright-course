@@ -1,0 +1,161 @@
+{
+ "lecture": "13-04",
+ "title": "Three scopes: global, project and test.use",
+ "file": "scopes.spec.ts",
+ "code_from": "course/lessons/13-04-three-scopes-global-project-and-test-use/scopes.spec.ts",
+ "voice": "lectures/13-04-code/voice",
+ "narration": "lectures/13-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/13-04/run/run.mp4",
+   "terminal": "lectures/13-04/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/13-04-three-scopes-global-project-and-test-use/scopes.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/13-04-three-scopes-global-project-and-test-use/scopes.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/13-04-three-scopes-global-project-and-test-use/scopes.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "method",
+   "showLines": 7,
+   "focus": [
+    3,
+    7
+   ],
+   "method": {
+    "signature": "use: { baseURL: 'http://localhost:4100', locale: 'en-US' },",
+    "text": "scopes.config.ts sets en-US globally; the english project keeps it, the german project's own use sets de-DE."
+   }
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 4,
+     "text": "projectLocale",
+     "note": "what each project expects"
+    },
+    {
+     "line": 13,
+     "text": "test.skip(!expected",
+     "note": "only under this config"
+    },
+    {
+     "line": 16,
+     "text": "headerValue(",
+     "note": "the header Orderly gets"
+    },
+    {
+     "line": 19,
+     "text": "navigator.language",
+     "note": "what the browser reports"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 24,
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 28,
+     "text": "test.use({ locale: 'ar-EG' })",
+     "note": "the innermost scope wins"
+    },
+    {
+     "line": 38,
+     "text": "toBe('ar-EG')",
+     "note": "in both projects"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 41,
+   "showLines": 61,
+   "marks": [
+    {
+     "line": 44,
+     "text": "'http://localhost:4101'",
+     "note": "a different address"
+    },
+    {
+     "line": 48,
+     "text": "test.use({ baseURL: undefined })",
+     "note": "back to the config"
+    },
+    {
+     "line": 54,
+     "text": "toBe('http://localhost:4100')",
+     "note": "the config value"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "    // undefined resets the option to the config value.\n    test.use({ baseURL: undefined });",
+    "    // undefined resets the option to the config value."
+   ],
+   "showLines": 61,
+   "marks": [
+    {
+     "line": 47,
+     "text": "undefined resets",
+     "note": "reset line removed"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "    // undefined resets the option to the config value.",
+    "    // undefined resets the option to the config value.\n    test.use({ baseURL: undefined });"
+   ],
+   "showLines": 61
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Three scopes",
+   "points": [
+    "Global use: the default for everyone",
+    "A project use wins over the global one",
+    "test.use in a file or describe wins over both",
+    "test.use with undefined resets to the config"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "webServer: let the run start Orderly"
+  }
+ ]
+}

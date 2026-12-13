@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The manager wants a picture of the dashboard every morning. That's a job, not a test. There's nothing to assert. So this is a plain Node script. Look at the import: chromium comes from the playwright package, not from Playwright Test. We launch the browser ourselves, headless unless HEADED is one, with slow mo slowing each step a little. Then a new context, and a new page in it."
+  },
+  {
+   "id": "c02",
+   "text": "To sign in, the context's request posts to the login API. It's the same cookie a browser sign-in gets, without the form. Then we open the dashboard. And here's the first thing you lose: there are no web-first assertions in the library. So we wait for the Sales by category table by hand, then take a full-page screenshot."
+  },
+  {
+   "id": "c03",
+   "text": "And the second thing you lose: nobody cleans up for you. We close the context, then the browser. Run it with node, and it prints Saved dashboard dot png, with the loaded sales report in the picture."
+  },
+  {
+   "id": "c04",
+   "text": "Now compare the same steps as a test. The page comes from a fixture. Instead of waiting by hand, it expects the sales table to be visible. The picture goes into the test's own output folder. And there are no close calls at all, because the runner cleans up."
+  },
+  {
+   "id": "c05",
+   "text": "The script runs with node. The test runs with the test runner. Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "It passes. The test signs in, opens the dashboard, sees the sales table and saves its picture, and the runner closes everything afterwards."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. The playwright package is the library, and Playwright Test is the runner. In library mode you lose web-first assertions, fixtures and retries. You close the context and the browser yourself. And it's the right choice for jobs with nothing to assert, like a nightly picture."
+  },
+  {
+   "id": "c08",
+   "text": "Next, recordings: video options and page dot screencast. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "lecture": "32-06",
+ "title": "Folder structure and naming",
+ "file": "playwright.config.ts",
+ "code_from": "course/lessons/32-06-folder-structure-and-naming/playwright.config.ts",
+ "voice": "lectures/32-06-code/voice",
+ "narration": "lectures/32-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/32-06/run/run.mp4",
+   "terminal": "lectures/32-06/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/32-06-folder-structure-and-naming/playwright.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/32-06-folder-structure-and-naming/playwright.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/32-06-folder-structure-and-naming/playwright.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 9,
+   "marks": [
+    {
+     "line": 6,
+     "text": "testDir: './tests'",
+     "note": "specs live here"
+    },
+    {
+     "line": 7,
+     "text": "testMatch: '**/*.spec.ts'",
+     "note": "only spec files"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 9,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 15,
+     "text": "name: 'chromium'",
+     "note": "one browser project"
+    },
+    {
+     "line": 27,
+     "text": "reuseExistingServer",
+     "note": "reuse a running Orderly"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 29,
+   "focus": [
+    6,
+    7
+   ],
+   "method": {
+    "signature": "export const test = base.extend({ page: ... })",
+    "text": "src/fixtures/index.ts holds the skeleton's one fixture: every page starts signed in as the demo admin."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 29,
+   "focus": [
+    6,
+    6
+   ],
+   "method": {
+    "signature": "test('the customers list opens', async ({ page }) => { ... })",
+    "text": "tests/ is grouped by feature: customers, orders and api."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Folders and names",
+   "points": [
+    "One folder per layer under src",
+    "Tests grouped by feature",
+    "Files in kebab-case with the layer suffix",
+    "Titles say what the user does"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Interview corner: framework design"
+  }
+ ]
+}

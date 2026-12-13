@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's admin, manager and viewer each need their own signed-in tests. And sometimes one test has to watch two of them at once. Logging out and in again inside a test is the tempting way. Separate state files are faster and closer to reality."
+  },
+  {
+   "id": "c02",
+   "text": "The setup file loops over the three roles. One setup test per role signs in through the API and writes its own state file."
+  },
+  {
+   "id": "c03",
+   "text": "To pick a role for a whole file, use test dot use with that role's state file. In the viewer file, the viewer clicks Mark paid and gets: You do not have permission to do that."
+  },
+  {
+   "id": "c04",
+   "text": "Now two roles in one test. Like two phones on the table, each signed in as a different person. We ask the browser for two new contexts, one with the admin's state and one with the viewer's. Contexts are separate sessions, like two incognito windows, so the cookies never mix. Then a page in each."
+  },
+  {
+   "id": "c05",
+   "text": "The viewer opens order seven and sees Status Placed. The admin opens the same order and clicks Mark paid. The viewer reloads, and now sees Status Paid. We made these contexts ourselves, so we close them ourselves."
+  },
+  {
+   "id": "c06",
+   "text": "And the same idea as fixtures. Admin page and viewer page each create their own context, hand over a page, and close the context afterwards. The test just asks for both."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "Six pass. The three setup tests come first, one per role. Then the viewer refused, the viewer seeing the admin's change, and the same two roles as fixtures. Each test uses its own order, so they can run in parallel."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. One setup test and one state file per role. Test dot use picks a role for a whole file. Two roles at once means two contexts, not two pages in one context. And fixtures can create and close those contexts for you."
+  },
+  {
+   "id": "c10",
+   "text": "Next, session storage, IndexedDB, opting out, and keeping auth files out of git. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

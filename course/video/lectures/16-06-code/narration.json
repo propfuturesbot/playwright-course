@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Every Orderly run needs seeded data first and cleanup last. So we wire them in as projects. The tests here end in dot test dot ts, so the course's main config, which runs spec files, leaves this chain alone."
+  },
+  {
+   "id": "c02",
+   "text": "Three projects in a chain, like a relay race. Setup matches the workspace setup file, and names teardown as its teardown project. Teardown runs after all the projects that depend on setup have finished. And chromium lists setup in its dependencies, so its tests run only after setup passed."
+  },
+  {
+   "id": "c03",
+   "text": "The setup is a normal test. It creates a workspace called Seeded by setup through the test API, adds the customer Mira Okafor, and leaves the workspace's users in a git-ignored file."
+  },
+  {
+   "id": "c04",
+   "text": "The chromium tests read that file, sign in to the workspace, check its name, and find Mira Okafor in the customers list."
+  },
+  {
+   "id": "c05",
+   "text": "And the teardown deletes the workspace. Teardown runs even when setup failed, so it skips itself when there's nothing to delete."
+  },
+  {
+   "id": "c06",
+   "text": "Last, the web server block starts Orderly, or reuses one that's already running."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "Four tests, in order. Setup seeds the workspace. The two chromium tests find the workspace and the customer. And teardown deletes it last."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Dependencies means run only after setup passed. A teardown project runs after all the dependents finish. If setup fails, the dependent tests don't run at all, and teardown still runs and skips itself. And dash dash no deps ignores setup and teardown, so our tests then fail, because their data isn't there."
+  },
+  {
+   "id": "c10",
+   "text": "Next, default false, dash dash project, and environments as projects. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "lecture": "20-02",
+ "title": "The setup project, and why not globalSetup",
+ "file": "setup-project.config.ts",
+ "code_from": "course/lessons/20-02-the-setup-project-and-why-not-globalsetup/setup-project.config.ts",
+ "voice": "lectures/20-02-code/voice",
+ "narration": "lectures/20-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/20-02/run/run.mp4",
+   "terminal": "lectures/20-02/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/20-02-the-setup-project-and-why-not-globalsetup/setup-project.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/20-02-the-setup-project-and-why-not-globalsetup/setup-project.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/20-02-the-setup-project-and-why-not-globalsetup/setup-project.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 4,
+     "text": "const authFile",
+     "note": "where the state goes"
+    },
+    {
+     "line": 6,
+     "text": "playwright/.auth/user.json",
+     "note": "a git-ignored folder"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    4,
+    7
+   ],
+   "method": {
+    "signature": "setup('authenticate', async ({ page }) => {",
+    "text": "auth.setup.ts signs in on the login page, waits for the dashboard and saves the context's storage state to that file."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 8,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 14,
+     "text": "name: 'setup'",
+     "note": "a normal test"
+    },
+    {
+     "line": 20,
+     "text": "storageState: authFile",
+     "note": "start signed in"
+    },
+    {
+     "line": 22,
+     "text": "dependencies: ['setup']",
+     "note": "only after setup"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 24,
+   "focus": [
+    18,
+    22
+   ],
+   "method": {
+    "signature": "test('starts on the dashboard, signed in', async ({ page }) => {",
+    "text": "dashboard.test.ts never logs in: it opens the dashboard and checks the URL and the heading."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 24,
+   "showLines": 35,
+   "marks": [
+    {
+     "line": 33,
+     "text": "reuseExistingServer",
+     "note": "reuse a running Orderly"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "        storageState: authFile,\n",
+    ""
+   ],
+   "showLines": 34
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "        ...devices['Desktop Chrome'],\n      },",
+    "        ...devices['Desktop Chrome'],\n        storageState: authFile,\n      },"
+   ],
+   "showLines": 35
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c10",
+   "kind": "remember",
+   "heading": "Log in once, with a setup project",
+   "points": [
+    "Setup test saves the storage state",
+    "Browser projects: storageState plus dependencies",
+    "Setup gets report, trace and fixtures",
+    "UI mode skips setup by default"
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "outro",
+   "next": "One account per worker"
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "lecture": "18-06",
+ "title": "--fail-on-flaky-tests and --repeat-each",
+ "file": "courier.flaky.ts",
+ "code_from": "course/lessons/18-06-fail-on-flaky-tests-and-repeat-each/courier.flaky.ts",
+ "voice": "lectures/18-06-code/voice",
+ "narration": "lectures/18-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/18-06/run/run.mp4",
+   "terminal": "lectures/18-06/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/18-06-fail-on-flaky-tests-and-repeat-each/flaky.config.ts --repeat-each=10"
+  }
+ },
+ "record": {
+  "config": "course/lessons/18-06-fail-on-flaky-tests-and-repeat-each/flaky.config.ts",
+  "args": [
+   "--repeat-each=10"
+  ],
+  "cmd": "npx playwright test -c course/lessons/18-06-fail-on-flaky-tests-and-repeat-each/flaky.config.ts --repeat-each=10",
+  "expect_fail": true
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 7,
+   "marks": [
+    {
+     "line": 4,
+     "text": "1 to 4 seconds",
+     "note": "a random delay"
+    },
+    {
+     "line": 6,
+     "text": "2.5 seconds",
+     "note": "sometimes too short"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 7,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 12,
+     "text": "'/playground/waiting'",
+     "note": "the waiting page"
+    },
+    {
+     "line": 16,
+     "text": "timeout: 2_500",
+     "note": "two and a half seconds"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    14,
+    16
+   ],
+   "method": {
+    "signature": "failOnFlakyTests: !!process.env.CI,",
+    "text": "flaky.config.ts runs only .flaky.ts files, and on CI a test that needed a retry fails the run."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Reproduce, then refuse",
+   "points": [
+    "--repeat-each=N runs a test N times",
+    "The failure count is your baseline",
+    "--last-failed reruns only the failures",
+    "--fail-on-flaky-tests: flaky means a failing run"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "A method for finding the root cause of a flaky test"
+  }
+ ]
+}

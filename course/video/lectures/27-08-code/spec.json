@@ -1,0 +1,117 @@
+{
+ "lecture": "27-08",
+ "title": "A real public API: GitHub REST",
+ "file": "github.spec.ts",
+ "code_from": "course/lessons/27-08-a-real-public-api-github-rest/github.spec.ts",
+ "voice": "lectures/27-08-code/voice",
+ "narration": "lectures/27-08-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/27-08/run/run.mp4",
+   "terminal": "lectures/27-08/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 9,
+   "marks": [
+    {
+     "line": 5,
+     "text": "'https://api.github.com'",
+     "note": "a server we do not own"
+    },
+    {
+     "line": 7,
+     "text": "application/vnd.github+json",
+     "note": "GitHub's JSON format"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 9,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 11,
+     "text": "tag: '@external'",
+     "note": "needs the internet"
+    },
+    {
+     "line": 14,
+     "text": "'/repos/microsoft/playwright'",
+     "note": "a public repository"
+    },
+    {
+     "line": 18,
+     "text": "'x-ratelimit-limit'",
+     "note": "60 an hour"
+    },
+    {
+     "line": 20,
+     "text": "expect.objectContaining({",
+     "note": "only these fields"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 26,
+   "showLines": 43,
+   "marks": [
+    {
+     "line": 33,
+     "text": "per_page: 10",
+     "note": "only ten releases"
+    },
+    {
+     "line": 37,
+     "text": "toContainEqual(",
+     "note": "somewhere in the list"
+    },
+    {
+     "line": 39,
+     "text": "'v1.66.0'",
+     "note": "the release we use"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Testing an API you do not own",
+   "points": [
+    "baseURL and extraHTTPHeaders in test.use",
+    "Tag it @external: it needs the internet",
+    "objectContaining checks only your fields",
+    "Mind the rate limit: 60 an hour without a token"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: APIRequestContext"
+  }
+ ]
+}

@@ -164,7 +164,14 @@ class Job:
         dirs = sorted((REPO / "course" / "lessons").glob(f"{self.lid}-*/"))
         self.lesson_dir = dirs[0] if dirs else None
         self.specs = sorted(self.lesson_dir.glob("*.spec.ts")) if self.lesson_dir else []
-        return bool(self.specs)
+        if self.specs:
+            return True
+        # Lessons whose tests are not top-level *.spec.ts (*.test.ts, *.api.ts, tests/<feature>/...) still have
+        # code when their walk records with the lesson's own config.
+        spec_file = self.code_dir / "spec.json"
+        if self.cs and self.lesson_dir and spec_file.exists():
+            return bool((json.loads(spec_file.read_text()).get("record") or {}).get("config"))
+        return False
 
     def record(self):
         run_dir = self.out / "run"

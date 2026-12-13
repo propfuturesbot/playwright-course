@@ -1,0 +1,157 @@
+{
+ "lecture": "20-05",
+ "title": "Multiple roles, and two roles in one test",
+ "file": "two-roles.test.ts",
+ "code_from": "course/lessons/20-05-multiple-roles-and-two-roles-in-one-test/two-roles.test.ts",
+ "voice": "lectures/20-05-code/voice",
+ "narration": "lectures/20-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/20-05/run/run.mp4",
+   "terminal": "lectures/20-05/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/20-05-multiple-roles-and-two-roles-in-one-test/roles.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/20-05-multiple-roles-and-two-roles-in-one-test/roles.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/20-05-multiple-roles-and-two-roles-in-one-test/roles.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 6,
+   "marks": [
+    {
+     "line": 2,
+     "text": "authFile",
+     "note": "one file per role"
+    },
+    {
+     "line": 4,
+     "text": "the viewer sees what the admin changed",
+     "note": "two users, one test"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    2,
+    2
+   ],
+   "method": {
+    "signature": "for (const role of ['admin', 'manager', 'viewer'] as const) {",
+    "text": "roles.setup.ts runs one setup test per role, and each writes its own state file."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    4,
+    4
+   ],
+   "method": {
+    "signature": "test.use({ storageState: authFile.viewer });",
+    "text": "viewer.test.ts runs every test in the file as the viewer, who is refused with 'You do not have permission to do that.'"
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 6,
+   "showLines": 16,
+   "marks": [
+    {
+     "line": 9,
+     "text": "authFile.admin",
+     "note": "signed in as admin"
+    },
+    {
+     "line": 12,
+     "text": "authFile.viewer",
+     "note": "signed in as viewer"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 16,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 19,
+     "text": "'Status: Placed'",
+     "note": "before the change"
+    },
+    {
+     "line": 24,
+     "text": "name: 'Mark paid'",
+     "note": "the admin pays it"
+    },
+    {
+     "line": 28,
+     "text": "viewerPage.reload()",
+     "note": "the viewer reloads"
+    },
+    {
+     "line": 31,
+     "text": "adminContext.close()",
+     "note": "close your own contexts"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c06",
+   "kind": "method",
+   "showLines": 33,
+   "focus": [
+    8,
+    13
+   ],
+   "method": {
+    "signature": "adminPage: async ({ browser }, use) => {",
+    "text": "role-fixtures.ts turns the same idea into adminPage and viewerPage fixtures that create and close their own contexts."
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Several roles",
+   "points": [
+    "One setup test and state file per role",
+    "test.use picks a role for a file",
+    "Two roles at once: two contexts",
+    "Fixtures can own and close contexts"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Session storage, IndexedDB, opting out, and keeping auth files out of git"
+  }
+ ]
+}

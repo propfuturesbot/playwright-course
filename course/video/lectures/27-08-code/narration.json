@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly is friendly on purpose. A real API has rate limits, real auth and no reset button. Before we trust the suite with the mobile launch, let's try it on GitHub's public REST API, the same API the Playwright docs use. We only read, so there's no token and no account. Test dot use sets the base URL to api dot github dot com, and extra HTTP headers adds an Accept header for GitHub's JSON."
+  },
+  {
+   "id": "c02",
+   "text": "The first test reads the public Playwright repository. It carries the external tag, so the default run in this repo leaves it out, and the external project runs it. To be OK first. Then a header: without a token, GitHub allows sixty requests an hour, so keep these tests few. And the body must equal an object containing the full name, private false, and an owner whose login is microsoft. Every other field can be anything."
+  },
+  {
+   "id": "c03",
+   "text": "The second test reads the releases, only the first ten, with a query parameter. To contain equal with object containing looks for one release in the list: tag v one sixty-six zero, and not a draft."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass, against the real GitHub. The repository and its fields, and release one sixty-six in the list. This site isn't ours, so it may change. If a newer release pushes one sixty-six out of the first ten, the test needs updating."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Base URL and extra HTTP headers go in test dot use. Tag it external, because it needs the internet. Object containing checks only the fields you care about. And mind the rate limit. Creating and cleaning up things on GitHub needs a personal token, so we leave that part out."
+  },
+  {
+   "id": "c07",
+   "text": "Next, the interview corner on the API request context. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

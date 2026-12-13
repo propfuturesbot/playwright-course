@@ -1,0 +1,114 @@
+{
+ "lecture": "27-07",
+ "title": "A separate API project with no browser",
+ "file": "api-project.config.ts",
+ "code_from": "course/lessons/27-07-a-separate-api-project-with-no-browser/api-project.config.ts",
+ "voice": "lectures/27-07-code/voice",
+ "narration": "lectures/27-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/27-07/run/run.mp4",
+   "terminal": "lectures/27-07/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/27-07-a-separate-api-project-with-no-browser/api-project.config.ts --project=api"
+  }
+ },
+ "record": {
+  "config": "course/lessons/27-07-a-separate-api-project-with-no-browser/api-project.config.ts",
+  "args": [
+   "--project=api"
+  ],
+  "cmd": "npx playwright test -c course/lessons/27-07-a-separate-api-project-with-no-browser/api-project.config.ts --project=api",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 10,
+     "text": "name: 'api'",
+     "note": "the express lane"
+    },
+    {
+     "line": 11,
+     "text": "testMatch: /.*\\.api\\.ts/",
+     "note": "only api files"
+    },
+    {
+     "line": 13,
+     "text": "extraHTTPHeaders",
+     "note": "sent with every call"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 15,
+   "showLines": 32,
+   "marks": [
+    {
+     "line": 17,
+     "text": "name: 'chromium'",
+     "note": "the browser lane"
+    },
+    {
+     "line": 18,
+     "text": "testMatch: /.*\\.ui\\.ts/",
+     "note": "only ui files"
+    },
+    {
+     "line": 30,
+     "text": "reuseExistingServer",
+     "note": "reuse a running Orderly"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 32,
+   "focus": [
+    10,
+    14
+   ],
+   "method": {
+    "signature": "test('health answers', async ({ request }) => { ... })",
+    "text": "health.api.ts asks only for request, so the api project never launches a browser."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "An API project",
+   "points": [
+    "One config, several projects",
+    "Each project has its own testMatch and use",
+    "Ask only for request: no browser starts",
+    "Pick one with --project"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "A real public API: GitHub REST"
+  }
+ ]
+}

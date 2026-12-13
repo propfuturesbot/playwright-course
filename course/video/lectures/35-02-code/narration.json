@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "With five contributors, Orderly's layer rules broke within a month. A rule that lives only in a document doesn't last. So the team turns them into checks, in one ESLint config. First, a selector that matches a call to locator, or to any get by method."
+  },
+  {
+   "id": "c02",
+   "text": "The first block covers every TypeScript file. Rule two, everywhere: no hard waits. It's the Playwright plugin's no wait for timeout rule, raised from a warning to an error. Wait for timeout sits in the deprecated part of the page docs, so banning it matches the docs."
+  },
+  {
+   "id": "c03",
+   "text": "Rule one is for spec files. ESLint's own no restricted syntax uses that selector, and its message says: no locators in specs, add it to a page object. Rule three is for files under flows. Any use of the name page is an error: pass a page object. Like a height bar at a car park, the rule enforces itself."
+  },
+  {
+   "id": "c04",
+   "text": "Here's the small framework the rules guard. The customers page object owns the locators: the search box and the row count. The spec asks the page object, and never locates. If a spec called get by text itself, lint would name the file and the line, with no locators in specs."
+  },
+  {
+   "id": "c05",
+   "text": "The flow takes the page object, opens Customers, and searches. Add a wait for timeout through the page here, and the same line gets two errors: unexpected use of wait for timeout, and no bare page in flows."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "One test, and it passes. The spec finds Driftwood through the flow, and the row count reads Showing 1 to 4 of 4 customers. No locators, no sleeps."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. No locators in specs, with no restricted syntax. No sleeps, with the plugin's rule as an error. No bare page in flows. And every error names the file, the line and the rule."
+  },
+  {
+   "id": "c09",
+   "text": "Next, pre-commit and pull-request checks. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

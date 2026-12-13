@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A teammate's forgotten await passed for a week on Orderly. So the team decides machines should catch it. Here's the file both checks read. The comment says it: tsc for types, ESLint for awaits. The test makes a fresh workspace, signs in as the admin and opens Customers."
+  },
+  {
+   "id": "c02",
+   "text": "The query is a string, Driftwood. We fill the search box with it, and we await that fill. Then we expect Showing 1 to 4 of 4 customers. Driftwood Labs has four seeded customers."
+  },
+  {
+   "id": "c03",
+   "text": "The lint setup lives in its own config. It uses typescript-eslint with the type-aware rule no floating promises, a promise nobody awaits. And for spec files it adds the recommended config of the Playwright ESLint plugin. It's like a spell-checker. It doesn't write the letter, it stops the embarrassing mistakes."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "One test, and it passes. The search narrows the list to the four Driftwood customers."
+  },
+  {
+   "id": "c06",
+   "text": "Now two mistakes on purpose. The query becomes a number, and the fill loses its await. Playwright transforms TypeScript but doesn't type-check it, so this test still ran green. tsc with no emit reports both type errors, on lines fourteen and fifteen. And the lint stops line fifteen: promises must be awaited. The TypeScript rule caught it."
+  },
+  {
+   "id": "c07",
+   "text": "Put both back, and both checks are quiet again."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Playwright runs TypeScript, but doesn't type-check it. tsc with no emit catches the type errors. No floating promises catches the missing await. And both run before a test ever does."
+  },
+  {
+   "id": "c09",
+   "text": "Next, architecture rules as lint. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A test fails now and then, and nobody can fix it until they can reproduce it on demand. Here's a truly flaky one. On the waiting page, the courier message appears one to four seconds after the page loads. That's Orderly's one random value. But this test allows only two and a half seconds."
+  },
+  {
+   "id": "c02",
+   "text": "It signs in, opens the waiting page, and expects The courier has arrived to be visible within two and a half seconds. Sometimes it is. Sometimes it isn't."
+  },
+  {
+   "id": "c03",
+   "text": "The test lives in a dot flaky dot ts file with its own config, so the main suite never runs it. And that config sets fail on flaky tests when CI is set. On CI, a test that only passed on a retry fails the run."
+  },
+  {
+   "id": "c04",
+   "text": "Running it once tells you nothing. Tossing a coin once doesn't tell you if it's bent. So let's run it ten times in one command, with repeat each."
+  },
+  {
+   "id": "c05",
+   "text": "Same test, ten times. Some runs fail, and each failure says the same thing: expected visible, timeout two thousand five hundred milliseconds, element not found. How many of the ten failed is your baseline. The count is random, so your run will differ."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Repeat each runs a test many times in one command. The failure count is your baseline. Last failed reruns only what failed last time. And with fail on flaky tests, a run with a flaky test exits with an error, even though every test passed in the end."
+  },
+  {
+   "id": "c07",
+   "text": "Next, a method for finding the root cause of a flaky test. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

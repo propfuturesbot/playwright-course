@@ -1,0 +1,117 @@
+{
+ "lecture": "34-04",
+ "title": "Dashboard: live data and slow data",
+ "file": "dashboard.spec.ts",
+ "code_from": "course/lessons/34-04-dashboard-live-data-and-slow-data/dashboard.spec.ts",
+ "voice": "lectures/34-04-code/voice",
+ "narration": "lectures/34-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/34-04/run/run.mp4",
+   "terminal": "lectures/34-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 9,
+     "text": "test.beforeEach",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 18,
+     "text": "toHaveCount(0)",
+     "note": "no skeletons left"
+    },
+    {
+     "line": 21,
+     "text": "toContainText('60')",
+     "note": "the real value"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 23,
+   "showLines": 43,
+   "marks": [
+    {
+     "line": 34,
+     "text": ").toBeVisible();",
+     "note": "the spinner first"
+    },
+    {
+     "line": 38,
+     "text": "{ timeout: 10_000 }",
+     "note": "up to ten seconds"
+    },
+    {
+     "line": 41,
+     "text": "'$13,234.19'",
+     "note": "the total row"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 43,
+   "showLines": 67,
+   "marks": [
+    {
+     "line": 47,
+     "text": "{ timeout: 10_000 }",
+     "note": "a longer wait"
+    },
+    {
+     "line": 55,
+     "text": ".poll(",
+     "note": "ask again and again"
+    },
+    {
+     "line": 65,
+     "text": ".toBe('ready')",
+     "note": "until it says ready"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Slow data, no sleeps",
+   "points": [
+    "Assert and let it retry",
+    "Give slow content a longer timeout",
+    "expect.poll retries any function",
+    "page.request shares the session"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Roles: admin, manager and viewer"
+  }
+ ]
+}

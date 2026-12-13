@@ -1,0 +1,142 @@
+{
+ "lecture": "34-08",
+ "title": "Visual and accessibility suites, and the smoke and regression split",
+ "file": "suites.config.ts",
+ "code_from": "course/lessons/34-08-visual-and-accessibility-suites-and-the-smoke-and-regression-split/suites.config.ts",
+ "voice": "lectures/34-08-code/voice",
+ "narration": "lectures/34-08-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/34-08/run/run.mp4",
+   "terminal": "lectures/34-08/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/34-08-visual-and-accessibility-suites-and-the-smoke-and-regression-split/suites.config.ts --grep @smoke"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 3,
+     "text": "Smoke: --grep @smoke",
+     "note": "the short run"
+    },
+    {
+     "line": 4,
+     "text": "Regression: no filter",
+     "note": "the full run"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 11,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 15,
+     "text": "name: 'functional'",
+     "note": "UI, API and hybrid"
+    },
+    {
+     "line": 21,
+     "text": "name: 'visual'",
+     "note": "screenshot comparisons"
+    },
+    {
+     "line": 23,
+     "text": "maxDiffPixels: 50",
+     "note": "fifty pixels of slack"
+    },
+    {
+     "line": 27,
+     "text": "a11y\\.test\\.ts",
+     "note": "ARIA snapshot tests"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 29,
+   "showLines": 40,
+   "marks": [
+    {
+     "line": 38,
+     "text": "reuseExistingServer",
+     "note": "reuse a running Orderly"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 40,
+   "focus": [
+    18,
+    24
+   ],
+   "method": {
+    "signature": "test('the customers table looks the same', async ({",
+    "text": "visual.test.ts compares the sign-in page and the customers page with saved screenshots."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 40,
+   "focus": [
+    25,
+    28
+   ],
+   "method": {
+    "signature": "test('the new customer form is labelled', async ({",
+    "text": "a11y.test.ts matches the sign-in form and the new customer form against ARIA snapshots."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Smoke and regression",
+   "points": [
+    "Smoke: a short tagged set, --grep @smoke",
+    "Regression: no filter, every project",
+    "Visual baselines come from the machine that compares",
+    "ARIA snapshots check roles and names, not contrast"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Interview corner: automating a real application"
+  }
+ ],
+ "record": {
+  "config": "course/lessons/34-08-visual-and-accessibility-suites-and-the-smoke-and-regression-split/suites.config.ts",
+  "args": [
+   "--grep",
+   "@smoke"
+  ],
+  "cmd": "npx playwright test -c course/lessons/34-08-visual-and-accessibility-suites-and-the-smoke-and-regression-split/suites.config.ts --grep @smoke",
+  "expect_fail": false
+ }
+}

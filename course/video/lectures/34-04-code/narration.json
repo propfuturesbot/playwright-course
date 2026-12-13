@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Slow pages tempt people into fixed waits. Not here. Every check retries until it passes or its timeout runs out. The sales report answers after about three seconds, and the status badge turns Ready after about four. Before each test: a fresh workspace, sign in as its admin, and open the dashboard. The first test waits until no stat skeleton is left, then expects the Customers card to show sixty."
+  },
+  {
+   "id": "c02",
+   "text": "The sales report first shows its spinner, a progress bar called loading sales report. Then the table, sales by category, with a ten second timeout. The app's delay is three seconds, so that leaves room. And the total row reads thirteen thousand two hundred thirty-four dollars and nineteen cents."
+  },
+  {
+   "id": "c03",
+   "text": "The status badge must contain Ready within ten seconds. And the last test uses expect dot poll. It calls the status endpoint through page dot request, which shares the page's session, so it polls the same report clock the badge is polling. It keeps asking until the status is ready."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All four pass. The skeletons go, the spinner turns into the sales table, the badge turns Ready, and the endpoint reports ready. No sleep anywhere."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Never sleep: assert, and let it retry. Give slow content a longer timeout. Expect dot poll retries any function you give it. And page dot request shares the page's session."
+  },
+  {
+   "id": "c07",
+   "text": "Next, roles: admin, manager and viewer. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

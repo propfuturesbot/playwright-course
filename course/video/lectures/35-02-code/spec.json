@@ -1,0 +1,138 @@
+{
+ "lecture": "35-02",
+ "title": "Architecture rules as lint: no locators in tests, no sleeps, no bare page in flows",
+ "file": "rules.eslint.config.mjs",
+ "code_from": "course/lessons/35-02-architecture-rules-as-lint-no-locators-in-tests-no-sleeps-no-bare-page-in-flows/rules.eslint.config.mjs",
+ "voice": "lectures/35-02-code/voice",
+ "narration": "lectures/35-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/35-02/run/run.mp4",
+   "terminal": "lectures/35-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 1,
+     "text": "The framework's layer rules",
+     "note": "three rules, one config"
+    },
+    {
+     "line": 9,
+     "text": "getBy[A-Za-z]+",
+     "note": "locator or any getBy"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 14,
+     "text": "tseslint.configs.recommended",
+     "note": "the TypeScript basics"
+    },
+    {
+     "line": 18,
+     "text": "'playwright/no-wait-for-timeout': 'error'",
+     "note": "rule two: no sleeps"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 20,
+   "showLines": 49,
+   "marks": [
+    {
+     "line": 23,
+     "text": "'**/*.spec.ts'",
+     "note": "rule one: spec files"
+    },
+    {
+     "line": 30,
+     "text": "No locators in specs",
+     "note": "the message you'll read"
+    },
+    {
+     "line": 37,
+     "text": "'**/flows/**/*.ts'",
+     "note": "rule three: flow files"
+    },
+    {
+     "line": 42,
+     "text": "Identifier[name=\"page\"]",
+     "note": "any use of page"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 49,
+   "focus": [
+    21,
+    34
+   ],
+   "method": {
+    "signature": "export class CustomersPage {",
+    "text": "pages/customers-page.ts owns the search box and row count locators."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 49,
+   "focus": [
+    35,
+    48
+   ],
+   "method": {
+    "signature": "export async function findCustomers(",
+    "text": "flows/find-customers.ts opens Customers and searches, through the page object only."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Rules as checks",
+   "points": [
+    "No locators in specs: no-restricted-syntax",
+    "No sleeps: playwright/no-wait-for-timeout as an error",
+    "No bare page in flows: pass a page object",
+    "The error names the file, the line and the rule"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Pre-commit and pull-request checks"
+  }
+ ]
+}

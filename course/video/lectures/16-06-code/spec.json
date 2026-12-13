@@ -1,0 +1,142 @@
+{
+ "lecture": "16-06",
+ "title": "Project dependencies and teardown",
+ "file": "dependencies.config.ts",
+ "code_from": "course/lessons/16-06-project-dependencies-and-teardown/dependencies.config.ts",
+ "voice": "lectures/16-06-code/voice",
+ "narration": "lectures/16-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/16-06/run/run.mp4",
+   "terminal": "lectures/16-06/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/16-06-project-dependencies-and-teardown/dependencies.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/16-06-project-dependencies-and-teardown/dependencies.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/16-06-project-dependencies-and-teardown/dependencies.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 3,
+     "text": "end in .test.ts",
+     "note": "kept out of main suite"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 8,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 11,
+     "text": "name: 'setup'",
+     "note": "runs first"
+    },
+    {
+     "line": 13,
+     "text": "teardown: 'teardown'",
+     "note": "cleanup after dependents"
+    },
+    {
+     "line": 23,
+     "text": "dependencies: ['setup']",
+     "note": "waits for setup"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 25,
+   "focus": [
+    10,
+    14
+   ],
+   "method": {
+    "signature": "setup('seed a workspace', async ({ request }) => {",
+    "text": "workspace.setup.ts creates the workspace 'Seeded by setup', adds the customer Mira Okafor and saves the users to a git-ignored file."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 25,
+   "focus": [
+    19,
+    24
+   ],
+   "method": {
+    "signature": "test('the seeded customer is there', async ({ page }) => {",
+    "text": "customers.test.ts signs in to that workspace and finds Mira Okafor in the customers list."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 25,
+   "focus": [
+    15,
+    18
+   ],
+   "method": {
+    "signature": "teardown('delete the workspace', async ({ request }) => {",
+    "text": "workspace.teardown.ts deletes the workspace, and skips itself when setup made none."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "typeFrom": 25,
+   "showLines": 36,
+   "marks": [
+    {
+     "line": 34,
+     "text": "reuseExistingServer",
+     "note": "reuse a running Orderly"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Projects in a chain",
+   "points": [
+    "dependencies: run only after setup passed",
+    "teardown runs after all dependents finish",
+    "Setup fails: dependents do not run",
+    "--no-deps skips setup and teardown"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "default: false, --project and environments as projects"
+  }
+ ]
+}

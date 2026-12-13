@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's suite has grown, and releases are slowing down. So this config splits section thirty-four into suites. The comment says it all. Smoke is dash dash grep at smoke. Regression is no filter, every project. Think of a daily walk-round of the car, versus the full yearly inspection."
+  },
+  {
+   "id": "c02",
+   "text": "Three projects. Functional takes the UI, API and hybrid specs of lectures thirty-four one to thirty-four seven. Visual runs the screenshot tests, and allows fifty different pixels. Accessibility runs the ARIA snapshot tests. Those two files end in dot test dot ts, so only this config picks them up."
+  },
+  {
+   "id": "c03",
+   "text": "The web server block starts Orderly with a fresh in-memory database, or reuses one that's already running."
+  },
+  {
+   "id": "c04",
+   "text": "The visual suite takes two screenshots: the sign-in page, and the customers page in a workspace with a fixed name. A generated name changes width every run and moves the whole navigation bar. Pixels depend on the machine, so baselines must come from the environment that compares them. These were made on macOS, so the visual project runs on macOS only, for now. A planted letter spacing on the heading made six hundred and eighteen pixels differ, and the test failed."
+  },
+  {
+   "id": "c05",
+   "text": "The accessibility suite checks what a screen reader is told: roles, names and states. A missing label, or a div posing as a button, fails it. But it won't catch poor contrast. That needs a tool like axe, which this repo doesn't use yet."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "Ten tests, all in the functional project, picked from lectures thirty-four one to thirty-four seven. The customers API, the slow dashboard, the hybrid order, roles, files, customers and orders. All ten pass. The visual and accessibility projects have no smoke tests, so nothing runs there. Drop the grep, and the same command becomes the full regression run."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Smoke is a short tagged set, run with dash dash grep. Regression is no filter, every project. Visual baselines must come from the machine that compares them. And ARIA snapshots check roles and names, not contrast."
+  },
+  {
+   "id": "c09",
+   "text": "Next up, the interview corner on automating a real application. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

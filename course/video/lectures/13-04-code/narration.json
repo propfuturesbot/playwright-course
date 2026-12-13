@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Copying the locale into every file is tempting. Scopes let you set it once and override it only where a test really differs. Orderly's German customers are coming, so let's start in the config. The global use sets the base URL and the locale, en-US. Then two projects. English has no use of its own, so it keeps the global one. German has its own use with de-DE, and that wins over the global value."
+  },
+  {
+   "id": "c02",
+   "text": "Orderly doesn't have a translated page yet, so we ask the browser itself. This map says which language each project should give. Under a config without these projects, the test skips. It opens the login page, reads the Accept-Language header of the request Orderly received, and asks the page for navigator dot language. Both must match the project."
+  },
+  {
+   "id": "c03",
+   "text": "Now one describe block for right-to-left customers. Test dot use sets the locale to Arabic, ar-EG. It sits inside the file, so it wins over the project and the global use, in English and in German alike."
+  },
+  {
+   "id": "c04",
+   "text": "Last, a reset. The outer describe points the base URL at another port, forty-one oh one. The nested describe sets base URL to undefined, and that doesn't mean no base URL. It resets the option to the config value, forty-one hundred, so the login page still opens."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Six tests, three per project. The English project prints en-US, the German one de-DE, for the browser and for the header. Inside the describe block both projects print ar-EG. And the base URL check passes in both."
+  },
+  {
+   "id": "c07",
+   "text": "Now delete the reset line. The test fails: expected forty-one hundred, received forty-one oh one. The outer describe's value wins again."
+  },
+  {
+   "id": "c08",
+   "text": "Put it back."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. The global use is the default for everyone. A project's use wins over it. Test dot use in a file or a describe block wins over both. Setting an option to undefined resets it to the config value. And test dot use can't go inside a test body. Playwright says it didn't expect test dot use to be called there."
+  },
+  {
+   "id": "c10",
+   "text": "Next, web server: let the run start Orderly. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

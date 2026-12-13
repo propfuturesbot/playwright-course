@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Half-finished specs keep sneaking into Orderly's runs. So we decide exactly which files count as tests. By default, Playwright collects files whose names end in spec or test, with a JavaScript or TypeScript extension. Here, test dir says where to look: the tests folder, relative to this config file. Test match says which names count: spec files, plus setup files written as tests. And test ignore keeps the work-in-progress folder out."
+  },
+  {
+   "id": "c02",
+   "text": "The folder also has a helper, paths dot ts. Its name matches no pattern, so it's never treated as a test. The login spec just imports it."
+  },
+  {
+   "id": "c03",
+   "text": "And in the wip folder, a half-written test: cancel an order with a reason. Its name ends in spec dot ts, so test match alone would collect it."
+  },
+  {
+   "id": "c04",
+   "text": "The rest is the usual: the base URL, and a web server block that starts Orderly, or reuses one that's already running."
+  },
+  {
+   "id": "c05",
+   "text": "Now comment out test ignore and ask for the list. Dash dash list shows what would run, without running it. Four tests in four files, and there it is: wip slash orders, cancel an order with a reason."
+  },
+  {
+   "id": "c06",
+   "text": "Put it back, and the list says three tests in three files. Here's the other trap. Rename login dot spec dot ts to plain login dot ts, and the sign-in test is simply gone from the list. Two tests in two files, and no warning at all."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "Three tests pass: Orderly is up, from the setup file, the API answers, and the sign-in page opens. The work-in-progress test isn't there."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. By default, files ending in spec or test are tests. Test dir says where to look, relative to the config. Test match picks the names, and test ignore drops folders. And dash dash list shows what would run, so a test that never runs can't hide."
+  },
+  {
+   "id": "c10",
+   "text": "Next, a tour of the use options. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

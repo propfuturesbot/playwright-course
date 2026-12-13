@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "My test was not found. It ran three times. Those are collection questions, and they're answered before any test starts. This config prints its process id every time it's loaded. Test dir is this folder, global setup points at a file, and the first project, setup, matches the dot setup dot ts files."
+  },
+  {
+   "id": "c02",
+   "text": "Chromium and firefox both match the dot test dot ts files, and both depend on setup. So the two test files are counted once per project. Three files become seven tests."
+  },
+  {
+   "id": "c03",
+   "text": "The web server block starts Orderly, and pipe shows its log lines. If Orderly is already running, it's reused."
+  },
+  {
+   "id": "c04",
+   "text": "Global setup runs once, before any test, in the runner process. And every test file prints a line when it's imported: health dot setup, customers dot test with two tests, and orders dot test with one."
+  },
+  {
+   "id": "c05",
+   "text": "Now the classic mistake: change chromium's test match to dot spec dot ts. List the tests with dash dash list, and the chromium lines are simply gone. Four tests in three files: setup and firefox only. No error at all. Listing shows it in a second, without running anything."
+  },
+  {
+   "id": "c06",
+   "text": "Put it back."
+  },
+  {
+   "id": "c07",
+   "text": "Now a real run, with two workers."
+  },
+  {
+   "id": "c08",
+   "text": "Read the log in order. The runner process loads the config, runs global setup, then imports every test file to collect them: seven tests. Then each worker process loads the config again and imports only the file it was given. Setup runs first, then chromium and firefox."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. The runner loads the config, then collects the tests. Tests are files times projects. Dependencies put setup first. And dash dash list shows what was collected, without running anything."
+  },
+  {
+   "id": "c10",
+   "text": "Next, the scheduler and worker processes. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

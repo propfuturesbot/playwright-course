@@ -1,0 +1,140 @@
+{
+ "lecture": "13-02",
+ "title": "Which files are tests: testDir, testMatch, testIgnore",
+ "file": "lesson.config.ts",
+ "code_from": "course/lessons/13-02-which-files-are-tests-testdir-testmatch-testignore/lesson.config.ts",
+ "voice": "lectures/13-02-code/voice",
+ "narration": "lectures/13-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/13-02/run/run.mp4",
+   "terminal": "lectures/13-02/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/13-02-which-files-are-tests-testdir-testmatch-testignore/lesson.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/13-02-which-files-are-tests-testdir-testmatch-testignore/lesson.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/13-02-which-files-are-tests-testdir-testmatch-testignore/lesson.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 5,
+     "text": "testDir: './tests'",
+     "note": "relative to this config"
+    },
+    {
+     "line": 7,
+     "text": "'**/*.setup.ts'",
+     "note": "setup files count too"
+    },
+    {
+     "line": 9,
+     "text": "testIgnore: '**/wip/**'",
+     "note": "work in progress stays out"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 22,
+   "focus": [
+    7,
+    9
+   ],
+   "method": {
+    "signature": "export const loginPath = '/login';",
+    "text": "tests/helpers/paths.ts is a helper, not a test: its name matches no pattern, so it never runs."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 22,
+   "focus": [
+    9,
+    9
+   ],
+   "method": {
+    "signature": "test('cancel an order with a reason', async () => {",
+    "text": "tests/wip/orders.spec.ts is half written; it calls test.fixme() and is kept out by testIgnore."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 11,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 20,
+     "text": "reuseExistingServer",
+     "note": "reuse a running Orderly"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "edit": [
+    "  testIgnore: '**/wip/**',",
+    "  // testIgnore: '**/wip/**',"
+   ],
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 9,
+     "text": "// testIgnore",
+     "note": "switched off for now"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "  // testIgnore: '**/wip/**',",
+    "  testIgnore: '**/wip/**',"
+   ],
+   "showLines": 22
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Which files are tests",
+   "points": [
+    "Default: names ending in spec or test",
+    "testDir: where to look, relative to the config",
+    "testMatch picks names, testIgnore drops folders",
+    "--list shows what would run"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "A tour of the use options"
+  }
+ ]
+}

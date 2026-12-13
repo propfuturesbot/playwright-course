@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "People find code by guessing its path. If the guess is right, they reuse it. If not, they write a duplicate. This is the framework skeleton's own config, and the folder tells you the layer: specs in tests, everything else in source. Test dir points at tests, and test match picks only dot spec dot ts files."
+  },
+  {
+   "id": "c02",
+   "text": "Then a list reporter, Orderly's base URL, one chromium project, and the web server block that starts Orderly or reuses it."
+  },
+  {
+   "id": "c03",
+   "text": "Under source, there's one folder per layer: config, api, components, pages, flows, fixtures, data, matchers and utils. Each has a short readme with the layer, its one rule and its file naming. Fixtures already holds the skeleton's one fixture: every page starts signed in as the demo admin. And every spec imports test and expect only from there."
+  },
+  {
+   "id": "c04",
+   "text": "Tests are grouped by feature: customers, orders and api. And the titles say what the user does: the customers list opens. The where does X go table maps each kind of code to its folder and its name. Files in kebab case with the layer as a suffix, classes in Pascal case ending in the layer, fixtures in camel case."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run the skeleton."
+  },
+  {
+   "id": "c06",
+   "text": "All three pass: the API answers on health, the customers list opens, and the orders list opens. The skeleton loads and runs."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. One folder per layer under source. Tests grouped by feature. Files in kebab case, with the layer as a suffix. And test titles that say what the user does."
+  },
+  {
+   "id": "c08",
+   "text": "Next, the interview corner on framework design. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Logging in through the form in every test wastes time, and puts every test at the mercy of the login page. So we sign in once, by API. The config imports auth file: a path under playwright dot auth, a folder the gitignore keeps out of git. The first project, setup, picks files ending in dot setup dot ts."
+  },
+  {
+   "id": "c02",
+   "text": "The setup file has one test. It posts the manager's email and password to the login endpoint. The docs post a form, but Orderly's login takes JSON, so it sends data. It expects an OK answer. Then request dot storage state saves the cookie from that answer to the auth file."
+  },
+  {
+   "id": "c03",
+   "text": "The chromium project loads that file as its storage state, and depends on setup. Storage state is the same format for a request context and a browser context, so every browser starts with the cookie. The web server block starts Orderly, or reuses the one that's running."
+  },
+  {
+   "id": "c04",
+   "text": "The browser tests have no login step at all. One opens the dashboard, one opens the customers page, and one checks that the browser context holds the orderly session cookie."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Four pass. The setup project runs first: sign in once through the API. Then the three chromium tests: straight onto the dashboard, the customers page needs no login either, and the browser holds the session cookie."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Sign in once, in a setup project. Save the state with request dot storage state. Browser projects load that file and depend on setup. And keep the playwright dot auth folder out of git."
+  },
+  {
+   "id": "c08",
+   "text": "Next, mocking by GraphQL operation. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "API checks should give feedback in seconds, without a second tool or a second report. So one config gets two projects. At the top, the shared base URL: Orderly on port forty-one hundred. The first project is named api. Its test match picks only files ending in dot api dot ts, and its own use adds an extra header to every call: accept application JSON."
+  },
+  {
+   "id": "c02",
+   "text": "The second project, chromium, picks the dot ui dot ts files and uses the desktop Chrome settings. And the web server block starts Orderly, or reuses the one that's already running."
+  },
+  {
+   "id": "c03",
+   "text": "Here's a test from the express lane: health answers. It asks only for request. Fixtures are created only when a test asks for them, so no page is made and no browser is launched. The customers test does the same: it makes a fresh workspace and lists the customers with the manager's token."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run only the api project."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass: health answers, and a manager lists customers, sixty of them. And no browser opened at all. That's the point."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. One config can hold several projects. Each project has its own test match and its own use. A test that asks only for request starts no browser. And dash dash project runs one project alone."
+  },
+  {
+   "id": "c07",
+   "text": "Next, a real public API: GitHub. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
