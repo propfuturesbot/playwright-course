@@ -45,7 +45,7 @@ ENVFILE = BUNDLE / ".env.local"
 CLOSING = "Thanks for watching, and I'll see you in the next one."
 CODE_LIKE = re.compile(r"[{}]|;|=>|\$ |\bnpx\b|\bnpm\b|\.sh\b|\bconst\b|\bawait\b|\bimport\b|==|\b[A-Za-z_][A-Za-z0-9_]*\(")
 # CourseSmith mode: the captions are the narration, so plain words (import, await) are fine; flag only code symbols.
-CODE_STRICT = re.compile(r"[{}]|;|=>|\b[A-Za-z_][A-Za-z0-9_]*\.[A-Za-z_][A-Za-z0-9_]*\(")
+CODE_STRICT = re.compile(r"[{}]|=>|\b[A-Za-z_][A-Za-z0-9_]*\.[A-Za-z_][A-Za-z0-9_]*\(")
 LIMIT_RE = re.compile(r"usage limit|rate.?limit|too many requests|\b429\b|quota|try again (at|in|later)", re.I)
 AUTH_RE = re.compile(r"\b401\b|unauthori[sz]ed|refresh.?token|log ?in again|sign ?in again|(token|session|credentials?) (has )?(expired|invalid|revoked)|invalid_grant|not (logged|signed) in|please (log|sign) ?in", re.I)
 
