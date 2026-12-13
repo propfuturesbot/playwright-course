@@ -1,0 +1,124 @@
+{
+ "lecture": "50-02",
+ "title": "Writing the handbook: what belongs in it and what does not",
+ "file": "handbook.spec.ts",
+ "code_from": "course/lessons/50-02-writing-the-handbook-what-belongs-in-it-and-what-does-not/handbook.spec.ts",
+ "voice": "lectures/50-02-code/voice",
+ "narration": "lectures/50-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/50-02/run/run.mp4",
+   "terminal": "lectures/50-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 6,
+   "marks": [
+    {
+     "line": 2,
+     "text": "signIn",
+     "note": "the sign-in helper"
+    },
+    {
+     "line": 3,
+     "text": "createWorkspace",
+     "note": "the workspace helper"
+    },
+    {
+     "line": 5,
+     "text": "the handbook's rules",
+     "note": "written by the rules"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    5,
+    5
+   ],
+   "method": {
+    "signature": "## 4. Rules\n\n6. When the app is wrong, the test stays red.",
+    "text": "AGENTS.md: what the repo is, commands, layers, rules, facts that are easy to get wrong, definition of done."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    5,
+    5
+   ],
+   "method": {
+    "signature": "@AGENTS.md",
+    "text": "CLAUDE.md imports AGENTS.md, so there is one text."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 6,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 11,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 12,
+     "text": "users.viewer",
+     "note": "as the viewer"
+    },
+    {
+     "line": 17,
+     "text": "'Delete customer'",
+     "note": "the viewer sees it"
+    },
+    {
+     "line": 22,
+     "text": "'You do not have permission to do that.'",
+     "note": "refused with a toast"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "The handbook",
+   "points": [
+    "Short and exact beats long and complete",
+    "Only commands and paths that exist",
+    "Each rule next to the check that enforces it",
+    "No tutorials, history or secrets"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Skills as task recipes"
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "lecture": "51-04",
+ "title": "Review workflow: the agent's PR passes the same CI",
+ "file": "date-picker.spec.ts",
+ "code_from": "course/lessons/51-04-review-workflow-the-agent-s-pr-passes-the-same-ci/date-picker.spec.ts",
+ "voice": "lectures/51-04-code/voice",
+ "narration": "lectures/51-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/51-04/run/run.mp4",
+   "terminal": "lectures/51-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 1,
+     "text": "from './fixtures'",
+     "note": "the dueDate fixture"
+    },
+    {
+     "line": 7,
+     "text": "dueDate.pick('2026-03-20')",
+     "note": "forward, as before"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 14,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 17,
+     "text": "an earlier month timed out",
+     "note": "the review finding"
+    },
+    {
+     "line": 21,
+     "text": "dueDate.pick('2025-11-03')",
+     "note": "two months back"
+    },
+    {
+     "line": 24,
+     "text": "DatePicker.longDate('2025-11-03')",
+     "note": "the long date"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 30,
+   "focus": [
+    21,
+    21
+   ],
+   "method": {
+    "signature": "const step = months > 0 ? this.nextMonth : this.previousMonth;",
+    "text": "pages/date-picker.ts: pick counts the months to the target and moves either way."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "One bar for agent code",
+   "points": [
+    "Agent review, then the pipeline, then a person",
+    "Ask: could this pass when it's broken?",
+    "Prove the fix with a test for the gap",
+    "No special lane: the same CI"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Agent-run triage of a red CI run"
+  }
+ ]
+}

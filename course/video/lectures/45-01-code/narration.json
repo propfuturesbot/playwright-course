@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Management wants every Orderly test linked to its ticket. There's no first-party Playwright to Jira reporter, and you don't need one to start. At the top, JIRA is the address of the team's Jira site. And before each test, a fresh workspace and a sign-in as its admin."
+  },
+  {
+   "id": "c02",
+   "text": "The create an order test takes a details object before its body. The tag is smoke, and tags start with an at sign. The annotation has a type, issue, and a description: the link to ORD-12. Neither changes what the test does. It's a luggage tag: it doesn't change the suitcase, it says where it belongs. The body places an order for Avery Abbot and expects Order ORD-1041."
+  },
+  {
+   "id": "c03",
+   "text": "Sometimes you only know the link while the test runs, say from a lookup. Then test dot info dot annotations dot push adds the same kind of annotation. This one links ORD-31. The test opens orders, clicks the Placed tab, and checks it's selected."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass. The tag is also a filter: grep smoke runs only create an order. And the HTML report shows each issue annotation, with the URL as a real link."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. A tag starts with an at sign, and grep filters by it. An issue annotation holds the ticket link. Test info annotations adds one while the test runs. And the HTML report shows them, with URLs as links."
+  },
+  {
+   "id": "c07",
+   "text": "Next, a reporter that files Jira bugs. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

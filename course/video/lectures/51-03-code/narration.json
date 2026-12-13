@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The OpenAPI document is a precise contract, like the building code for an inspector. But agents tend to stop at the two hundred path, so the prompt asks for the error cases the contract lists. This is the expected end state. Its customers fixture is the existing client, signed in as a manager of a fresh workspace with sixty customers. Page two of ten, sorted by name, descending: status two hundred, the paging fields, ten items, and names in descending order, ignoring case."
+  },
+  {
+   "id": "c02",
+   "text": "The client was already there, and the agent is told to reuse it: list with paging and sorting, get, create, and update with an optional If-Match header."
+  },
+  {
+   "id": "c03",
+   "text": "A page past the end is empty, and the total stays sixty. A page size of seven isn't in the contract, so it's four twenty-two, with the field named: Page size must be ten, twenty-five or fifty."
+  },
+  {
+   "id": "c04",
+   "text": "Then what must be refused. Avery's email again is four oh nine, duplicate email. A missing email is four twenty-two, with the field named. And a put with a stale If-Match. The first read has etag one, the update makes it two, and the old etag gets four twelve, precondition failed."
+  },
+  {
+   "id": "c05",
+   "text": "The last test reads the contract itself, api openapi dot json, to show those statuses are listed there. Four twenty-two on the list, four oh nine and four twenty-two on create, and four twelve on update."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "All seven pass. These are API tests, so there's no browser to watch, only the results."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. The contract is the agent's input. Ask for the error cases it lists, not just two hundred. Reuse the existing client and fixture. And check that the contract really lists those statuses."
+  },
+  {
+   "id": "c09",
+   "text": "Next, the review workflow. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

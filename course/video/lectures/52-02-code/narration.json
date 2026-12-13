@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A manager's Jira story, export the customers table as CSV, goes from ticket to pull request. In between, a scenario list with an approved column a person fills in. CSV-01 and CSV-02 are approved. CSV-03, exporting twice quickly, is not: not worth a test. It's a relay with a referee at the handover. These are the tests for the approved rows. The export helper waits for the download, clicks Export CSV, checks the file is customers dot csv, and returns its lines."
+  },
+  {
+   "id": "c02",
+   "text": "The ticket link comes from ticket dot ts: the environment variable ORDERLY TICKET URL, set where the tests run. Without it, the annotation says so, instead of inventing a key."
+  },
+  {
+   "id": "c03",
+   "text": "The describe block carries an issue annotation with that link, so the HTML report links back to the story. Each test starts as a manager in a fresh workspace, on customers. CSV-01: the page shows ten of sixty, but the file has the header plus all sixty rows."
+  },
+  {
+   "id": "c04",
+   "text": "CSV-02: search for Avery. The page shows six of six, and the file has the header plus six rows, each with Avery in it."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Both pass. The export has every customer, not just the page you see, and it follows the search."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. The story becomes a scenario list. A person approves rows before any code. Tests are written only for approved rows. And an issue annotation links each test back to the ticket."
+  },
+  {
+   "id": "c08",
+   "text": "Next, guardrails, permissions, and what stays human. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

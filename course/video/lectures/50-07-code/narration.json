@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A stale rule file is worse than none, because the agent follows it with full confidence. It's a fire exit sign that points at a door bricked up last year. So we check the rules themselves. The lint helper runs lint rules dot mjs with node, through spawn sync. The first test runs it on this lecture's AGENTS dot md. The output says ok, every command and path, and the exit code is zero."
+  },
+  {
+   "id": "c02",
+   "text": "The script reads the rules file line by line. Every npm run in backticks must be a script in package dot json, and every path must exist. It prints each stale rule with its file and line, and exits with one."
+  },
+  {
+   "id": "c03",
+   "text": "The second test proves the check can go red. It writes a copy of the handbook into the test's output folder, with npm run test lessons renamed to test e2e. Then it expects: names npm run test e2e, which is not in package dot json. And exit code one."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass. There's no browser here, only the script. The real handbook is clean, and the renamed script turns the check red."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. A stale rule misleads with full confidence. Check every script and path the rules name. Print the file and line for each stale rule. And test the check itself: make it go red."
+  },
+  {
+   "id": "c07",
+   "text": "Next, the same prompt, with and without the rule files. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

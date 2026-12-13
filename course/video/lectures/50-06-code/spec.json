@@ -1,0 +1,114 @@
+{
+ "lecture": "50-06",
+ "title": "The same rules for Copilot and Cursor",
+ "file": "rules-in-practice.spec.ts",
+ "code_from": "course/lessons/50-06-the-same-rules-for-copilot-and-cursor/rules-in-practice.spec.ts",
+ "voice": "lectures/50-06-code/voice",
+ "narration": "lectures/50-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/50-06/run/run.mp4",
+   "terminal": "lectures/50-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 6,
+     "text": "the rules of AGENTS.md applied",
+     "note": "one handbook's rules"
+    },
+    {
+     "line": 8,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    6,
+    6
+   ],
+   "method": {
+    "signature": "applyTo: \"**/*.spec.ts\"",
+    "text": ".github/instructions/tests.instructions.md: Copilot's path-scoped rule, pointing at AGENTS.md."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    6,
+    6
+   ],
+   "method": {
+    "signature": "description: \"Rules for Playwright test files\"\nglobs: **/*.spec.ts\nalwaysApply: false",
+    "text": ".cursor/rules/tests.mdc: Cursor's rule, the same pointer."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 10,
+   "showLines": 18,
+   "marks": [
+    {
+     "line": 12,
+     "text": "getByRole('link', { name: 'Avery Abbot' })",
+     "note": "getByRole first"
+    },
+    {
+     "line": 15,
+     "text": "level: 1",
+     "note": "the page heading"
+    },
+    {
+     "line": 17,
+     "text": "cus_001",
+     "note": "the right customer"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "One handbook, many tools",
+   "points": [
+    "AGENTS.md is the shared root",
+    "Copilot: copilot-instructions.md and applyTo files",
+    "Cursor: .mdc rules with description and globs",
+    "Tool files point at the handbook, never copy it"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Keeping rules and code in sync"
+  }
+ ]
+}

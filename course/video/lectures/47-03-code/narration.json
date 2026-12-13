@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Our AI teammate doesn't read pixels. Playwright MCP hands it an accessibility snapshot: a tree of roles and names, and every node gets a ref, like e113. A ref is a cloakroom ticket. It finds your coat tonight, and it's worthless tomorrow. In a real call, an old ref after a navigation got this error: Ref e113 not found in the current page snapshot. So refs never go into a test file. In a test, the same tree is an aria snapshot. This one signs in, opens customers, and matches Avery Abbot's row: a rowheader with a link, the company cell, and the email cell."
+  },
+  {
+   "id": "c02",
+   "text": "Now a canvas. On the mouse playground, the drawing canvas is a single node in the tree: an image called Drawing canvas. Whatever is drawn on it is invisible to the snapshot. That's when vision mode is worth it. Caps vision adds coordinate tools, so the agent moves the mouse by pixels. The test does the same: it takes the canvas's box, presses the mouse, drags, and lets go. Only the counter text shows that a stroke landed."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "Both pass. The row matches the tree, and after the drag the counter reads one stroke."
+  },
+  {
+   "id": "c05",
+   "text": "So, remember. The agent reads roles and names, not pixels. A ref is valid only until the page changes. Refs never go into a test file. And vision mode is for a canvas, a map, a chart, or a widget without ARIA. For everything else, snapshots."
+  },
+  {
+   "id": "c06",
+   "text": "Next, the tool groups and caps. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

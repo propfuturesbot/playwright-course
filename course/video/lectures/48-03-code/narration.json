@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "With playwright CLI, a session name, s equals admin or s equals viewer, gives each agent its own browser and its own login. Two separate phone lines: neither hears the other. In a test, that's a browser context. The first test takes the browser fixture and makes two contexts. It signs one in as admin and the other as viewer, then opens the Account menu on each and checks the role."
+  },
+  {
+   "id": "c02",
+   "text": "Here's the surprise. The CLI keeps its profile in memory. In a real run, list showed the user data dir as in memory, and after close, opening the dashboard again landed on the login page. State save and state load fix that. The second test does the same thing. Sign in, keep the storage state, close. A fresh context is sent to login, with next in the URL. A context made with the saved state goes straight to the Dashboard."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "Both pass. Two contexts kept two logins apart, and the saved state signed a fresh one in."
+  },
+  {
+   "id": "c05",
+   "text": "So, remember. Each named session has its own browser and its own login. The CLI profile is in memory by default. State save keeps a login, and state load brings it back. And in a test, that's new context with a storage state."
+  },
+  {
+   "id": "c06",
+   "text": "Next, debugging a failing test from the command line. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

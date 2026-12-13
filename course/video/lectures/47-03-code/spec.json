@@ -1,0 +1,93 @@
+{
+ "lecture": "47-03",
+ "title": "Accessibility snapshots and refs, and when vision mode is needed",
+ "file": "snapshot-and-canvas.spec.ts",
+ "code_from": "course/lessons/47-03-accessibility-snapshots-and-refs-and-when-vision-mode-is-needed/snapshot-and-canvas.spec.ts",
+ "voice": "lectures/47-03-code/voice",
+ "narration": "lectures/47-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/47-03/run/run.mp4",
+   "terminal": "lectures/47-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 17,
+     "text": "getByRole('row', { name: /Avery Abbot/ })",
+     "note": "Avery's row"
+    },
+    {
+     "line": 18,
+     "text": "toMatchAriaSnapshot(",
+     "note": "the same tree"
+    },
+    {
+     "line": 19,
+     "text": "rowheader \"Avery Abbot\"",
+     "note": "a role and a name"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 24,
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 31,
+     "text": "region.getByRole('img', { name })",
+     "note": "one node: an image"
+    },
+    {
+     "line": 38,
+     "text": "page.mouse.move(box.x + 50, box.y + 60)",
+     "note": "pixels, not refs"
+    },
+    {
+     "line": 43,
+     "text": "'Strokes: 1'",
+     "note": "only the counter tells"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "remember",
+   "heading": "Snapshots and refs",
+   "points": [
+    "The agent reads roles and names, not pixels",
+    "A ref is valid until the page changes",
+    "Refs never go into a test file",
+    "Vision mode: canvas and widgets without ARIA"
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "outro",
+   "next": "The tool groups and --caps"
+  }
+ ]
+}

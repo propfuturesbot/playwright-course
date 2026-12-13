@@ -1,0 +1,114 @@
+{
+ "lecture": "49-02",
+ "title": "The seed test, using our fixtures",
+ "file": "fixtures.ts",
+ "code_from": "course/lessons/49-02-the-seed-test-using-our-fixtures/fixtures.ts",
+ "voice": "lectures/49-02-code/voice",
+ "narration": "lectures/49-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/49-02/run/run.mp4",
+   "terminal": "lectures/49-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 1,
+     "text": "test as base",
+     "note": "plain Playwright test"
+    },
+    {
+     "line": 9,
+     "text": "users: WorkspaceUsers",
+     "note": "a new fixture"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 10,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 16,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 18,
+     "text": "page: async ({ page, users }, use)",
+     "note": "overrides page"
+    },
+    {
+     "line": 19,
+     "text": "users.manager",
+     "note": "signed in as manager"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 24,
+   "focus": [
+    14,
+    14
+   ],
+   "method": {
+    "signature": "test('seed', async ({ page }) => {\n  // generate code here.\n});",
+    "text": "generated-seed.spec.ts: the seed init-agents writes, an empty test on plain @playwright/test."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 24,
+   "focus": [
+    14,
+    14
+   ],
+   "method": {
+    "signature": "import { test, expect } from './fixtures';",
+    "text": "seed.spec.ts: our seed imports our test, opens the dashboard and expects its heading."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "The seed test",
+   "points": [
+    "The planner runs the seed first",
+    "The generator copies its shape",
+    "Import test from your own fixtures",
+    "Ours starts signed in on a fresh workspace"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Planner: from a request to a spec"
+  }
+ ]
+}

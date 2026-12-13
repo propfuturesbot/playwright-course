@@ -1,0 +1,118 @@
+{
+ "lecture": "49-05",
+ "title": "Healer on a real failure, and skip if the app is broken",
+ "file": "place-order.spec.ts",
+ "code_from": "course/lessons/49-05-healer-on-a-real-failure-and-skip-if-the-app-is-broken/place-order.spec.ts",
+ "voice": "lectures/49-05-code/voice",
+ "narration": "lectures/49-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/49-05/run/run.mp4",
+   "terminal": "lectures/49-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 4,
+     "text": "49-02-the-seed-test-using-our-fixtures/fixtures",
+     "note": "the seed's fixtures"
+    },
+    {
+     "line": 7,
+     "text": "\"Submit order\"",
+     "note": "the stale name"
+    },
+    {
+     "line": 16,
+     "text": "customer.fill('Avery')",
+     "note": "type to search"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 17,
+   "showLines": 34,
+   "marks": [
+    {
+     "line": 22,
+     "text": "name: 'Place order' }).click()",
+     "note": "the healed line"
+    },
+    {
+     "line": 27,
+     "text": ".getByRole('button', { name: 'Place order' })",
+     "note": "inside the dialog"
+    },
+    {
+     "line": 31,
+     "text": "/^Order ORD-\\d+$/",
+     "note": "any new order"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "edit": [
+    "    await page.getByRole('button', { name: 'Place order' }).click();",
+    "    await page.getByRole('button', { name: 'Submit order' }).click();"
+   ],
+   "showLines": 34,
+   "marks": [
+    {
+     "line": 22,
+     "text": "'Submit order'",
+     "note": "the stale version"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "    await page.getByRole('button', { name: 'Submit order' }).click();",
+    "    await page.getByRole('button', { name: 'Place order' }).click();"
+   ],
+   "showLines": 34
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Reading a healer's patch",
+   "points": [
+    "A renamed locator: fine",
+    "A stretched timeout: reject it",
+    "A new skip over a real bug: reject it",
+    "App broken? It marks the test test.fixme()"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Regenerating after upgrades, and honest limits"
+  }
+ ]
+}

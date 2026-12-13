@@ -1,0 +1,159 @@
+{
+ "lecture": "51-03",
+ "title": "The agent writes API tests from the OpenAPI document",
+ "file": "customers-api.spec.ts",
+ "code_from": "course/lessons/51-03-the-agent-writes-api-tests-from-the-openapi-document/customers-api.spec.ts",
+ "voice": "lectures/51-03-code/voice",
+ "narration": "lectures/51-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/51-03/run/run.mp4",
+   "terminal": "lectures/51-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 34,
+   "marks": [
+    {
+     "line": 15,
+     "text": "customers.list({",
+     "note": "the existing client"
+    },
+    {
+     "line": 26,
+     "text": "total: 60",
+     "note": "the seeded count"
+    },
+    {
+     "line": 31,
+     "text": "names[i - 1] >= names[i]",
+     "note": "descending order"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 34,
+   "focus": [
+    15,
+    15
+   ],
+   "method": {
+    "signature": "list(query: ListQuery = {})",
+    "text": "customers-client.ts: the client the agent reuses: list, get, create, update with If-Match."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 34,
+   "showLines": 57,
+   "marks": [
+    {
+     "line": 38,
+     "text": "page: 99",
+     "note": "past the end"
+    },
+    {
+     "line": 41,
+     "text": "toEqual([])",
+     "note": "empty items"
+    },
+    {
+     "line": 48,
+     "text": "pageSize: 7",
+     "note": "not in the contract"
+    },
+    {
+     "line": 53,
+     "text": "'Page size must be 10, 25 or 50.'",
+     "note": "the field named"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 57,
+   "showLines": 110,
+   "marks": [
+    {
+     "line": 68,
+     "text": "toBe(409)",
+     "note": "a duplicate email"
+    },
+    {
+     "line": 80,
+     "text": "'Email is required.'",
+     "note": "the missing field"
+    },
+    {
+     "line": 90,
+     "text": "'\"1\"'",
+     "note": "the first version"
+    },
+    {
+     "line": 105,
+     "text": "toBe(412)",
+     "note": "a stale If-Match"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 110,
+   "showLines": 123,
+   "marks": [
+    {
+     "line": 115,
+     "text": "'/api/openapi.json'",
+     "note": "the contract itself"
+    },
+    {
+     "line": 122,
+     "text": "toContain('412')",
+     "note": "listed there"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "API tests from the contract",
+   "points": [
+    "The contract is the agent's input",
+    "Ask for the error cases it lists",
+    "Reuse the existing client and fixture",
+    "Check the contract lists those statuses"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Review workflow: the agent's PR passes the same CI"
+  }
+ ]
+}

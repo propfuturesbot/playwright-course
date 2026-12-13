@@ -1,0 +1,130 @@
+{
+ "lecture": "52-02",
+ "title": "From ticket to test plan to PR",
+ "file": "customers-export.spec.ts",
+ "code_from": "course/lessons/52-02-from-ticket-to-test-plan-to-pr/customers-export.spec.ts",
+ "voice": "lectures/52-02-code/voice",
+ "narration": "lectures/52-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/52-02/run/run.mp4",
+   "terminal": "lectures/52-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 6,
+     "text": "TICKET_URL",
+     "note": "the ticket link"
+    },
+    {
+     "line": 12,
+     "text": "page.waitForEvent('download')",
+     "note": "wait for the file"
+    },
+    {
+     "line": 15,
+     "text": "'customers.csv'",
+     "note": "the file name"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 19,
+   "focus": [
+    6,
+    6
+   ],
+   "method": {
+    "signature": "process.env.ORDERLY_TICKET_URL ?? 'set ORDERLY_TICKET_URL'",
+    "text": "ticket.ts: the story's browse link, set where the tests run."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 19,
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 21,
+     "text": "annotation: { type: 'issue', description: TICKET_URL }",
+     "note": "links back to the story"
+    },
+    {
+     "line": 33,
+     "text": "'Showing 1 to 10 of 60 customers'",
+     "note": "one page of ten"
+    },
+    {
+     "line": 39,
+     "text": "toHaveLength(61)",
+     "note": "header plus sixty"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 41,
+   "showLines": 57,
+   "marks": [
+    {
+     "line": 42,
+     "text": "CSV-02",
+     "note": "the second approved row"
+    },
+    {
+     "line": 45,
+     "text": ".fill('Avery')",
+     "note": "search first"
+    },
+    {
+     "line": 52,
+     "text": "toHaveLength(7)",
+     "note": "header plus six"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Ticket to PR",
+   "points": [
+    "The story becomes a scenario list",
+    "A person approves rows before any code",
+    "Tests only for approved rows",
+    "An issue annotation links back to the ticket"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Guardrails, permissions and what stays human"
+  }
+ ]
+}

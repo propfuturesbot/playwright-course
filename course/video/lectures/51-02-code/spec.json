@@ -1,0 +1,143 @@
+{
+ "lecture": "51-02",
+ "title": "The agent adds a page object and a fixture",
+ "file": "date-picker.ts",
+ "code_from": "course/lessons/51-02-the-agent-adds-a-page-object-and-a-fixture/pages/date-picker.ts",
+ "voice": "lectures/51-02-code/voice",
+ "narration": "lectures/51-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/51-02/run/run.mp4",
+   "terminal": "lectures/51-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 4,
+     "text": "new Intl.DateTimeFormat('en-US'",
+     "note": "the app's long date"
+    },
+    {
+     "line": 11,
+     "text": "const monthName",
+     "note": "the grid's name"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 17,
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 28,
+     "text": "constructor(page: Page, label: string)",
+     "note": "locators set here"
+    },
+    {
+     "line": 34,
+     "text": "name: 'Choose date'",
+     "note": "the calendar dialog"
+    },
+    {
+     "line": 36,
+     "text": "this.dialog.getByRole('grid')",
+     "note": "the month grid"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 44,
+   "showLines": 67,
+   "marks": [
+    {
+     "line": 50,
+     "text": "await expect(this.grid).toBeVisible()",
+     "note": "wait for the grid"
+    },
+    {
+     "line": 55,
+     "text": "step < 24",
+     "note": "month by month"
+    },
+    {
+     "line": 57,
+     "text": "this.nextMonth.click()",
+     "note": "forward only"
+    },
+    {
+     "line": 60,
+     "text": "longDate.format(day)",
+     "note": "the day's name"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 67,
+   "focus": [
+    47,
+    47
+   ],
+   "method": {
+    "signature": "await page.clock.setFixedTime(\n  new Date('2026-01-15T10:00:00Z'),\n);",
+    "text": "fixtures.ts: dueDate fixes the clock, signs in a manager and opens /orders/new."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 67,
+   "focus": [
+    47,
+    47
+   ],
+   "method": {
+    "signature": "await dueDate.pick('2026-03-20');",
+    "text": "date-picker.spec.ts: one test proves pick, through the field's value and data-value."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Extending the framework",
+   "points": [
+    "Framework changes reach every test",
+    "Locators in the constructor (1.65)",
+    "One fixture, one proving test",
+    "Report elements with no stable locator"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "API tests from the OpenAPI document"
+  }
+ ]
+}

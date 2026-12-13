@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The handbook says what's always true. A skill says how to do one task: a recipe card you take out only for that dish. This test is what the write test skill produces for one scenario: a manager adds a task to To do on the tasks board. The data comes through the API: a fresh workspace, then sign in as its manager."
+  },
+  {
+   "id": "c02",
+   "text": "Here's the skill, in dot claude, skills, write test, SKILL dot md. The frontmatter has a name and a description. Claude uses the description to decide when to apply the skill, or you type slash write test. Then seven steps: know the scenario, read before writing, decide the lowest layer, write it where it goes, prove it, report, and don't commit."
+  },
+  {
+   "id": "c03",
+   "text": "Back in the test. Open tasks, find the To do region, click Add task, fill Task title, and click Add, exact, so it doesn't match Add task. The new card is in the column, and the column count reads four tasks. The seed has three per column."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "It passes. Step five of the skill also asks for repeat each five, and in a real run that gave five passed."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The frontmatter has a name and a description. The description decides when the skill loads. The body is numbered steps for one task. And the skill proves its work before it says done."
+  },
+  {
+   "id": "c07",
+   "text": "Next, three skills for building. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

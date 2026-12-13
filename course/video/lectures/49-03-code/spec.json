@@ -1,0 +1,149 @@
+{
+ "lecture": "49-03",
+ "title": "Planner: from a request to a spec",
+ "file": "plan-check.spec.ts",
+ "code_from": "course/lessons/49-03-planner-from-a-request-to-a-spec/plan-check.spec.ts",
+ "voice": "lectures/49-03-code/voice",
+ "narration": "lectures/49-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/49-03/run/run.mp4",
+   "terminal": "lectures/49-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 4,
+     "text": "49-02-the-seed-test-using-our-fixtures/fixtures",
+     "note": "the seed's fixtures"
+    },
+    {
+     "line": 7,
+     "text": "specs/customers.md",
+     "note": "the pruned plan"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    7,
+    7
+   ],
+   "method": {
+    "signature": "### 1. Creating customers\n\n**Seed:** `course/lessons/49-02-the-seed-test-using-our-fixtures/seed.spec.ts`",
+    "text": "specs/customers.md: an overview, numbered groups with a Seed line, scenarios with steps and expected results."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 8,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 9,
+     "text": "const creating = [",
+     "note": "one row per scenario"
+    },
+    {
+     "line": 11,
+     "text": "'1.2 required fields empty'",
+     "note": "plan scenario 1.2"
+    },
+    {
+     "line": 26,
+     "text": "'A customer with this email already exists.'",
+     "note": "its expected result"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 29,
+   "showLines": 45,
+   "marks": [
+    {
+     "line": 31,
+     "text": "test(`plan ${row.scenario}`",
+     "note": "one test per row"
+    },
+    {
+     "line": 38,
+     "text": "page.getByText(message)",
+     "note": "each message shows"
+    },
+    {
+     "line": 41,
+     "text": "'New customer'",
+     "note": "nothing was saved"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 45,
+   "showLines": 80,
+   "marks": [
+    {
+     "line": 46,
+     "text": "'plan 1.1 and 2.1: create, then rename'",
+     "note": "two scenarios, one test"
+    },
+    {
+     "line": 65,
+     "text": "'Quick edit'",
+     "note": "the dialog way"
+    },
+    {
+     "line": 76,
+     "text": "'Customer saved'",
+     "note": "the toast"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Plan before code",
+   "points": [
+    "The planner saves Markdown under specs/",
+    "Scenarios, steps and expected results",
+    "A person prunes the weak scenarios",
+    "Check the plan's claims on the real app"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Generator: from the spec to tests"
+  }
+ ]
+}

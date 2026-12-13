@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The agent's branch, the work of the last two lectures, goes through review in three steps: the review test skill, then the pipeline, then a person. The machine checks were green. But the question a machine can't answer, could this pass when the feature is broken, found a gap: pick could only move forward. The first test is the one from before, two months ahead."
+  },
+  {
+   "id": "c02",
+   "text": "The second test was added after review: a date in an earlier month, November third, twenty twenty-five. With the old page object, it timed out, still waiting for the Monday, November third button."
+  },
+  {
+   "id": "c03",
+   "text": "The fix is in the page object. Pick reads which month the grid shows, counts the months to the target, and clicks Next month or Previous month that many times. Then it checks the grid's accessible name before it clicks the day."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass, forward and back. From here, the pull request meets the same gates as every human change: the repository's own CI workflow, with Orderly's API tests, npm run check, and the Playwright tests. There's no special lane for agent code."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Agent review first, then the pipeline, then a person. Ask if it could pass when the feature is broken. Prove the fix with a test for the gap. And there's no special lane: agent code meets the same CI."
+  },
+  {
+   "id": "c07",
+   "text": "Next, triage of a red CI run, from traces. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

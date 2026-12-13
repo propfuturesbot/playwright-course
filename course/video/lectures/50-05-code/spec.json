@@ -1,0 +1,123 @@
+{
+ "lecture": "50-05",
+ "title": "Three skills for checking: review-test, triage-failure, map-framework",
+ "file": "reviewed.spec.ts",
+ "code_from": "course/lessons/50-05-three-skills-for-checking-review-test-triage-failure-map-framework/reviewed.spec.ts",
+ "voice": "lectures/50-05-code/voice",
+ "narration": "lectures/50-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/50-05/run/run.mp4",
+   "terminal": "lectures/50-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 3,
+     "text": "TASKS-01 after review",
+     "note": "the reviewed test"
+    },
+    {
+     "line": 10,
+     "text": "page.waitForResponse('**/api/tasks/reorder')",
+     "note": "wait for the save"
+    },
+    {
+     "line": 12,
+     "text": "toBe(200)",
+     "note": "the save worked"
+    },
+    {
+     "line": 14,
+     "text": "page.reload()",
+     "note": "then reload"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 20,
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 29,
+     "text": "route.fulfill({ status: 500 })",
+     "note": "refuse the save"
+    },
+    {
+     "line": 37,
+     "text": "'3 tasks'",
+     "note": "Done unchanged"
+    },
+    {
+     "line": 39,
+     "text": "tasksBoard.column('To do')",
+     "note": "back in To do"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "edit": [
+    "  const { page } = tasksBoard;\n  const saved = page.waitForResponse('**/api/tasks/reorder');\n  await tasksBoard.drag('Call new leads', 'Done');\n  expect((await saved).status()).toBe(200);",
+    "  const { page } = tasksBoard;\n  await page.route('**/api/tasks/reorder', (route) =>\n    route.fulfill({ status: 500 }),\n  );\n  const saved = page.waitForResponse('**/api/tasks/reorder');\n  await tasksBoard.drag('Call new leads', 'Done');\n  expect((await saved).status()).toBe(200);"
+   ],
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 11,
+     "text": "route.fulfill({ status: 500 })",
+     "note": "a red run, on purpose"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "  const { page } = tasksBoard;\n  await page.route('**/api/tasks/reorder', (route) =>\n    route.fulfill({ status: 500 }),\n  );\n  const saved = page.waitForResponse('**/api/tasks/reorder');\n  await tasksBoard.drag('Call new leads', 'Done');\n  expect((await saved).status()).toBe(200);",
+    "  const { page } = tasksBoard;\n  const saved = page.waitForResponse('**/api/tasks/reorder');\n  await tasksBoard.drag('Call new leads', 'Done');\n  expect((await saved).status()).toBe(200);"
+   ],
+   "showLines": 41
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Checking skills",
+   "points": [
+    "review-test: could this pass when it's broken?",
+    "triage-failure: app, test, flaky or environment",
+    "map-framework: only what it read from files",
+    "They look and report; they don't rebuild"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "The same rules for Copilot and Cursor"
+  }
+ ]
+}

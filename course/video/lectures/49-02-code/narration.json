@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The AI teammates copy whatever the seed test does. The planner runs it first, to execute global setup, project dependencies, fixtures and hooks, and the generator uses it as the example for every test. So it must use our fixtures. Here they are. Test as base from Playwright, and one new fixture, users."
+  },
+  {
+   "id": "c02",
+   "text": "Test is base dot extend. Users creates a fresh, seeded workspace. Then we override the built-in page fixture: it signs in as that workspace's manager before it hands the page on. So any test that asks for page starts signed in."
+  },
+  {
+   "id": "c03",
+   "text": "Init agents writes its own seed: an empty test called seed, on plain Playwright Test, with one comment, generate code here. Like the first row a knitter casts on, every later row copies it. A seed on plain Playwright Test makes the agents ignore our framework."
+  },
+  {
+   "id": "c04",
+   "text": "So ours imports test from fixtures. It opens the dashboard and expects the Dashboard heading."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Both seeds pass. The generated one does nothing, and ours lands on the Orderly dashboard, signed in as a manager."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. The planner runs the seed first. The generator copies its shape. So import test from your own fixtures. Ours starts signed in, on a fresh workspace."
+  },
+  {
+   "id": "c08",
+   "text": "Next, the planner, from a request to a spec. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

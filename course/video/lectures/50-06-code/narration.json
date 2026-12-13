@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Teams mix tools. Some teammates use Copilot, some use Cursor, and their AI helpers must all read the same rules. AGENTS dot md is the shared root, and the tool files stay thin. This test is the answer both tools should give to: write a test that a manager can open a customer. The rules, applied. A fresh workspace, signed in as its manager."
+  },
+  {
+   "id": "c02",
+   "text": "For Copilot, dot github, copilot instructions dot md says only this: the rules are in AGENTS dot md, read it, and don't repeat them here. And a path-scoped file in dot github instructions, with apply to, a glob for spec files. It points at the same rules, and says to run verify lesson before saying it's done."
+  },
+  {
+   "id": "c03",
+   "text": "For Cursor, a rule in dot cursor rules, tests dot mdc, with a description, globs for spec files, and always apply false. Same pointer, same text. One company policy, printed on different letterheads."
+  },
+  {
+   "id": "c04",
+   "text": "And the test itself. Open customers, click the Avery Abbot link by its role, expect the level one heading, and a URL that ends in cus oh oh one."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "It passes. The manager opened Avery Abbot's page."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. AGENTS dot md is the shared root. Copilot reads copilot instructions and path-scoped files with apply to. Cursor reads dot mdc rules with a description and globs. And the tool files point at the handbook. They never copy it."
+  },
+  {
+   "id": "c08",
+   "text": "Next, keeping rules and code in sync. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

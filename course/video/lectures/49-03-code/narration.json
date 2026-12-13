@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The planner turns a request, generate a plan for creating and editing a customer, into a Markdown plan under specs. A plan is an architect's drawing: cheap to change with a pencil, expensive once the walls are up. This file checks the plan before any code is generated. It imports our fixtures from the seed lesson, so each test starts signed in as a manager on a fresh workspace."
+  },
+  {
+   "id": "c02",
+   "text": "Here's the plan, specs customers. An overview, numbered groups with a Seed line, and numbered scenarios with steps and expected results. It's the plan we expect, after a person deleted two weak scenarios: Cancel goes back to the list, and the page title follows the name."
+  },
+  {
+   "id": "c03",
+   "text": "Is every expected result in it true on Orderly today? The three error scenarios become rows: the required fields empty, an invalid email, and a duplicate email. Each with the messages it must show."
+  },
+  {
+   "id": "c04",
+   "text": "One loop makes a test per row. Fill Name and Email, click Save, and expect each message. And the heading must still say New customer: nothing was saved."
+  },
+  {
+   "id": "c05",
+   "text": "Scenarios one point one and two point one together: create Noor Haddad, then rename her through the Edit link. And two point two: Quick edit opens the Edit customer dialog, changes Avery's email, and the toast says Customer saved."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "All five pass. Every expected result left in the plan is true today, so the plan isn't promising things the app doesn't do."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. The planner saves Markdown under specs. It holds scenarios, steps and expected results. A person prunes the weak ones. And you can check the plan's claims on the real app before any code exists."
+  },
+  {
+   "id": "c09",
+   "text": "Next, the generator, from the spec to tests. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

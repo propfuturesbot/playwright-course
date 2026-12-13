@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now the agent extends the framework itself: a page object for the order form's due date calendar, its fixture, and one test that proves it. That's riskier than a test, because every test inherits it. It's a new tool in the shared toolbox: labelled, tested, and put in its slot. This is the expected end state. At the top, two date formats: the app's own long date, in UTC, and the month name the calendar grid is named after."
+  },
+  {
+   "id": "c02",
+   "text": "The class holds the field, the Open calendar button, the Choose date dialog, its grid, and the Next month and Previous month buttons. They're assigned in the constructor, not as field initialisers, because Playwright one sixty-five turned on use define for class fields."
+  },
+  {
+   "id": "c03",
+   "text": "Pick opens the calendar and waits for the grid. That wait came from a real mistake: the first version checked is visible right after the click, before the calendar had rendered, so it clicked Next month once too often and timed out. Then it steps forward, month by month, until a grid named after the target month shows, and clicks the day by its accessible name."
+  },
+  {
+   "id": "c04",
+   "text": "The due date fixture fixes the browser clock at January fifteenth, so today never moves. It signs in a manager on a fresh workspace and opens a new order."
+  },
+  {
+   "id": "c05",
+   "text": "And one proving test picks March twentieth, two months ahead. Then the dialog is hidden, the field shows the long date, and its data value is the ISO date."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "It passes. The calendar stepped two months forward and picked the twentieth."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. A framework change reaches every test. Locators go in the constructor. Add one fixture and one test that proves it. And report any element with no stable locator."
+  },
+  {
+   "id": "c09",
+   "text": "Next, API tests from the OpenAPI document. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

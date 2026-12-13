@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The healer teammate takes a red test, replays its steps, suggests a patch, and re-runs. This is the healed test. It uses our fixtures from the seed lesson, so it starts signed in as a manager. The comment tells the story: the stale version asked for a button named Submit order. The test opens a new order and picks Avery Abbot."
+  },
+  {
+   "id": "c02",
+   "text": "Then Notebook A five, and the Place order button: the name the app shows today. That one line is the whole patch. Then the confirm dialog, its own Place order button, and a heading Order ORD, followed by a number."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "It passes. The order is placed, and its heading shows."
+  },
+  {
+   "id": "c05",
+   "text": "Here's the stale line again: Submit order. In a real run it failed with a test timeout, still waiting for a button named Submit order. The test was stale and the app was right, so changing the name back is a patch you accept."
+  },
+  {
+   "id": "c06",
+   "text": "Put it back."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. A renamed locator is fine. A stretched timeout isn't, and neither is a new skip over a real bug. When the healer believes the app is broken, it marks the test fixme with a comment, and the report shows it skipped. A good mechanic fixes the fault. A bad one removes the bulb. So read every change."
+  },
+  {
+   "id": "c08",
+   "text": "Next, regenerating after upgrades, and honest limits. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

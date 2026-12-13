@@ -1,0 +1,107 @@
+{
+ "lecture": "45-01",
+ "title": "Linking tests to issues with annotations and tags",
+ "file": "linked.spec.ts",
+ "code_from": "course/lessons/45-01-linking-tests-to-issues-with-annotations-and-tags/linked.spec.ts",
+ "voice": "lectures/45-01-code/voice",
+ "narration": "lectures/45-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/45-01/run/run.mp4",
+   "terminal": "lectures/45-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 6,
+     "text": "const JIRA",
+     "note": "the team's Jira site"
+    },
+    {
+     "line": 9,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 11,
+   "showLines": 34,
+   "marks": [
+    {
+     "line": 14,
+     "text": "tag: '@smoke'",
+     "note": "a tag starts with @"
+    },
+    {
+     "line": 16,
+     "text": "type: 'issue'",
+     "note": "an issue annotation"
+    },
+    {
+     "line": 17,
+     "text": "${JIRA}/ORD-12",
+     "note": "the ticket link"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 34,
+   "showLines": 50,
+   "marks": [
+    {
+     "line": 38,
+     "text": "test.info().annotations.push(",
+     "note": "added while it runs"
+    },
+    {
+     "line": 43,
+     "text": "name: 'Placed'",
+     "note": "the Placed tab"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Tags and annotations",
+   "points": [
+    "A tag starts with @ and filters with --grep",
+    "An issue annotation holds the ticket link",
+    "test.info().annotations adds one at run time",
+    "The HTML report shows them, URLs as links"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "A reporter that files Jira bugs"
+  }
+ ]
+}

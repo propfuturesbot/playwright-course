@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "These skills look and report, like a building inspector, a doctor doing triage, and a map-maker. None of them rebuilds. Review test runs the machine checks first, then asks: could this pass when the feature is broken? For the board test from the last lecture, yes. The board moves the card at once and saves afterwards. With the save answering five hundred after three seconds, the old test passed three runs out of three. So the reviewed test waits for the reorder response, expects two hundred, reloads, and checks again."
+  },
+  {
+   "id": "c02",
+   "text": "And a second test proves the fixed check can fail. Route the save to a five hundred. After the reload, Done still has three tasks, and the card is back in To do."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "Both pass. The saved move survives a reload, and the refused one doesn't."
+  },
+  {
+   "id": "c05",
+   "text": "Triage needs a red run, so make one: route the save to a five hundred in the first test. It failed at line fifteen: expected two hundred, received five hundred. Triage failure sorts a failure into app bug, test bug, flaky or environment, with evidence. The triage note for this run says: the request answered five hundred, the same failure on five repeats, so not flaky, and Orderly answered, so not the environment. App bug, medium confidence, check by hand before filing."
+  },
+  {
+   "id": "c06",
+   "text": "Put it back."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Review test asks if a test could pass when the feature is broken. Triage failure sorts a failure into app bug, test bug, flaky or environment. Map framework writes only what it read from files. And all three look and report. They don't rebuild."
+  },
+  {
+   "id": "c08",
+   "text": "Next, the same rules for Copilot and Cursor. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

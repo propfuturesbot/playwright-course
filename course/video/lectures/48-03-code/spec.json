@@ -1,0 +1,93 @@
+{
+ "lecture": "48-03",
+ "title": "Sessions and snapshots",
+ "file": "two-sessions.spec.ts",
+ "code_from": "course/lessons/48-03-sessions-and-snapshots/two-sessions.spec.ts",
+ "voice": "lectures/48-03-code/voice",
+ "narration": "lectures/48-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/48-03/run/run.mp4",
+   "terminal": "lectures/48-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 6,
+     "text": "async ({ browser })",
+     "note": "the browser fixture"
+    },
+    {
+     "line": 7,
+     "text": "browser.newContext()",
+     "note": "its own cookies"
+    },
+    {
+     "line": 26,
+     "text": "`Role: ${role}`",
+     "note": "who is signed in"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 30,
+   "showLines": 58,
+   "marks": [
+    {
+     "line": 40,
+     "text": "first.storageState()",
+     "note": "like state-save"
+    },
+    {
+     "line": 46,
+     "text": "toHaveURL(/\\/login\\?next=/)",
+     "note": "a fresh one is out"
+    },
+    {
+     "line": 50,
+     "text": "storageState: state",
+     "note": "like state-load"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "remember",
+   "heading": "Sessions",
+   "points": [
+    "Each named session: its own browser and login",
+    "The CLI profile is in memory by default",
+    "state-save keeps a login, state-load brings it back",
+    "In a test: newContext with storageState"
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "outro",
+   "next": "Debugging a failing test from the CLI"
+  }
+ ]
+}

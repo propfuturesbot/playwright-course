@@ -1,0 +1,119 @@
+{
+ "lecture": "50-04",
+ "title": "Three skills for building: explore-app, write-test, add-page-object",
+ "file": "tasks-board.spec.ts",
+ "code_from": "course/lessons/50-04-three-skills-for-building-explore-app-write-test-add-page-object/tasks-board.spec.ts",
+ "voice": "lectures/50-04-code/voice",
+ "narration": "lectures/50-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/50-04/run/run.mp4",
+   "terminal": "lectures/50-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 1,
+     "text": "from './fixtures'",
+     "note": "fixtures only"
+    },
+    {
+     "line": 3,
+     "text": "TASKS-01",
+     "note": "the scenario id"
+    },
+    {
+     "line": 8,
+     "text": "tasksBoard.drag('Call new leads', 'Done')",
+     "note": "one drag"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    4,
+    4
+   ],
+   "method": {
+    "signature": "tasksBoard: async ({ page, request }, use) => {",
+    "text": "fixtures.ts: a manager, signed in to a fresh workspace, with the tasks board open."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    8,
+    8
+   ],
+   "method": {
+    "signature": "async drag(title: string, to: Column): Promise<void> {\n  await this.card(title).dragTo(this.column(to));\n}",
+    "text": "pages/tasks-board.page.ts: locators set in the constructor; drag uses dragTo."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 8,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 11,
+     "text": "tasksBoard.column('Done')",
+     "note": "the card moved"
+    },
+    {
+     "line": 13,
+     "text": "'4 tasks'",
+     "note": "Done gained one"
+    },
+    {
+     "line": 14,
+     "text": "'2 tasks'",
+     "note": "To do lost one"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Three building skills",
+   "points": [
+    "explore-app: scenarios only, never tests",
+    "add-page-object: class, fixture, one proving test",
+    "write-test: one approved scenario, one test",
+    "A missing locator goes into the page object"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Three skills for checking"
+  }
+ ]
+}

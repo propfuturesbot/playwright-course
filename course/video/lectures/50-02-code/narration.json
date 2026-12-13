@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The team writes one short kitchen card for its AI teammates, not the whole cookbook. This test was written the way that card says, so let's read the card first. The test imports two helpers: sign in, and create workspace."
+  },
+  {
+   "id": "c02",
+   "text": "The handbook is AGENTS dot md, seventy lines. What this repo is. The commands, and every one of them exists. The layers, each with a must not. The rules: getByRole first, web-first assertions only, a fresh workspace for each test, and when the app is wrong, the test stays red. Then facts that are easy to get wrong, and the definition of done. Left out: tutorials, history, secrets, and anything the code already says."
+  },
+  {
+   "id": "c03",
+   "text": "CLAUDE dot md is a couple of lines that import AGENTS dot md, with an at sign. One text, not two copies. The Claude Code docs aim for under two hundred lines per file."
+  },
+  {
+   "id": "c04",
+   "text": "Now the test. A fresh workspace, signed in as its viewer. Here's a fact that's easy to get wrong: a viewer sees Delete customer, but the API answers four oh three. So the test accepts the confirm, clicks Delete customer, and expects the toast: You do not have permission to do that. And Avery Abbot is still there."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "It passes. The viewer was refused, and the customer stayed."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Short and exact beats long and complete. Name only commands and paths that exist. Put each rule next to the check that enforces it. And leave out tutorials, history and secrets."
+  },
+  {
+   "id": "c08",
+   "text": "Next, skills as task recipes. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Three skills take a feature from unknown to automated, like stations on an assembly line. Explore app walks the page and writes scenarios, and it may not write tests. That's a hard stop. Add page object writes the class and registers a fixture. Write test turns one approved scenario into one test. This is its result for TASKS-01. It imports from fixtures only, puts the scenario id in the title, and drags Call new leads to Done."
+  },
+  {
+   "id": "c02",
+   "text": "The tasks board fixture is a manager, signed in to a fresh workspace, with the tasks board open."
+  },
+  {
+   "id": "c03",
+   "text": "In the page object, locators are assigned in the constructor, because Playwright one sixty-five turned on use define for class fields. Drag calls drag to, from the card to the column's list. A missing locator goes into the page object, not into the test."
+  },
+  {
+   "id": "c04",
+   "text": "Then the checks. The card is in Done, Done reads four tasks, and To do reads two."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "It passes. The card moved, and both counts changed. Keep this test in mind: the next lecture shows it can pass even when the save fails."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Explore app writes scenarios, never tests. Add page object writes the class, the fixture and one proving test. Write test turns one approved scenario into one test. And a missing locator goes into the page object."
+  },
+  {
+   "id": "c08",
+   "text": "Next, three skills for checking. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

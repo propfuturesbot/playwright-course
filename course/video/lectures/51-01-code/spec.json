@@ -1,0 +1,143 @@
+{
+ "lecture": "51-01",
+ "title": "From scenario to test, inside our layers",
+ "file": "create-order.spec.ts",
+ "code_from": "course/lessons/51-01-from-scenario-to-test-inside-our-layers/create-order.spec.ts",
+ "voice": "lectures/51-01-code/voice",
+ "narration": "lectures/51-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/51-01/run/run.mp4",
+   "terminal": "lectures/51-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 1,
+     "text": "from './fixtures'",
+     "note": "our layers"
+    },
+    {
+     "line": 3,
+     "text": "Scenario ORD-01 (P1)",
+     "note": "from the catalog"
+    },
+    {
+     "line": 7,
+     "text": "orderForm",
+     "note": "a page object"
+    },
+    {
+     "line": 8,
+     "text": "api",
+     "note": "the admin's API"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "const api = await playwright.request.newContext({",
+    "text": "fixtures.ts: a fresh workspace, page signed in as admin, api with the same admin's token."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    7,
+    7
+   ],
+   "method": {
+    "signature": "async place(customer: string, product: string)",
+    "text": "pages/order-form.page.ts: choose the customer, select the product, Place order, confirm."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 10,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 11,
+     "text": "orderForm.place('Dana Birch', 'Task chair ($189.00)')",
+     "note": "one call"
+    },
+    {
+     "line": 15,
+     "text": "'Order ORD-1041 placed'",
+     "note": "the toast"
+    },
+    {
+     "line": 24,
+     "text": ".nth(1)",
+     "note": "newest order first"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 28,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 29,
+     "text": "api.get('/api/audit?limit=5')",
+     "note": "no audit page"
+    },
+    {
+     "line": 35,
+     "text": "path: '/api/orders'",
+     "note": "the audit entry"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Scenario to test",
+   "points": [
+    "Give the scenario and the nearest test",
+    "Import from fixtures; locators in page objects",
+    "No page? Check it through the API",
+    "Repeated runs before done"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "The agent adds a page object and a fixture"
+  }
+ ]
+}

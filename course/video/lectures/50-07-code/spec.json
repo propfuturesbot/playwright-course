@@ -1,0 +1,116 @@
+{
+ "lecture": "50-07",
+ "title": "Keeping rules and code in sync: lint the rules",
+ "file": "lint-rules.spec.ts",
+ "code_from": "course/lessons/50-07-keeping-rules-and-code-in-sync-lint-the-rules/lint-rules.spec.ts",
+ "voice": "lectures/50-07-code/voice",
+ "narration": "lectures/50-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/50-07/run/run.mp4",
+   "terminal": "lectures/50-07/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 16,
+   "marks": [
+    {
+     "line": 2,
+     "text": "spawnSync",
+     "note": "run a script"
+    },
+    {
+     "line": 8,
+     "text": "lint-rules.mjs",
+     "note": "the rules check"
+    },
+    {
+     "line": 14,
+     "text": "'ok: every command and path'",
+     "note": "green on the handbook"
+    },
+    {
+     "line": 15,
+     "text": "toBe(0)",
+     "note": "exit code zero"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    8,
+    8
+   ],
+   "method": {
+    "signature": "const run = code.match(/^npm run ([\\w:-]+)/);",
+    "text": "lint-rules.mjs: each npm run script must be in package.json, each path must exist."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 16,
+   "showLines": 32,
+   "marks": [
+    {
+     "line": 19,
+     "text": "testInfo.outputPath('AGENTS.md')",
+     "note": "a copy, not the real one"
+    },
+    {
+     "line": 23,
+     "text": "'npm run test:e2e'",
+     "note": "a renamed script"
+    },
+    {
+     "line": 29,
+     "text": "which is not in package.json",
+     "note": "the stale rule"
+    },
+    {
+     "line": 31,
+     "text": "toBe(1)",
+     "note": "exit code one"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Lint the rules",
+   "points": [
+    "A stale rule misleads with full confidence",
+    "Check every named script and path",
+    "Print file and line for each stale rule",
+    "Test the check: make it go red"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "The same prompt, with and without the rule files"
+  }
+ ]
+}

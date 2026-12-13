@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The AI teammate gets its first real ticket: one pruned P1 scenario, ORD-01. Place an order, then find it in the orders table and in the audit log. The prompt gives it the scenario and the nearest existing test, so it reads two files, not the whole repo. It's like giving a tailor the pattern and a finished jacket. This is the test the session should end with. It imports from fixtures, and asks for page, the order form, and api."
+  },
+  {
+   "id": "c02",
+   "text": "The api fixture creates a fresh workspace, signs the page in as admin, and makes a request context with the same admin's bearer token."
+  },
+  {
+   "id": "c03",
+   "text": "The order form page object holds the locators, assigned in the constructor. Place chooses the customer, selects the product, clicks Place order, and confirms."
+  },
+  {
+   "id": "c04",
+   "text": "So the test is short. Place an order for Dana Birch, a task chair. The toast says Order ORD-1041 placed, and the heading shows it. That number is stable because every test gets a fresh workspace. Then on orders, the first body row is the newest order: ORD-1041, Dana Birch, one eighty-nine."
+  },
+  {
+   "id": "c05",
+   "text": "Orderly has no audit log page, so the audit check goes through the API. Get audit, which is admin only, and the items must contain a post to orders with status two oh one."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "It passes. The prompt's last step is five repeated runs before done, and in a real run that gave five passed."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Give the agent the scenario and the nearest test. Imports come from fixtures, and locators live in page objects. If there's no page, check it through the API. And repeated runs before done."
+  },
+  {
+   "id": "c09",
+   "text": "Next, the agent adds a page object and a fixture. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

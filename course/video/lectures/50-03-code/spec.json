@@ -1,0 +1,106 @@
+{
+ "lecture": "50-03",
+ "title": "Skills as task recipes: the anatomy of a SKILL.md",
+ "file": "add-task.spec.ts",
+ "code_from": "course/lessons/50-03-skills-as-task-recipes-the-anatomy-of-a-skill-md/add-task.spec.ts",
+ "voice": "lectures/50-03-code/voice",
+ "narration": "lectures/50-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/50-03/run/run.mp4",
+   "terminal": "lectures/50-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 6,
+     "text": "A manager adds a task to To do",
+     "note": "the scenario, one line"
+    },
+    {
+     "line": 11,
+     "text": "createWorkspace(request)",
+     "note": "data through the API"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    7,
+    7
+   ],
+   "method": {
+    "signature": "name: write-test\ndescription: Write one Playwright test for one Orderly scenario...",
+    "text": ".claude/skills/write-test/SKILL.md: frontmatter, then seven numbered steps."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 12,
+   "showLines": 27,
+   "marks": [
+    {
+     "line": 15,
+     "text": "getByRole('region', { name: 'To do' })",
+     "note": "the To do column"
+    },
+    {
+     "line": 18,
+     "text": "exact: true",
+     "note": "Add, not Add task"
+    },
+    {
+     "line": 25,
+     "text": "column-count-todo",
+     "note": "a test id"
+    },
+    {
+     "line": 26,
+     "text": "'4 tasks'",
+     "note": "three plus one"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Anatomy of a skill",
+   "points": [
+    "Frontmatter: name and description",
+    "The description decides when it loads",
+    "Numbered steps for one task",
+    "Prove it before saying done"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Three skills for building"
+  }
+ ]
+}
