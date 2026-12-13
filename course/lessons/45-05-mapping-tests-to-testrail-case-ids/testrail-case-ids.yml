@@ -1,7 +1,7 @@
 # Lesson 45.5: results land on fixed TestRail cases by the ID in
 # each test title. Runs only when started by hand. Same secret
-# and variables as 45.4 (TESTRAIL_API_KEY; TESTRAIL_HOST,
-# TESTRAIL_USERNAME, TESTRAIL_PROJECT).
+# and variable as 45.4 (TESTRAIL_API_KEY, TESTRAIL_HOST,
+# TESTRAIL_USERNAME; TESTRAIL_PROJECT).
 #   right: --case-matcher name with -n (never create cases)
 #   wrong: -y with the default matcher, which makes new cases
 #          (the duplicates shown on camera)

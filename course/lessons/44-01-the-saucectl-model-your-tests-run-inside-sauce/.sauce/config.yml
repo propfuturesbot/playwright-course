@@ -18,7 +18,8 @@ rootDir: ./
 suites:
   - name: "todo on Windows 11 chromium"
     platformName: "Windows 11"
-    testMatch: ["**/*.spec.ts"]
+    # A regular expression, not a glob: the runner builds a RegExp.
+    testMatch: ['.*\.spec\.ts']
     params:
       browserName: "chromium"
 artifacts:

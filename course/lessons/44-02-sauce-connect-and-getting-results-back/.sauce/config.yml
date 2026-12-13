@@ -23,7 +23,8 @@ env:
 suites:
   - name: "orderly via tunnel, Windows 11 chromium"
     platformName: "Windows 11"
-    testMatch: ["**/*.spec.ts"]
+    # A regular expression, not a glob: the runner builds a RegExp.
+    testMatch: ['.*\.spec\.ts']
     params:
       browserName: "chromium"
 # Results stay in Sauce unless we ask for them back.

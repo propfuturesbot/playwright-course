@@ -1,8 +1,8 @@
 # Lesson 45.4: upload a Playwright run to TestRail with trcli,
 # TestRail's official command-line tool (Python). Runs only when
-# started by hand. Needs the secret TESTRAIL_API_KEY and the
-# variables TESTRAIL_HOST (https://<name>.testrail.io),
-# TESTRAIL_USERNAME and TESTRAIL_PROJECT (the project's name).
+# started by hand. Needs the secrets TESTRAIL_API_KEY,
+# TESTRAIL_HOST (https://<name>.testrail.io) and
+# TESTRAIL_USERNAME, and the variable TESTRAIL_PROJECT.
 # trcli reads TR_CLI_* variables, so the key never appears on
 # the command line.
 name: "Lesson 45.4: TestRail with trcli"
@@ -33,6 +33,26 @@ jobs:
       - name: Install trcli
         if: ${{ !cancelled() }}
         run: pip install trcli==1.16.1
+      # Facts about the settings, never their values.
+      - name: Check the TestRail settings
+        if: ${{ !cancelled() }}
+        env:
+          HOST: ${{ secrets.TESTRAIL_HOST }}
+          USER_NAME: ${{ secrets.TESTRAIL_USERNAME }}
+          KEY: ${{ secrets.TESTRAIL_API_KEY }}
+        run: |
+          yes_no() { if eval "$1"; then echo yes; else echo no; fi; }
+          echo "host starts with https://: $(yes_no '[[ $HOST == https://* ]]')"
+          echo "host ends with /: $(yes_no '[[ $HOST == */ ]]')"
+          echo "host has a path: $(yes_no '[[ ${HOST#https://} == */?* ]]')"
+          echo "user name looks like an email: $(yes_no '[[ $USER_NAME == *@* ]]')"
+          echo "user name has spaces: $(yes_no '[[ $USER_NAME =~ [[:space:]] ]]')"
+          echo "key length: ${#KEY}"
+          echo "key has spaces or newlines: $(yes_no '[[ $KEY =~ [[:space:]] ]]')"
+          code=$(curl -s -o /dev/null -w '%{http_code}' \
+            -u "$USER_NAME:$KEY" \
+            "${HOST%/}/index.php?/api/v2/get_projects")
+          echo "get_projects answered HTTP $code"
       # -y: create the cases on the first upload (code-first,
       # matched by automation_id). Runs after failures too.
       - name: Upload the results to TestRail

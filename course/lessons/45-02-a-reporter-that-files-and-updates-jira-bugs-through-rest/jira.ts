@@ -18,9 +18,28 @@ async function call(path: string, init: RequestInit = {}) {
     headers: headers(),
   });
   if (!response.ok) {
-    throw new Error(`Jira ${path}: HTTP ${response.status}`);
+    // Jira says why in errorMessages / errors (no secrets).
+    const why = await response.text();
+    throw new Error(
+      `Jira ${path}: HTTP ${response.status} ${why.slice(0, 500)}`,
+    );
   }
   return response.json();
+}
+
+type IssueType = { id: string; name: string };
+
+// A team-managed project may have no "Bug" type: ask Jira
+// which types this project can create, prefer Bug, else Task.
+async function bugTypeId(): Promise<string> {
+  const meta = await call(
+    `/rest/api/3/issue/createmeta/${env.JIRA_PROJECT}/issuetypes`,
+  );
+  const types: IssueType[] = meta.issueTypes ?? meta.values ?? [];
+  const pick = types.find((t) => t.name === 'Bug') ??
+    types.find((t) => t.name === 'Task') ?? types[0];
+  if (!pick) throw new Error('Jira: no issue type to create');
+  return pick.id;
 }
 
 // Jira descriptions and comments are ADF documents.
@@ -53,12 +72,13 @@ export async function createBug(
   label: string,
   lines: string[],
 ): Promise<string> {
+  const typeId = await bugTypeId();
   const created = await call('/rest/api/3/issue', {
     method: 'POST',
     body: JSON.stringify({
       fields: {
         project: { key: env.JIRA_PROJECT },
-        issuetype: { name: 'Bug' },
+        issuetype: { id: typeId },
         summary,
         labels: ['playwright', label],
         description: adf(lines),

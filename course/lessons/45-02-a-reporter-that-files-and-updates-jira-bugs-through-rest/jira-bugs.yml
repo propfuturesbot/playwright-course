@@ -1,8 +1,8 @@
 # Lesson 45.2: the Jira reporter in CI. Runs only when started
 # by hand, and the reporter itself acts only on the main branch.
-# Needs the secret JIRA_API_TOKEN and the variables
-# JIRA_BASE_URL (https://<site>.atlassian.net), JIRA_EMAIL and
-# JIRA_PROJECT (the project key). With demo_failure on, one test
+# Needs the secrets JIRA_API_TOKEN, JIRA_BASE_URL
+# (https://<site>.atlassian.net) and JIRA_EMAIL, and the
+# variable JIRA_PROJECT (the project key). With demo_failure on, one test
 # fails on purpose, so the job ends red and Jira gets a bug
 # (first run) or a comment (every later run).
 name: "Lesson 45.2: Jira bugs from a reporter"
