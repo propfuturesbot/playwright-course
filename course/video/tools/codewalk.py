@@ -235,7 +235,12 @@ def build(lid: str, preview: bool) -> dict:
                 start = run_pos.get(s["run"], 0) if s.get("continue") else 0
             if "video" in shot:
                 if start >= shot["frames"]:
-                    die(f"{sid}: starts at frame {start}, after the recording ends ({shot['frames']} frames)")
+                    if s.get("continue"):
+                        # A short recording (a quick test): the continuing step holds its last frame.
+                        start = max(0, shot["frames"] - 1)
+                        shot["freeze"] = True
+                    else:
+                        die(f"{sid}: starts at frame {start}, after the recording ends ({shot['frames']} frames)")
                 shot["startFrom"] = start
                 if s.get("freeze"):
                     shot["freeze"] = True
