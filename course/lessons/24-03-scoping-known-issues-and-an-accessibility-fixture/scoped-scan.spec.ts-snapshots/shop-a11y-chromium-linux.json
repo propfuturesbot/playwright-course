@@ -1,0 +1,10 @@
+[
+  {
+    "rule": "label-content-name-mismatch",
+    "targets": [
+      [
+        ".store-cart"
+      ]
+    ]
+  }
+]

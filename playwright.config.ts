@@ -15,6 +15,10 @@ export default defineConfig({
     // the lesson's own command (see notes.md); the main run skips them.
     '**/course/lessons/18-01-the-timeout-map/**',
     '**/course/lessons/18-05-retrystrategy-and-conditional-retry-rules/**',
+    '**/course/lessons/24-02-your-first-scan-with-axe-core-playwright/**',
+    // Component tests: they need the gallery's dev server, so they
+    // run with the lesson's components.config.ts.
+    '**/course/lessons/25-04-component-testing-with-the-stories-model/**',
   ],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
