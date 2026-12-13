@@ -18,6 +18,10 @@
    "video": "lectures/07-11/run/run.mp4",
    "terminal": "lectures/07-11/run/ui-terminal.txt",
    "url": "localhost:9325"
+  },
+  "codegen": {
+   "video": "lectures/07-11/run/run.mp4",
+   "terminal": "lectures/07-11/run/codegen-terminal.txt"
   }
  },
  "steps": [
@@ -89,7 +93,27 @@
    "continue": true
   },
   {
-   "id": "c08",
+   "kind": "run",
+   "run": "codegen",
+   "beat": "codegen-open",
+   "id": "c08"
+  },
+  {
+   "kind": "run",
+   "run": "codegen",
+   "beat": "codegen-pick-button",
+   "continue": true,
+   "id": "c09"
+  },
+  {
+   "kind": "run",
+   "run": "codegen",
+   "beat": "codegen-pick-cell",
+   "continue": true,
+   "id": "c10"
+  },
+  {
+   "id": "c11",
    "kind": "remember",
    "heading": "Picking locators",
    "points": [
@@ -100,7 +124,7 @@
    ]
   },
   {
-   "id": "c09",
+   "id": "c12",
    "kind": "outro",
    "next": "Interview corner: Locators"
   }

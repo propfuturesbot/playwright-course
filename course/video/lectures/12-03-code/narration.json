@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The test signs in, opens the order form, picks the customer Avery Abbot and a standing desk, clicks Increase, and expects a quantity of two and a total of eight hundred and fifty-eight dollars."
+  },
+  {
+   "id": "c02",
+   "text": "Run it from its line with dash dash debug. Two windows: the browser, and the Playwright Inspector, paused at the goto, highlighted in the source."
+  },
+  {
+   "id": "c03",
+   "text": "Step over, one action at a time: the customer, the option, the product, then the Increase click. The browser follows along, and the quantity becomes two."
+  },
+  {
+   "id": "c04",
+   "text": "The Log tab lists each action, with a tick when it passed. Open the click on Increase, and its log shows what Playwright checked before clicking."
+  },
+  {
+   "id": "c05",
+   "text": "The Locator tab is live. Type getByRole button, name Decrease, and the browser highlights the minus button next to the quantity."
+  },
+  {
+   "id": "c06",
+   "text": "Now add await page dot pause, before the Increase click. Just for this run."
+  },
+  {
+   "id": "c07",
+   "text": "Run the whole file with dash dash debug, and press Resume. The test runs straight to the pause and stops there: the product is chosen, and the quantity is still one."
+  },
+  {
+   "id": "c08",
+   "text": "And take it out again."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Dash dash debug opens the browser with the Inspector, paused, with no timeout. Step over one action at a time, read the log, try locators live. And page dot pause stops the test exactly where you put it."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, the VS Code extension. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

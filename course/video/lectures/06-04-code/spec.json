@@ -1,0 +1,127 @@
+{
+ "lecture": "06-04",
+ "title": "Running tests from the command line",
+ "file": "sign-in-page.spec.ts",
+ "code_from": "course/lessons/06-04-running-tests-from-the-command-line/sign-in-page.spec.ts",
+ "voice": "lectures/06-04-code/voice",
+ "narration": "lectures/06-04-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "06-04/"
+  ],
+  "cmd": "npx playwright test"
+ },
+ "runs": {
+  "folder": {
+   "video": "lectures/06-04/run/run.mp4",
+   "terminal": "lectures/06-04/run/folder-terminal.txt",
+   "url": "playwright.dev/docs/running-tests"
+  },
+  "file": {
+   "video": "lectures/06-04/run/run.mp4",
+   "terminal": "lectures/06-04/run/file-terminal.txt",
+   "url": "playwright.dev/docs/running-tests"
+  },
+  "line": {
+   "video": "lectures/06-04/run/run.mp4",
+   "terminal": "lectures/06-04/run/line-terminal.txt",
+   "url": "playwright.dev/docs/running-tests"
+  },
+  "title": {
+   "video": "lectures/06-04/run/run.mp4",
+   "terminal": "lectures/06-04/run/title-terminal.txt",
+   "url": "playwright.dev/docs/running-tests"
+  },
+  "headed": {
+   "video": "lectures/06-04/run/run.mp4",
+   "terminal": "lectures/06-04/run/headed-terminal.txt"
+  },
+  "project": {
+   "video": "lectures/06-04/run/run.mp4",
+   "terminal": "lectures/06-04/run/project-terminal.txt",
+   "url": "playwright.dev/docs/running-tests"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 11,
+     "text": "test('the button waits for both fields'",
+     "note": "line eleven"
+    },
+    {
+     "line": 21,
+     "text": "test('a wrong password shows an error'",
+     "note": "a title to filter by"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "folder",
+   "beat": "docs"
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "file",
+   "beat": "file"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "line",
+   "beat": "line"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "title",
+   "beat": "title"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "headed",
+   "beat": "headed-docs"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "headed",
+   "beat": "headed",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "project",
+   "beat": "projects"
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Choosing what runs",
+   "points": [
+    "A folder or a file: its tests",
+    "file:line: one test",
+    "-g: tests by title",
+    "--headed to watch, --project to pick"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "The HTML report and reading a failure message"
+  }
+ ]
+}

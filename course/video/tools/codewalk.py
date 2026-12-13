@@ -240,7 +240,12 @@ def build(lid: str, preview: bool) -> dict:
                 marks_file = VIDEO / Path(spec["runs"][s["run"]]["video"]).parent / "capture-marks.json"
                 marks = json.loads(marks_file.read_text()) if marks_file.exists() else {}
                 if s["beat"] in marks:
-                    s = dict(s, at=marks[s["beat"]])
+                    m = marks[s["beat"]]
+                    if isinstance(m, dict):  # {"test", "at"}: seconds into that test's video; add its start in run.mp4
+                        idx = json.loads((marks_file.parent / "run-index.json").read_text())["tests"]
+                        t = next((x for x in idx if x["test"] == m["test"]), None) or die(f"{sid}: no test {m['test']!r} in run-index.json")
+                        m = round(t["start"] + m["at"], 2)
+                    s = dict(s, at=m)
                 elif not preview:
                     die(f"{sid}: beat {s['beat']!r} is not in {marks_file.relative_to(VIDEO)}")
             if "at" in s:

@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Three short tests of Orderly's sign-in page: the heading, the button that waits for both fields, and a wrong password. Three tests is enough to practice choosing which ones run."
+  },
+  {
+   "id": "c02",
+   "text": "npx playwright test with a folder runs every test in it: three passed. By default the browser is headless, so nothing opens, and the tests run in parallel on several workers. The docs list these commands under Command line."
+  },
+  {
+   "id": "c03",
+   "text": "Give it one file, and only that file's tests run. I use the full path, because another lesson has a file with the same name."
+  },
+  {
+   "id": "c04",
+   "text": "Add colon eleven, the line of a test call, and that one test runs: the button waits for both fields."
+  },
+  {
+   "id": "c05",
+   "text": "Dash g filters by title. Wrong password runs only the test with those words in its name."
+  },
+  {
+   "id": "c06",
+   "text": "Dash dash headed shows the browser."
+  },
+  {
+   "id": "c07",
+   "text": "The browser windows open over the docs, run their tests, and close. Three passed."
+  },
+  {
+   "id": "c08",
+   "text": "Dash dash project picks from the projects in the config: here chromium. And project star with dash dash list lists every project's tests: this repo also has firefox, webkit and external, which don't run unless you ask."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Pass a folder or a file to run its tests, file colon line for one test, and dash g to filter by title. Dash dash headed shows the browser, and dash dash project picks a project from the config."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, the HTML report. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

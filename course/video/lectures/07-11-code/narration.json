@@ -30,10 +30,22 @@
   },
   {
    "id": "c08",
-   "text": "So, remember. Pick locator gives you a role-based locator to start from. The playground shows its matches live. If it matches two, narrow it with filter instead of first. Pick, then edit."
+   "text": "Codegen has the same picker. npx playwright codegen on Orderly: sign in, and open the customers page."
   },
   {
    "id": "c09",
+   "text": "Pick locator, in the page's toolbar. Hover Export CSV, click, and the Inspector shows getByRole button, name Export CSV: the same as UI mode, the same as our test."
+  },
+  {
+   "id": "c10",
+   "text": "Scroll to Blake Birch's row, and pick Copperline Works. Codegen also gives getByText, dot first. Both tools hide the second match the same way, so it's on us to say which row we mean."
+  },
+  {
+   "id": "c11",
+   "text": "So, remember. Pick locator gives you a role-based locator to start from. The playground shows its matches live. If it matches two, narrow it with filter instead of first. Pick, then edit."
+  },
+  {
+   "id": "c12",
    "text": "Next up, the locators interview corner. Thanks for watching, and I'll see you in the next one."
   }
  ]

@@ -1,0 +1,133 @@
+{
+ "lecture": "06-06",
+ "title": "UI mode and codegen: first look",
+ "file": "todo-list.spec.ts",
+ "code_from": "course/lessons/06-06-ui-mode-and-codegen-first-look/todo-list.spec.ts",
+ "voice": "lectures/06-06-code/voice",
+ "narration": "lectures/06-06-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "06-06/"
+  ],
+  "cmd": "npx playwright test --ui"
+ },
+ "runs": {
+  "ui": {
+   "video": "lectures/06-06/run/run.mp4",
+   "terminal": "lectures/06-06/run/ui-terminal.txt"
+  },
+  "codegen": {
+   "video": "lectures/06-06/run/run.mp4",
+   "terminal": "lectures/06-06/run/codegen-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 3,
+     "text": "{ tag: '@external' }",
+     "note": "it uses the internet"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 22,
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 35,
+     "text": "await done.check();",
+     "note": "tick it off"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "ui",
+   "beat": "ui-open"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "ui",
+   "beat": "ui-run",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "ui",
+   "beat": "ui-actions",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "ui",
+   "beat": "ui-watch",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "codegen",
+   "beat": "codegen-open"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "codegen",
+   "beat": "codegen-record",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "codegen",
+   "beat": "codegen-assert",
+   "continue": true
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "codegen",
+   "beat": "pick-open",
+   "continue": true
+  },
+  {
+   "id": "c11",
+   "kind": "run",
+   "run": "codegen",
+   "beat": "pick",
+   "continue": true
+  },
+  {
+   "id": "c12",
+   "kind": "remember",
+   "heading": "UI mode and codegen",
+   "points": [
+    "--ui: tests, timeline, actions, snapshots",
+    "Watch: re-runs on save",
+    "codegen records a draft, line by line",
+    "Pick locator finds a locator for you"
+   ]
+  },
+  {
+   "id": "c13",
+   "kind": "outro",
+   "next": "test.describe and hooks: first look"
+  }
+ ]
+}

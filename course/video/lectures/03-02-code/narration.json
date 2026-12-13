@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A new, empty folder. Type npm init playwright at latest. It asks four questions: TypeScript or JavaScript, we take TypeScript; the tests folder, tests; a GitHub Actions workflow, yes; and installing the browsers, yes."
+  },
+  {
+   "id": "c02",
+   "text": "On Linux it asks one more: install the operating system's dependencies, which needs sudo. The default is no. Then it installs Playwright Test and writes the files."
+  },
+  {
+   "id": "c03",
+   "text": "Done. It suggests the commands you'll use most, and which files to look at first."
+  },
+  {
+   "id": "c04",
+   "text": "npx playwright dash dash version: Version 1.66.0."
+  },
+  {
+   "id": "c05",
+   "text": "And the files: package dot json and its lock file, the config, tests slash example dot spec, the workflow in dot github, and a gitignore."
+  },
+  {
+   "id": "c06",
+   "text": "Here's the config it wrote. Tests live in the tests folder and run in parallel. On CI it forbids test dot only, retries twice and uses one worker. The reporter is html, and a trace is kept on the first retry."
+  },
+  {
+   "id": "c07",
+   "text": "Three projects, chromium, firefox and webkit. And no headless line, so tests run headless, the default."
+  },
+  {
+   "id": "c08",
+   "text": "npx playwright test: the two example tests on three browsers, six passed. It tells you how to open the report."
+  },
+  {
+   "id": "c09",
+   "text": "npx playwright show-report serves it, and here it is in the browser: six tests, all passed."
+  },
+  {
+   "id": "c10",
+   "text": "So, remember. npm init playwright at latest asks four questions, and the defaults are fine. It writes a config, an example test, a workflow and a gitignore. Then npx playwright test runs it, and show-report opens the report."
+  },
+  {
+   "id": "c11",
+   "text": "Next up, installing browsers. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

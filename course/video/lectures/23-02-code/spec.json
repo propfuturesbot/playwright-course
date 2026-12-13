@@ -1,0 +1,100 @@
+{
+ "lecture": "23-02",
+ "title": "Baselines per platform: why CI and Docker must match",
+ "file": "platform.config.ts",
+ "code_from": "course/lessons/23-02-baselines-per-platform-why-ci-and-docker-must-match/platform.config.ts",
+ "voice": "lectures/23-02-code/voice",
+ "narration": "lectures/23-02-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "23-02/"
+  ],
+  "cmd": "docker run mcr.microsoft.com/playwright:v1.66.0-noble npx playwright test"
+ },
+ "runs": {
+  "host": {
+   "video": "lectures/23-02/run/run.mp4",
+   "terminal": "lectures/23-02/run/host-terminal.txt"
+  },
+  "docker": {
+   "video": "lectures/23-02/run/run.mp4",
+   "terminal": "lectures/23-02/run/docker-terminal.txt",
+   "url": "playwright.dev/docs/docker"
+  },
+  "mac": {
+   "video": "lectures/23-02/run/run.mp4",
+   "terminal": "lectures/23-02/run/mac-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 27,
+   "marks": [
+    {
+     "line": 4,
+     "text": "process.env.ORDERLY_URL ?? 'http://localhost:4100'",
+     "note": "Orderly's address"
+    },
+    {
+     "line": 11,
+     "text": "'{testDir}/baselines/{arg}-{projectName}-{platform}{ext}'",
+     "note": "platform in the name"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "host",
+   "beat": "docs-snapshots"
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "host",
+   "beat": "names",
+   "continue": true
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "docker",
+   "beat": "docs-docker"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "mac",
+   "beat": "report"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "mac",
+   "beat": "diff",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Baselines per platform",
+   "points": [
+    "The platform is in every baseline name",
+    "Rendering differs from OS to OS",
+    "Make baselines where tests run",
+    "Docker image tag = your Playwright version"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Tuning the comparison: maxDiffPixels, threshold, stylePath, masking"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "lecture": "12-03",
+ "title": "The Inspector and page.pause()",
+ "file": "order-form.spec.ts",
+ "code_from": "course/lessons/12-03-the-inspector-and-page-pause/order-form.spec.ts",
+ "voice": "lectures/12-03-code/voice",
+ "narration": "lectures/12-03-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "12-03/"
+  ],
+  "cmd": "npx playwright test --debug"
+ },
+ "runs": {
+  "debug": {
+   "video": "lectures/12-03/run/run.mp4",
+   "terminal": "lectures/12-03/run/debug-terminal.txt"
+  },
+  "pause": {
+   "video": "lectures/12-03/run/run.mp4",
+   "terminal": "lectures/12-03/run/pause-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 27,
+   "marks": [
+    {
+     "line": 9,
+     "text": "page.goto('http://localhost:4100/orders/new')",
+     "note": "the order form"
+    },
+    {
+     "line": 19,
+     "text": "name: 'Increase'",
+     "note": "the click we'll read"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "debug",
+   "beat": "open"
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "debug",
+   "beat": "step",
+   "continue": true
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "debug",
+   "beat": "log",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "debug",
+   "beat": "locator",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "  await page.getByRole('button', { name: 'Increase' }).click();",
+    "  await page.pause();\n  await page.getByRole('button', { name: 'Increase' }).click();"
+   ],
+   "marks": [
+    {
+     "line": 19,
+     "text": "await page.pause();",
+     "note": "stop here"
+    }
+   ],
+   "showLines": 28
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pause",
+   "beat": "pause"
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "  await page.pause();\n  await page.getByRole('button', { name: 'Increase' }).click();",
+    "  await page.getByRole('button', { name: 'Increase' }).click();"
+   ],
+   "showLines": 27
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "The Inspector",
+   "points": [
+    "--debug: headed, paused, no timeout",
+    "Step over, one action at a time",
+    "Log: each action and its checks",
+    "page.pause(): stop exactly there"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "The VS Code extension: run, debug, pick locator, record at cursor"
+  }
+ ]
+}

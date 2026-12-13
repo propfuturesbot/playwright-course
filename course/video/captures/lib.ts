@@ -5,8 +5,10 @@
 // It writes, next to the worker's run.mp4 (course/video/lectures/<id>/run/):
 //   <name>-terminal.txt   the real terminal text of each command group (first line = the command typed)
 //   capture-marks.json    each beat's start second in the recording, for the walk's "at" keys
-import { type Locator, type Page } from '@playwright/test';
-import { spawn, spawnSync } from 'node:child_process';
+import { type Browser, type Locator, type Page, type TestInfo, test } from '@playwright/test';
+// The plain library, not the test runner's wrapped one (that one adds the project's context options).
+import { chromium } from 'playwright-core';
+import { type ChildProcess, spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
@@ -121,12 +123,19 @@ const POINTER = `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" 
 
 /** Drives the page slowly and records when each beat starts. */
 export class Director {
-  private t0 = Date.now();
-  private marks: Record<string, number> = {};
+  private t0: number;
   private x = 640;
   private y = 360;
 
-  constructor(private page: Page, private id: string) {}
+  /** t0: when the recording started (a Screen recording passes its own start); default now. */
+  constructor(private page: Page, private id: string, t0 = Date.now()) {
+    this.t0 = t0;
+  }
+
+  /** Beats for a native-screen recording (no page of ours): only beat() is used; time counts from the recording. */
+  static forScreen(id: string, screen: { t0: number }) {
+    return new Director(null as unknown as Page, id, screen.t0);
+  }
 
   /** A visible pointer (headless video has none). Only in the top document; never takes clicks. */
   async install() {
@@ -160,11 +169,15 @@ export class Director {
   /** One beat of the walk: lasts at least `min` seconds so its narration has time; its start is saved. */
   async beat(name: string, min: number, fn: () => Promise<void>) {
     const start = Date.now();
-    this.marks[name] = this.seconds();
-    fs.writeFileSync(path.join(runDir(this.id), 'capture-marks.json'), JSON.stringify(this.marks, null, 1) + '\n');
+    // Seconds into this test's own video; codewalk adds the test's start in run.mp4 (run-index.json), so a capture
+    // can have several tests (a page part and a native-screen part).
+    const file = path.join(runDir(this.id), 'capture-marks.json');
+    const all = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+    all[name] = { test: test.info().title, at: this.seconds() };
+    fs.writeFileSync(file, JSON.stringify(all, null, 1) + '\n');
     await fn();
     const left = min * 1000 - (Date.now() - start);
-    if (left > 0) await this.page.waitForTimeout(left);
+    if (left > 0) await new Promise((r) => setTimeout(r, left));
   }
 
   async pause(s = 1.5) {
@@ -252,5 +265,149 @@ export class Director {
       await this.page.waitForTimeout(120);
     }
     await this.pause(rest);
+  }
+}
+
+/**
+ * Native windows (codegen, the Inspector, UI mode, a headed run, a terminal) are not web pages, so a page video
+ * cannot show them. Screen gives a capture its own private X display, exactly 1280x720, records it with ffmpeg
+ * x11grab (the real mouse pointer included), and attaches the file as the test's "video", which worker.py turns
+ * into run.mp4 like any page video. Windows are placed and driven with xdotool: real X input, as a person would.
+ */
+export class Screen {
+  readonly display: string;
+  readonly t0: number;
+  private procs: ChildProcess[] = [];
+  private browsers: Browser[] = [];
+  private ff!: ChildProcess;
+  private x = 640;
+  private y = 360;
+
+  private constructor(private testInfo: TestInfo, n: number, private file: string) {
+    this.display = `:${n}`;
+    this.t0 = Date.now();
+  }
+
+  static async start(testInfo: TestInfo, n = 97) {
+    const s = new Screen(testInfo, n, testInfo.outputPath('screen.mp4'));
+    // If the test times out, the worker process exits without our finally: still leave nothing running.
+    process.once('exit', () => {
+      for (const p of s.procs) kill(p);
+      try {
+        s.ff?.kill('SIGKILL');
+      } catch {}
+    });
+    const xvfb = spawn('Xvfb', [s.display, '-screen', '0', '1280x720x24', '-nolisten', 'tcp'], { stdio: 'ignore' });
+    s.procs.push(xvfb);
+    for (let i = 0; i < 50 && !fs.existsSync(`/tmp/.X${n}-lock`); i++) await new Promise((r) => setTimeout(r, 100));
+    await new Promise((r) => setTimeout(r, 500));
+    s.ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'x11grab', '-draw_mouse', '1', '-framerate', '30', '-video_size', '1280x720',
+      '-i', `${s.display}.0+0,0`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', s.file], { stdio: ['pipe', 'ignore', 'inherit'] });
+    (s as { t0: number }).t0 = Date.now();
+    s.xdo('mousemove', '640', '360');
+    return s;
+  }
+
+  env(extra: Record<string, string> = {}) {
+    return { ...plainEnv(extra), DISPLAY: this.display };
+  }
+
+  /** Start a tool on this display (codegen, a headed run...), from the repo root. */
+  spawn(cmd: string, extra: Record<string, string> = {}) {
+    const p = spawn('bash', ['-c', `exec ${cmd}`], { cwd: REPO, env: this.env({ CLAUDECODE: '1', ...extra }), detached: true });
+    let out = '';
+    p.stdout!.on('data', (d) => (out += d));
+    p.stderr!.on('data', (d) => (out += d));
+    this.procs.push(p);
+    return { proc: p, text: () => `${cmd}\n${out.replace(/\s+$/, '')}\n`, stop: () => kill(p) };
+  }
+
+  xdo(...args: string[]) {
+    const r = spawnSync('xdotool', args, { env: this.env(), encoding: 'utf8' });
+    return r.stdout.trim();
+  }
+
+  /** Wait for a visible window whose title matches, and return its id. */
+  async win(name: string, timeoutMs = 60_000) {
+    const end = Date.now() + timeoutMs;
+    while (Date.now() < end) {
+      const id = this.xdo('search', '--onlyvisible', '--name', name).split('\n').filter(Boolean)[0];
+      if (id) return id;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+    throw new Error(`no window named ${name}`);
+  }
+
+  place(id: string, x: number, y: number, w: number, h: number) {
+    this.xdo('windowmove', id, String(x), String(y));
+    this.xdo('windowsize', id, String(w), String(h));
+    this.xdo('windowraise', id);
+  }
+
+  /** Glide the real pointer to (x, y) on the 1280x720 screen. */
+  async glide(x: number, y: number, ms = 700) {
+    const steps = 18;
+    for (let i = 1; i <= steps; i++) {
+      const t = i / steps;
+      const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      this.xdo('mousemove', String(Math.round(this.x + (x - this.x) * e)), String(Math.round(this.y + (y - this.y) * e)));
+      await new Promise((r) => setTimeout(r, ms / steps));
+    }
+    this.x = x;
+    this.y = y;
+  }
+
+  async click(x: number, y: number, rest = 1.2) {
+    await this.glide(x, y);
+    await new Promise((r) => setTimeout(r, 250));
+    this.xdo('click', '1');
+    await new Promise((r) => setTimeout(r, rest * 1000));
+  }
+
+  async type(text: string, delayMs = 110, rest = 1) {
+    this.xdo('type', '--delay', String(delayMs), text);
+    await new Promise((r) => setTimeout(r, rest * 1000));
+  }
+
+  async key(k: string, rest = 1) {
+    this.xdo('key', k);
+    await new Promise((r) => setTimeout(r, rest * 1000));
+  }
+
+  /** A still of the display (for working out coordinates while writing a capture). */
+  shot(name: string) {
+    spawnSync('import', ['-window', 'root', this.testInfo.outputPath(`${name}.png`)], { env: this.env() });
+  }
+
+  /** A real, headed browser window on this screen (for docs pages), filling it: 1280x720 with its own toolbar. */
+  async browser(): Promise<{ browser: Browser; page: Page }> {
+    const browser = await chromium.launch({
+      headless: false,
+      env: this.env(),
+      args: ['--window-position=0,0', '--window-size=1280,720'],
+    });
+    this.browsers.push(browser);
+    // The runner adds its project's context options to every new context (deviceScaleFactor among them), which
+    // rules out viewport: null; so the page is sized to the window's content area instead (720 minus the toolbar).
+    const context = await browser.newContext({ viewport: { width: 1280, height: 633 } });
+    return { browser, page: await context.newPage() };
+  }
+
+  async stop() {
+    for (const b of this.browsers) await b.close().catch(() => {});
+    this.ff.stdin!.write('q');
+    await new Promise((r) => this.ff.once('exit', r));
+    for (const p of this.procs.reverse()) kill(p);
+    await this.testInfo.attach('video', { path: this.file, contentType: 'video/mp4' });
+  }
+}
+
+function kill(p: ChildProcess) {
+  try {
+    process.kill(-p.pid!, 'SIGTERM');
+  } catch {
+    try {
+      p.kill('SIGTERM');
+    } catch {}
   }
 }

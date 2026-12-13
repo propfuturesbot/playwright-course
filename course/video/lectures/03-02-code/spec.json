@@ -1,0 +1,137 @@
+{
+ "lecture": "03-02",
+ "title": "npm init playwright@latest and every file it creates",
+ "file": "playwright.config.ts",
+ "code_from": "course/lessons/03-02-npm-init-playwright-latest-and-every-file-it-creates/scaffold/playwright.config.ts.txt",
+ "voice": "lectures/03-02-code/voice",
+ "narration": "lectures/03-02-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "03-02/"
+  ],
+  "cmd": "npm init playwright@latest"
+ },
+ "runs": {
+  "session": {
+   "video": "lectures/03-02/run/run.mp4",
+   "terminal": "lectures/03-02/run/session-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "run",
+   "run": "session",
+   "beat": "init"
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "session",
+   "beat": "installing",
+   "continue": true
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "session",
+   "beat": "done",
+   "continue": true
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "session",
+   "beat": "version",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "session",
+   "beat": "files",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 15,
+     "text": "testDir: './tests'",
+     "note": "where tests live"
+    },
+    {
+     "line": 17,
+     "text": "fullyParallel: true",
+     "note": "in parallel"
+    },
+    {
+     "line": 21,
+     "text": "retries: process.env.CI ? 2 : 0",
+     "note": "retries only on CI"
+    },
+    {
+     "line": 25,
+     "text": "reporter: 'html'",
+     "note": "an HTML report"
+    },
+    {
+     "line": 32,
+     "text": "trace: 'on-first-retry'",
+     "note": "a trace when retried"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "type",
+   "cps": 40,
+   "typeFrom": 33,
+   "showLines": 79,
+   "marks": [
+    {
+     "line": 38,
+     "text": "name: 'chromium'",
+     "note": "three browsers"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "session",
+   "beat": "test",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "session",
+   "beat": "report",
+   "continue": true
+  },
+  {
+   "id": "c10",
+   "kind": "remember",
+   "heading": "npm init playwright@latest",
+   "points": [
+    "Four questions; the defaults are fine",
+    "config, example test, workflow, .gitignore",
+    "Three projects, headless, HTML report",
+    "npx playwright test, then show-report"
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "outro",
+   "next": "Installing browsers: npx playwright install and --with-deps"
+  }
+ ],
+ "language": "tsx"
+}

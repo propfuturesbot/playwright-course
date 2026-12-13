@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The lesson config puts every baseline in one folder, named by the snapshot, the project and the platform. So a baseline made on a Mac and one made on Linux never share a file."
+  },
+  {
+   "id": "c02",
+   "text": "Run it on this machine, which is Linux. The folder already has two baselines, one per platform: sign-in, chromium, darwin, and sign-in, chromium, linux. The docs warn that rendering differs from host to host, so baselines must be made where the tests run."
+  },
+  {
+   "id": "c03",
+   "text": "This is the Linux baseline: the sign-in page as Chromium on Linux draws it."
+  },
+  {
+   "id": "c04",
+   "text": "On CI, the safe way to match is the Playwright Docker image, with the tag that matches your installed version: v1.66.0-noble. The same test, inside the container, passes against the Linux baseline."
+  },
+  {
+   "id": "c05",
+   "text": "Now the trap: copy the Mac baseline over the Linux name, just for this run, and run in the container again. It fails: pixels are different. Open the report."
+  },
+  {
+   "id": "c06",
+   "text": "The report compares the images: Expected is the Mac baseline, Actual is what Linux drew, and Diff marks every pixel that changed. Side by side, and Blink, which flips between the two."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. The platform is in every baseline's name, because each operating system draws pages a little differently. Make baselines where the tests run, and on CI use the Docker image whose tag matches your Playwright version."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, tuning the comparison. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

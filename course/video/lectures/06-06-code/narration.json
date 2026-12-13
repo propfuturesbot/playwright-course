@@ -1,0 +1,56 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Two hand-written tests on the public TodoMVC demo. They're tagged external, because they need the internet, so in this repo they run in the external project. The first adds two to-dos and checks the counter says two items left."
+  },
+  {
+   "id": "c02",
+   "text": "The second adds one, ticks it off, and expects zero items left."
+  },
+  {
+   "id": "c03",
+   "text": "Open them in UI mode: npx playwright test, the lesson folder, the external project, and dash dash ui. A window opens: the tests on the left, and the timeline across the top."
+  },
+  {
+   "id": "c04",
+   "text": "Run all. Both pass. Select the first test: its actions are listed, and in the middle is the page as it was."
+  },
+  {
+   "id": "c05",
+   "text": "Click an action, and the snapshot shows the page at that step. Before and After show it just before and just after the action."
+  },
+  {
+   "id": "c06",
+   "text": "Turn on watch. Now save the spec, here with a comment added, and UI mode runs the tests again by itself: running, then passed."
+  },
+  {
+   "id": "c07",
+   "text": "Codegen: npx playwright codegen with the TodoMVC address. Two windows: a browser, and the Playwright Inspector, where the code appears. The viewport size option only fits both windows on screen; codegen writes it into the test too."
+  },
+  {
+   "id": "c08",
+   "text": "Click the input, type Buy milk, Enter, then Walk the dog, Enter. Each action becomes a line of code as it happens: a click, a fill, a press."
+  },
+  {
+   "id": "c09",
+   "text": "In the page's toolbar, Assert visibility, then click Buy milk: codegen adds expect, getByText Buy milk, toBeVisible. It found the same textbox by role and name as our test, but it also recorded every click. A draft to edit, not a finished test."
+  },
+  {
+   "id": "c10",
+   "text": "Codegen on Orderly: sign in and open the customers page. Every step is recorded, the password too."
+  },
+  {
+   "id": "c11",
+   "text": "Pick locator, in the toolbar. Hover Export CSV and the page shows its locator. Click it, and the Inspector's Locator tab has it: getByRole button, name Export CSV."
+  },
+  {
+   "id": "c12",
+   "text": "So, remember. UI mode shows your tests with a timeline, the actions and the page at each step, and watch re-runs them on save. Codegen records a draft as you click. And Pick locator gives you a locator to start from."
+  },
+  {
+   "id": "c13",
+   "text": "Next up, test dot describe and hooks. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
