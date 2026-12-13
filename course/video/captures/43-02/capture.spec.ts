@@ -15,15 +15,15 @@ test('43.2 the real run', async ({ page }) => {
   const d = new Director(page, ID);
   await d.install();
 
-  await d.beat('run', 12, async () => {
+  await d.beat('run', 14, async () => {
     await runPage(d, page, '49123450586', 'browserstack');
   });
 
-  await d.beat('job', 12, async () => {
+  await d.beat('job', 16, async () => {
     await jobPage(d, page, '49123450586', '151109760627', 'Run on BrowserStack');
   });
 
-  await d.beat('dashboard', 20, async () => {
+  await d.beat('dashboard', 24, async () => {
     await still(page, ID, 'bs-432.jpg');
     await d.pause(3);
   });

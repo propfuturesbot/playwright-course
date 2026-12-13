@@ -15,20 +15,20 @@ test('42.3 the real run', async ({ page }) => {
   const d = new Director(page, ID);
   await d.install();
 
-  await d.beat('run', 12, async () => {
+  await d.beat('run', 14, async () => {
     await runPage(d, page, '49123698094');
   });
 
-  await d.beat('job', 12, async () => {
+  await d.beat('job', 16, async () => {
     await jobPage(d, page, '49123698094', '151110549244', 'Run the toast test (reported to Datadog)');
   });
 
-  await d.beat('datadog', 18, async () => {
+  await d.beat('datadog', 24, async () => {
     await still(page, ID, 'dd-runs.jpg');
     await d.pause(3);
   });
 
-  await d.beat('flaky', 18, async () => {
+  await d.beat('flaky', 24, async () => {
     await still(page, ID, 'dd-flaky.jpg');
     await d.pause(3);
   });

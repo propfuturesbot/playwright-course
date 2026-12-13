@@ -1,0 +1,144 @@
+{
+ "lecture": "45-02",
+ "title": "A reporter that files and updates Jira bugs through REST",
+ "file": "jira-reporter.ts",
+ "code_from": "course/lessons/45-02-a-reporter-that-files-and-updates-jira-bugs-through-rest/jira-reporter.ts",
+ "voice": "lectures/45-02-code/voice",
+ "narration": "lectures/45-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "ci": {
+   "video": "lectures/45-02/run/run.mp4",
+   "terminal": "lectures/45-02/run/ci-terminal.txt",
+   "cmd": "gh run view 49123869788 --log",
+   "url": "github.com/propfuturesbot/playwright-course/actions"
+  },
+  "dash": {
+   "video": "lectures/45-02/run/run.mp4",
+   "terminal": "lectures/45-02/run/ci-terminal.txt",
+   "cmd": "gh run view 49123869788 --log",
+   "url": "atlassian.net"
+  }
+ },
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "45-02/"
+  ],
+  "cmd": "gh run view 49123869788 --log"
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 18,
+     "text": "new Map<TestCase, TestResult>()",
+     "note": "one entry per test"
+    },
+    {
+     "line": 22,
+     "text": "result.status === test.expectedStatus",
+     "note": "a pass clears it"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 28,
+   "showLines": 50,
+   "marks": [
+    {
+     "line": 31,
+     "text": "GITHUB_REF_NAME !== 'main'",
+     "note": "main branch only"
+    },
+    {
+     "line": 41,
+     "text": "createHash('sha1')",
+     "note": "a stable label"
+    },
+    {
+     "line": 44,
+     "text": "a.type === 'issue'",
+     "note": "the linked issue"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 50,
+   "showLines": 69,
+   "marks": [
+    {
+     "line": 52,
+     "text": "findOpenBug(label)",
+     "note": "search first"
+    },
+    {
+     "line": 54,
+     "text": "addComment(key, lines)",
+     "note": "comment on it"
+    },
+    {
+     "line": 57,
+     "text": "createBug(",
+     "note": "or create it"
+    },
+    {
+     "line": 63,
+     "text": "Jira not updated",
+     "note": "never throws"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "dash",
+   "beat": "bug"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run2"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "dash",
+   "beat": "comment"
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Filing bugs from a reporter",
+   "points": [
+    "Keep the last failing attempt per test",
+    "A label from the title dedupes",
+    "Search, then comment or create",
+    "Main only; a Jira error never fails the run"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Xray or Zephyr: importing results from JUnit"
+  }
+ ]
+}

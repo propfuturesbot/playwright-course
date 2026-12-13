@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A new toast test, flaky from day one, and management wants it caught before it hurts. The flakiness is planted, and we say so: FLAKY TOAST is the chance that Orderly answers six seconds late, after the five second assertion has given up. Unset, as in the normal CI run, it's zero, never flaky."
+  },
+  {
+   "id": "c02",
+   "text": "The test places an order for Avery Abbot, confirms the dialog, and expects the toast: Order ORD-1041 placed."
+  },
+  {
+   "id": "c03",
+   "text": "The workflow is 42.2's, with the chance as an input, default one half. We use only what Datadog's docs name for Playwright. Early Flake Detection retries a brand new test up to ten times, and Auto Test Retries has these two variables. Both are switched on in Datadog's settings. Playwright's own retries are zero in this config: one owner for retries. A new employee on probation, watched closer than the veterans."
+  },
+  {
+   "id": "c04",
+   "text": "Here's the real run with a chance of one half. It's red."
+  },
+  {
+   "id": "c05",
+   "text": "The log: eleven tests, one new test plus Datadog's retries. The first attempt hit the planted delay and failed, three retries passed, seven were skipped. The job still ends red, because Playwright counts the failed attempt."
+  },
+  {
+   "id": "c06",
+   "text": "In Datadog, the toast test's four attempts: one failed after eighteen seconds, three passed."
+  },
+  {
+   "id": "c07",
+   "text": "And Flaky Management lists it: the new order toast, active, flaky, on the orderly e2e service. That's where you'd quarantine it."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Use only the features the docs name for Playwright. Early Flake Detection retries new tests. Pick one owner for retries. And a failed first attempt still fails the job, unless the test is quarantined."
+  },
+  {
+   "id": "c09",
+   "text": "Next, what is not supported, and what it costs. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

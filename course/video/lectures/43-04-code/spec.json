@@ -1,0 +1,105 @@
+{
+ "lecture": "43-04",
+ "title": "Real mobile browsers and parallel sessions",
+ "file": "browserstack.yml",
+ "code_from": "course/lessons/43-04-real-mobile-browsers-and-parallel-sessions/browserstack.yml",
+ "voice": "lectures/43-04-code/voice",
+ "narration": "lectures/43-04-code/narration.json",
+ "shots": [],
+ "language": "yaml",
+ "runs": {
+  "ci": {
+   "video": "lectures/43-04/run/run.mp4",
+   "terminal": "lectures/43-04/run/ci-terminal.txt",
+   "cmd": "gh run view 49123877823 --log",
+   "url": "github.com/propfuturesbot/playwright-course/actions"
+  },
+  "dash": {
+   "video": "lectures/43-04/run/run.mp4",
+   "terminal": "lectures/43-04/run/ci-terminal.txt",
+   "cmd": "gh run view 49123877823 --log",
+   "url": "automate.browserstack.com"
+  }
+ },
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "43-04/"
+  ],
+  "cmd": "gh run view 49123877823 --log"
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 4,
+     "text": "The plan decides, not `workers`.",
+     "note": "the price unit"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 8,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 10,
+     "text": "deviceName: Samsung Galaxy S22 Ultra",
+     "note": "a real phone"
+    },
+    {
+     "line": 13,
+     "text": "os: Windows",
+     "note": "next to a desktop"
+    },
+    {
+     "line": 18,
+     "text": "browserstackLocal: true",
+     "note": "through the tunnel"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "ci",
+   "beat": "job"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "dash",
+   "beat": "dashboard"
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Real devices",
+   "points": [
+    "Emulation is still a desktop engine",
+    "deviceName picks a real phone",
+    "Real devices reach the tunnel by bs-local.com",
+    "Parallels are what the plan sells"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Limits, version lag and cost"
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "lecture": "42-03",
+ "title": "Flaky-test features that support Playwright",
+ "file": "order-toast.spec.ts",
+ "code_from": "course/lessons/42-03-flaky-test-features-that-support-playwright/order-toast.spec.ts",
+ "voice": "lectures/42-03-code/voice",
+ "narration": "lectures/42-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "ci": {
+   "video": "lectures/42-03/run/run.mp4",
+   "terminal": "lectures/42-03/run/ci-terminal.txt",
+   "cmd": "gh run view 49123698094 --log",
+   "url": "github.com/propfuturesbot/playwright-course/actions"
+  },
+  "dash": {
+   "video": "lectures/42-03/run/run.mp4",
+   "terminal": "lectures/42-03/run/ci-terminal.txt",
+   "cmd": "gh run view 49123698094 --log",
+   "url": "app.datadoghq.com"
+  }
+ },
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "42-03/"
+  ],
+  "cmd": "gh run view 49123698094 --log"
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 8,
+     "text": "process.env.FLAKY_TOAST",
+     "note": "planted on purpose"
+    },
+    {
+     "line": 13,
+     "text": "'orderly.delay', '6000'",
+     "note": "Orderly answers late"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 17,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 30,
+     "text": "name: 'Place order'",
+     "note": "place an order"
+    },
+    {
+     "line": 38,
+     "text": "toHaveText('Order ORD-1041 placed')",
+     "note": "the toast"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 39,
+   "focus": [
+    36,
+    38
+   ],
+   "method": {
+    "signature": "FLAKY_TOAST: ${{ inputs.flaky_chance }}\nNODE_OPTIONS: -r dd-trace/ci/init\nDD_CIVISIBILITY_AGENTLESS_ENABLED: true\nDD_CIVISIBILITY_FLAKY_RETRY_ENABLED: true\nDD_CIVISIBILITY_FLAKY_RETRY_COUNT: 5",
+    "text": "flaky.yml: the test step's env; flaky.config.ts sets retries: 0."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "ci",
+   "beat": "job"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "dash",
+   "beat": "datadog"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "dash",
+   "beat": "flaky"
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Flaky tests in Datadog",
+   "points": [
+    "Use only what the docs name for Playwright",
+    "Early Flake Detection retries new tests",
+    "One owner for retries: here, Datadog",
+    "A failed first attempt still fails the job"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "What is not supported, and what it costs"
+  }
+ ]
+}

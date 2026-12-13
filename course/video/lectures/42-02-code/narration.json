@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Management signed a Datadog trial, and Orderly's runs must reach it from GitHub's hosted runners. This is the workflow. It runs only when someone starts it by hand, workflow dispatch, never on push. One job, test, on ubuntu latest."
+  },
+  {
+   "id": "c02",
+   "text": "Checkout, Node, npm ci. Then the tracer: npm install, no save, dd trace six point two eight, so package dot json and the lock file stay as they are. Orderly is built, Chromium installed. And this comment is the first trap: node options only on the test step. Set for the whole job, npm ci would try to load dd trace before it exists."
+  },
+  {
+   "id": "c03",
+   "text": "The test step. Node options preloads dd trace's CI init. Agentless enabled, true: that's the second trap, because the API key alone doesn't switch agentless mode on. A hosted runner has no Datadog agent, so the tracer sends straight to Datadog: no post office in the village, so the courier goes to the city. The key comes from a secret, the site from a variable, the service is orderly e2e, and the tests themselves know nothing about Datadog."
+  },
+  {
+   "id": "c04",
+   "text": "Here's the real run on GitHub: Lesson 42.2, Datadog agentless. Green."
+  },
+  {
+   "id": "c05",
+   "text": "Every step passed, including the test step reported to Datadog. Its log: three tests, all passed."
+  },
+  {
+   "id": "c06",
+   "text": "And in Datadog, filtered on the service orderly e2e: the three tests from orderly dot spec, on branch main, each with its duration. The toast runs above them come from the next lecture."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Hosted runners have no Datadog agent, so the tracer sends directly. Agentless mode needs its own switch. Load the tracer only on the test step. And the tests themselves don't change."
+  },
+  {
+   "id": "c08",
+   "text": "Next, flaky-test features that support Playwright. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

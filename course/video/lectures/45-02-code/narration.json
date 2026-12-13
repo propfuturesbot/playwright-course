@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Product owners want failures filed in Jira, without a flood of duplicates. A naive reporter files a bug for every failure on every run. Ours is a Playwright reporter. On test end it keeps the latest failing attempt of each test, and a later pass removes it, so a flaky pass files nothing."
+  },
+  {
+   "id": "c02",
+   "text": "On end, it acts only with a token, and only on main. For each failure, the title path becomes a label: pw dash and a short hash, since Jira labels have no spaces. Same test, same label, every run. The lines hold the test, the first line of the error, the issue annotation, and the run link."
+  },
+  {
+   "id": "c03",
+   "text": "Then search for an open bug with that label. Found: add a comment. Not found: create the bug. One ticket per broken lift, with notes added, not a ticket per complaint. Auth is an email and an API token, the token from a secret, and the description goes in Atlassian Document Format, not Markdown. If Jira is down, it logs, and never changes the result."
+  },
+  {
+   "id": "c04",
+   "text": "Here's the first real run on GitHub, with the planted failure on: red, on purpose."
+  },
+  {
+   "id": "c05",
+   "text": "Its last line: Jira, created KAN four. Here's the bug: the summary, the test, the failure, the linked issue, the run link, and the two labels, playwright and the hash."
+  },
+  {
+   "id": "c06",
+   "text": "Then the same workflow again, failing the same way."
+  },
+  {
+   "id": "c07",
+   "text": "This time: Jira, commented on KAN four. Same label, so the same bug, with one new comment pointing at the second run."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Keep the last failing attempt per test. A label built from the title finds the same bug every time. Search, then comment or create. And run it only on main, where a Jira error never fails the run."
+  },
+  {
+   "id": "c09",
+   "text": "Next, xray or Zephyr: importing results from JUnit. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

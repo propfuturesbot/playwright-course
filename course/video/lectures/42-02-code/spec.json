@@ -1,0 +1,129 @@
+{
+ "lecture": "42-02",
+ "title": "Setup: dd-trace in agentless mode on GitHub Actions",
+ "file": "datadog.yml",
+ "code_from": "course/lessons/42-02-setup-dd-trace-in-agentless-mode-on-github-actions/datadog.yml",
+ "voice": "lectures/42-02-code/voice",
+ "narration": "lectures/42-02-code/narration.json",
+ "shots": [],
+ "language": "yaml",
+ "runs": {
+  "ci": {
+   "video": "lectures/42-02/run/run.mp4",
+   "terminal": "lectures/42-02/run/ci-terminal.txt",
+   "cmd": "gh run view 49123511746 --log",
+   "url": "github.com/propfuturesbot/playwright-course/actions"
+  },
+  "dash": {
+   "video": "lectures/42-02/run/run.mp4",
+   "terminal": "lectures/42-02/run/ci-terminal.txt",
+   "cmd": "gh run view 49123511746 --log",
+   "url": "app.datadoghq.com"
+  }
+ },
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "42-02/"
+  ],
+  "cmd": "gh run view 49123511746 --log"
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 8,
+     "text": "workflow_dispatch:",
+     "note": "only when started by hand"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 20,
+     "text": "dd-trace@6.28.0",
+     "note": "the tracer, not saved"
+    },
+    {
+     "line": 25,
+     "text": "NODE_OPTIONS only on this step",
+     "note": "the first trap"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 26,
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 32,
+     "text": "-r dd-trace/ci/init",
+     "note": "loads the tracer"
+    },
+    {
+     "line": 33,
+     "text": "DD_CIVISIBILITY_AGENTLESS_ENABLED: true",
+     "note": "the second trap"
+    },
+    {
+     "line": 34,
+     "text": "secrets.DD_API_KEY",
+     "note": "from a secret"
+    },
+    {
+     "line": 36,
+     "text": "DD_SERVICE: orderly-e2e",
+     "note": "the service name"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "ci",
+   "beat": "job"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "dash",
+   "beat": "datadog"
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Agentless on GitHub Actions",
+   "points": [
+    "Hosted runners have no Datadog agent",
+    "DD_CIVISIBILITY_AGENTLESS_ENABLED switches it on",
+    "NODE_OPTIONS only on the test step",
+    "The tests know nothing about Datadog"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Flaky-test features that support Playwright"
+  }
+ ]
+}

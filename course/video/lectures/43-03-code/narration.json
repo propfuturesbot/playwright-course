@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly runs on a laptop, or on a CI runner, and a cloud browser can't see either one's localhost. Deploying Orderly somewhere public just for tests is the tempting fix. Instead, Orderly starts where the tests start, through webServer, as in any local run. The yml is 43.2's, with one Windows Chrome platform."
+  },
+  {
+   "id": "c02",
+   "text": "And the one line that matters: browserstack local, true. The SDK starts the BrowserStack Local tunnel before the run, so the remote browser reaches the app where it already runs. A private phone line from the rented office back to your desk. The tests sign in through the form, so everything goes through the browser."
+  },
+  {
+   "id": "c03",
+   "text": "Here's the real run on GitHub: Orderly ran on the runner itself."
+  },
+  {
+   "id": "c04",
+   "text": "And through the tunnel, the Windows 11 Chrome session at BrowserStack loaded Orderly's sign-in page and signed in. Two tests, both passed."
+  },
+  {
+   "id": "c05",
+   "text": "The build in BrowserStack: orderly login spec on Chrome, Windows 11. The sign-in page of Orderly, and a seeded user signs in, both passed."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. A cloud browser can't see your localhost. Browserstack local true starts the tunnel. Orderly runs where the tests start. And in CI, that's the runner."
+  },
+  {
+   "id": "c07",
+   "text": "Next, real mobile browsers and parallel sessions. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

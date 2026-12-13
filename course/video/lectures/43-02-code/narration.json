@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Customers use Safari and Windows, so the smoke test goes to a cloud grid without changing a line of it. The BrowserStack SDK wraps the normal test command, npx browserstack node sdk playwright test, and reads this one file. Credentials come from the environment, never from here. Project Orderly, build orderly 43 2, framework playwright."
+  },
+  {
+   "id": "c02",
+   "text": "Two platforms: Windows 11 with Chrome, and macOS Sequoia with Playwright WebKit. One parallel per platform. No tunnel, because this test opens a public page. A travel adapter: the appliance stays the same, only the plug changes. One catch: BrowserStack's list stopped at Playwright one point sixty-five, so the workflow installs one sixty-five point two for this run."
+  },
+  {
+   "id": "c03",
+   "text": "Here's the real run on GitHub: green."
+  },
+  {
+   "id": "c04",
+   "text": "The log: two tests, one per platform, both passed, and the link to the build."
+  },
+  {
+   "id": "c05",
+   "text": "In BrowserStack, the build orderly 43 2: the same to-do test, once on Playwright WebKit on macOS Sequoia, once on Chrome on Windows 11, both passed. Each session has its video and logs."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The SDK wraps the normal test command. The yml holds the platforms and the build name. Credentials stay in the environment. And the test code doesn't change."
+  },
+  {
+   "id": "c07",
+   "text": "Next, browserStack Local: reaching Orderly on localhost. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

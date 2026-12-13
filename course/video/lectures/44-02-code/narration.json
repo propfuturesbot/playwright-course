@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The tests run in Sauce's machine, so localhost there is Sauce's machine, not ours. A Sauce Connect tunnel bridges the two, and the config names it: tunnel, name orderly tunnel. saucectl checks that tunnel is up before it starts."
+  },
+  {
+   "id": "c02",
+   "text": "The address: orderly dot test, port forty-one hundred. Sauce Connect denies localhost by default, so the workflow adds orderly dot test to the runner's hosts file, and the tunnel resolves it to our Orderly. And results don't land in your folder, so artifacts download asks for junit dot xml and screenshots. A delivery hatch to the pantry, and a request to send the photos back."
+  },
+  {
+   "id": "c03",
+   "text": "Here's the real run on GitHub: Orderly on the runner, Sauce Connect started by its action, then saucectl."
+  },
+  {
+   "id": "c04",
+   "text": "The log: Sauce Connect is up, the tunnel is ready, and the suite, orderly via tunnel on Windows 11 Chromium, passed. Uploading the runner config took ten minutes on Sauce's side; the tests took nineteen seconds."
+  },
+  {
+   "id": "c05",
+   "text": "And in Sauce Labs, at the top: orderly via tunnel, Windows 11 Chromium, passed."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Localhost in Sauce is Sauce's machine. The config names a running tunnel. Use a hosts file name, not localhost. And ask for the results back with artifacts download."
+  },
+  {
+   "id": "c07",
+   "text": "Next, limits, version lag and cost. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

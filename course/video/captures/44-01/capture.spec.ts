@@ -15,15 +15,15 @@ test('44.1 the real run', async ({ page }) => {
   const d = new Director(page, ID);
   await d.install();
 
-  await d.beat('run', 12, async () => {
+  await d.beat('run', 14, async () => {
     await runPage(d, page, '49123867109', 'sauce');
   });
 
-  await d.beat('job', 12, async () => {
+  await d.beat('job', 16, async () => {
     await jobPage(d, page, '49123867109', '151111080037', 'Run saucelabs/saucectl-run-action@v4');
   });
 
-  await d.beat('sauce', 20, async () => {
+  await d.beat('sauce', 24, async () => {
     await still(page, ID, 'sauce.jpg');
     await d.pause(3);
   });

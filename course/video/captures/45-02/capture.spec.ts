@@ -15,20 +15,20 @@ test('45.2 the real run', async ({ page }) => {
   const d = new Director(page, ID);
   await d.install();
 
-  await d.beat('run', 12, async () => {
+  await d.beat('run', 14, async () => {
     await runPage(d, page, '49123869788');
   });
 
-  await d.beat('bug', 18, async () => {
+  await d.beat('bug', 24, async () => {
     await still(page, ID, 'jira-bug.jpg');
     await d.pause(3);
   });
 
-  await d.beat('run2', 10, async () => {
+  await d.beat('run2', 14, async () => {
     await runPage(d, page, '49124256708');
   });
 
-  await d.beat('comment', 18, async () => {
+  await d.beat('comment', 24, async () => {
     await still(page, ID, 'jira-comment.jpg');
     await d.pause(3);
   });

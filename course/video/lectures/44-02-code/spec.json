@@ -1,0 +1,100 @@
+{
+ "lecture": "44-02",
+ "title": "Sauce Connect and getting results back",
+ "file": "config.yml",
+ "code_from": "course/lessons/44-02-sauce-connect-and-getting-results-back/.sauce/config.yml",
+ "voice": "lectures/44-02-code/voice",
+ "narration": "lectures/44-02-code/narration.json",
+ "shots": [],
+ "language": "yaml",
+ "runs": {
+  "ci": {
+   "video": "lectures/44-02/run/run.mp4",
+   "terminal": "lectures/44-02/run/ci-terminal.txt",
+   "cmd": "gh run view 49123880515 --log",
+   "url": "github.com/propfuturesbot/playwright-course/actions"
+  },
+  "dash": {
+   "video": "lectures/44-02/run/run.mp4",
+   "terminal": "lectures/44-02/run/ci-terminal.txt",
+   "cmd": "gh run view 49123880515 --log",
+   "url": "app.saucelabs.com"
+  }
+ },
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "44-02/"
+  ],
+  "cmd": "gh run view 49123880515 --log"
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 10,
+     "text": "name: orderly-tunnel",
+     "note": "the tunnel's name"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 15,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 22,
+     "text": "http://orderly.test:4100",
+     "note": "a name only we know"
+    },
+    {
+     "line": 36,
+     "text": "\"*.png\"",
+     "note": "screenshots too"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "ci",
+   "beat": "job"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "dash",
+   "beat": "sauce"
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Sauce Connect",
+   "points": [
+    "localhost in Sauce is Sauce's machine",
+    "sauce.tunnel names a running tunnel",
+    "A hosts-file name instead of localhost",
+    "artifacts.download brings results home"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Limits, version lag and cost"
+  }
+ ]
+}

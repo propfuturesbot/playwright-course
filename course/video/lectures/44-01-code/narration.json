@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Management wants a second quote, so Orderly's tests go to Sauce Labs. People assume Sauce is a remote browser. It isn't: saucectl bundles the root folder, uploads it, and runs it inside a Sauce virtual machine. You mail the whole recipe box, and they cook in their kitchen. The config: api version v1 alpha, kind playwright, region us west one, concurrency one."
+  },
+  {
+   "id": "c02",
+   "text": "Playwright version one point sixty-three: Sauce's newest, three behind our one sixty-six, so it's pinned. One suite, Windows 11, Chromium. And test match is a regular expression, not a glob: our first real run failed before any test ran, with invalid regular expression, nothing to repeat. Last, artifacts download brings junit dot xml back."
+  },
+  {
+   "id": "c03",
+   "text": "Here's the second real run on GitHub, after that fix: green."
+  },
+  {
+   "id": "c04",
+   "text": "The saucectl step: running Playwright in Sauce Labs, the suite started on Windows 11 with Chromium, and passed. All suites have passed."
+  },
+  {
+   "id": "c05",
+   "text": "In Sauce Labs: both runs. The failed one at the bottom is the glob, and above it, todo on Windows 11 Chromium, passed, Chrome one fifty-three."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Saucectl uploads the project and runs it in Sauce's VM. Pin a version Sauce supports. Test match is a regular expression. And artifacts download brings the files back."
+  },
+  {
+   "id": "c07",
+   "text": "Next, sauce Connect and getting results back. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Customers browse Orderly on phones. Device emulation changes the viewport and the user agent, but it's still a desktop engine. So this time, a real Android phone. And the comment says what you pay for: two platforms, one parallel each, means two sessions at once, if the plan allows two. The plan decides, not workers."
+  },
+  {
+   "id": "c02",
+   "text": "The platforms: a Samsung Galaxy S22 Ultra on Android twelve with Chrome, next to Windows 11 Chrome. The tunnel's on again. Real devices treat localhost as themselves, so the config uses bs local dot com, BrowserStack's name for the tunnel machine. Orderly has no phone layout yet, so this is the same page on a real phone, not a layout check. A flight simulator versus an hour in the real aircraft."
+  },
+  {
+   "id": "c03",
+   "text": "Here's the real run on GitHub: green."
+  },
+  {
+   "id": "c04",
+   "text": "Both platforms signed in to Orderly through the tunnel, including the real Samsung phone. Two passed."
+  },
+  {
+   "id": "c05",
+   "text": "The build in BrowserStack: device spec on the Samsung Galaxy S22 Ultra, Android twelve, Chrome, and on Chrome, Windows 11. Both passed."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Emulation is still a desktop engine. Device name picks a real phone. Real devices reach the tunnel through bs local dot com. And parallel sessions are what the plan sells, not your workers setting."
+  },
+  {
+   "id": "c07",
+   "text": "Next, limits, version lag and cost. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

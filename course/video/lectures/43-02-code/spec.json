@@ -1,0 +1,110 @@
+{
+ "lecture": "43-02",
+ "title": "The SDK and browserstack.yml: first run and the dashboard",
+ "file": "browserstack.yml",
+ "code_from": "course/lessons/43-02-the-sdk-and-browserstack-yml-first-run-and-the-dashboard/browserstack.yml",
+ "voice": "lectures/43-02-code/voice",
+ "narration": "lectures/43-02-code/narration.json",
+ "shots": [],
+ "language": "yaml",
+ "runs": {
+  "ci": {
+   "video": "lectures/43-02/run/run.mp4",
+   "terminal": "lectures/43-02/run/ci-terminal.txt",
+   "cmd": "gh run view 49123450586 --log",
+   "url": "github.com/propfuturesbot/playwright-course/actions"
+  },
+  "dash": {
+   "video": "lectures/43-02/run/run.mp4",
+   "terminal": "lectures/43-02/run/ci-terminal.txt",
+   "cmd": "gh run view 49123450586 --log",
+   "url": "automate.browserstack.com"
+  }
+ },
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "43-02/"
+  ],
+  "cmd": "gh run view 49123450586 --log"
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 9,
+   "marks": [
+    {
+     "line": 3,
+     "text": "BROWSERSTACK_ACCESS_KEY",
+     "note": "never in this file"
+    },
+    {
+     "line": 7,
+     "text": "buildName: orderly-43-2",
+     "note": "the build name"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 9,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 13,
+     "text": "browserName: chrome",
+     "note": "Windows 11 Chrome"
+    },
+    {
+     "line": 17,
+     "text": "browserName: playwright-webkit",
+     "note": "macOS WebKit"
+    },
+    {
+     "line": 20,
+     "text": "browserstackLocal: false",
+     "note": "no tunnel yet"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "ci",
+   "beat": "job"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "dash",
+   "beat": "dashboard"
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "The BrowserStack SDK",
+   "points": [
+    "The SDK wraps the normal test command",
+    "browserstack.yml holds platforms and build",
+    "Credentials come from the environment",
+    "The test code does not change"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "BrowserStack Local: reaching Orderly on localhost"
+  }
+ ]
+}
