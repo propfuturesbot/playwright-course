@@ -1,0 +1,133 @@
+{
+ "lecture": "04-07",
+ "title": "Interfaces, types and generics, as fixtures use them",
+ "file": "customer.spec.ts",
+ "code_from": "course/lessons/04-07-interfaces-types-and-generics-as-fixtures-use-them/customer.spec.ts",
+ "voice": "lectures/04-07-code/voice",
+ "narration": "lectures/04-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/04-07/run/run.mp4",
+   "terminal": "lectures/04-07/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 1,
+     "text": "from './fixtures'",
+     "note": "our own test"
+    },
+    {
+     "line": 2,
+     "text": "import type { Customer }",
+     "note": "the agreed shape"
+    },
+    {
+     "line": 5,
+     "text": "const expected: Customer",
+     "note": "checked against the interface"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "export const test = base.extend<CustomerFixtures>({ firstCustomer })",
+    "text": "In fixtures.ts, the type in angle brackets tells TypeScript this test adds firstCustomer, and that it is a Customer."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 12,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 16,
+     "text": "firstCustomer",
+     "note": "asked for by name"
+    },
+    {
+     "line": 20,
+     "text": "toMatchObject({ ...expected })",
+     "note": "spread into plain object"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 20,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 26,
+     "text": "firstCustomer.id",
+     "note": "the same customer"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "  email: 'avery.abbot@example.test',\n  company",
+    "  company"
+   ],
+   "showLines": 32
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "  name: 'Avery Abbot',\n  company",
+    "  name: 'Avery Abbot',\n  email: 'avery.abbot@example.test',\n  company"
+   ],
+   "showLines": 33
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Types that fixtures use",
+   "points": [
+    "An interface writes down an agreed shape",
+    "A type alias can describe a shape too",
+    "Union types list the allowed values",
+    "The angle brackets tell a fixture its type"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "tsconfig, tsc and ESLint"
+  }
+ ]
+}

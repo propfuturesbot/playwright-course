@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "This test imports test and expect from our own fixtures file, not straight from Playwright. It imports the Customer type, and then writes down the customer we expect: Avery Abbot, from Bluefern Supply, active, on the standard tier. Because it's typed as a Customer, TypeScript checks every box is there."
+  },
+  {
+   "id": "c02",
+   "text": "Customer is an interface: the agreed shape of an Orderly customer, with status and tier limited to a few allowed values. In the fixtures file, base dot extend takes a type in angle brackets. That's a generic. It tells TypeScript this test adds one fixture, first customer, and that it's a Customer. The fixture signs in through the API and fetches customer cus 001."
+  },
+  {
+   "id": "c03",
+   "text": "The test simply asks for first customer by name, next to page. The first check compares it with what we expect. One detail: an interface can't go straight into to match object, so we spread it into a plain object first."
+  },
+  {
+   "id": "c04",
+   "text": "Then the page side. Sign in, open that customer's page using the same id, and check the heading shows the name and the main area shows the email."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "It passes. The customer from the API fits the shape, and the page shows the same name and email."
+  },
+  {
+   "id": "c07",
+   "text": "Now let's leave a box empty: delete the email from the expected customer. TypeScript's check refuses it: property email is missing, but it's required in type Customer. The mistake is caught before a test even runs."
+  },
+  {
+   "id": "c08",
+   "text": "Put the email back."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. An interface writes down an agreed shape. A type alias can describe a shape too. Union types list the allowed values. And the angle brackets on extend tell the fixture its type."
+  },
+  {
+   "id": "c10",
+   "text": "Next, tsconfig, the type check, and ESLint. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
