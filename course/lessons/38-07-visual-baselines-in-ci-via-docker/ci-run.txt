@@ -1,0 +1,5 @@
+gh run view 49126774851 --log | grep -E 'Downloaded newer image|Running [0-9]|✓  1|passed|failed' | cut -f1,3 | sed -E 's/\t[0-9T:.-]+Z /\t/'
+visual	Status: Downloaded newer image for mcr.microsoft.com/playwright:v1.66.0-noble
+visual	Running 1 test using 1 worker
+visual	  ✓  1 [chromium] › course/lessons/38-07-visual-baselines-in-ci-via-docker/gallery.spec.ts:6:1 › the product cards look right (320ms)
+visual	  1 passed (1.8s)

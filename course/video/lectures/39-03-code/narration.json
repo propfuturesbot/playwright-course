@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "This is the docs' Azure Pipelines file, the version that uploads the report. A variable for the lesson folder, because the reporters write next to the config file. Then the Node task, version twenty-two."
+  },
+  {
+   "id": "c02",
+   "text": "npm ci, Orderly's install and build, Chromium with its system dependencies, and the tests, with CI set to true."
+  },
+  {
+   "id": "c03",
+   "text": "Then the two publish tasks. Publish test results reads the JUnit file for Azure's Tests tab. Publish pipeline artifact uploads the HTML report. Both have succeeded or failed as their condition, so they still run when tests fail."
+  },
+  {
+   "id": "c04",
+   "text": "And azure dot config adds the junit reporter next to html. Azure Pipelines doesn't read the HTML report; it reads JUnit. Skipping that reporter is the common mistake."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it. Here's the docs' Azure Pipelines section."
+  },
+  {
+   "id": "c06",
+   "text": "And the upload version, with publish test results and the junit reporter."
+  },
+  {
+   "id": "c07",
+   "text": "We don't have an Azure DevOps organisation for this course, so this isn't an Azure run. It's the same steps on GitHub Actions, started by hand."
+  },
+  {
+   "id": "c08",
+   "text": "Run Playwright tests: four passed."
+  },
+  {
+   "id": "c09",
+   "text": "And the two files Azure's publish tasks would pick up are here as artifacts: the JUnit file and the HTML report."
+  },
+  {
+   "id": "c10",
+   "text": "So, remember. Add the junit reporter, because Azure reads JUnit. Publish test results fills the Tests tab, the HTML report goes up as a pipeline artifact, and both run whether the tests pass or fail."
+  },
+  {
+   "id": "c11",
+   "text": "Next up, running the tests against a deployed preview. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

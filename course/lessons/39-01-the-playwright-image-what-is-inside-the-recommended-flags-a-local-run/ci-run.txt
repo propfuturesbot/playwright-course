@@ -1,0 +1,6 @@
+gh run view 49126776931 --log | grep -E 'Downloaded newer image|Running [0-9]|✓  [0-9]|passed|failed' | cut -f1,3 | sed -E 's/\t[0-9T:.-]+Z /\t/'
+docker	Status: Downloaded newer image for mcr.microsoft.com/playwright:v1.66.0-noble
+docker	Running 2 tests using 2 workers
+docker	  ✓  2 [chromium] › course/lessons/39-01-the-playwright-image-what-is-inside-the-recommended-flags-a-local-run/smoke.spec.ts:6:1 › the sign-in page loads (260ms)
+docker	  ✓  1 [chromium] › course/lessons/39-01-the-playwright-image-what-is-inside-the-recommended-flags-a-local-run/smoke.spec.ts:13:1 › the dashboard shows the key numbers (428ms)
+docker	  2 passed (1.7s)

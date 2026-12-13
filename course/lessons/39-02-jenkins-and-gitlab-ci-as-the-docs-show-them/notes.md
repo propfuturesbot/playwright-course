@@ -49,6 +49,7 @@ None.
 
 ## VERIFY
 
+- Real run: https://github.com/propfuturesbot/playwright-course/actions/runs/49126779172 (2026-12-13), `.github/workflows/lesson-39-2-jenkins-gitlab-steps.yml`. NOT Jenkins or GitLab: the Jenkinsfile's commands (`4 passed (2.2s)`) and the GitLab script with CI_NODE_INDEX 1 and 2 of 2 (`shard 1 of 2` and `shard 2 of 2`, 2 passed each) in the same image on GitHub Actions, limited to this lesson's folder. Log lines in `ci-run.txt`.
 - Resolved: both files follow `docs/src/ci.md` at tag v1.66.0 (the source of https://playwright.dev/docs/ci):
   Jenkins `agent { docker { image 'mcr.microsoft.com/playwright:v1.66.0-noble' } }`, stage `e2e-tests`,
   `sh 'npm ci'`, `sh 'npx playwright test'`; GitLab `stages: - test`, job `tests` with `image:`, and the sharding

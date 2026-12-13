@@ -50,6 +50,7 @@ None.
 
 ## VERIFY
 
+- Real run: https://github.com/propfuturesbot/playwright-course/actions/runs/49126783438 (2026-12-13), `.github/workflows/lesson-39-4-preview.yml` started by hand (no deployment event: no hosted preview yet). The job started a second Orderly on port 4177 as the deployed copy and set `PLAYWRIGHT_TEST_BASE_URL: http://localhost:4177`; `2 passed (807ms)` with no webServer. Log lines in `ci-run.txt`.
 - Resolved: the workflow follows "On deployment" in `docs/src/ci.md` at tag v1.66.0: `on: deployment_status:`,
   `if: github.event.deployment_status.state == 'success'`, `actions/checkout@v6`, `actions/setup-node@v6` with
   `lts/*`, `npm ci`, `npx playwright install --with-deps`, and

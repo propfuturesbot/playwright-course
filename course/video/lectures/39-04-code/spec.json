@@ -1,0 +1,132 @@
+{
+ "lecture": "39-04",
+ "title": "Deployment-triggered runs against a preview URL",
+ "file": "playwright-preview.yml",
+ "code_from": "course/lessons/39-04-deployment-triggered-runs-against-a-preview-url/playwright-preview.yml",
+ "voice": "lectures/39-04-code/voice",
+ "narration": "lectures/39-04-code/narration.json",
+ "shots": [],
+ "language": "yaml",
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "39-04/"
+  ],
+  "cmd": "gh run view 49126783438 --log"
+ },
+ "runs": {
+  "ci": {
+   "video": "lectures/39-04/run/run.mp4",
+   "terminal": "lectures/39-04/run/ci-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 7,
+     "text": "deployment_status:",
+     "note": "a deployment changed"
+    },
+    {
+     "line": 11,
+     "text": "github.event.deployment_status.state == 'success'",
+     "note": "only a successful one"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 25,
+     "text": "--grep @smoke",
+     "note": "only the smoke set"
+    },
+    {
+     "line": 27,
+     "text": "PLAYWRIGHT_TEST_BASE_URL",
+     "note": "the preview address"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 33,
+   "focus": [
+    27,
+    27
+   ],
+   "method": {
+    "signature": "webServer: previewUrl ? undefined : {",
+    "text": "preview.config.ts uses the variable as the base URL and starts no web server when it is set."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 33,
+   "focus": [
+    25,
+    25
+   ],
+   "method": {
+    "signature": "tag: '@smoke',",
+    "text": "preview-smoke.spec.ts: the @smoke tests make their own workspace each, so they are safe on a shared deployment."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "ci",
+   "beat": "docs"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "ci",
+   "beat": "job",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "ci",
+   "beat": "artifact",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Testing a preview",
+   "points": [
+    "Trigger on a successful deployment",
+    "Pass the target URL as the base URL",
+    "Skip webServer when it is set",
+    "Run only the smoke set"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Interview corner: Docker and other CI systems"
+  }
+ ]
+}

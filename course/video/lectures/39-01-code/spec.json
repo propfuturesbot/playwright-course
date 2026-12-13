@@ -1,0 +1,141 @@
+{
+ "lecture": "39-01",
+ "title": "The Playwright image: what is inside, the recommended flags, a local run",
+ "file": "run-in-docker.sh",
+ "code_from": "course/lessons/39-01-the-playwright-image-what-is-inside-the-recommended-flags-a-local-run/run-in-docker.sh",
+ "voice": "lectures/39-01-code/voice",
+ "narration": "lectures/39-01-code/narration.json",
+ "shots": [],
+ "language": "bash",
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "39-01/"
+  ],
+  "cmd": "gh run view 49126776931 --log"
+ },
+ "runs": {
+  "ci": {
+   "video": "lectures/39-01/run/run.mp4",
+   "terminal": "lectures/39-01/run/ci-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 3,
+     "text": "The image tag must match",
+     "note": "same version as package"
+    },
+    {
+     "line": 6,
+     "text": "--init",
+     "note": "no zombie processes"
+    },
+    {
+     "line": 7,
+     "text": "--ipc=host",
+     "note": "Chromium won't crash"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 13,
+     "text": "docker run --rm --init --ipc=host",
+     "note": "the recommended flags"
+    },
+    {
+     "line": 15,
+     "text": "-v /work/node_modules",
+     "note": "the laptop's stay out"
+    },
+    {
+     "line": 20,
+     "text": "mcr.microsoft.com/playwright:v1.66.0-noble",
+     "note": "the pinned image"
+    },
+    {
+     "line": 21,
+     "text": "npm ci && npm ci --prefix app",
+     "note": "install Playwright inside"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 23,
+   "focus": [
+    22,
+    22
+   ],
+   "method": {
+    "signature": "description: `${process.platform}, ${browser.version()}`,",
+    "text": "smoke.spec.ts: two tests; the second writes where it ran, the platform and the browser version, into the report."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "ci",
+   "beat": "docs"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "ci",
+   "beat": "docs-alpine",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "ci",
+   "beat": "job",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "ci",
+   "beat": "artifact",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "The Playwright image",
+   "points": [
+    "Pin the tag to your Playwright version",
+    "Run it with init and ipc host",
+    "Playwright itself is not inside: npm ci",
+    "There is no Alpine image"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Jenkins and GitLab CI, as the docs show them"
+  }
+ ]
+}

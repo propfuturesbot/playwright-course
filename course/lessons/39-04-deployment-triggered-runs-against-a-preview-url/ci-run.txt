@@ -1,0 +1,6 @@
+gh run view 49126783438 --log | grep -E 'PLAYWRIGHT_TEST_BASE_URL|Running [0-9]|✓  [0-9]|passed|failed' | cut -f1,3 | sed -E 's/\t[0-9T:.-]+Z /\t/'
+test	  PLAYWRIGHT_TEST_BASE_URL: http://localhost:4177
+test	Running 2 tests using 1 worker
+test	  ✓  1 course/lessons/39-04-deployment-triggered-runs-against-a-preview-url/preview-smoke.spec.ts:7:1 › the app answers and says its version @smoke (22ms)
+test	  ✓  2 course/lessons/39-04-deployment-triggered-runs-against-a-preview-url/preview-smoke.spec.ts:19:1 › a user can sign in and see the dashboard @smoke (346ms)
+test	  2 passed (807ms)

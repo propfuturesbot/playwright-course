@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "This is run in docker dot sh. The image tag must match the Playwright Test version in package dot json: one point sixty-six. Two flags from the docs: init gives the container a real init process, so there are no zombie processes. And ipc host gives Chromium enough shared memory, so it doesn't crash."
+  },
+  {
+   "id": "c02",
+   "text": "Docker run mounts the repository, and these extra volumes keep the laptop's node modules out of the Linux container. The image has the browsers and their system libraries, but not the Playwright package, so the command starts with npm ci, for the tests and for Orderly. Then the lesson's tests. The repo config's webServer starts Orderly inside the container."
+  },
+  {
+   "id": "c03",
+   "text": "The tests are in smoke dot spec. The second one writes where it ran, the platform and the browser version, into the report as an annotation."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it. First the docs: how to run the image, then the recommended configuration. Init, against zombie processes, and ipc host, so Chromium doesn't run out of memory."
+  },
+  {
+   "id": "c05",
+   "text": "And there's no Alpine image. The docs say the Firefox and WebKit builds are made for glibc, so Alpine and other musl-based distributions aren't supported."
+  },
+  {
+   "id": "c06",
+   "text": "I ran the script on a GitHub runner, started by hand, because the runner has Docker. Success."
+  },
+  {
+   "id": "c07",
+   "text": "One extra step came first: building Orderly's web app, which was already built on the laptop. Then run in docker dot sh, unchanged: Docker pulled the pinned image, and both tests passed inside it."
+  },
+  {
+   "id": "c08",
+   "text": "And the HTML report from the container is the artifact playwright report docker."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Pin the image tag to your Playwright version. Run it with init and ipc host. The image has browsers, not Playwright, so npm ci first. And there's no Alpine image."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, Jenkins and GitLab CI, as the docs show them. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "This is the GitLab CI job from the docs. The image is the pinned Playwright image. Parallel two makes two jobs, and GitLab sets CI node index and CI node total in each one, so the shard option picks that job's half. The second script line is Orderly's own: install and build, because webServer starts it from the app folder."
+  },
+  {
+   "id": "c02",
+   "text": "And the Jenkinsfile: a docker agent on the same image, one stage, e2e tests, then npm ci, Orderly's line, and npx playwright test. Same pedals: the pinned image, npm ci, run the tests."
+  },
+  {
+   "id": "c03",
+   "text": "We don't have a Jenkins or a GitLab server for this course, so nothing here ran on them. Here's the docs' Jenkins section: the same lines."
+  },
+  {
+   "id": "c04",
+   "text": "And GitLab CI: the image, and for sharding, the parallel keyword. GitLab names the jobs one of N up to N of N."
+  },
+  {
+   "id": "c05",
+   "text": "What I can show for real is the same steps, in the same image, on GitHub Actions, started by hand. One job with the Jenkinsfile's commands, and a matrix of two jobs for the GitLab script."
+  },
+  {
+   "id": "c06",
+   "text": "The jenkins steps job: npm ci, Orderly, then the tests of this lesson's folder. Four passed."
+  },
+  {
+   "id": "c07",
+   "text": "The two gitlab tests jobs set CI node index to one and to two, with a total of two, the way GitLab does. Shard one of two ran two tests; shard two of two ran the other two."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. On any CI, it's the pinned Playwright image, npm ci, and npx playwright test. GitLab shards with parallel and its node index and total. And copy what the docs show, nothing guessed."
+  },
+  {
+   "id": "c09",
+   "text": "Next up, Azure Pipelines. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

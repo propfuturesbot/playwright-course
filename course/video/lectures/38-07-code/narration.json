@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "This is visual dot yml. It runs on pull requests, as a container job: every step runs inside the Playwright image, pinned to version one point sixty-six. That's the same image the Linux baselines were made in, so CI compares Linux with Linux."
+  },
+  {
+   "id": "c02",
+   "text": "Then npm ci, Orderly's install and build, and the lesson's tests. There's no browser install step: the image already has the browsers. The report is uploaded even when the tests fail."
+  },
+  {
+   "id": "c03",
+   "text": "The baselines come from update linux baselines dot sh. It copies the repo without the Mac's node modules into the same image, runs npm ci, runs the test with update snapshots, and copies only the Linux picture back."
+  },
+  {
+   "id": "c04",
+   "text": "And the test itself, gallery dot spec: it compares the Product cards region with product cards dot png. On a Mac, Playwright looks for the chromium darwin file. On Linux, the chromium linux file. So a Mac file is never used on the runner."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it. The docs say it too: the snapshot name carries the browser and the platform."
+  },
+  {
+   "id": "c06",
+   "text": "I started this workflow by hand on GitHub Actions; the lesson's own file waits for a pull request. Status: success."
+  },
+  {
+   "id": "c07",
+   "text": "In the job, Initialize containers pulled the pinned image. Then Run the visual tests: one test, passed, against the Linux baseline."
+  },
+  {
+   "id": "c08",
+   "text": "And the HTML report is on the run as an artifact, playwright report."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Snapshot names carry the browser and the platform. Make the Linux baselines inside the pinned image, and run the CI job in that same image. Loosening the threshold until it passes only hides real changes."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, a lab: four red runs, taken to green. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

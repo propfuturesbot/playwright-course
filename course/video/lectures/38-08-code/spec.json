@@ -1,0 +1,136 @@
+{
+ "lecture": "38-08",
+ "title": "Lab: fix four red runs end to end",
+ "file": "fixed.spec.ts",
+ "code_from": "course/lessons/38-08-lab-fix-four-red-runs-end-to-end/fixed.spec.ts",
+ "voice": "lectures/38-08-code/voice",
+ "narration": "lectures/38-08-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "38-08/"
+  ],
+  "cmd": "gh run view 49126842090 --log"
+ },
+ "runs": {
+  "ci": {
+   "video": "lectures/38-08/run/run.mp4",
+   "terminal": "lectures/38-08/run/ci-terminal.txt"
+  },
+  "lab": {
+   "video": "lectures/38-08/run/run.mp4",
+   "terminal": "lectures/38-08/run/lab-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run"
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "ci",
+   "beat": "red-1-2",
+   "continue": true
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "ci",
+   "beat": "red-3",
+   "continue": true
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "lab",
+   "beat": "report"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "lab",
+   "beat": "trace",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 15,
+     "text": "getByRole('button', { name: 'Export CSV' })",
+     "note": "the role the page uses"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c07",
+   "kind": "type",
+   "typeFrom": 17,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 22,
+     "text": "createWorkspace(request)",
+     "note": "a workspace per test"
+    },
+    {
+     "line": 27,
+     "text": "toBe(201)",
+     "note": "created, not 409"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c08",
+   "kind": "method",
+   "showLines": 29,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "url: 'http://localhost:4100/api/healthz',",
+    "text": "environment.config.ts waits on an address that doesn't exist: the app never answers there, so no test runs."
+   }
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "ci",
+   "beat": "green"
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "ci",
+   "beat": "docs",
+   "continue": true
+  },
+  {
+   "id": "c11",
+   "kind": "remember",
+   "heading": "Red to green",
+   "points": [
+    "Sort it: test, data, environment or app",
+    "Replay the trace of the retry",
+    "A retry won't fix a data collision",
+    "Prove the fix with a green run"
+   ]
+  },
+  {
+   "id": "c12",
+   "kind": "outro",
+   "next": "The Playwright image"
+  }
+ ]
+}

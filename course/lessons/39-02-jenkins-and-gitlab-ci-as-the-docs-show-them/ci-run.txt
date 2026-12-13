@@ -1,0 +1,15 @@
+gh run view 49126779172 --log | grep -E 'Running [0-9]|✓  [0-9]|passed|failed' | cut -f1,3 | sed -E 's/\t[0-9T:.-]+Z /\t/'
+jenkins-steps	Running 4 tests using 1 worker
+jenkins-steps	  ✓  1 [chromium] › course/lessons/39-02-jenkins-and-gitlab-ci-as-the-docs-show-them/smoke.spec.ts:7:3 › smoke › sign-in page (204ms)
+jenkins-steps	  ✓  2 [chromium] › course/lessons/39-02-jenkins-and-gitlab-ci-as-the-docs-show-them/smoke.spec.ts:14:3 › smoke › store catalog (166ms)
+jenkins-steps	  ✓  3 [chromium] › course/lessons/39-02-jenkins-and-gitlab-ci-as-the-docs-show-them/smoke.spec.ts:24:3 › smoke › dashboard (248ms)
+jenkins-steps	  ✓  4 [chromium] › course/lessons/39-02-jenkins-and-gitlab-ci-as-the-docs-show-them/smoke.spec.ts:33:3 › smoke › orders list (218ms)
+jenkins-steps	  4 passed (2.2s)
+gitlab-tests (1)	Running 2 tests using 1 worker, shard 1 of 2
+gitlab-tests (1)	  ✓  1 [chromium] › course/lessons/39-02-jenkins-and-gitlab-ci-as-the-docs-show-them/smoke.spec.ts:7:3 › smoke › sign-in page (179ms)
+gitlab-tests (1)	  ✓  2 [chromium] › course/lessons/39-02-jenkins-and-gitlab-ci-as-the-docs-show-them/smoke.spec.ts:14:3 › smoke › store catalog (140ms)
+gitlab-tests (1)	  2 passed (1.7s)
+gitlab-tests (2)	Running 2 tests using 1 worker, shard 2 of 2
+gitlab-tests (2)	  ✓  1 [chromium] › course/lessons/39-02-jenkins-and-gitlab-ci-as-the-docs-show-them/smoke.spec.ts:24:3 › smoke › dashboard (360ms)
+gitlab-tests (2)	  ✓  2 [chromium] › course/lessons/39-02-jenkins-and-gitlab-ci-as-the-docs-show-them/smoke.spec.ts:33:3 › smoke › orders list (235ms)
+gitlab-tests (2)	  2 passed (2.0s)

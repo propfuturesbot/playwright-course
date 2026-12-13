@@ -76,6 +76,7 @@ None. The red tests and the broken environment are committed files of their own 
 
 ## VERIFY
 
+- Real run: https://github.com/propfuturesbot/playwright-course/actions/runs/49126842090 (2026-12-13), `.github/workflows/lesson-38-8-lab.yml` started by hand: job `red-runs-1-and-2` failed (collision 409 on try and retry, Export CSV link timeout twice; `2 failed, 1 passed (1.0m)`), job `red-run-3` failed (`Timed out waiting 15000ms from config.webServer.`), job `green-proof` passed (`3 passed (2.3s)`). Log lines in `ci-run.txt`. Run 4 (planted app bug) still not built.
 - Resolved: `webServer.url` and `webServer.timeout` (research/01 Web server); the real error text above.
 - Resolved: "Export CSV" is a `button` on `/customers` (accessibility snapshot, 2026-12-12); 409 for a duplicate
   email (`app/SPEC.md` and the real run); `POST /api/test/workspaces` gives each test its own workspace

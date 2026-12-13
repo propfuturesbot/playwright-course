@@ -1,0 +1,142 @@
+{
+ "lecture": "38-07",
+ "title": "Visual baselines in CI via Docker",
+ "file": "visual.yml",
+ "code_from": "course/lessons/38-07-visual-baselines-in-ci-via-docker/visual.yml",
+ "voice": "lectures/38-07-code/voice",
+ "narration": "lectures/38-07-code/narration.json",
+ "shots": [],
+ "language": "yaml",
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "38-07/"
+  ],
+  "cmd": "gh run view 49126774851 --log"
+ },
+ "runs": {
+  "ci": {
+   "video": "lectures/38-07/run/run.mp4",
+   "terminal": "lectures/38-07/run/ci-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 6,
+     "text": "pull_request:",
+     "note": "runs on pull requests"
+    },
+    {
+     "line": 12,
+     "text": "mcr.microsoft.com/playwright:v1.66.0-noble",
+     "note": "the pinned image"
+    },
+    {
+     "line": 13,
+     "text": "--user 1001",
+     "note": "as the docs show"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 14,
+   "showLines": 35,
+   "marks": [
+    {
+     "line": 20,
+     "text": "npm ci",
+     "note": "the Playwright package"
+    },
+    {
+     "line": 28,
+     "text": "npx playwright test",
+     "note": "only this lesson"
+    },
+    {
+     "line": 33,
+     "text": "name: playwright-report",
+     "note": "the report artifact"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 35,
+   "focus": [
+    12,
+    12
+   ],
+   "method": {
+    "signature": "docker run --rm --ipc=host ... --update-snapshots",
+    "text": "update-linux-baselines.sh runs the test with update snapshots inside the same image, then copies only the Linux file back."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 35,
+   "focus": [
+    29,
+    29
+   ],
+   "method": {
+    "signature": "await expect(cards).toHaveScreenshot('product-cards.png');",
+    "text": "gallery.spec.ts: one picture, one baseline per platform: chromium-darwin on a Mac, chromium-linux in the container and on the runner."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "ci",
+   "beat": "docs"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "ci",
+   "beat": "job",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "ci",
+   "beat": "artifact",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Baselines where CI compares them",
+   "points": [
+    "Names carry the browser and platform",
+    "Make Linux baselines in the pinned image",
+    "Run the CI job in the same image",
+    "Don't loosen the threshold to pass"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Lab: fix four red runs end to end"
+  }
+ ]
+}

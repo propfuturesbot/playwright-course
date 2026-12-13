@@ -1,0 +1,52 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here are the lab's red runs, for real, on GitHub Actions. I started this workflow by hand. Three jobs: two red, one green. The fourth planned run, a planted app bug, isn't built yet, so the lab has three."
+  },
+  {
+   "id": "c02",
+   "text": "The first job ran the lab config. In its log: second test adds Lena expected 201 and received 409, on the try and on the retry. And export the customers hit the thirty second timeout, waiting for a link named Export CSV, twice."
+  },
+  {
+   "id": "c03",
+   "text": "The second red job used the environment config. The whole output is one line: timed out waiting fifteen thousand milliseconds from config dot webServer. No test ran."
+  },
+  {
+   "id": "c04",
+   "text": "Now the same lab config here, so we can replay it. Sort first. The report: export the customers failed, waiting for a link."
+  },
+  {
+   "id": "c05",
+   "text": "The retry has a trace, because the lab config records one on the first retry. The click on a link named Export CSV never finished: its duration still says running, and the wait for the download ran out the thirty seconds."
+  },
+  {
+   "id": "c06",
+   "text": "The cause: on Orderly's customers page, Export CSV is a button, not a link. That's a test bug. The page is right, the locator is wrong. So fix one asks for the button role."
+  },
+  {
+   "id": "c07",
+   "text": "Run two was a test bug in the data. Two tests ran at once and created the same customer in the shared demo workspace. The app answered correctly with 409, and the retry got 409 again. A retry isn't a fix. Fix two gives every test a workspace of its own."
+  },
+  {
+   "id": "c08",
+   "text": "And run three was the environment. Environment dot config points webServer's url at slash api slash healthz, which doesn't exist. The runner waits there, times out, and never starts a test."
+  },
+  {
+   "id": "c09",
+   "text": "The proof: the green proof job ran fixed dot spec on GitHub Actions. Three passed."
+  },
+  {
+   "id": "c10",
+   "text": "And the trace viewer docs cover tracing on CI, the same setting this lab uses: a trace on the first retry."
+  },
+  {
+   "id": "c11",
+   "text": "So, remember. Sort every red run first: a test bug, a data problem, the environment, or the app. Replay the retry's trace. A retry won't fix a data collision. And prove the fix with a green run."
+  },
+  {
+   "id": "c12",
+   "text": "Next up, the Playwright Docker image. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

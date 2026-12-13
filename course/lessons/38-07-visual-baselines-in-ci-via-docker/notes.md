@@ -83,6 +83,7 @@ Real output on 2026-12-12 in the `v1.66.0-noble` container:
 
 ## VERIFY
 
+- Real run: https://github.com/propfuturesbot/playwright-course/actions/runs/49126774851 (2026-12-13), `.github/workflows/lesson-38-7-visual.yml`, the same container job as `visual.yml` started by hand: the pinned image pulled, `1 passed (1.8s)` against the Linux baseline, artifact `playwright-report`. Log lines in `ci-run.txt`.
 - Resolved: snapshot file names carry browser and platform (`...-chromium-darwin.png`); "browser rendering varies by
   host OS, version, settings, hardware ... run in the same environment where baselines were generated"
   (research/01 Visual comparisons, https://playwright.dev/docs/test-snapshots). The real runs show both names.

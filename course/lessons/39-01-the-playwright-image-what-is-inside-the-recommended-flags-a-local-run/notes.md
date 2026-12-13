@@ -49,6 +49,7 @@ Leave out `--ipc=host` or `--init`? Not staged: the docs say Chromium "can run o
 
 ## VERIFY
 
+- Real run: https://github.com/propfuturesbot/playwright-course/actions/runs/49126776931 (2026-12-13), `.github/workflows/lesson-39-1-docker-image.yml`: `run-in-docker.sh` unchanged on a GitHub runner (after building Orderly's web app on the runner): image pulled, `2 passed (1.7s)`, artifact `playwright-report-docker`. Log lines in `ci-run.txt`.
 - Resolved (outline VERIFY): the exact command was run with `v1.66.0-noble` on 2026-12-12 (above). The docs page
   for 1.66.0 (`docs/src/docker.md` at tag v1.66.0) now uses the version placeholder, rendered as `v1.66.0-noble`;
   the research file's `v1.64.1` was the older page.

@@ -1,0 +1,160 @@
+{
+ "lecture": "39-03",
+ "title": "Azure Pipelines, as the docs show it",
+ "file": "azure-pipelines.yml",
+ "code_from": "course/lessons/39-03-azure-pipelines-as-the-docs-show-it/azure-pipelines.yml",
+ "voice": "lectures/39-03-code/voice",
+ "narration": "lectures/39-03-code/narration.json",
+ "shots": [],
+ "language": "yaml",
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "39-03/"
+  ],
+  "cmd": "gh run view 49126781348 --log"
+ },
+ "runs": {
+  "ci": {
+   "video": "lectures/39-03/run/run.mp4",
+   "terminal": "lectures/39-03/run/ci-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 12,
+     "text": "course/lessons/39-03",
+     "note": "the lesson folder"
+    },
+    {
+     "line": 15,
+     "text": "UseNode@1",
+     "note": "the Node task"
+    },
+    {
+     "line": 17,
+     "text": "version: '22'",
+     "note": "Node twenty-two"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 19,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 24,
+     "text": "install --with-deps chromium",
+     "note": "browsers and their libraries"
+    },
+    {
+     "line": 29,
+     "text": "CI: 'true'",
+     "note": "CI settings on"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 30,
+   "showLines": 45,
+   "marks": [
+    {
+     "line": 30,
+     "text": "PublishTestResults@2",
+     "note": "for the Tests tab"
+    },
+    {
+     "line": 35,
+     "text": "e2e-junit-results.xml",
+     "note": "the JUnit file"
+    },
+    {
+     "line": 39,
+     "text": "succeededOrFailed()",
+     "note": "also when tests fail"
+    },
+    {
+     "line": 40,
+     "text": "PublishPipelineArtifact@1",
+     "note": "the HTML report"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 45,
+   "focus": [
+    35,
+    35
+   ],
+   "method": {
+    "signature": "['junit', { outputFile: 'test-results/e2e-junit-results.xml' }],",
+    "text": "azure.config.ts adds the junit reporter next to html: Azure Pipelines reads JUnit, not the HTML report."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "ci",
+   "beat": "docs"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "ci",
+   "beat": "docs-upload",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "ci",
+   "beat": "job",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "ci",
+   "beat": "artifacts",
+   "continue": true
+  },
+  {
+   "id": "c10",
+   "kind": "remember",
+   "heading": "Azure Pipelines",
+   "points": [
+    "Add the junit reporter",
+    "Publish test results reads JUnit",
+    "The HTML report goes up as an artifact",
+    "Both run on success or failure"
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "outro",
+   "next": "Deployment-triggered runs against a preview URL"
+  }
+ ]
+}

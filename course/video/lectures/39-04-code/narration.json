@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "This is the docs' on deployment example. The workflow fires on deployment status, and the job runs only when the deployment's state is success."
+  },
+  {
+   "id": "c02",
+   "text": "Install, Chromium, then the smoke set with the lesson config. The deployment's target URL goes into PLAYWRIGHT TEST BASE URL. The docs set the variable; the config is what reads it."
+  },
+  {
+   "id": "c03",
+   "text": "Preview dot config uses that variable as the base URL, and when it's set, it starts no web server. Without it, it starts Orderly locally as usual."
+  },
+  {
+   "id": "c04",
+   "text": "Only the smoke tests run against a preview. Each one makes its own workspace, so they're safe on a shared deployment."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it. Here's on deployment in the docs: deployment status, and the target URL."
+  },
+  {
+   "id": "c06",
+   "text": "Orderly has no hosted preview yet, so there's no deployment event. I started this lesson's workflow by hand instead."
+  },
+  {
+   "id": "c07",
+   "text": "The job starts a second Orderly on port 4177 as the deployed copy, and puts that address in PLAYWRIGHT TEST BASE URL. Two smoke tests passed, with no web server started by the config."
+  },
+  {
+   "id": "c08",
+   "text": "And the report is uploaded as an artifact."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Trigger on a successful deployment. Pass its target URL in as the base URL. Skip webServer when it's set. And run only the smoke set against the preview."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, the interview corner on Docker and other CI systems. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

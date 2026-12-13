@@ -1,0 +1,117 @@
+{
+ "lecture": "39-02",
+ "title": "Jenkins and GitLab CI, as the docs show them",
+ "file": ".gitlab-ci.yml",
+ "code_from": "course/lessons/39-02-jenkins-and-gitlab-ci-as-the-docs-show-them/.gitlab-ci.yml",
+ "voice": "lectures/39-02-code/voice",
+ "narration": "lectures/39-02-code/narration.json",
+ "shots": [],
+ "language": "yaml",
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "39-02/"
+  ],
+  "cmd": "gh run view 49126779172 --log"
+ },
+ "runs": {
+  "ci": {
+   "video": "lectures/39-02/run/run.mp4",
+   "terminal": "lectures/39-02/run/ci-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 8,
+     "text": "image: mcr.microsoft.com/playwright:v1.66.0-noble",
+     "note": "the pinned image"
+    },
+    {
+     "line": 9,
+     "text": "parallel: 2",
+     "note": "two jobs"
+    },
+    {
+     "line": 12,
+     "text": "npm run build --prefix app",
+     "note": "Orderly's own line"
+    },
+    {
+     "line": 13,
+     "text": "--shard=$CI_NODE_INDEX/$CI_NODE_TOTAL",
+     "note": "GitLab fills these in"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 13,
+   "focus": [
+    8,
+    8
+   ],
+   "method": {
+    "signature": "agent { docker { image 'mcr.microsoft.com/playwright:v1.66.0-noble' } }",
+    "text": "The Jenkinsfile: a docker agent on the same image, a stage e2e-tests, npm ci, Orderly's line, then npx playwright test."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "ci",
+   "beat": "docs-jenkins"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "ci",
+   "beat": "docs-gitlab",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "ci",
+   "beat": "jenkins",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "ci",
+   "beat": "gitlab",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Same pedals, any CI",
+   "points": [
+    "The pinned Playwright image",
+    "npm ci, then npx playwright test",
+    "GitLab: parallel and the node index",
+    "Only what the docs show"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Azure Pipelines, as the docs show it"
+  }
+ ]
+}

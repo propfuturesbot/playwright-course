@@ -43,6 +43,7 @@ None.
 
 ## VERIFY
 
+- Real run: https://github.com/propfuturesbot/playwright-course/actions/runs/49126781348 (2026-12-13), `.github/workflows/lesson-39-3-azure-steps.yml`. NOT Azure Pipelines: the pipeline's steps on GitHub Actions with Node 22, `4 passed (2.9s)`; artifacts `e2e-junit-results` and `playwright-report` stand in for the two publish tasks. Log lines in `ci-run.txt`.
 - Resolved: `azure-pipelines.yml` follows "Uploading playwright-report folder with Azure Pipelines" in
   `docs/src/ci.md` at tag v1.66.0: `UseNode@1` with `version: '22'`, `npm ci`, `npx playwright install --with-deps`,
   `npx playwright test` with `env: CI: 'true'`, `PublishTestResults@2` (`searchFolder`, `testResultsFormat: 'JUnit'`,
