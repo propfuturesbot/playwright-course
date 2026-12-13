@@ -1,0 +1,54 @@
+# Lesson 38.8: the lab's red runs and the green proof, run by hand.
+# Three jobs, one per command on camera in the lesson's notes:
+#   red-runs-1-and-2: lab.config.ts (the wrong locator, the data collision)
+#   red-run-3:        environment.config.ts (webServer waits on a wrong address)
+#   green-proof:      fixed.spec.ts with the repo config
+# The two red jobs are meant to fail. Reports are uploaded on failure.
+name: "Lesson 38.8: four red runs lab"
+on:
+  workflow_dispatch:
+env:
+  LAB: course/lessons/38-08-lab-fix-four-red-runs-end-to-end
+jobs:
+  red-runs-1-and-2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - run: npm ci --prefix app && npm run build --prefix app
+      - run: npx playwright install --with-deps chromium
+      - name: Red runs 1 and 2
+        run: npx playwright test -c $LAB/lab.config.ts
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: lab-report
+          path: ${{ env.LAB }}/playwright-report/
+          retention-days: 30
+  red-run-3:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - run: npm ci --prefix app && npm run build --prefix app
+      - run: npx playwright install --with-deps chromium
+      - name: Red run 3
+        run: npx playwright test -c $LAB/environment.config.ts
+  green-proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - run: npm ci --prefix app && npm run build --prefix app
+      - run: npx playwright install --with-deps chromium
+      - name: The fixes, green
+        run: npx playwright test $LAB/fixed.spec.ts
