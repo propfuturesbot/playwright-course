@@ -42,7 +42,7 @@
   },
   {
    "id": "c11",
-   "text": "So: goto already waits for the page to load. After a navigation, wait for the address with waitForURL or toHaveURL. And if a button ignores early clicks, wait for the app's ready signal, and report the bug, because the fix belongs in the app. Next, waiting for the network."
+   "text": "So: goto already waits for the page to load. After a navigation, wait for the address with waitForURL or toHaveURL. And if a button ignores early clicks, wait for the app's ready signal, and report the bug, because the fix belongs in the app. Next, waiting for the network. Thanks for watching, and I'll see you in the next one."
   }
  ]
 }
