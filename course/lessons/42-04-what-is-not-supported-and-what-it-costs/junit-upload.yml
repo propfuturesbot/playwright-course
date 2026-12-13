@@ -1,0 +1,37 @@
+# Lesson 42.4: the fallback. No tracer: Playwright writes a
+# JUnit file and datadog-ci uploads it. Runs only when started
+# by hand. Needs the secret DD_API_KEY (and the variable DD_SITE
+# if not on US1). Note the different names datadog-ci reads:
+# DATADOG_API_KEY and DATADOG_SITE.
+name: "Lesson 42.4: Datadog JUnit upload"
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install and build Orderly
+        run: npm ci --prefix app && npm run build --prefix app
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run Playwright tests (JUnit file)
+        run: >-
+          npx playwright test
+          -c course/lessons/42-04-what-is-not-supported-and-what-it-costs/junit.config.ts
+      # Upload even when tests failed: that is when it matters.
+      - name: Upload the JUnit file to Datadog
+        if: always()
+        run: >-
+          npx --yes @datadog/datadog-ci@5.30.0 junit upload
+          --service orderly-e2e-junit
+          course/lessons/42-04-what-is-not-supported-and-what-it-costs/test-results/junit.xml
+        env:
+          DATADOG_API_KEY: ${{ secrets.DD_API_KEY }}
+          DATADOG_SITE: ${{ vars.DD_SITE || 'datadoghq.com' }}
+          DD_ENV: ci

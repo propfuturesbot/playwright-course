@@ -1,0 +1,44 @@
+# Lesson 42.2: report Orderly's Playwright run to Datadog Test
+# Optimization from a GitHub-hosted runner, in agentless mode.
+# Runs only when started by hand (Actions > this workflow >
+# Run workflow). Needs the secret DD_API_KEY; the variable
+# DD_SITE is needed only if the account is not on US1.
+name: "Lesson 42.2: Datadog agentless"
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install the tracer
+        run: npm install --no-save dd-trace@6.28.0
+      - name: Install and build Orderly
+        run: npm ci --prefix app && npm run build --prefix app
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      # NODE_OPTIONS only on this step: set for the whole job,
+      # npm ci would try to load dd-trace before it exists.
+      - name: Run Playwright tests (reported to Datadog)
+        run: >-
+          npx playwright test
+          -c course/lessons/42-02-setup-dd-trace-in-agentless-mode-on-github-actions/datadog.config.ts
+        env:
+          NODE_OPTIONS: -r dd-trace/ci/init
+          DD_CIVISIBILITY_AGENTLESS_ENABLED: true
+          DD_API_KEY: ${{ secrets.DD_API_KEY }}
+          DD_SITE: ${{ vars.DD_SITE || 'datadoghq.com' }}
+          DD_SERVICE: orderly-e2e
+          DD_ENV: ci
+          DD_TEST_SESSION_NAME: orderly-e2e
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: course/lessons/42-02-setup-dd-trace-in-agentless-mode-on-github-actions/playwright-report/
+          retention-days: 30

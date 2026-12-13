@@ -1,0 +1,57 @@
+# Lesson 44.2: Orderly runs on this runner, Sauce Connect opens
+# a tunnel, saucectl runs the tests in Sauce's VM through it,
+# and the JUnit file comes back as an artifact. Runs only when
+# started by hand. Needs the secrets SAUCE_USERNAME and
+# SAUCE_ACCESS_KEY; the variable SAUCE_REGION is optional.
+name: "Lesson 44.2: Sauce Connect"
+on:
+  workflow_dispatch:
+jobs:
+  sauce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install and build Orderly
+        run: npm ci --prefix app && npm run build --prefix app
+      - name: Start Orderly in the background
+        run: |
+          nohup npm start --prefix app > orderly.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:4100/api/health && exit 0
+            sleep 1
+          done
+          cat orderly.log
+          exit 1
+        env:
+          ORDERLY_DB: ':memory:'
+          ORDERLY_SEED_DATE: '2026-01-15'
+      # A name for 127.0.0.1 on this runner. Sauce Connect runs
+      # here, so it resolves orderly.test to our Orderly.
+      - name: Name Orderly orderly.test
+        run: echo "127.0.0.1 orderly.test" | sudo tee -a /etc/hosts
+      - uses: saucelabs/sauce-connect-action@v3
+        with:
+          username: ${{ secrets.SAUCE_USERNAME }}
+          accessKey: ${{ secrets.SAUCE_ACCESS_KEY }}
+          region: ${{ vars.SAUCE_REGION || 'us-west-1' }}
+          tunnelName: orderly-tunnel
+      - uses: saucelabs/saucectl-run-action@v4
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          sauce-username: ${{ secrets.SAUCE_USERNAME }}
+          sauce-access-key: ${{ secrets.SAUCE_ACCESS_KEY }}
+          region: ${{ vars.SAUCE_REGION || 'us-west-1' }}
+          tunnel-name: orderly-tunnel
+          working-directory: course/lessons/44-02-sauce-connect-and-getting-results-back
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: sauce-artifacts
+          path: |
+            course/lessons/44-02-sauce-connect-and-getting-results-back/artifacts/
+            orderly.log
+          retention-days: 30

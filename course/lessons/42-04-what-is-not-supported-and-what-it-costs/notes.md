@@ -1,21 +1,40 @@
 # 42.4 What is not supported, and what it costs
 
 - **Type:** demo
-- **Code:** `research/04-integrations.md`
+- **Code:** `junit-upload.yml`, `junit.config.ts`, `.github/workflows/lesson-42-4-datadog-junit.yml`
 - **Playwright:** 1.66.0
 
-NOT DONE (2026-12-12). No lesson code exists yet. `research/04-integrations.md` is named only because it holds the
-verified path this lecture will follow; it is not code for this lecture.
-
-Blocked: Datadog Test Optimization is a paid product with a trial only. It needs a Datadog account (trial), an API key stored as a GitHub secret, and real GitHub Actions runs. No account exists for this course yet, and nothing here could be run or seen.
+Written 2026-12-13 now that a Datadog account exists. Not yet run on GitHub: the run needs the secret below.
 
 ## What it demonstrates
 
-Planned: Uploading Orderly's JUnit file with `datadog-ci`, the compatibility list and the price list.
+The fallback without the tracer: the same Orderly tests as 42.2 (`junit.config.ts` points `testDir` at the 42.2
+folder) write `test-results/junit.xml`, and `datadog-ci junit upload --service orderly-e2e-junit` sends it, with
+`if: always()` so a failed run is still uploaded. The upload reads `DATADOG_API_KEY` and `DATADOG_SITE`, not the
+tracer's `DD_API_KEY` / `DD_SITE`; the workflow maps the same secret and variable to those names. On camera:
+the thinner run in Datadog next to 42.2's, Test Impact Analysis's compatibility list without Playwright, and the
+price list.
+
+`junit-upload.yml` and `.github/workflows/lesson-42-4-datadog-junit.yml` are identical; only `workflow_dispatch`.
+
+## Setup (owner, once)
+
+Secret `DD_API_KEY`, variable `DD_SITE` if not on US1 (as 42.2). `@datadog/datadog-ci` 5.30.0 runs with
+`npx --yes`; nothing is added to `package.json`.
 
 ## Commands on camera
 
-None yet. Nothing was run.
+```sh
+gh workflow run lesson-42-4-datadog-junit.yml
+# locally, the JUnit file only
+npx playwright test -c course/lessons/42-04-what-is-not-supported-and-what-it-costs/junit.config.ts
+```
+
+Real result (GitHub upload step and the JUnit run in Datadog): TODO: run once secrets are set.
+
+Local on 2026-12-13: `3 passed (540ms)` and `test-results/junit.xml` written in this folder (575 bytes).
+`datadog-ci junit upload --help` (5.30.0) lists `--service`, `--tags`, `--xpath-tag`, `--logs`, `--dry-run`;
+even `--dry-run` stops without an API key, so the upload itself is untested.
 
 ## Deliberate failure
 
@@ -23,6 +42,7 @@ None.
 
 ## VERIFY
 
-- Resolved: the plan above follows the outline entry and `research/04-integrations.md`; nothing in it was run.
-- Open (blocking): as 42.2, plus `datadog-ci`.
-- Open: prices and trial length on recording day.
+- Resolved: command and variable names from https://docs.datadoghq.com/tests/setup/junit_xml/ (read 2026-12-13).
+- Resolved: the workflow parses as YAML; `tsc`, ESLint and `npm run lint:lessons` pass.
+- Open: prices ($20 / $24 / $29 per committer per month in the research file) and trial length on recording day;
+  the Test Impact Analysis compatibility list (no Playwright) on recording day.

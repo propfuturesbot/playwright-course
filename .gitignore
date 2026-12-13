@@ -29,3 +29,7 @@ course/video/pilots/07-02/reel/
 
 # raw Playwright output of recording runs (the trimmed run.mp4 and terminal text are kept)
 course/video/lectures/*/run/results*/
+
+# saucectl lessons (44.x): local JUnit output and downloaded artifacts
+course/lessons/44-*/junit.xml
+course/lessons/44-*/artifacts/

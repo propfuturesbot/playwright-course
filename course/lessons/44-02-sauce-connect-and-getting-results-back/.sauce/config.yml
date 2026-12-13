@@ -1,0 +1,36 @@
+# saucectl config for lesson 44.2: Orderly runs on our side,
+# the tests run in Sauce's VM, and a Sauce Connect tunnel
+# joins the two. Start the tunnel first, then: saucectl run
+apiVersion: v1alpha
+kind: playwright
+sauce:
+  region: us-west-1
+  concurrency: 1
+  tunnel:
+    name: orderly-tunnel
+    timeout: 60s
+  metadata:
+    build: orderly-course-44-2
+    tags:
+      - lesson-44-2
+playwright:
+  # Sauce's newest supported version; the course uses 1.66.0.
+  version: 1.63.0
+  configFile: sauce.config.ts
+rootDir: ./
+env:
+  ORDERLY_URL: http://orderly.test:4100
+suites:
+  - name: "orderly via tunnel, Windows 11 chromium"
+    platformName: "Windows 11"
+    testMatch: ["**/*.spec.ts"]
+    params:
+      browserName: "chromium"
+# Results stay in Sauce unless we ask for them back.
+artifacts:
+  download:
+    when: always
+    match:
+      - junit.xml
+      - "*.png"
+    directory: ./artifacts/

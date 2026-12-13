@@ -1,0 +1,50 @@
+# Lesson 42.3: a flaky Orderly toast test, retried and marked
+# flaky by Datadog. Runs only when started by hand. Needs the
+# secret DD_API_KEY (and the variable DD_SITE if not on US1).
+# Early Flake Detection and Auto Test Retries are switched on
+# in Datadog's Test Optimization settings, not here.
+name: "Lesson 42.3: Datadog flaky test"
+on:
+  workflow_dispatch:
+    inputs:
+      flaky_chance:
+        description: Chance (0 to 1) that the toast test fails
+        default: '0.5'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install the tracer
+        run: npm install --no-save dd-trace@6.28.0
+      - name: Install and build Orderly
+        run: npm ci --prefix app && npm run build --prefix app
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run the toast test (reported to Datadog)
+        run: >-
+          npx playwright test
+          -c course/lessons/42-03-flaky-test-features-that-support-playwright/flaky.config.ts
+        env:
+          FLAKY_TOAST: ${{ inputs.flaky_chance }}
+          NODE_OPTIONS: -r dd-trace/ci/init
+          DD_CIVISIBILITY_AGENTLESS_ENABLED: true
+          DD_API_KEY: ${{ secrets.DD_API_KEY }}
+          DD_SITE: ${{ vars.DD_SITE || 'datadoghq.com' }}
+          DD_SERVICE: orderly-e2e
+          DD_ENV: ci
+          DD_TEST_SESSION_NAME: orderly-flaky
+          # Auto Test Retries (defaults shown explicitly)
+          DD_CIVISIBILITY_FLAKY_RETRY_ENABLED: true
+          DD_CIVISIBILITY_FLAKY_RETRY_COUNT: 5
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: course/lessons/42-03-flaky-test-features-that-support-playwright/playwright-report/
+          retention-days: 30

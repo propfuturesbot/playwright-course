@@ -1,0 +1,26 @@
+# Lesson 44.1: run the lesson's suite inside Sauce Labs with
+# saucectl. No tunnel: the test opens a public page. Runs only
+# when started by hand. Needs the secrets SAUCE_USERNAME and
+# SAUCE_ACCESS_KEY; the variable SAUCE_REGION is optional.
+name: "Lesson 44.1: saucectl run"
+on:
+  workflow_dispatch:
+jobs:
+  sauce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: saucelabs/saucectl-run-action@v4
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          sauce-username: ${{ secrets.SAUCE_USERNAME }}
+          sauce-access-key: ${{ secrets.SAUCE_ACCESS_KEY }}
+          region: ${{ vars.SAUCE_REGION || 'us-west-1' }}
+          working-directory: course/lessons/44-01-the-saucectl-model-your-tests-run-inside-sauce
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: sauce-artifacts
+          path: course/lessons/44-01-the-saucectl-model-your-tests-run-inside-sauce/artifacts/
+          retention-days: 30

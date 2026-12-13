@@ -1,28 +1,58 @@
 # 42.2 Setup: `dd-trace` in agentless mode on GitHub Actions
 
 - **Type:** demo
-- **Code:** `research/04-integrations.md`
+- **Code:** `datadog.yml`, `datadog.config.ts`, `orderly.spec.ts`, `.github/workflows/lesson-42-2-datadog.yml`
 - **Playwright:** 1.66.0
 
-NOT DONE (2026-12-12). No lesson code exists yet. `research/04-integrations.md` is named only because it holds the
-verified path this lecture will follow; it is not code for this lecture.
-
-Blocked: Datadog Test Optimization is a paid product with a trial only. It needs a Datadog account (trial), an API key stored as a GitHub secret, and real GitHub Actions runs. No account exists for this course yet, and nothing here could be run or seen. `dd-trace` is also not in `package.json`.
+Written 2026-12-13 now that a Datadog account exists. Not yet run on GitHub: the run needs the secret below.
 
 ## What it demonstrates
 
-Planned: The test step with `NODE_OPTIONS` loading `dd-trace/ci/init`, `DD_CIVISIBILITY_AGENTLESS_ENABLED`, `DD_API_KEY`, `DD_SITE`.
+A GitHub Actions workflow that reports Orderly's Playwright run to Datadog Test Optimization from a hosted runner,
+where there is no Datadog agent. Only the test step gets `NODE_OPTIONS: -r dd-trace/ci/init`,
+`DD_CIVISIBILITY_AGENTLESS_ENABLED: true` (the API key alone does not switch agentless mode on), `DD_API_KEY` from a
+secret, `DD_SITE`, `DD_SERVICE: orderly-e2e`, `DD_ENV: ci` and `DD_TEST_SESSION_NAME: orderly-e2e`. The tests
+(`orderly.spec.ts`) know nothing about Datadog. `dd-trace` 6.28.0 is installed in the workflow with
+`npm install --no-save`, so `package.json` and the lock file stay as they are for the rest of the course.
+
+`datadog.yml` (lesson copy, shown on camera) and `.github/workflows/lesson-42-2-datadog.yml` (the runnable copy) are
+identical; `cmp` them after any edit. The workflow runs only on `workflow_dispatch`, never on push.
+
+## Setup (owner, once)
+
+- Repository secret `DD_API_KEY`: a Datadog API key (Organization Settings > API Keys). Never printed or committed.
+- Repository variable `DD_SITE` only if the account is not on US1 (for example `datadoghq.eu`, `us5.datadoghq.com`).
+  Unset, the workflow uses `datadoghq.com`.
 
 ## Commands on camera
 
-None yet. Nothing was run.
+```sh
+# GitHub: Actions > "Lesson 42.2: Datadog agentless" > Run workflow (branch main)
+gh workflow run lesson-42-2-datadog.yml
+# locally, the same tests without Datadog
+npx playwright test -c course/lessons/42-02-setup-dd-trace-in-agentless-mode-on-github-actions/datadog.config.ts
+```
+
+Real result (GitHub run and the Datadog test runs view): TODO: run once secrets are set.
+
+Local run without Datadog on 2026-12-13: `3 passed (570ms)`. The same with
+`NODE_OPTIONS="-r <scratch>/node_modules/dd-trace/ci/init.js"` (dd-trace 6.28.0, no key, no agent, so nothing was
+sent): `3 passed (1.1s)`; the tracer loads under Playwright 1.66.0 without breaking the run.
 
 ## Deliberate failure
 
-None.
+Move `NODE_OPTIONS: -r dd-trace/ci/init` from the test step's `env` to a job-level `env:` block (under
+`runs-on: ubuntu-latest`). `npm ci`, the first Node process, then tries to preload `dd-trace/ci/init` before it is
+installed and the job fails at "Install dependencies". Expected first lines of the real output: TODO: run once
+secrets are set (do not commit the failing version).
 
 ## VERIFY
 
-- Resolved: the plan above follows the outline entry and `research/04-integrations.md`; nothing in it was run.
-- Open (blocking): a Datadog trial account, `DD_API_KEY` as a secret, `dd-trace` as a devDependency (owner).
-- Open: confirm `dd-trace` instruments Playwright 1.66.0 in a real run.
+- Resolved: variables and the "only on the test step" rule from https://docs.datadoghq.com/tests/setup/javascript/
+  (read 2026-12-13) and `research/04-integrations.md`; dd-trace 6.28.0 is the npm `latest` on 2026-12-13
+  (engines `node >=22`; the workflow uses `lts/*`).
+- Resolved: the workflow parses as YAML and its only trigger is `workflow_dispatch`; `tsc`, ESLint and
+  `npm run lint:lessons` pass for this folder.
+- Open: the first real run, the run in Datadog (service `orderly-e2e`, session `orderly-e2e`), and that dd-trace 6
+  instruments Playwright 1.66.0 end to end (docs say ">= 1.38.0").
+- Open: alternative the docs offer: `datadog/test-visibility-github-action@v3` (v3.6.1) instead of the env block.

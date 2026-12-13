@@ -1,0 +1,29 @@
+# saucectl config for lesson 44.1. saucectl bundles rootDir,
+# uploads it and runs it inside a Sauce virtual machine.
+# Run from this folder: saucectl run
+apiVersion: v1alpha
+kind: playwright
+sauce:
+  region: us-west-1
+  concurrency: 1
+  metadata:
+    build: orderly-course-44-1
+    tags:
+      - lesson-44-1
+playwright:
+  # Sauce's newest supported version; the course uses 1.66.0.
+  version: 1.63.0
+  configFile: sauce.config.ts
+rootDir: ./
+suites:
+  - name: "todo on Windows 11 chromium"
+    platformName: "Windows 11"
+    testMatch: ["**/*.spec.ts"]
+    params:
+      browserName: "chromium"
+artifacts:
+  download:
+    when: always
+    match:
+      - junit.xml
+    directory: ./artifacts/
