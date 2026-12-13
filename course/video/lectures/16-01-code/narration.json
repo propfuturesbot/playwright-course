@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's a config with projects. Up top, what every project shares: the test folder, one worker so the runs come out in order, and the base URL."
+  },
+  {
+   "id": "c02",
+   "text": "Then the projects array. Each project is a name plus the options its tests run with. Desktop uses the Desktop Chrome device. Mobile uses the Pixel 5 device, a phone-sized screen. And German is Desktop Chrome again, with the locale set to German."
+  },
+  {
+   "id": "c03",
+   "text": "The test itself is one file, with no copies. It signs in, opens the new order form, checks the due date field, and logs the project's name, the page width and the browser's language."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "One test, three runs. Each line has the project name in brackets in front: desktop, mobile and german. The mobile run is three ninety-three pixels wide, and the German run reports d e, D E. Want just one setup? Add dash dash project and its name."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. A project is a name plus a configuration. One test file covers every setup, without copies. If three projects match a test, it runs three times. And dash dash project picks just one."
+  },
+  {
+   "id": "c07",
+   "text": "Next, cross-browser runs on Chromium, Firefox and WebKit. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

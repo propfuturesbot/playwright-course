@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Four API tests, and each one reads a response like a letter. A small helper builds the bearer token header, and before each test we make a fresh workspace, so nothing we create collides with anyone else."
+  },
+  {
+   "id": "c02",
+   "text": "First, creating a customer. The stamp: status two oh one, a new record exists. The label: the content type is application json, and the location header points at the new customer's own address. And the letter: the body has the name and email we sent."
+  },
+  {
+   "id": "c03",
+   "text": "Next, two refusals that sound alike. A made-up token gets four oh one: the server doesn't know who you are. A viewer creating a customer gets four oh three: it knows who you are, but you're not allowed."
+  },
+  {
+   "id": "c04",
+   "text": "Then two kinds of client error. The same email in other letter case gets four oh nine, a conflict, with the code duplicate email. An unknown tier gets four twenty-two, and the error body names the field that failed."
+  },
+  {
+   "id": "c05",
+   "text": "Last, a single customer read by the viewer carries an ETag header, a version tag. For a record nobody has changed yet, it's one, in quotes."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "All four pass. The terminal prints what each test read: two oh one with the new customer's location, four oh one and four oh three, four oh nine with duplicate email, and two hundred with the ETag."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Read the status family, then the exact code. Check the headers: content type, location and ETag. Open the body for named fields and the field that failed. And four oh one is who are you, four oh three is you're not allowed."
+  },
+  {
+   "id": "c09",
+   "text": "Next up, how APIs know who you are: auth schemes. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

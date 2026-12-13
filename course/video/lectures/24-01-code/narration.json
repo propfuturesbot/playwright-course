@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Let's see what a machine can check, with Playwright's own accessibility tree. This pattern matches a button that has a name. The first test opens Orderly's new order form, takes every button inside it, and reads each one's ARIA snapshot, which is what a screen reader would get. Every one must match: a button with a name."
+  },
+  {
+   "id": "c02",
+   "text": "The second test sets a tiny page with one button that holds only an icon. Its snapshot has no name in it, and the test expects exactly that. This is the kind of problem a machine finds every time."
+  },
+  {
+   "id": "c03",
+   "text": "The third test records the order of the form's controls: customer, line items, due date, priority, then Place order, Save draft and Cancel. If two of them swapped, this check would fail. But look at the last comment. Whether that order makes sense to a person, the machine can't say."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass. The terminal prints each button on the order form with its name, Decrease, Increase, Place order and the rest. And the icon-only button prints as a button with just an image, no name."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. A machine finds missing names every time. It can record order and structure. It can't judge whether they make sense. So pair automated checks with manual assessment and real users."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, your first scan with axe core. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

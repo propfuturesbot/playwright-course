@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Every test here signs in as the admin and opens Orderly's waiting page, where each exercise starts its timer when the page loads. The first test is about the Enabled check. Confirm booking is switched off for three seconds, and the test expects it to be disabled. Then a plain click. The click waits until the button is enabled, and Booking confirmed shows up."
+  },
+  {
+   "id": "c02",
+   "text": "The second test is about Stable. Claim reward slides in for a second when the page loads. Before it clicks, Playwright checks the button is stable: the same box for at least two animation frames in a row."
+  },
+  {
+   "id": "c03",
+   "text": "Receives events next. A Loading overlay covers the Send report button for two seconds, and the test checks the overlay is visible. Then it clicks Send report. Playwright waits until the button itself is what would get the click, not the overlay, and then Report sent appears."
+  },
+  {
+   "id": "c04",
+   "text": "The last test covers Not Inert and Editable. The region with the nickname field is marked inert for two seconds, and the test sees that attribute. Then fill types Robin. Fill waits until the field is visible, enabled, editable, and no longer inside an inert region. The value is Robin, and the region isn't inert any more."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "All four pass, and none of them has a wait of its own. Each action waited for its checks: the button switching on, the button settling, the overlay going away, and the region waking up."
+  },
+  {
+   "id": "c07",
+   "text": "Now let's give the Confirm booking click only one second. It times out. The call log says waiting for element to be visible, enabled and stable, then element is not enabled, and it retries until the time runs out. The log names the check that was still shut."
+  },
+  {
+   "id": "c08",
+   "text": "Put it back."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. A click checks Visible, Stable, Receives Events and Enabled. Typing also needs Editable and Not Inert. The action waits by itself, so you write no waits. And when it times out, the call log names the check that failed."
+  },
+  {
+   "id": "c10",
+   "text": "Next, which action waits for what, and how to read a timeout. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

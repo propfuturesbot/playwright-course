@@ -1,0 +1,112 @@
+{
+ "lecture": "25-07",
+ "title": "Awareness: WebView2 and Selenium Grid",
+ "file": "connect-over-cdp.spec.ts",
+ "code_from": "course/lessons/25-07-awareness-webview2-and-selenium-grid/connect-over-cdp.spec.ts",
+ "voice": "lectures/25-07-code/voice",
+ "narration": "lectures/25-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/25-07/run/run.mp4",
+   "terminal": "lectures/25-07/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 9,
+     "text": "const cdp = 'http://127.0.0.1:9333'",
+     "note": "the debugging port"
+    },
+    {
+     "line": 12,
+     "text": "spawn(chromium.executablePath()",
+     "note": "we start it, not Playwright"
+    },
+    {
+     "line": 14,
+     "text": "--user-data-dir",
+     "note": "its own data folder"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 19,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 24,
+     "text": "/json/version",
+     "note": "wait until it answers"
+    },
+    {
+     "line": 29,
+     "text": "chromium.connectOverCDP(cdp)",
+     "note": "attach over CDP"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 31,
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 33,
+     "text": "browser.contexts()[0]",
+     "note": "the app's context"
+    },
+    {
+     "line": 34,
+     "text": "context.pages()[0]",
+     "note": "the app's window"
+    },
+    {
+     "line": 42,
+     "text": "app.kill()",
+     "note": "close the app"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "WebView2 and Selenium Grid",
+   "points": [
+    "WebView2: start with a debugging port",
+    "connectOverCDP, first context, first page",
+    "Separate user data folders in parallel",
+    "Grid: Selenium 4, Chrome or Edge, experimental"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: advanced browser features"
+  }
+ ]
+}

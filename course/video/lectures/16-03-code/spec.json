@@ -1,0 +1,97 @@
+{
+ "lecture": "16-03",
+ "title": "Branded channels, Chrome for Testing and the headless shell",
+ "file": "channels.config.ts",
+ "code_from": "course/lessons/16-03-branded-channels-chrome-for-testing-and-the-headless-shell/channels.config.ts",
+ "voice": "lectures/16-03-code/voice",
+ "narration": "lectures/16-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/16-03/run/run.mp4",
+   "terminal": "lectures/16-03/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/16-03-branded-channels-chrome-for-testing-and-the-headless-shell/channels.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 12,
+     "text": "name: 'shell'",
+     "note": "the default"
+    },
+    {
+     "line": 13,
+     "text": "devices['Desktop Chrome']",
+     "note": "plain Chromium"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 15,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 19,
+     "text": "channel: 'chromium'",
+     "note": "new headless mode"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 21,
+   "focus": [
+    11,
+    20
+   ],
+   "method": {
+    "signature": "test('which Chromium runs this test', async ({ page, browser }, testInfo) => { ... })",
+    "text": "which-chromium.spec.ts logs browser.version() and the brands from navigator.userAgentData, and expects HeadlessChrome only in the shell project."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Which Chromium?",
+   "points": [
+    "Headless runs use the headless shell by default",
+    "channel chromium opts in to new headless",
+    "Chrome and Edge are branded channels",
+    "Keep the default unless you need the real browser"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Devices and mobile emulation"
+  }
+ ],
+ "record": {
+  "config": "course/lessons/16-03-branded-channels-chrome-for-testing-and-the-headless-shell/channels.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/16-03-branded-channels-chrome-for-testing-and-the-headless-shell/channels.config.ts",
+  "expect_fail": false
+ }
+}

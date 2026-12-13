@@ -1,0 +1,121 @@
+{
+ "lecture": "15-01",
+ "title": "Why fixtures beat hooks",
+ "file": "hooks-vs-fixture.spec.ts",
+ "code_from": "course/lessons/15-01-why-fixtures-beat-hooks/hooks-vs-fixture.spec.ts",
+ "voice": "lectures/15-01-code/voice",
+ "narration": "lectures/15-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/15-01/run/run.mp4",
+   "terminal": "lectures/15-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 11,
+     "text": "base.beforeEach",
+     "note": "before every test"
+    },
+    {
+     "line": 17,
+     "text": "base.afterEach",
+     "note": "cleanup far away"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 19,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 27,
+     "text": "{ request }",
+     "note": "never needs the page"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 30,
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 33,
+     "text": "base.extend<{ customersPage: Page }>",
+     "note": "one fixture"
+    },
+    {
+     "line": 38,
+     "text": "await use(page)",
+     "note": "the test runs here"
+    },
+    {
+     "line": 39,
+     "text": "clean up after",
+     "note": "teardown next to setup"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 41,
+   "showLines": 53,
+   "marks": [
+    {
+     "line": 44,
+     "text": "{ customersPage }",
+     "note": "asks for it"
+    },
+    {
+     "line": 50,
+     "text": "{ request }",
+     "note": "doesn't ask"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Fixtures over hooks",
+   "points": [
+    "Setup and teardown live together",
+    "Made only when a test asks",
+    "Reusable across files with extend",
+    "A hook is fine for one small file"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "The built-in fixtures"
+  }
+ ]
+}

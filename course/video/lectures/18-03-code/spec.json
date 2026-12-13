@@ -1,0 +1,88 @@
+{
+ "lecture": "18-03",
+ "title": "Retries and the worker-restart model",
+ "file": "five-tests.spec.ts",
+ "code_from": "course/lessons/18-03-retries-and-the-worker-restart-model/five-tests.spec.ts",
+ "voice": "lectures/18-03-code/voice",
+ "narration": "lectures/18-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/18-03/run/run.mp4",
+   "terminal": "lectures/18-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 4,
+     "text": "retries: 1",
+     "note": "one retry, this file"
+    },
+    {
+     "line": 8,
+     "text": "process.pid",
+     "note": "which process"
+    },
+    {
+     "line": 13,
+     "text": "testInfo.retry + 1",
+     "note": "which attempt"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 17,
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 28,
+     "text": "test('three'",
+     "note": "fails once"
+    },
+    {
+     "line": 31,
+     "text": "testInfo.retry === 0",
+     "note": "planted: first attempt"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "remember",
+   "heading": "After a failure",
+   "points": [
+    "The whole worker process is thrown away",
+    "A new worker starts, and beforeAll runs again",
+    "With retries, it starts with the failed test",
+    "Retries are off by default"
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "outro",
+   "next": "Passed, flaky, failed: reading retry results"
+  }
+ ]
+}

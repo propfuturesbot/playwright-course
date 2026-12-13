@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's the same setup written twice, so we can compare. First the hooks. Before each signs in and opens the customers page, and logs which test it ran for. After each, further down, logs the cleanup."
+  },
+  {
+   "id": "c02",
+   "text": "Two tests sit under those hooks. One checks the Customers heading. The other only asks for request and checks the health endpoint. It never needs the customers page, but the hooks don't know that."
+  },
+  {
+   "id": "c03",
+   "text": "Now the fixture. Base dot extend adds a customers page fixture. It signs in and opens customers, then await use hands the page to the test. The test runs right there, and when it's done, the line after use is the cleanup. Setup and teardown, side by side, in one function."
+  },
+  {
+   "id": "c04",
+   "text": "The same two tests again. The first asks for customers page. The second asks only for request, so it never orders the fixture."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Look at the log. Before each and after each ran for both hook tests, even the health check. In the fixture group, the fixture ran once, for lists customers. The health test logged nothing and opened no page at all. That's on demand: only the test that asks pays for it."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. A fixture keeps setup and teardown together. It's made only when a test asks for it. You reuse it across files by extending test. And a hook is still fine for a small setup in one file."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, the built-in fixtures. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

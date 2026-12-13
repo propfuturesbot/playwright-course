@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The first test signs in and opens the waiting page. Confirm booking is switched off for the first three seconds after the page loads. That's the button we'll check two ways."
+  },
+  {
+   "id": "c02",
+   "text": "First the non-retrying way. Is enabled reads the button's state once, right now, and to be compares that value once. Right after the page loads, it's false. The lint rule for Playwright flags exactly this pattern, so the comment switches it off for this one line, because here it's the point. Then the retrying way: await expect confirm to be enabled. It asks again and again, for up to five seconds, until the button is enabled."
+  },
+  {
+   "id": "c03",
+   "text": "The second test makes a fresh workspace, signs in, and saves a new customer, Rui Tanaka. Then it checks the Notifications status region for Customer saved. It's a locator assertion, so it's awaited, and it retries until the toast is there."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass. The one-shot read saw the button still disabled, and the retrying assertion waited until it was enabled. The toast check found Customer saved."
+  },
+  {
+   "id": "c06",
+   "text": "Now let's expect the one-shot read to be true straight away. It fails at once: expected true, received false. No retry, because to be on a plain value checks only once."
+  },
+  {
+   "id": "c07",
+   "text": "Put it back."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Locator assertions retry until they pass. The expect timeout is five seconds by default. Always await a retrying assertion. And to be on a value checks just once."
+  },
+  {
+   "id": "c09",
+   "text": "Next, the common locator assertions. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

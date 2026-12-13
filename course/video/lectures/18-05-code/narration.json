@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Retrying every failure three times hides real bugs. So this config retries by rules. The comment says how they combine: the largest count among the rules that match the error wins. One worker keeps the order easy to follow."
+  },
+  {
+   "id": "c02",
+   "text": "Retries is a list now. The first rule has no condition, so any failure gets one more attempt. The next two have a condition, a regular expression matched against the failed attempt's error. If the browser crashed or the worker process exited, up to three. If the server answered 503 Service Unavailable, that's the server restarting, not our bug, so up to three too. And retry strategy deferred queues retries after the tests that haven't run yet."
+  },
+  {
+   "id": "c03",
+   "text": "The rest is the usual: base URL on port 4100, desktop Chrome, and a web server that reuses a running Orderly."
+  },
+  {
+   "id": "c04",
+   "text": "The spec has three tests. The first is planted for this lecture: on its first two attempts it sends Orderly's fail switch, so the health check answers 503, like a server restarting. On the third attempt, it passes."
+  },
+  {
+   "id": "c05",
+   "text": "The second is planted too. It expects a wrong title, which stands in for a real product bug, so it fails every time. And the third just opens the locators page."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "Look at the order. Both failing tests run first, then the locators page passes, and only then the retries, because they're deferred. The 503 test fails again on retry one and passes on retry two: its error matched the 503 rule, so it had up to three. The bug test failed on its retry and stopped there, after one retry. The summary: one failed, one flaky, one passed."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Retries can be a list of rules. A condition is a regular expression matched against the error. The largest count among the matching rules applies. And deferred makes retries wait until every test has had its first attempt."
+  },
+  {
+   "id": "c09",
+   "text": "Next up, fail on flaky tests, and repeat each. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

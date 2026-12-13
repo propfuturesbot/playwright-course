@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's the theme story from the explanation, for real. The first test signs in and opens the dashboard with consent equals ask, Orderly's switch that shows its cookie banner. It clicks Accept all, which writes a cookie, and checks Dark theme, which goes into local storage. Then it logs both and expects them there."
+  },
+  {
+   "id": "c02",
+   "text": "The second test does no cleanup at all. It first lists the context's cookies and expects none. Then it signs in, opens the same page, and expects the Cookie consent banner to be back, and no theme in local storage."
+  },
+  {
+   "id": "c03",
+   "text": "The third test asks for browser and makes two contexts in it, two rooms in one hotel. Only the admin context signs in. The admin page reaches the dashboard, and the other page is sent to the sign-in page. Its context never had the session cookie."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass. The first test logs theme dark, and the session and consent cookies. The second starts with an empty cookie list, and the theme is null. Nothing was tidied up. The second test simply got a fresh context. And the two contexts in one browser stayed apart."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Every test gets a fresh browser context. Cookies and storage stay inside their context. Many contexts can share one browser. And starting fresh beats cleaning up."
+  },
+  {
+   "id": "c07",
+   "text": "Next, workers are operating-system processes. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

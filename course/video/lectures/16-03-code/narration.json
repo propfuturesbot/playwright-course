@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Which Chromium actually runs your tests? This config asks it twice. Both projects use the Desktop Chrome device. The first, shell, changes nothing else, so it gets the default."
+  },
+  {
+   "id": "c02",
+   "text": "The second project adds one line: channel chromium. That opts in to the new headless mode, which runs the full Chrome for Testing build instead of the lightweight shell."
+  },
+  {
+   "id": "c03",
+   "text": "The test opens Orderly's sign-in page, logs the browser version, and logs the brands the browser reports to the page. It expects the HeadlessChrome brand in the shell project, and only there."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Same version number in both projects. But the shell project's brands include HeadlessChrome. That's the headless shell, the default for headless runs. The new headless project reports just Chromium. A different binary, picked by one channel line."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Headless runs use the lightweight headless shell by default. Channel chromium opts in to the new headless mode. Chrome and Edge are branded channels you choose on purpose. And keep the default unless you need the real browser your users run."
+  },
+  {
+   "id": "c07",
+   "text": "Next, devices and mobile emulation. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

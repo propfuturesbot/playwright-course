@@ -1,0 +1,112 @@
+{
+ "lecture": "18-01",
+ "title": "The timeout map",
+ "file": "clocks.spec.ts",
+ "code_from": "course/lessons/18-01-the-timeout-map/clocks.spec.ts",
+ "voice": "lectures/18-01-code/voice",
+ "narration": "lectures/18-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/18-01/run/run.mp4",
+   "terminal": "lectures/18-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 5,
+     "text": "each error names the clock",
+     "note": "fails on purpose"
+    },
+    {
+     "line": 17,
+     "text": "'orderly.delay', '2000'",
+     "note": "planted delay"
+    },
+    {
+     "line": 20,
+     "text": "toHaveText",
+     "note": "default 5 seconds"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 23,
+   "showLines": 40,
+   "marks": [
+    {
+     "line": 32,
+     "text": "{ timeout: 1_000 }",
+     "note": "an action clock"
+    },
+    {
+     "line": 39,
+     "text": "waitForURL('**/reports', { timeout: 2_000 })",
+     "note": "a navigation clock"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 40,
+   "showLines": 53,
+   "marks": [
+    {
+     "line": 43,
+     "text": "test.setTimeout(3_000)",
+     "note": "the test clock"
+    },
+    {
+     "line": 51,
+     "text": "{ timeout: 10_000 }",
+     "note": "longer than the test"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "The timeout map",
+   "points": [
+    "Test: 30 seconds, and it includes hooks",
+    "Expect: 5 seconds per assertion",
+    "Action and navigation: none by default",
+    "Read the error to see which clock ran out"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "test.setTimeout, test.slow and timeouts for hooks and fixtures"
+  }
+ ],
+ "record": {
+  "args": [],
+  "cmd": "npx playwright test",
+  "expect_fail": true
+ }
+}

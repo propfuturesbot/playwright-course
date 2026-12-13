@@ -1,0 +1,117 @@
+{
+ "lecture": "21-09",
+ "title": "When to mock and when not to",
+ "file": "mock-the-vendors.spec.ts",
+ "code_from": "course/lessons/21-09-when-to-mock-and-when-not-to/mock-the-vendors.spec.ts",
+ "voice": "lectures/21-09-code/voice",
+ "narration": "lectures/21-09-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/21-09/run/run.mp4",
+   "terminal": "lectures/21-09/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 6,
+     "text": "createWorkspace(page.request)",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 13,
+     "text": "route.fulfill",
+     "note": "a fixed answer"
+    },
+    {
+     "line": 23,
+     "text": "status: 503",
+     "note": "the vendor is down"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 24,
+   "showLines": 48,
+   "marks": [
+    {
+     "line": 28,
+     "text": "page.on('response'",
+     "note": "watch what's real"
+    },
+    {
+     "line": 30,
+     "text": "!path.includes('/widgets/')",
+     "note": "Orderly's own calls"
+    },
+    {
+     "line": 46,
+     "text": "toContainText('60')",
+     "note": "from the real API"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 48,
+   "showLines": 65,
+   "marks": [
+    {
+     "line": 54,
+     "text": "route.fetch()",
+     "note": "the real response"
+    },
+    {
+     "line": 56,
+     "text": "json.temperatureC = 41",
+     "note": "change one field"
+    },
+    {
+     "line": 64,
+     "text": "Cloudy in Northbridge",
+     "note": "the rest stays real"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Where to draw the line",
+   "points": [
+    "Mock the vendors you don't control",
+    "Keep Orderly's own API real",
+    "Patch a real response for one edge case",
+    "A HAR helps when responses are big or many"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: network control"
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "lecture": "20-01",
+ "title": "storageState: log in once, reuse everywhere",
+ "file": "storage-state.spec.ts",
+ "code_from": "course/lessons/20-01-storagestate-log-in-once-reuse-everywhere/storage-state.spec.ts",
+ "voice": "lectures/20-01-code/voice",
+ "narration": "lectures/20-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/20-01/run/run.mp4",
+   "terminal": "lectures/20-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 7,
+     "text": "playwright/.auth/signed-in.json",
+     "note": "kept out of git"
+    },
+    {
+     "line": 12,
+     "text": "mode: 'serial'",
+     "note": "save comes first"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 12,
+   "showLines": 27,
+   "marks": [
+    {
+     "line": 18,
+     "text": "name: 'Sign in'",
+     "note": "the form, once"
+    },
+    {
+     "line": 21,
+     "text": "storageState({ path: authFile })",
+     "note": "save the state"
+    },
+    {
+     "line": 26,
+     "text": "orderly_session",
+     "note": "the session cookie"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 27,
+   "showLines": 45,
+   "marks": [
+    {
+     "line": 30,
+     "text": "test.use({ storageState: authFile })",
+     "note": "load it"
+    },
+    {
+     "line": 33,
+     "text": "page.goto('/dashboard')",
+     "note": "no login form"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "storageState",
+   "points": [
+    "Log in once and save the state to a file",
+    "storageState loads it into every new context",
+    "Cookies, local storage and IndexedDB",
+    "Keep playwright/.auth out of git"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "The setup project, and why not globalSetup"
+  }
+ ]
+}

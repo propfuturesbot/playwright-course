@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Let's open a drawer or two for real. Test dot use at the top sets options for every test in this file. From the emulation drawer, the locale, German, and a viewport of ten twenty-four by seven hundred. From the network drawer, extra HTTP headers: every request carries an x orderly suite header."
+  },
+  {
+   "id": "c02",
+   "text": "The first test asks for base URL, from the basic drawer, and logs it. That's why page dot goto can just say slash login. Then it reads navigator dot language and the viewport size from the page, and expects German and our size. Last, it takes the real request behind the response and reads our header off it."
+  },
+  {
+   "id": "c03",
+   "text": "The second test opens the other drawer. Action timeout, navigation timeout and headless are fixtures too, so a test can ask for them. It logs them and expects both timeouts to be zero. Zero means no timeout of their own."
+  },
+  {
+   "id": "c04",
+   "text": "And the interview question. Does a context you make yourself get these options? This test makes one with browser dot new context, opens the sign-in page, and expects the language to still be German."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Three passes. The log shows the base URL, German and ten twenty-four by seven hundred, and our header on the request. Both timeouts are zero, and headless is true. And the context we made ourselves is German too, with the same viewport, because contexts from the runner's browser fixture inherit use."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Basic holds the base URL and storage state. Emulation holds locale, viewport and friends. Network holds headers, HTTPS errors and offline. And recording and other hold trace, screenshots, video, timeouts and headless."
+  },
+  {
+   "id": "c08",
+   "text": "Next, three scopes: global, project and test dot use. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

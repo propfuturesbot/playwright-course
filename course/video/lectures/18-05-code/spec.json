@@ -1,0 +1,139 @@
+{
+ "lecture": "18-05",
+ "title": "retryStrategy and conditional retry rules",
+ "file": "retry-rules.config.ts",
+ "code_from": "course/lessons/18-05-retrystrategy-and-conditional-retry-rules/retry-rules.config.ts",
+ "voice": "lectures/18-05-code/voice",
+ "narration": "lectures/18-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/18-05/run/run.mp4",
+   "terminal": "lectures/18-05/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/18-05-retrystrategy-and-conditional-retry-rules/retry-rules.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 3,
+     "text": "the largest count",
+     "note": "which rule wins"
+    },
+    {
+     "line": 8,
+     "text": "workers: 1",
+     "note": "one worker"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 8,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 11,
+     "text": "{ count: 1 }",
+     "note": "any failure"
+    },
+    {
+     "line": 15,
+     "text": "Target crashed",
+     "note": "a crash"
+    },
+    {
+     "line": 18,
+     "text": "/503 Service Unavailable/",
+     "note": "the server restarting"
+    },
+    {
+     "line": 21,
+     "text": "retryStrategy: 'deferred'",
+     "note": "retries go last"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 21,
+   "showLines": 36,
+   "marks": [
+    {
+     "line": 23,
+     "text": "baseURL",
+     "note": "Orderly on 4100"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 36,
+   "focus": [
+    17,
+    18
+   ],
+   "method": {
+    "signature": "test('the server answers 503 twice', ...)",
+    "text": "Orderly's fail switch answers 503 on the first two attempts, so the third attempt passes."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 36,
+   "focus": [
+    11,
+    11
+   ],
+   "method": {
+    "signature": "test('a real bug fails every time', ...)",
+    "text": "A planted wrong title stands in for a product bug; a third test just opens the locators page."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Conditional retries",
+   "points": [
+    "retries can be a list of rules",
+    "A condition is a regex on the error",
+    "The largest matching count applies",
+    "deferred: retries wait for untried tests"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "failOnFlakyTests and repeatEach"
+  }
+ ],
+ "record": {
+  "config": "course/lessons/18-05-retrystrategy-and-conditional-retry-rules/retry-rules.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/18-05-retrystrategy-and-conditional-retry-rules/retry-rules.config.ts",
+  "expect_fail": true
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Logging in through the form before every test is slow, and it tests the login form hundreds of times. So we'll log in once. The state goes to a file under playwright slash dot auth, a folder that's in our git ignore, because it holds a live session. The file runs in order, so the save comes first. Next lecture moves that save into a setup project."
+  },
+  {
+   "id": "c02",
+   "text": "The first test signs in through Orderly's form: email, password, Sign in, and it waits for the dashboard. Then page dot context dot storage state, with a path, writes the context's cookies and storage to that file. We read the file back and log the cookie names, and expect Orderly's session cookie, orderly session."
+  },
+  {
+   "id": "c03",
+   "text": "Now the reuse. Inside this describe, test dot use sets storage state to that file. So every new context these tests get starts with the saved session. The first opens the dashboard, the second the customers page, and neither touches the login form."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Three passed. The log says saved cookies: orderly session. And in the recording, only the first test shows the login form. The next two land straight on the dashboard and the customers page, already signed in, each in its own fresh context."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Log in once and save the state to a file. The storage state option loads it into every new context. It covers cookies, local storage and IndexedDB. And keep playwright slash dot auth out of git."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the setup project, and why not global setup. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

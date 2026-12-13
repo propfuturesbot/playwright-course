@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Look at the first line of this test. It builds a locator for the first name in the Customers table: the table, its rows, the row at index one, which is the first row under the header, and that row's header cell. And the page isn't even open yet. That's fine, because a locator is a description. Nothing is searched until we use it."
+  },
+  {
+   "id": "c02",
+   "text": "Now the test makes a fresh workspace, so the seed data is always the same, signs in, and opens the customers page. The first name is Avery Abbot. Then it clicks the Name column header, and the table re-renders in the other order. Same locator, but it searches again, and now the first name is Jonas Lowry. No stale reference, no error."
+  },
+  {
+   "id": "c03",
+   "text": "The second test opens the same page. This locator describes every button whose name starts with Actions for. There's one in each row, and the test expects ten of them."
+  },
+  {
+   "id": "c04",
+   "text": "To act, we narrow it down. Take the row whose name has Avery Abbot in it, then the Actions button inside that row, and click it. Pick Edit from the menu, and the page goes to that customer's edit page."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Both pass. The same locator found Avery Abbot, and after the sort, Jonas Lowry. The second test counted ten Actions buttons, and opened the edit page for the one row it narrowed down to."
+  },
+  {
+   "id": "c07",
+   "text": "Now let's click the locator that matches ten buttons. Playwright refuses: a strict mode violation, the locator resolved to ten elements, and it lists them, Avery Abbot, Avery Calloway, and so on. An action needs exactly one element."
+  },
+  {
+   "id": "c08",
+   "text": "Put it back."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. A locator is a description of how to find an element. It searches the page each time you use it. That's why a re-render can't make it stale. And an action needs exactly one match."
+  },
+  {
+   "id": "c10",
+   "text": "Next, get by role first, and why. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

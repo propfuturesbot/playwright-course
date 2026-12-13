@@ -1,0 +1,121 @@
+{
+ "lecture": "13-03",
+ "title": "A tour of the use options",
+ "file": "use-drawers.spec.ts",
+ "code_from": "course/lessons/13-03-a-tour-of-the-use-options/use-drawers.spec.ts",
+ "voice": "lectures/13-03-code/voice",
+ "narration": "lectures/13-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/13-03/run/run.mp4",
+   "terminal": "lectures/13-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 6,
+     "text": "locale: 'de-DE'",
+     "note": "emulation drawer"
+    },
+    {
+     "line": 9,
+     "text": "extraHTTPHeaders",
+     "note": "network drawer"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 10,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 17,
+     "text": "${baseURL}",
+     "note": "basic drawer"
+    },
+    {
+     "line": 27,
+     "text": ".headerValue('x-orderly-suite')",
+     "note": "on the real request"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 30,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 33,
+     "text": "actionTimeout",
+     "note": "the other drawer"
+    },
+    {
+     "line": 40,
+     "text": "toBe(0)",
+     "note": "zero means none"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 42,
+   "showLines": 55,
+   "marks": [
+    {
+     "line": 47,
+     "text": "browser.newContext()",
+     "note": "our own context"
+    },
+    {
+     "line": 53,
+     "text": "toBe('de-DE')",
+     "note": "still German"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "The use drawers",
+   "points": [
+    "Basic: baseURL and storage state",
+    "Emulation: locale, viewport and friends",
+    "Network: headers, HTTPS, offline",
+    "Recording and other: trace, timeouts, headless"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Three scopes: global, project and test.use"
+  }
+ ]
+}

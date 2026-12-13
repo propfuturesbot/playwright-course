@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's the first test. It signs in as Orderly's admin through the API, and opens the waiting page in the playground. The Confirm booking button is switched off for the first three seconds after the page loads, and the test checks exactly that: it expects the button to be disabled."
+  },
+  {
+   "id": "c02",
+   "text": "Now the click. There's no sleep here, and no wait call. The click itself waits until the button is enabled, and only then clicks. Then the assertion expects Booking confirmed to be visible, and it waits as well, until the text shows up."
+  },
+  {
+   "id": "c03",
+   "text": "The second test asks for page and for context, the browser context this test runs in. The other test signed in, but this context has no cookies at all. So when it opens the dashboard, Orderly sends it to the sign-in page. Every test starts clean."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass. The first test saw the button disabled, clicked it once it was ready, and found Booking confirmed. The second one started with an empty context and landed on the sign-in page."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Actions wait for the element on their own. Web-first assertions wait too. Every test gets a fresh browser context. And there are no sleeps in the test."
+  },
+  {
+   "id": "c07",
+   "text": "Next, the interview corner on web and test automation basics. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

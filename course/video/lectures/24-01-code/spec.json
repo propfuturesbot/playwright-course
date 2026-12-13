@@ -1,0 +1,112 @@
+{
+ "lecture": "24-01",
+ "title": "What automated accessibility checks can and cannot find",
+ "file": "what-a-machine-sees.spec.ts",
+ "code_from": "course/lessons/24-01-what-automated-accessibility-checks-can-and-cannot-find/what-a-machine-sees.spec.ts",
+ "voice": "lectures/24-01-code/voice",
+ "narration": "lectures/24-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/24-01/run/run.mp4",
+   "terminal": "lectures/24-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 6,
+     "text": "/^- button \".+\"/",
+     "note": "a button with a name"
+    },
+    {
+     "line": 19,
+     "text": "button.ariaSnapshot()",
+     "note": "what a screen reader gets"
+    },
+    {
+     "line": 21,
+     "text": "toMatch(named)",
+     "note": "every button named"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 23,
+   "showLines": 36,
+   "marks": [
+    {
+     "line": 29,
+     "text": "<svg width=\"16\" height=\"16\"></svg>",
+     "note": "only an icon"
+    },
+    {
+     "line": 35,
+     "text": "not.toMatch(named)",
+     "note": "no name at all"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 36,
+   "showLines": 56,
+   "marks": [
+    {
+     "line": 46,
+     "text": "toMatchAriaSnapshot",
+     "note": "the order, recorded"
+    },
+    {
+     "line": 51,
+     "text": "button \"Place order\"",
+     "note": "in this order"
+    },
+    {
+     "line": 55,
+     "text": "needs a person",
+     "note": "the judgement"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Machine checks and people",
+   "points": [
+    "A machine finds missing names every time",
+    "It records order and structure",
+    "It can't judge whether they make sense",
+    "Pair scans with manual checks and real users"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Your first scan with axe core"
+  }
+ ]
+}

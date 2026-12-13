@@ -1,0 +1,150 @@
+{
+ "lecture": "26-02",
+ "title": "Status codes, headers and JSON",
+ "file": "responses.spec.ts",
+ "code_from": "course/lessons/26-02-status-codes-headers-and-json/responses.spec.ts",
+ "voice": "lectures/26-02-code/voice",
+ "narration": "lectures/26-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/26-02/run/run.mp4",
+   "terminal": "lectures/26-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 8,
+     "text": "const bearer",
+     "note": "a token header"
+    },
+    {
+     "line": 13,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 15,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 25,
+     "text": "toBe(201)",
+     "note": "the stamp"
+    },
+    {
+     "line": 28,
+     "text": "content-type",
+     "note": "the label"
+    },
+    {
+     "line": 30,
+     "text": "headers['location']",
+     "note": "where it lives"
+    },
+    {
+     "line": 32,
+     "text": "toMatchObject",
+     "note": "the letter"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 37,
+   "showLines": 54,
+   "marks": [
+    {
+     "line": 45,
+     "text": "toBe(401)",
+     "note": "who are you?"
+    },
+    {
+     "line": 51,
+     "text": "toBe(403)",
+     "note": "not allowed"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 54,
+   "showLines": 87,
+   "marks": [
+    {
+     "line": 69,
+     "text": "toBe(409)",
+     "note": "clashes with a record"
+    },
+    {
+     "line": 77,
+     "text": "toBe(422)",
+     "note": "invalid data"
+    },
+    {
+     "line": 82,
+     "text": "fields: { tier",
+     "note": "names the field"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 87,
+   "showLines": 96,
+   "marks": [
+    {
+     "line": 94,
+     "text": "toBe('\"1\"')",
+     "note": "a version tag"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Reading a response",
+   "points": [
+    "Status: the family, then the exact code",
+    "Headers: content type, location, ETag",
+    "Body: named fields, and the failing field",
+    "401 is who are you, 403 is not allowed"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "How APIs know who you are: auth schemes"
+  }
+ ]
+}

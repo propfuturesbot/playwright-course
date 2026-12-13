@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's the line in code. Before each test, we make a fresh workspace and sign in as its admin. Then the first test fakes two vendors. The rates service gets a fixed answer, USD to EUR at one point two three four five. And the weather service is down today, so it answers five oh three."
+  },
+  {
+   "id": "c02",
+   "text": "Everything else goes to the real Orderly server. A response listener collects every API call that isn't a widget, so we can see what stayed real. Then we open the dashboard. The rates panel shows our fixed rate, the weather panel says it's unavailable, and the Customers number shows sixty, straight from Orderly's own API."
+  },
+  {
+   "id": "c03",
+   "text": "The second test is the smaller intervention. Route fetch gets the real weather response, we change one field, the temperature, to forty-one, and fulfill with the rest untouched. So the panel shows forty-one degrees, and Cloudy in Northbridge is still the real server's text."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass. The terminal lists the API calls that reached the real Orderly server, like customers, orders and tasks, each with its real status. The widgets were faked, Orderly wasn't."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Mock the vendors you don't control. Keep Orderly's own API real, because that's the product under test. Patch a real response when you need one edge case. And reach for a HAR when responses are big or many."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the interview corner on network control. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

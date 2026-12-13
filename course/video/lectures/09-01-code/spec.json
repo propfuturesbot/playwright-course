@@ -1,0 +1,151 @@
+{
+ "lecture": "09-01",
+ "title": "The six actionability checks",
+ "file": "six-checks.spec.ts",
+ "code_from": "course/lessons/09-01-the-six-actionability-checks/six-checks.spec.ts",
+ "voice": "lectures/09-01-code/voice",
+ "narration": "lectures/09-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/09-01/run/run.mp4",
+   "terminal": "lectures/09-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 10,
+     "text": "/playground/waiting",
+     "note": "timers start on load"
+    },
+    {
+     "line": 19,
+     "text": "toBeDisabled()",
+     "note": "Enabled check is shut"
+    },
+    {
+     "line": 21,
+     "text": "await confirm.click();",
+     "note": "waits until enabled"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 23,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 28,
+     "text": "'Claim reward'",
+     "note": "slides in for a second"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 30,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 35,
+     "text": "getByTestId('cover-overlay')",
+     "note": "something in the way"
+    },
+    {
+     "line": 37,
+     "text": "'Send report'",
+     "note": "waits for the click to land"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 39,
+   "showLines": 51,
+   "marks": [
+    {
+     "line": 45,
+     "text": "toHaveAttribute('inert', '')",
+     "note": "the region is frozen"
+    },
+    {
+     "line": 48,
+     "text": "nickname.fill('Robin')",
+     "note": "waits to be typed in"
+    },
+    {
+     "line": 50,
+     "text": "not.toHaveAttribute('inert')",
+     "note": "no longer inert"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "  await confirm.click();",
+    "  await confirm.click({ timeout: 1000 });"
+   ],
+   "showLines": 51,
+   "marks": [
+    {
+     "line": 21,
+     "text": "{ timeout: 1000 }",
+     "note": "less time than needed"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "  await confirm.click({ timeout: 1000 });",
+    "  await confirm.click();"
+   ],
+   "showLines": 51
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Actionability checks",
+   "points": [
+    "Visible, Stable, Receives Events, Enabled",
+    "Editable and Not Inert for typing",
+    "The action waits; you write no waits",
+    "A timeout names the check that failed"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Which action waits for what"
+  }
+ ]
+}

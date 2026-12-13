@@ -1,0 +1,107 @@
+{
+ "lecture": "16-01",
+ "title": "What a project is",
+ "file": "projects.config.ts",
+ "code_from": "course/lessons/16-01-what-a-project-is/projects.config.ts",
+ "voice": "lectures/16-01-code/voice",
+ "narration": "lectures/16-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/16-01/run/run.mp4",
+   "terminal": "lectures/16-01/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/16-01-what-a-project-is/projects.config.ts"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 7,
+     "text": "workers: 1",
+     "note": "one at a time"
+    },
+    {
+     "line": 9,
+     "text": "baseURL",
+     "note": "shared by all"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 10,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 12,
+     "text": "name: 'desktop'",
+     "note": "a name"
+    },
+    {
+     "line": 17,
+     "text": "devices['Pixel 5']",
+     "note": "a phone"
+    },
+    {
+     "line": 21,
+     "text": "locale: 'de-DE'",
+     "note": "German settings"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 23,
+   "focus": [
+    10,
+    23
+   ],
+   "method": {
+    "signature": "test('the order form opens', async ({ page }, testInfo) => { ... })",
+    "text": "order-form.spec.ts signs in, opens the new order form and logs testInfo.project.name, the width and the language."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Projects",
+   "points": [
+    "A project is a name plus a configuration",
+    "One test file, no copies",
+    "Three matching projects, three runs",
+    "--project picks just one"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Cross-browser runs"
+  }
+ ],
+ "record": {
+  "config": "course/lessons/16-01-what-a-project-is/projects.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/16-01-what-a-project-is/projects.config.ts",
+  "expect_fail": false
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Five tests in one file, and one worker. Test dot describe dot configure gives this file one retry. By default, failing tests aren't retried at all. The before all hook prints the process id of the worker it runs in. And before each test, we print its title, which attempt this is, and the process id again."
+  },
+  {
+   "id": "c02",
+   "text": "Tests one, two, four and five just check the locators page. Test three is planted for this lecture. On the first attempt, when test info dot retry is zero, it expects a wrong title, so it fails. On the retry it expects the real one."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "Follow the process ids. The first worker runs before all, then one, two, and three, which fails. Then a new process id appears. The old worker was thrown away with its browser, a new one started, and before all ran again. The new worker starts with test three, attempt two, which passes, then runs four and five. The summary says one flaky, four passed."
+  },
+  {
+   "id": "c05",
+   "text": "So, remember. When a test fails, Playwright throws away the whole worker process and its browser. A new worker starts, and before all runs again in it. With retries on, the new worker starts with the failed test. And retries are off by default."
+  },
+  {
+   "id": "c06",
+   "text": "Next up, passed, flaky and failed: reading retry results. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

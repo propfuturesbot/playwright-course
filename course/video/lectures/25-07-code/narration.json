@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A real WebView2 app needs Windows, so here a plain Chromium plays the app. The address points at a debugging port, nine three three three. The test starts Chromium itself, not through Playwright, with that remote debugging port and its own user data folder, the same way a WebView2 app gets started for testing."
+  },
+  {
+   "id": "c02",
+   "text": "Then we wait until the app answers on its debugging port, polling the json version address. Once it does, chromium dot connect over CDP attaches to the browser. Playwright didn't launch it; it just connects."
+  },
+  {
+   "id": "c03",
+   "text": "From there it's the app's own window: the first context and its first page. We open Orderly's sign-in page and expect the Sign in heading. Then we close the connection, and finally we kill the app."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "It passes, and the terminal prints the browser version it connected to. There's no page video here, because the browser belongs to the app, not to the test runner. Selenium Grid has no run in this lecture; it's one environment variable pointing at a Selenium four hub, for Chrome or Edge only."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. A WebView2 app is started with a debugging port. Connect over CDP and take the first context and first page. Give each parallel instance its own user data folder. And grid support means Selenium four, Chrome or Edge, and it's experimental."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the interview corner on advanced browser features. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

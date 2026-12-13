@@ -1,0 +1,112 @@
+{
+ "lecture": "02-06",
+ "title": "How Playwright's approach differs from Selenium and Cypress",
+ "file": "auto-wait.spec.ts",
+ "code_from": "course/lessons/02-06-how-playwright-s-approach-differs-from-selenium-and-cypress/auto-wait.spec.ts",
+ "voice": "lectures/02-06-code/voice",
+ "narration": "lectures/02-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/02-06/run/run.mp4",
+   "terminal": "lectures/02-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 12,
+     "text": "signIn(page, admin)",
+     "note": "signed in through the API"
+    },
+    {
+     "line": 13,
+     "text": "/playground/waiting",
+     "note": "the waiting page"
+    },
+    {
+     "line": 19,
+     "text": "toBeDisabled()",
+     "note": "switched off at first"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 19,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 22,
+     "text": "await confirm.click();",
+     "note": "no wait of our own"
+    },
+    {
+     "line": 25,
+     "text": "toBeVisible()",
+     "note": "this waits too"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 26,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 30,
+     "text": "context",
+     "note": "this test's own context"
+    },
+    {
+     "line": 33,
+     "text": "toEqual([])",
+     "note": "no cookies at all"
+    },
+    {
+     "line": 36,
+     "text": "/\\/login/",
+     "note": "sent to sign in"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Playwright's approach",
+   "points": [
+    "Actions wait for the element on their own",
+    "Web-first assertions wait too",
+    "Every test gets a fresh browser context",
+    "No sleeps in the test"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: web and test automation basics"
+  }
+ ]
+}

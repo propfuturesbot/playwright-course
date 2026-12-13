@@ -1,0 +1,117 @@
+{
+ "lecture": "17-01",
+ "title": "Browser contexts: the unit of isolation",
+ "file": "fresh-context.spec.ts",
+ "code_from": "course/lessons/17-01-browser-contexts-the-unit-of-isolation/fresh-context.spec.ts",
+ "voice": "lectures/17-01-code/voice",
+ "narration": "lectures/17-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/17-01/run/run.mp4",
+   "terminal": "lectures/17-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 14,
+     "text": "?consent=ask",
+     "note": "show the banner"
+    },
+    {
+     "line": 15,
+     "text": "'Accept all'",
+     "note": "a cookie"
+    },
+    {
+     "line": 16,
+     "text": "'Dark theme'",
+     "note": "local storage"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 25,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 30,
+     "text": "toEqual([])",
+     "note": "no cookies at all"
+    },
+    {
+     "line": 35,
+     "text": "'Cookie consent'",
+     "note": "banner is back"
+    },
+    {
+     "line": 41,
+     "text": "toBeNull()",
+     "note": "no theme"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 42,
+   "showLines": 59,
+   "marks": [
+    {
+     "line": 45,
+     "text": "browser.newContext()",
+     "note": "two rooms"
+    },
+    {
+     "line": 51,
+     "text": "signIn(adminPage, admin)",
+     "note": "only one signs in"
+    },
+    {
+     "line": 56,
+     "text": "/\\/login/",
+     "note": "the other is a guest"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Browser contexts",
+   "points": [
+    "Every test gets a fresh context",
+    "Cookies and storage stay in their context",
+    "Many contexts share one browser",
+    "Start fresh instead of cleaning up"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Workers are operating-system processes"
+  }
+ ]
+}

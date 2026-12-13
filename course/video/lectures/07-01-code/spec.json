@@ -1,0 +1,166 @@
+{
+ "lecture": "07-01",
+ "title": "What a locator really is",
+ "file": "locator.spec.ts",
+ "code_from": "course/lessons/07-01-what-a-locator-really-is/locator.spec.ts",
+ "voice": "lectures/07-01-code/voice",
+ "narration": "lectures/07-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/07-01/run/run.mp4",
+   "terminal": "lectures/07-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 10,
+     "text": "const firstName = page",
+     "note": "before the page opens"
+    },
+    {
+     "line": 13,
+     "text": ".nth(1)",
+     "note": "the first data row"
+    },
+    {
+     "line": 14,
+     "text": "getByRole('rowheader')",
+     "note": "the name cell"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 14,
+   "showLines": 27,
+   "marks": [
+    {
+     "line": 16,
+     "text": "createWorkspace(request)",
+     "note": "a fresh seed"
+    },
+    {
+     "line": 19,
+     "text": "'Avery Abbot'",
+     "note": "first by name"
+    },
+    {
+     "line": 22,
+     "text": "name: 'Name', exact: true",
+     "note": "sort the other way"
+    },
+    {
+     "line": 26,
+     "text": "'Jonas Lowry'",
+     "note": "same locator, new row"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 27,
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 38,
+     "text": "page.getByRole('button', {",
+     "note": "one description"
+    },
+    {
+     "line": 41,
+     "text": "toHaveCount(10)",
+     "note": "ten matches"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 41,
+   "showLines": 50,
+   "marks": [
+    {
+     "line": 45,
+     "text": "{ name: /Avery Abbot/ }",
+     "note": "narrow to one row"
+    },
+    {
+     "line": 48,
+     "text": "'menuitem', { name: 'Edit' }",
+     "note": "the row's menu"
+    },
+    {
+     "line": 49,
+     "text": "/edit$/",
+     "note": "that customer's edit page"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "  await expect(actions).toHaveCount(10);",
+    "  await actions.click();"
+   ],
+   "showLines": 50,
+   "marks": [
+    {
+     "line": 41,
+     "text": "actions.click()",
+     "note": "act on ten matches"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "  await actions.click();",
+    "  await expect(actions).toHaveCount(10);"
+   ],
+   "showLines": 50
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "A locator",
+   "points": [
+    "A description of how to find an element",
+    "It searches the page each time you use it",
+    "A re-render can't make it stale",
+    "An action needs exactly one match"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "getByRole first, and why"
+  }
+ ]
+}

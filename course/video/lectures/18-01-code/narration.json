@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Four tests, and every one of them fails on purpose. Each runs out a different clock, so we can read what each error says. They all sign in first. The first test plants Orderly's delay switch, so every API call of the page answers two seconds late. Then it expects the report status to say Ready, with no timeout of its own. That's the expect clock: five seconds by default."
+  },
+  {
+   "id": "c02",
+   "text": "The second test is the action clock. The test runner gives actions no timeout by default, so this click gets one second of its own. The Confirm booking button is only enabled after three seconds. The third test is the navigation clock, also off by default. Wait for URL gets two seconds to reach a reports page that the dashboard never opens."
+  },
+  {
+   "id": "c03",
+   "text": "And the fourth is the test clock. Thirty seconds by default, here three, with test dot set timeout. The same slow report, but now the assertion is allowed ten seconds. The test only has three, so which clock wins?"
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Four failed, just as planned. Now read the errors. The first: to have text failed, received Report status: Running, timeout five thousand milliseconds. That's the expect clock. The second: locator dot click, timeout one thousand milliseconds exceeded, and the call log says element is not enabled. The third: page dot wait for URL, timeout two thousand milliseconds exceeded. And the fourth starts with test timeout of three thousand milliseconds exceeded. The test clock ran out first, even though the assertion still had time."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The test clock is thirty seconds, and everything in the test counts against it. The expect clock is five seconds per assertion. Actions and navigation have no clock of their own unless you set one. And before you raise a timeout, read the error. It tells you which clock ran out."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, test dot set timeout, test dot slow, and timeouts for hooks and fixtures. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

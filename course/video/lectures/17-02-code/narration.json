@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's the shortcut everyone tries. A counter at the top of the spec file, let counter equal zero. It looks like every test in the file shares it. The comment says otherwise, so let's prove it."
+  },
+  {
+   "id": "c02",
+   "text": "A loop makes four tests. Each one adds one to the counter, then logs three things: the worker index from test info, the process id from Node's process object, and the counter. Then it opens the locators page and checks the heading, so there's something to watch."
+  },
+  {
+   "id": "c03",
+   "text": "The config for this run sets workers to two, and fully parallel to true, so even tests from this one file get spread over both workers. Without a workers setting, you'd get half your CPU cores."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Running four tests using two workers. Look at the log lines. There are two different process ids, one per worker. And the counter goes one, then two, in each worker. It never reaches four. Each worker is a separate operating-system process, with its own copy of that counter."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Each worker is its own operating-system process, with its own browser. A variable at the top of a file is a fresh copy in every worker. Workers never share memory, so don't pass data that way. And the default is half your CPU cores, unless you set workers yourself."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, files in parallel, tests in order, and fully parallel. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
