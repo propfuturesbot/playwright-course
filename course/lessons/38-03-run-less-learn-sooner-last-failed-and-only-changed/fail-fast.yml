@@ -1,0 +1,33 @@
+# Two steps from https://playwright.dev/docs/ci (Fail-Fast),
+# in the course workflow. Changed tests first, then all tests.
+name: Playwright Tests
+on:
+  pull_request:
+    branches: [main, master]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # The full history, so origin/<base> exists to diff.
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install and build Orderly
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run changed tests first
+        if: github.event_name == 'pull_request'
+        run: >-
+          npx playwright test
+          --only-changed=origin/$GITHUB_BASE_REF
+      - name: Run all tests
+        run: npx playwright test

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Quick checks before every commit. Turn it on once per clone
+# (run from the repo root, the path is this folder):
+#   git config core.hooksPath <this lesson folder>/hooks
+# The full gate, smoke tests too, runs on the pull request.
+set -e
+echo "pre-commit: type-check"
+npx tsc -p tsconfig.json --noEmit
+echo "pre-commit: lint"
+npx eslint .
+echo "pre-commit: no focused tests"
+npx playwright test --list --forbid-only > /dev/null
+echo "pre-commit: all good"

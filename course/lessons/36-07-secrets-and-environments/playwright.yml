@@ -1,0 +1,32 @@
+# Secrets live in the repository settings (Settings, Secrets
+# and variables, Actions), never in this file.
+name: Hosted Orderly
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+jobs:
+  hosted:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/setup-node@v6
+      with:
+        node-version: lts/*
+    - run: npm ci
+    # No ORDERLY_URL (variables unset): the config falls back
+    # to a local Orderly, so install it too.
+    - run: npm ci
+      working-directory: app
+    - run: npx playwright install --with-deps chromium
+    - name: Run the hosted tests
+      # Only this step sees the values. GitHub masks them in
+      # the log; a fork's pull request gets empty strings.
+      env:
+        ORDERLY_URL: ${{ vars.ORDERLY_URL }}
+        ORDERLY_ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+        ORDERLY_ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+      run: >-
+        npx playwright test
+        -c course/lessons/36-07-*/secrets.config.ts

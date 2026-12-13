@@ -1,0 +1,33 @@
+# The pull-request gate. Copy to .github/workflows/ to use.
+name: Pull request checks
+on:
+  pull_request:
+    branches: [main, master]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install and build Orderly
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
+      - name: Type-check
+        run: npx tsc -p tsconfig.json --noEmit
+      - name: Lint
+        run: npm run lint
+      - name: Lesson format and architecture rules
+        run: npm run lint:lessons
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Smoke tests (forbidOnly is on in CI)
+        env:
+          LESSON: >-
+            course/lessons/35-03-pre-commit-and-pull-request-checks
+        run: npx playwright test -c "$LESSON/gate.config.ts"

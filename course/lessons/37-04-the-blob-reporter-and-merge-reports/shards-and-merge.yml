@@ -1,0 +1,70 @@
+# Shards write blob reports; one job merges them into one report.
+# To run it, copy this file to .github/workflows/.
+name: Orderly nightly (sharded, one report)
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+env:
+  # The shell expands the globs to this lesson's files.
+  CONFIG: course/lessons/37-04-*/blob.config.ts
+  MERGE_CONFIG: course/lessons/37-04-*/merge.config.ts
+jobs:
+  playwright-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shardIndex: [1, 2, 3, 4]
+        shardTotal: [4]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install and build Orderly
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run shard ${{ matrix.shardIndex }}
+        run: >-
+          npx playwright test -c $CONFIG
+          --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: blob-report-${{ matrix.shardIndex }}
+          path: course/lessons/37-04-*/blob-report
+          retention-days: 1
+
+  merge-reports:
+    if: ${{ !cancelled() }}
+    needs: [playwright-tests]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Download the blob reports
+        uses: actions/download-artifact@v5
+        with:
+          path: all-blob-reports
+          pattern: blob-report-*
+          merge-multiple: true
+      - name: Merge into one HTML report
+        run: >-
+          npx playwright merge-reports -c $MERGE_CONFIG
+          ./all-blob-reports
+      - uses: actions/upload-artifact@v5
+        with:
+          name: html-report--attempt-${{ github.run_attempt }}
+          path: course/lessons/37-04-*/playwright-report
+          retention-days: 14

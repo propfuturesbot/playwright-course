@@ -1,0 +1,22 @@
+# One job: the github reporter annotates each failure once.
+# CI is true on every GitHub runner, so the config picks it.
+name: Playwright Tests
+on:
+  pull_request:
+    branches: [ main, master ]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/setup-node@v6
+      with:
+        node-version: lts/*
+    - run: npm ci
+    - run: npm ci
+      working-directory: app
+    - run: npx playwright install --with-deps
+    - name: Run Playwright tests
+      run: >-
+        npx playwright test
+        -c course/lessons/36-05-*/github.config.ts

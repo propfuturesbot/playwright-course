@@ -1,0 +1,28 @@
+# Every night at 02:00 UTC, and on demand: the whole suite.
+name: Nightly regression
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/setup-node@v6
+      with:
+        node-version: lts/*
+    - run: npm ci
+    - run: npm ci
+      working-directory: app
+    - run: npx playwright install --with-deps
+    - name: Full regression
+      run: >-
+        npx playwright test
+        -c course/lessons/36-08-*/timeouts.config.ts
+    - uses: actions/upload-artifact@v5
+      if: ${{ !cancelled() }}
+      with:
+        name: regression-report
+        path: course/lessons/36-08-*/playwright-report/
+        retention-days: 30

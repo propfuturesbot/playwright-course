@@ -1,0 +1,27 @@
+# Fails the pull request when a doc names a file that is gone.
+# Copy to .github/workflows/ to use.
+name: Docs check
+on:
+  pull_request:
+    branches: [main, master]
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install and build Orderly
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
+      - name: Every file the docs name exists
+        # The file name is unique in the repo, so it is the filter.
+        # The check reads files only: no browser to install.
+        run: >-
+          npx playwright test docs-check.spec.ts
+          --project=chromium
