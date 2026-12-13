@@ -304,10 +304,11 @@ class Job:
             if r.returncode:
                 raise Stop("failed", f"no {src}/{name}", 1)
         meta = json.loads((cs / "cs.json").read_text())
-        cut = meta.get("cut")
-        trim = ["-t", f"{float(cut):.3f}"] if cut else []
-        fade = f",afade=t=out:st={max(0, float(cut) - 0.25):.3f}:d=0.25" if cut else ""
-        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(cs / "explain.mp4"), *trim,
+        cut, start = meta.get("cut"), float(meta.get("start") or 0)  # start: skip CourseSmith's own intro card
+        trim = ["-t", f"{float(cut) - start:.3f}"] if cut else []
+        fade = f",afade=t=out:st={max(0, float(cut) - start - 0.25):.3f}:d=0.25" if cut else ""
+        fade = (",afade=t=in:d=0.2" if start else "") + fade
+        run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.3f}", "-i", str(cs / "explain.mp4"), *trim,
              "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30",
              "-af", "aresample=48000,aformat=channel_layouts=stereo" + fade,
              "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
