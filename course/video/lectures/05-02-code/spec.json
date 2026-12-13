@@ -1,0 +1,111 @@
+{
+ "lecture": "05-02",
+ "title": "Your own workspace, the reset, and the REST API with its OpenAPI page",
+ "file": "workspace-reset.spec.ts",
+ "code_from": "course/lessons/05-02-your-own-workspace-the-reset-and-the-rest-api-with-its-openapi-page/workspace-reset.spec.ts",
+ "voice": "lectures/05-02-code/voice",
+ "narration": "lectures/05-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/05-02/run/run.mp4",
+   "terminal": "lectures/05-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 18,
+   "marks": [
+    {
+     "line": 5,
+     "text": "randomUUID().slice(0, 8)",
+     "note": "a fresh name each run"
+    },
+    {
+     "line": 14,
+     "text": "I accept the terms",
+     "note": "tick the box"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 18,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 24,
+     "text": "of 60 customers",
+     "note": "its own seed data"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 24,
+   "showLines": 32,
+   "marks": [
+    {
+     "line": 27,
+     "text": "page.request.delete",
+     "note": "sends the session cookie"
+    },
+    {
+     "line": 32,
+     "text": "of 59 customers",
+     "note": "one gone"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 32,
+   "showLines": 38,
+   "marks": [
+    {
+     "line": 34,
+     "text": "'/api/test/reset'",
+     "note": "back to the seed"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Your own workspace",
+   "points": [
+    "Sign up for a private workspace with its own seed",
+    "Break the data as much as you like",
+    "One reset puts it back exactly",
+    "The OpenAPI page lists every endpoint"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Built to teach: the buggy build and the switches"
+  }
+ ]
+}

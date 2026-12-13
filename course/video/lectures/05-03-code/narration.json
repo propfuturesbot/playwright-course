@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly can break on purpose, so you can practise on failures. The first test sends a header, x orderly fail, set to 503, to the health endpoint. The answer is a 503, with the error code forced failure. The same header on the login page does nothing: only the API listens to the switches."
+  },
+  {
+   "id": "c02",
+   "text": "The second switch is a delay. With x orderly delay set to 1500, the health call still succeeds, but it takes at least one and a half seconds. That's how we'll test slow pages later."
+  },
+  {
+   "id": "c03",
+   "text": "The third test does it from the web app. Before the page loads, an init script puts orderly dot fail, 500, in local storage, and the app forwards it with every API call. The customers page shows the alert: customers failed to load. Then we remove the switch, press Try again, and Avery Abbot is back."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass. The API failed and slowed down on request, and the page showed its error, then recovered."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The fail header makes an API call fail. The delay header makes it slow. Only the API listens to them. And the web app forwards the same switches from local storage."
+  },
+  {
+   "id": "c07",
+   "text": "That's it for Orderly's tour. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

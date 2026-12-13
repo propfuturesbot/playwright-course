@@ -1,0 +1,112 @@
+{
+ "lecture": "05-03",
+ "title": "Built to teach: the buggy build, delay and fault switches",
+ "file": "switches.spec.ts",
+ "code_from": "course/lessons/05-03-built-to-teach-the-buggy-build-delay-and-fault-switches/switches.spec.ts",
+ "voice": "lectures/05-03-code/voice",
+ "narration": "lectures/05-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/05-03/run/run.mp4",
+   "terminal": "lectures/05-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 8,
+     "text": "'x-orderly-fail': '503'",
+     "note": "fail on purpose"
+    },
+    {
+     "line": 11,
+     "text": "'forced_failure'",
+     "note": "the error code"
+    },
+    {
+     "line": 19,
+     "text": "toBeOK()",
+     "note": "only the API listens"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 20,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 27,
+     "text": "'x-orderly-delay': '1500'",
+     "note": "slow on purpose"
+    },
+    {
+     "line": 30,
+     "text": "toBeGreaterThanOrEqual(1500)",
+     "note": "at least 1.5 seconds"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 31,
+   "showLines": 56,
+   "marks": [
+    {
+     "line": 41,
+     "text": "localStorage.setItem('orderly.fail', '500')",
+     "note": "the switch, from the UI"
+    },
+    {
+     "line": 45,
+     "text": "'Customers failed to load'",
+     "note": "the error state"
+    },
+    {
+     "line": 52,
+     "text": "'Try again'",
+     "note": "switch off, retry"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Breaking Orderly on purpose",
+   "points": [
+    "The fail header makes an API call fail",
+    "The delay header makes it slow",
+    "Only the API listens to the switches",
+    "The web app forwards them from local storage"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "The next section"
+  }
+ ]
+}

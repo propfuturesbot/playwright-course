@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "This test gets its own workspace. It makes a short random id, so every run signs up with a fresh email and workspace name. Then it fills in the sign-up form: name, work email, password, workspace name, ticks I accept the terms, and clicks Create workspace."
+  },
+  {
+   "id": "c02",
+   "text": "The new workspace shows its name, and the customers page says sixty customers. That's a private copy of the seed data, nobody else's."
+  },
+  {
+   "id": "c03",
+   "text": "Now we break it on purpose. Page dot request deletes customer sixty through the API, and it sends the page's session cookie along, so it acts as the person who just signed up. Reload, and the page says fifty-nine."
+  },
+  {
+   "id": "c04",
+   "text": "Then one call to the test reset endpoint puts the workspace back to the exact seed. Reload, and it's sixty again. The second test file reads the OpenAPI document and the API docs page built from it, so you can see every endpoint, including that reset."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run both files."
+  },
+  {
+   "id": "c06",
+   "text": "All passing. A fresh workspace, one customer deleted, the reset, and the API docs page with its customers section."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Sign up for a private workspace with its own seed data. Break the data as much as you like. One reset call puts it back exactly. And the OpenAPI page lists every endpoint."
+  },
+  {
+   "id": "c08",
+   "text": "Next, the buggy build and the switches. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
