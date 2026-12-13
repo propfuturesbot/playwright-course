@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "One prompt, word for word, for two fresh sessions: add a test that a viewer cannot delete a customer. Session A runs on a branch without the handbook, CLAUDE dot md, and the skills. Session B gets the full repo. Same agent, same model, nothing else typed. This is the test we expect from session B."
+  },
+  {
+   "id": "c02",
+   "text": "It imports test from our fixtures. Users creates a fresh, seeded workspace for every test, and customer detail hands over the page object."
+  },
+  {
+   "id": "c03",
+   "text": "The page object holds the locators, assigned in the constructor. Delete customer accepts the native confirm and clicks the button. In Orderly that confirm asks: delete Avery Abbot? This cannot be undone."
+  },
+  {
+   "id": "c04",
+   "text": "Now the test. Sign in as the viewer, open customer one, delete. The screen must say: you do not have permission to do that. Then the API: getting customer one still answers two hundred, and the heading still says Avery Abbot. Proof from the screen, and from the API."
+  },
+  {
+   "id": "c05",
+   "text": "Afterwards, the same checks on both branches: npm run check, the lesson verifier, then the two diffs side by side. Where did the locators go? Where did the data come from? Any fixed waits? What do the assertions prove? Two new cooks, the same order, and only one was shown the kitchen rules."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "It passes. The viewer's delete was refused, and the customer's still there, on screen and in the API."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. One prompt, word for word, in two fresh sessions. Only the rule files differ. Run the same checks on both branches. And compare the diffs: locators, data, waits and assertions."
+  },
+  {
+   "id": "c09",
+   "text": "Next, interview corner: teaching the AI your framework. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

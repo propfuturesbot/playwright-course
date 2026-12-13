@@ -1,0 +1,7 @@
+saucectl run -c .sauce/config.yml --region us-west-1
+14:50:16 INF Running Playwright in Sauce Labs. region=us-west-1 tunnel=
+14:50:18 INF Launching workers. concurrency=1
+14:50:20 INF Suite started. browser=chromium platform="Windows 11" suite="todo on Windows 11 chromium" url=https://app.saucelabs.com/tests/f07071d072b84aabbe38df544f9a6e79
+14:50:37 INF Suite passed. passed=true suite="todo on Windows 11 chromium" url=https://app.saucelabs.com/tests/f07071d072b84aabbe38df544f9a6e79
+  ✔    todo on Windows 11 chromium            18s    passed    chromium 153    Windows 11           1
+  ✔    All suites have passed                 19s

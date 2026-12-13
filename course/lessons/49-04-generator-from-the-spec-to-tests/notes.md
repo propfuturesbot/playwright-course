@@ -46,3 +46,9 @@ None.
   them with what the recorded session writes and show its first run as it happens, pass or fail.
 - Open: the reshaped version uses a page object local to this lesson; switch to the framework's page objects and
   fixtures once the framework part exists.
+
+## Lesson spec for the code walk (added 2026-12-13)
+
+Owner rule: every lecture shows real code and a real run. `framework-rules.spec.ts` checks two framework rules on the files: each generated file starts with `// spec: `, has `// seed: ` and numbered step comments; the reshaped test has no `page.goto(`, `.fill(` or `.click(` and acts through `customerForm.submit(`.
+
+Real result on 2026-12-13: `npx playwright test course/lessons/49-04-generator-from-the-spec-to-tests --project=chromium`: `6 passed (826ms)`.

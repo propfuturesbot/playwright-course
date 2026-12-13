@@ -1,0 +1,5 @@
+Running 2 tests using 2 workers
+  ✓  2 [chrome-latest:Windows 11-browserstack] › course/lessons/43-02-the-sdk-and-browserstack-yml-first-run-and-the-dashboard/todo.spec.ts:5:1 › add a to-do item @external (2.1s)
+  ✓  1 [playwright-webkit-latest:OSX Sequoia-browserstack] › course/lessons/43-02-the-sdk-and-browserstack-yml-first-run-and-the-dashboard/todo.spec.ts:5:1 › add a to-do item @external (2.3s)
+  2 passed (21.5s)
+2026-12-13 14:47:00 - info: View build on BrowserStack dashboard: https://automate.browserstack.com/dashboard/v2/builds/1d9877c4f1c83d8a34f30a0d0e8e86f777b1ec92

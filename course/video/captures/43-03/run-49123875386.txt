@@ -1,0 +1,5 @@
+Running 2 tests using 1 worker
+  ✓  1 [chrome-latest:Windows 11-browserstack] › course/lessons/43-03-browserstack-local-reaching-orderly-on-localhost/orderly-login.spec.ts:6:1 › the sign-in page of Orderly (3.0s)
+  ✓  2 [chrome-latest:Windows 11-browserstack] › course/lessons/43-03-browserstack-local-reaching-orderly-on-localhost/orderly-login.spec.ts:13:1 › a seeded user signs in (2.5s)
+  2 passed (15.1s)
+2026-12-13 14:51:10 - info: View build on BrowserStack dashboard: https://automate.browserstack.com/dashboard/v2/builds/f9bf441535174200cc4e85de2a793841038c290b

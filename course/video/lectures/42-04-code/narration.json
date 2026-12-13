@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Before anyone buys Datadog for Orderly, read the not-included list out loud. Test Impact Analysis leads the pricing page, and it doesn't support Playwright: its list is Jest, Mocha, Cucumber, Cypress and Vitest. There's no free tier, only a trial. The price is per active committer per month: twenty dollars billed annually, twenty-four month to month, twenty-nine on demand. And if you can't use the tracer, there's a fallback: Playwright's JUnit file, uploaded with datadog ci. This test shows what that file really carries."
+  },
+  {
+   "id": "c02",
+   "text": "On GitHub, the workflow uploads it with datadog ci junit upload, service orderly e2e junit, with if always, so a failed run is still sent. Note the names: the upload reads DATADOG API KEY and DATADOG SITE, not the tracer's DD names. In our real run, the upload step said: uploaded one file, and synced the git metadata."
+  },
+  {
+   "id": "c03",
+   "text": "The test runs junit config: the same three Orderly tests as 42.2, written to a JUnit file. It runs them as a child process, and blanks CI so the Orderly already on port forty-one hundred is reused. Then it reads the XML."
+  },
+  {
+   "id": "c04",
+   "text": "Three tests, no failures, three test cases, and a real test name. And no trace. Names, times and pass or fail: that's all the fallback sends. No traces, and none of the advanced features. Reading the not-included list on the box, before you pay."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "It passes. The JUnit file holds three test cases and their results, and nothing more."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Test Impact Analysis doesn't support Playwright. There's no free tier, and it's twenty to twenty-nine dollars per committer per month. The JUnit fallback sends names, times and results only. And the upload reads its own key names."
+  },
+  {
+   "id": "c08",
+   "text": "Next, interview corner: test observability. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Init agents writes files into your repo, so we ran it in two empty folders and kept what it wrote, byte for byte. Loop equals claude printed: specs README, directory for test plans; seed dot spec, default environment seed file; three agent definitions; and dot mcp dot json. Loop equals vscode wrote the same three agents under dot github, agents, a vscode MCP file, and a copilot setup workflow. This test reads those real files."
+  },
+  {
+   "id": "c02",
+   "text": "First, the Claude Code loop. For the planner, the generator and the healer, an agent card exists in dot claude, agents. Then the MCP file, the specs folder for plans, and the seed test. Three temps from an agency, and these are their job cards."
+  },
+  {
+   "id": "c03",
+   "text": "Second, both MCP files start the same server: npx playwright run test MCP server, bundled with Playwright. It's not the separate Playwright MCP package, and people mix the two up. Same server, different key: mcp servers for Claude Code, servers for VS Code."
+  },
+  {
+   "id": "c04",
+   "text": "Third, read a card. The planner's card names itself, and its tools line lists what it may call, like planner save plan. And it never mentions Playwright MCP."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "All five pass: our three checks, and the two seed tests init agents wrote, which run as they are against Orderly."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Init agents writes three agent cards: planner, generator and healer. An MCP file, a specs folder and a seed test. Its server is bundled with Playwright, not Playwright MCP. And read the cards before the agents start."
+  },
+  {
+   "id": "c08",
+   "text": "Next, the seed test, using our fixtures. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

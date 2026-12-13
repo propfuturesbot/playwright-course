@@ -1,0 +1,108 @@
+{
+ "lecture": "47-07",
+ "title": "Exploring Orderly with an agent: from a walk to a scenario list",
+ "file": "order-form-facts.spec.ts",
+ "code_from": "course/lessons/47-07-exploring-orderly-with-an-agent-from-a-walk-to-a-scenario-list/order-form-facts.spec.ts",
+ "voice": "lectures/47-07-code/voice",
+ "narration": "lectures/47-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/47-07/run/run.mp4",
+   "terminal": "lectures/47-07/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 6,
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    5,
+    6
+   ],
+   "method": {
+    "signature": "1. Walk the form: fill it, submit it empty, cancel the\n   \"Place order?\" dialog, place an order, submit twice quickly.\n2. Try the same as the viewer.\n3. Write every scenario into `scenarios/order-form.md` in the\n   format of `SCENARIO-FORMAT.md`.\n4. End with a report: number of scenarios, anything that looks\n   like a bug, and every element that has no stable role and\n   name.",
+    "text": "prompt.md: the steps the agent is given, word for word."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 6,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 11,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 15,
+     "text": "name: 'Place order'",
+     "note": "submit it empty"
+    },
+    {
+     "line": 18,
+     "text": "Fix 2 fields before you go on",
+     "note": "the error summary"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 25,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 31,
+     "text": "users.viewer.token",
+     "note": "as the viewer"
+    },
+    {
+     "line": 38,
+     "text": "toBe(403)",
+     "note": "the server refuses"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Explore before you automate",
+   "points": [
+    "The agent walks the feature, no test code",
+    "Each scenario: id, priority, type, steps, expected",
+    "A person prunes the list",
+    "Check the facts on the real app first"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Interview corner on Playwright MCP"
+  }
+ ]
+}

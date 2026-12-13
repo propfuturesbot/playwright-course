@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Playwright CLI is a command line tool built for agents. First we install it as a dev dependency, pinned: at playwright slash cli, at zero point one point twenty-six. And this is the check we'll end with: the part of the first snapshot of the login page that the agent needs."
+  },
+  {
+   "id": "c02",
+   "text": "Install initialises the workspace. In a real run it said: workspace initialized, and found Chrome, will use it as the default browser. Install with skills also writes the skill, into dot claude, skills, playwright CLI. With skills equals agents, it goes into dot agents instead. The skill is a SKILL dot md file plus reference pages: test generation, storage state, tracing, request mocking and more. Without it, the agent guesses commands. With it, the instruction card is stapled to the workbench."
+  },
+  {
+   "id": "c03",
+   "text": "Then the CLI opens Orderly's login page, headed, and snapshot prints the tree. In a real run: page title Sign in, Orderly, then the Sign in heading, the Email and Password textboxes, and a Sign in button that's disabled. This test pins that part. It goes to login and matches the main region against an ARIA snapshot: heading Sign in at level one, two textboxes, and the disabled button."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "It passes. The form the agent reads in its snapshot is what the page really has."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Install the CLI as a dev dependency, pinned. Install initialises the workspace. Install with skills writes the skill the agent reads. And open, then snapshot, gives the page by role and name."
+  },
+  {
+   "id": "c07",
+   "text": "Next, sessions and snapshots. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

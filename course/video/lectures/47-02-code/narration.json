@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Once the server's installed, we check it with one prompt: open Orderly and tell me the page title. This test holds the answer the agent must give. It goes to login, expects the title Sign in, Orderly, and the Sign in heading."
+  },
+  {
+   "id": "c02",
+   "text": "Now the server itself. In Claude Code it's one command: claude mcp add, scope project, the name playwright, then npx and the package. In a real run, it printed: added stdio MCP server playwright, to project config. And it wrote this file, dot mcp dot json. Look at the pin: zero point zero point eighty-seven, not latest. The package is still zero point zero, and its flags change. VS Code has its own command for the same server: same tool, a different socket. It needs Node twenty or newer."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "It passes. And through the pinned server, a real browser navigate to login came back with the same page title: Sign in, Orderly."
+  },
+  {
+   "id": "c05",
+   "text": "So, remember. Claude mcp add with scope project writes dot mcp dot json. Pin the server to one version. VS Code has its own command for the same server. And check the install with one prompt: the page title."
+  },
+  {
+   "id": "c06",
+   "text": "Next, accessibility snapshots and refs. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

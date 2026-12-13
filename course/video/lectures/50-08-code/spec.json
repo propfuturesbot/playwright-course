@@ -1,0 +1,115 @@
+{
+ "lecture": "50-08",
+ "title": "The same prompt, with and without the rule files",
+ "file": "viewer-cannot-delete.spec.ts",
+ "code_from": "course/lessons/50-08-the-same-prompt-with-and-without-the-rule-files/viewer-cannot-delete.spec.ts",
+ "voice": "lectures/50-08-code/voice",
+ "narration": "lectures/50-08-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/50-08/run/run.mp4",
+   "terminal": "lectures/50-08/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 6,
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "export const test = base.extend<Fixtures>({\n  // A fresh, seeded workspace for every test.\n  users: async ({ request }, use) => {\n    await use(await createWorkspace(request));\n  },\n  customerDetail: async ({ page }, use) => {\n    await use(new CustomerDetailPage(page));\n  },\n});",
+    "text": "fixtures.ts: users is a fresh workspace per test; customerDetail is the page object."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "async deleteCustomer(): Promise<void> {\n  this.page.once('dialog', (dialog) => dialog.accept());\n  await this.deleteButton.click();\n}",
+    "text": "pages/customer-detail.page.ts: locators in the constructor; delete accepts the native confirm."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 6,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 12,
+     "text": "users.viewer",
+     "note": "the viewer"
+    },
+    {
+     "line": 18,
+     "text": "You do not have permission to do that.",
+     "note": "the screen says no"
+    },
+    {
+     "line": 23,
+     "text": "toBe(200)",
+     "note": "still there"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 26,
+   "focus": [
+    20,
+    23
+   ],
+   "method": {
+    "signature": "1. npm run check\n2. python3 course/tools/verify-lesson.py <the new test's folder>\n3. Compare the diffs",
+    "text": "prompt.md: the same checks on both branches afterwards."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "A fair comparison",
+   "points": [
+    "One prompt, word for word, two fresh sessions",
+    "Only the rule files differ",
+    "The same checks on both branches",
+    "Compare locators, data, waits, assertions"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Interview corner: teaching the AI your framework"
+  }
+ ]
+}

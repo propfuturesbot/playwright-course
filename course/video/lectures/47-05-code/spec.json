@@ -1,0 +1,95 @@
+{
+ "lecture": "47-05",
+ "title": "Profiles: persistent, --isolated, storage state, extension",
+ "file": "save-mcp-auth.spec.ts",
+ "code_from": "course/lessons/47-05-profiles-persistent-isolated-storage-state-extension/save-mcp-auth.spec.ts",
+ "voice": "lectures/47-05-code/voice",
+ "narration": "lectures/47-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/47-05/run/run.mp4",
+   "terminal": "lectures/47-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 6,
+     "text": "['admin', 'viewer']",
+     "note": "one file per role"
+    },
+    {
+     "line": 16,
+     "text": "Role: ${role}",
+     "note": "the right role"
+    },
+    {
+     "line": 19,
+     "text": "playwright/.auth/mcp-${role}.json",
+     "note": "ignored by git"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 22,
+   "focus": [
+    18,
+    20
+   ],
+   "method": {
+    "signature": "{\n  \"mcpServers\": {\n    \"playwright-admin\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"@playwright/mcp@0.0.87\",\n        \"--isolated\",\n        \"--storage-state=playwright/.auth/mcp-admin.json\"\n      ]\n    }\n  }\n}",
+    "text": "mcp/admin.mcp.json: --isolated plus the admin's storage state. viewer.mcp.json is the same with the viewer's file."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 22,
+   "focus": [
+    18,
+    20
+   ],
+   "method": {
+    "signature": "{\n  \"mcpServers\": {\n    \"playwright-extension\": {\n      \"command\": \"npx\",\n      \"args\": [\"@playwright/mcp@0.0.87\", \"--extension\"]\n    }\n  }\n}",
+    "text": "mcp/extension.mcp.json: connect to your running Chrome or Edge through the Playwright Extension."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Profile modes",
+   "points": [
+    "Persistent: one browser per profile",
+    "--isolated: in memory, thrown away",
+    "--storage-state: start signed in",
+    "--extension: your own browser, for SSO"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Security notes"
+  }
+ ]
+}

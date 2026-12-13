@@ -1,0 +1,103 @@
+{
+ "lecture": "48-04",
+ "title": "Debugging a failing test with --debug=cli and npx playwright trace",
+ "file": "customer-saved.spec.ts",
+ "code_from": "course/lessons/48-04-debugging-a-failing-test-with-debug-cli-and-npx-playwright-trace/customer-saved.spec.ts",
+ "voice": "lectures/48-04-code/voice",
+ "narration": "lectures/48-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/48-04/run/run.mp4",
+   "terminal": "lectures/48-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 8,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 14,
+     "text": "name: 'Save'",
+     "note": "save the customer"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 15,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 18,
+     "text": "toContainText('Customer saved')",
+     "note": "what the app says"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "edit",
+   "showLines": 22,
+   "edit": [
+    "  ).toContainText('Customer saved');",
+    "  ).toContainText('Customer created');"
+   ],
+   "marks": [
+    {
+     "line": 18,
+     "text": "Customer created",
+     "note": "a deliberate mistake"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "edit",
+   "showLines": 22,
+   "edit": [
+    "  ).toContainText('Customer created');",
+    "  ).toContainText('Customer saved');"
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "App or test?",
+   "points": [
+    "--debug=cli pauses and prints an attach line",
+    "attach, pause-at, find, requests, console",
+    "npx playwright trace: actions and errors as text",
+    "Evidence first, then decide"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "CLI or MCP: when to use each"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The agent gets two keys: one to Orderly's Jira project, one to its repository, each opening one room only. Both servers live in one project MCP file, and this test checks that file before anyone signs in."
+  },
+  {
+   "id": "c02",
+   "text": "Here's the file. GitHub's remote server at api dot githubcopilot dot com, slash mcp. Two headers narrow it: toolsets, repos, issues and pull requests, and read only, true. The token is written as a name, GITHUB PAT, taken from your own shell. And Atlassian's server is just a type and a URL: it signs in with OAuth in the browser, so there's no key at all. Inside Claude Code, slash mcp approves them and starts that sign-in."
+  },
+  {
+   "id": "c03",
+   "text": "First test: the toolsets are exactly repos, issues and pull requests. Unknown names are silently ignored, so a typo would quietly give you less, and this catches it. And read only is true."
+  },
+  {
+   "id": "c04",
+   "text": "Second: the token is the placeholder, Bearer GITHUB PAT, and nothing in the file looks like a GitHub token. Third: Atlassian is only a type and a URL."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "All three pass. The file is narrow, and it holds no secret."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Narrow GitHub's server with toolsets and read only. Keep the token in your shell, never in the file. Atlassian signs in with OAuth, so no key is stored. And slash mcp approves the servers and starts the sign-in."
+  },
+  {
+   "id": "c08",
+   "text": "Next, from ticket to test plan to PR. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

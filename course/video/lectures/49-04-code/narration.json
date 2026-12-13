@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The generator takes the pruned plan and performs each scenario live, verifying selectors and assertions as it goes. Its definition asks for one file per scenario. The generated folder holds two files in exactly that shape, written as our expectation of its output, and both run green against Orderly. This test checks two of our rules on the files themselves."
+  },
+  {
+   "id": "c02",
+   "text": "Here's a generated file. It starts with two comments, the plan and the seed. The describe is the plan group, the title is the scenario, and every plan step is a comment before its action. Because the seed imports our fixtures, it starts signed in on a fresh workspace. But the locators sit right in the test. A builder working fast, with their own habits."
+  },
+  {
+   "id": "c03",
+   "text": "The first test: there are two generated files, and each one starts with spec, names the seed, and has numbered step comments."
+  },
+  {
+   "id": "c04",
+   "text": "The second test reads the reshaped version. No page go to, no fill, no click in the test: it acts through the customer form page object, whose locators are set in its constructor. The docs warn that generated tests may include initial errors, which the healer can fix. Our rules are the site rules on the wall."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "All six pass: the two rule checks, the two generated tests, and the two reshaped ones."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. One file per scenario, with the plan steps as comments. The seed decides which fixtures they use. Move the locators into page objects. And expect initial errors: that's the healer's job."
+  },
+  {
+   "id": "c08",
+   "text": "Next, the healer on a real failure. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

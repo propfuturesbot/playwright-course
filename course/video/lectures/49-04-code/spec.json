@@ -1,0 +1,103 @@
+{
+ "lecture": "49-04",
+ "title": "Generator: from the spec to tests",
+ "file": "framework-rules.spec.ts",
+ "code_from": "course/lessons/49-04-generator-from-the-spec-to-tests/framework-rules.spec.ts",
+ "voice": "lectures/49-04-code/voice",
+ "narration": "lectures/49-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/49-04/run/run.mp4",
+   "terminal": "lectures/49-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    9,
+    11
+   ],
+   "method": {
+    "signature": "// spec: course/lessons/49-03-planner-from-a-request-to-a-spec/\n//   specs/customers.md\n// seed: course/lessons/49-02-the-seed-test-using-our-fixtures/\n//   seed.spec.ts\n...\n    // 1. Open `/customers/new`\n    await page.goto('/customers/new');",
+    "text": "generated/create-a-customer-with-the-required-fields.spec.ts: the plan, the seed, and each step as a comment."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 17,
+     "text": "startsWith('// spec: ')",
+     "note": "the plan comes first"
+    },
+    {
+     "line": 19,
+     "text": "/\\/\\/ 1\\. /",
+     "note": "numbered step comments"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 22,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 26,
+     "text": "not.toContain('page.goto(')",
+     "note": "no raw actions"
+    },
+    {
+     "line": 29,
+     "text": "customerForm.submit(",
+     "note": "through the page object"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Judging generated tests",
+   "points": [
+    "One file per scenario, steps as comments",
+    "The seed decides the fixtures",
+    "Locators move into page objects",
+    "Expect initial errors; the healer fixes them"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "The healer on a real failure"
+  }
+ ]
+}

@@ -93,3 +93,9 @@ None.
 - Open: the generated seeds import `expect` without using it; the repo's ESLint may flag that. Not shown as our code.
 - Open: the files were generated in a scratch folder with no project; generating them in the course repo itself
   is left to recording day so the repo is not changed by this lesson.
+
+## Lesson spec for the code walk (added 2026-12-13)
+
+Owner rule: every lecture shows real code and a real run. `what-it-writes.spec.ts` reads the files `init-agents` wrote: the three Claude Code agent cards, `.mcp.json`, `specs/README.md` and `seed.spec.ts`; both MCP files start `npx playwright run-test-mcp-server` (key `mcpServers` vs `servers`); the planner card names itself, lists `mcp__playwright-test__planner_save_plan` and never mentions `@playwright/mcp`.
+
+Real result on 2026-12-13: `npx playwright test course/lessons/49-01-init-agents-and-what-it-writes --project=chromium`: `5 passed (492ms)` (the two seeds and the three checks).

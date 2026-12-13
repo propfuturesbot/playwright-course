@@ -1,0 +1,7 @@
+Running 2 tests using 1 worker
+  ✓  1 course/lessons/45-02-a-reporter-that-files-and-updates-jira-bugs-through-rest/orders.spec.ts:14:1 › orders table lists the seeded orders (438ms)
+  ✘  2 course/lessons/45-02-a-reporter-that-files-and-updates-jira-bugs-through-rest/orders.spec.ts:21:1 › open orders count (5.3s)
+  ✘  3 course/lessons/45-02-a-reporter-that-files-and-updates-jira-bugs-through-rest/orders.spec.ts:21:1 › open orders count (retry #1) (5.4s)
+  1 failed
+  1 passed (13.1s)
+Jira: commented on KAN-4

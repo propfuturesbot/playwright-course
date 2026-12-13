@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "This is the test the agent will debug. It saves a customer: a fresh workspace, sign in as admin, open customers new, fill the name Rui Tanaka and an email, and click Save."
+  },
+  {
+   "id": "c02",
+   "text": "Then the Notifications status must contain Customer saved, and the heading shows Rui Tanaka."
+  },
+  {
+   "id": "c03",
+   "text": "Now we break it on purpose: Customer created. It fails: expected substring, Customer created. An agent can't click through the Inspector, so we run it with debug equals cli. The test pauses and prints an attach line, and the agent attaches with playwright cli attach. Pause at line eighteen, the expect. Find Customer saved: one match. Requests filtered on customers: the post answered two oh one, created. Console errors: none. So the app saved the customer and said so. The test is wrong."
+  },
+  {
+   "id": "c04",
+   "text": "Afterwards, npx playwright trace reads the same failure as text. Trace actions lists every step, and the expect failed after five seconds. Trace errors points at line eighteen. And the call log already had the evidence: the toast said Customer saved ten times while it waited. A mechanic with the car on the lift, not guessing from the driver's story. So the fix is the test, and we put the text back."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "It passes again. The test waits for what the app really says: Customer saved."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Debug equals cli pauses the test and prints an attach line. Attach, pause at, find, requests and console show the page from the terminal. Playwright trace gives the actions and errors as text. Evidence first, then decide: app or test."
+  },
+  {
+   "id": "c08",
+   "text": "Next, cLI or MCP: when to use each. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

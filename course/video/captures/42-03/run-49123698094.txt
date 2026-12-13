@@ -1,0 +1,18 @@
+Running 11 tests using 2 workers
+  ✘   1 [chromium] › course/lessons/42-03-flaky-test-features-that-support-playwright/order-toast.spec.ts:18:1 › the new order toast (18.1s)
+  ✓   2 [chromium] › course/lessons/42-03-flaky-test-features-that-support-playwright/order-toast.spec.ts:18:1 › the new order toast (802ms)
+  ✓   3 [chromium] › course/lessons/42-03-flaky-test-features-that-support-playwright/order-toast.spec.ts:18:1 › the new order toast (821ms)
+  ✓   4 [chromium] › course/lessons/42-03-flaky-test-features-that-support-playwright/order-toast.spec.ts:18:1 › the new order toast (679ms)
+  -   5 [chromium] › course/lessons/42-03-flaky-test-features-that-support-playwright/order-toast.spec.ts:18:1 › the new order toast
+  -   6 [chromium] › course/lessons/42-03-flaky-test-features-that-support-playwright/order-toast.spec.ts:18:1 › the new order toast
+  -   7 [chromium] › course/lessons/42-03-flaky-test-features-that-support-playwright/order-toast.spec.ts:18:1 › the new order toast
+  -   8 [chromium] › course/lessons/42-03-flaky-test-features-that-support-playwright/order-toast.spec.ts:18:1 › the new order toast
+  -   9 [chromium] › course/lessons/42-03-flaky-test-features-that-support-playwright/order-toast.spec.ts:18:1 › the new order toast
+  -  10 [chromium] › course/lessons/42-03-flaky-test-features-that-support-playwright/order-toast.spec.ts:18:1 › the new order toast
+  -  11 [chromium] › course/lessons/42-03-flaky-test-features-that-support-playwright/order-toast.spec.ts:18:1 › the new order toast
+    Expected: "Order ORD-1041 placed"
+    Received: ""
+  1 failed
+  7 skipped
+  3 passed (33.0s)
+Process completed with exit code 1.

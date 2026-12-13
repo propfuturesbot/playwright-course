@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The agent gets a prompt, not a test to write. Explore the New order form, sign in as admin, and as viewer for the role check. Don't write test code, and change only one file: scenarios, order form. Before the agent writes anything, two facts its scenarios rest on are checked on the real app, so the list doesn't guess."
+  },
+  {
+   "id": "c02",
+   "text": "The steps: walk the form, submit it empty, cancel the Place order dialog, place an order, submit twice quickly. Try the same as the viewer. Write every scenario in the scenario format: an id, a priority, a type, steps, and the expected result. And end with a report. Then a person prunes the list. A surveyor draws the map before anyone pours concrete."
+  },
+  {
+   "id": "c03",
+   "text": "First fact. On a fresh workspace, as admin, open orders new and click Place order with nothing filled in. The error summary is a group called Fix 2 fields before you go on, and its links are Customer, and Product on line 1."
+  },
+  {
+   "id": "c04",
+   "text": "Second fact. A viewer posts a valid order straight to the API, with the viewer's token. The server refuses it: four oh three. The body is valid on purpose, because an empty one gets a validation error first."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Both pass. The error summary and the viewer's refusal are real, so scenarios built on them are safe to keep."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. The agent explores first, with no test code. Each scenario has an id, a priority, a type, steps and an expected result. A person prunes the list. And the facts it rests on are checked on the real app."
+  },
+  {
+   "id": "c08",
+   "text": "Next, interview corner on Playwright MCP. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

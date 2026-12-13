@@ -1,0 +1,108 @@
+{
+ "lecture": "42-04",
+ "title": "What is not supported, and what it costs",
+ "file": "junit-file.spec.ts",
+ "code_from": "course/lessons/42-04-what-is-not-supported-and-what-it-costs/junit-file.spec.ts",
+ "voice": "lectures/42-04-code/voice",
+ "narration": "lectures/42-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/42-04/run/run.mp4",
+   "terminal": "lectures/42-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    8,
+    9
+   ],
+   "method": {
+    "signature": "      - name: Upload the JUnit file to Datadog\n        if: always()\n        run: >-\n          npx --yes @datadog/datadog-ci@5.30.0 junit upload\n          --service orderly-e2e-junit\n          course/lessons/42-04-what-is-not-supported-and-what-it-costs/test-results/junit.xml\n        env:\n          DATADOG_API_KEY: ${{ secrets.DD_API_KEY }}\n          DATADOG_SITE: ${{ vars.DD_SITE || 'datadoghq.com' }}",
+    "text": "junit-upload.yml: the upload step, run even after a failed test step."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 18,
+   "marks": [
+    {
+     "line": 13,
+     "text": "'-c', config",
+     "note": "the 42.2 tests"
+    },
+    {
+     "line": 15,
+     "text": "CI: ''",
+     "note": "reuse Orderly"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 18,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 20,
+     "text": "tests=\"3\"",
+     "note": "three tests"
+    },
+    {
+     "line": 23,
+     "text": "the order list has rows",
+     "note": "names are there"
+    },
+    {
+     "line": 25,
+     "text": "not.toContain('trace.zip')",
+     "note": "no trace"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Before you buy",
+   "points": [
+    "Test Impact Analysis: not for Playwright",
+    "No free tier: $20 to $29 per committer",
+    "JUnit upload: names, times, results only",
+    "datadog-ci reads DATADOG_API_KEY"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Interview corner: test observability"
+  }
+ ]
+}

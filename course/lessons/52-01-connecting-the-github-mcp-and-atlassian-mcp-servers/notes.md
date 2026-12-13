@@ -58,3 +58,9 @@ None.
   2027-03-01. TestRail MCP is in open beta with no published endpoint: mentioned, not shown.
 - Open: that Claude Code expands `${GITHUB_PAT}` inside `headers` of `.mcp.json` (Claude Code's MCP docs describe
   `${VAR}` expansion in `.mcp.json`); confirm in the session.
+
+## Lesson spec for the code walk (added 2026-12-13)
+
+Owner rule: every lecture shows real code and a real run. `mcp-file.spec.ts` checks `mcp.json` before anyone signs in: GitHub toolsets exactly `repos,issues,pull_requests` and `X-MCP-Readonly: true`; the token is the placeholder `Bearer ${GITHUB_PAT}` and no GitHub token pattern appears in the file; the Atlassian entry is only `type` and `url` (OAuth, no key).
+
+Real result on 2026-12-13: `1 passed` per test, 3 in all, together with 42.4's spec (chromium).

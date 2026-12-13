@@ -1,0 +1,77 @@
+{
+ "lecture": "47-02",
+ "title": "Installing Playwright MCP in VS Code and Claude Code",
+ "file": "first-call.spec.ts",
+ "code_from": "course/lessons/47-02-installing-playwright-mcp-in-vs-code-and-claude-code/first-call.spec.ts",
+ "voice": "lectures/47-02-code/voice",
+ "narration": "lectures/47-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/47-02/run/run.mp4",
+   "terminal": "lectures/47-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 6,
+     "text": "page.goto('/login')",
+     "note": "the sign-in page"
+    },
+    {
+     "line": 8,
+     "text": "toHaveTitle('Sign in · Orderly')",
+     "note": "the answer we expect"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    6,
+    8
+   ],
+   "method": {
+    "signature": "{\n  \"mcpServers\": {\n    \"playwright\": {\n      \"command\": \"npx\",\n      \"args\": [\"@playwright/mcp@0.0.87\"]\n    }\n  }\n}",
+    "text": ".mcp.json: the standard config, pinned to @playwright/mcp@0.0.87, not @latest."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "remember",
+   "heading": "Installing Playwright MCP",
+   "points": [
+    "claude mcp add --scope project writes .mcp.json",
+    "Pin @playwright/mcp to one version",
+    "VS Code has its own add command",
+    "Check with one prompt: the page title"
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "outro",
+   "next": "Accessibility snapshots and refs"
+  }
+ ]
+}

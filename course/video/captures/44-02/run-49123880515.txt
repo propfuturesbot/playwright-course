@@ -1,0 +1,10 @@
+time=2026-12-13T14:50:33.585Z level=INFO msg="please wait for 'you may start your tests' to start your tests" module=control
+time=2026-12-13T14:50:48.841Z level=INFO msg="Sauce Connect is up, you may start your tests" module=control
+saucectl run -c .sauce/config.yml --region us-west-1 --tunnel-name orderly-tunnel
+14:50:52 INF Running Playwright in Sauce Labs. region=us-west-1 tunnel=orderly-tunnel
+14:50:52 INF Tunnel is ready! tunnel=orderly-tunnel
+15:01:17 INF Runner Config uploaded. duration=10m24s storageId=7fa30a7c-23aa-4318-b6bf-17a84d22a60f
+15:01:20 INF Suite started. browser=chromium platform="Windows 11" suite="orderly via tunnel, Windows 11 chromium" url=https://app.saucelabs.com/tests/4268cde9c5e148b6a6c5fe2bc2a30a74
+15:01:36 INF Suite passed. passed=true suite="orderly via tunnel, Windows 11 chromium" url=https://app.saucelabs.com/tests/4268cde9c5e148b6a6c5fe2bc2a30a74
+  ✔    orderly via tunnel, Windows 11 chromium         19s    passed    chromium 153    Windows 11           1
+  ✔    All suites have passed                          19s

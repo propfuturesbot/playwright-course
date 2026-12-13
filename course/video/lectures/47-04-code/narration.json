@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Playwright MCP starts with the core tools only. In version zero point zero point eighty-seven that's twenty-five tools: navigate, click, type, snapshots, network requests. Our task: mock Orderly's exchange rates widget. First, find its call. As a test: sign in as admin, wait for the response from API widgets rates, open the dashboard, expect status two hundred, and the widget says USD to EUR. In a real session, browser network requests with the filter rates listed exactly that call: GET, two hundred, OK."
+  },
+  {
+   "id": "c02",
+   "text": "Mocking needs a drawer that's locked by default. The project's MCP file adds caps, network and storage, nothing else. Network adds four tools, browser route among them. Storage adds the cookie and storage tools, and storage state, to save the login. The docs give the reason: fewer tools means a smaller schema, a lower token cost, and fewer wrong calls. The top tray's always open; you unlock one drawer for the job."
+  },
+  {
+   "id": "c03",
+   "text": "In a real call, browser route on that pattern answered: route added. The second test does the same. Page route on the rates URL fulfills with JSON: base USD, and EUR at two. Then the dashboard, and the widget's list item must read USD to EUR, two point zero zero zero zero. That's the value the agent saw in its snapshot too."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass. The real widget calls one endpoint, and the mocked answer is what the widget shows."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The core tools are always on. Caps opens one group at a time, only what the task needs. Network brings browser route. And storage brings cookies and storage state."
+  },
+  {
+   "id": "c07",
+   "text": "Next, profiles and storage state. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

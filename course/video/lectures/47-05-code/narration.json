@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Two agents will explore Orderly at once, one as admin, one as viewer. By default, Playwright MCP keeps a persistent profile on disk, and only one browser can hold it. In a real run, the second server's first navigate failed: browser is already in use, use isolated to run multiple instances. So each agent runs isolated, starting from its own storage state file, and this test writes those files. For admin and for viewer, it signs in, opens the dashboard and the Account menu, and checks it says the right role. Then storage state saves the session to the auth folder. Those files hold session cookies, so git ignores them."
+  },
+  {
+   "id": "c02",
+   "text": "Here's the admin agent's MCP file. Isolated keeps the profile in memory and throws it away at the end. Storage state points at the admin file. The viewer's file is the same, with the viewer file. In a real run, both servers started together, and both opened customers, signed in. A paper cup each, instead of one shared locker."
+  },
+  {
+   "id": "c03",
+   "text": "And for logins you can't script, like single sign-on or two-factor, there's extension mode. It connects to your running Chrome or Edge through the Playwright Extension. That's borrowing a colleague's desk that's already unlocked."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass. Each Account menu showed the right role, and each session is saved for its agent."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The persistent profile takes one browser at a time. Isolated lives in memory. Storage state starts it signed in. And extension borrows your own browser, for logins you can't script."
+  },
+  {
+   "id": "c07",
+   "text": "Next, security notes. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

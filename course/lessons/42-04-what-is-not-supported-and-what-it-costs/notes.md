@@ -56,3 +56,9 @@ None.
 - Resolved: the workflow parses as YAML; `tsc`, ESLint and `npm run lint:lessons` pass.
 - Open: prices ($20 / $24 / $29 per committer per month in the research file) and trial length on recording day;
   the Test Impact Analysis compatibility list (no Playwright) on recording day.
+
+## Lesson spec for the code walk (added 2026-12-13)
+
+Owner rule: every lecture shows real code and a real run. `junit-file.spec.ts` runs `junit.config.ts` (the 42.2 tests) in a child process, reusing the Orderly on port 4100, then reads `test-results/junit.xml`: 3 test cases, 0 failures, a test name, and no trace. It shows on a real local run what the JUnit fallback carries and what it leaves out.
+
+Real result on 2026-12-13: `npx playwright test course/lessons/42-04-what-is-not-supported-and-what-it-costs`: `1 passed (1.3s)` together with 52.1's three tests (chromium, Orderly on 4100).

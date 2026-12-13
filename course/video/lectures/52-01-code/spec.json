@@ -1,0 +1,103 @@
+{
+ "lecture": "52-01",
+ "title": "Connecting the GitHub MCP and Atlassian MCP servers",
+ "file": "mcp-file.spec.ts",
+ "code_from": "course/lessons/52-01-connecting-the-github-mcp-and-atlassian-mcp-servers/mcp-file.spec.ts",
+ "voice": "lectures/52-01-code/voice",
+ "narration": "lectures/52-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/52-01/run/run.mp4",
+   "terminal": "lectures/52-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 9,
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 9,
+   "focus": [
+    7,
+    8
+   ],
+   "method": {
+    "signature": "{\n  \"mcpServers\": {\n    \"github\": {\n      \"type\": \"http\",\n      \"url\": \"https://api.githubcopilot.com/mcp/\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${GITHUB_PAT}\",\n        \"X-MCP-Toolsets\": \"repos,issues,pull_requests\",\n        \"X-MCP-Readonly\": \"true\"\n      }\n    },\n    \"atlassian\": {\n      \"type\": \"http\",\n      \"url\": \"https://mcp.atlassian.com/v2/mcp\"\n    }\n  }\n}",
+    "text": "mcp.json: copy it to .mcp.json at the repo root; never commit that copy."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 9,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 13,
+     "text": "split(',')",
+     "note": "exactly three toolsets"
+    },
+    {
+     "line": 18,
+     "text": "'X-MCP-Readonly'",
+     "note": "read only"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 19,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 24,
+     "text": "'Bearer ${GITHUB_PAT}'",
+     "note": "a name, not a token"
+    },
+    {
+     "line": 29,
+     "text": "mcpServers.atlassian",
+     "note": "OAuth, no key"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Two keys, two rooms",
+   "points": [
+    "GitHub: toolsets plus read-only headers",
+    "The token stays in your shell",
+    "Atlassian: OAuth, no key stored",
+    "/mcp approves servers and signs in"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "From ticket to test plan to PR"
+  }
+ ]
+}

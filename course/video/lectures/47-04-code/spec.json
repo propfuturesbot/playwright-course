@@ -1,0 +1,101 @@
+{
+ "lecture": "47-04",
+ "title": "The tool groups and --caps",
+ "file": "rates-mock.spec.ts",
+ "code_from": "course/lessons/47-04-the-tool-groups-and-caps/rates-mock.spec.ts",
+ "voice": "lectures/47-04-code/voice",
+ "narration": "lectures/47-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/47-04/run/run.mp4",
+   "terminal": "lectures/47-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 15,
+     "text": "waitForResponse('**/api/widgets/rates')",
+     "note": "the call the agent finds"
+    },
+    {
+     "line": 22,
+     "text": "toContainText('USD to EUR')",
+     "note": "the real widget"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 23,
+   "focus": [
+    15,
+    18
+   ],
+   "method": {
+    "signature": "{\n  \"mcpServers\": {\n    \"playwright\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"@playwright/mcp@0.0.87\",\n        \"--caps=network,storage\"\n      ]\n    }\n  }\n}",
+    "text": ".mcp.json: --caps opens only the network and storage groups."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 23,
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 27,
+     "text": "page.route('**/api/widgets/rates'",
+     "note": "what browser_route does"
+    },
+    {
+     "line": 32,
+     "text": "rates: { EUR: 2 }",
+     "note": "a mocked rate"
+    },
+    {
+     "line": 42,
+     "text": "'USD to EUR2.0000'",
+     "note": "what the widget shows"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Tool groups",
+   "points": [
+    "Core tools are always on",
+    "--caps opens one group at a time",
+    "network: browser_route and its friends",
+    "storage: cookies and storage state"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Profiles and storage state"
+  }
+ ]
+}

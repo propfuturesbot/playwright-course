@@ -1,0 +1,114 @@
+{
+ "lecture": "49-01",
+ "title": "init-agents and what it writes",
+ "file": "what-it-writes.spec.ts",
+ "code_from": "course/lessons/49-01-init-agents-and-what-it-writes/what-it-writes.spec.ts",
+ "voice": "lectures/49-01-code/voice",
+ "narration": "lectures/49-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/49-01/run/run.mp4",
+   "terminal": "lectures/49-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 16,
+     "text": "playwright-test-${a}.md",
+     "note": "planner, generator, healer"
+    },
+    {
+     "line": 20,
+     "text": "specs/README.md",
+     "note": "where plans go"
+    },
+    {
+     "line": 22,
+     "text": "seed.spec.ts",
+     "note": "the seed test"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 25,
+   "showLines": 35,
+   "marks": [
+    {
+     "line": 29,
+     "text": "'run-test-mcp-server'",
+     "note": "bundled with Playwright"
+    },
+    {
+     "line": 32,
+     "text": "a.mcpServers",
+     "note": "Claude Code's key"
+    },
+    {
+     "line": 33,
+     "text": "b.servers",
+     "note": "VS Code's key"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 35,
+   "showLines": 43,
+   "marks": [
+    {
+     "line": 41,
+     "text": "planner_save_plan",
+     "note": "a tool it may call"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "What init-agents writes",
+   "points": [
+    "Three agent cards: planner, generator, healer",
+    "An MCP file and a specs folder",
+    "A seed test the agents copy",
+    "A bundled server, not @playwright/mcp"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "The seed test, using our fixtures"
+  }
+ ]
+}

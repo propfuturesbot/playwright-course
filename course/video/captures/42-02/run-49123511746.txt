@@ -1,0 +1,5 @@
+Running 3 tests using 1 worker
+  ✓  1 [chromium] › course/lessons/42-02-setup-dd-trace-in-agentless-mode-on-github-actions/orderly.spec.ts:7:1 › Orderly answers on /api/health (38ms)
+  ✓  2 [chromium] › course/lessons/42-02-setup-dd-trace-in-agentless-mode-on-github-actions/orderly.spec.ts:12:1 › a user can sign in and see the dashboard (426ms)
+  ✓  3 [chromium] › course/lessons/42-02-setup-dd-trace-in-agentless-mode-on-github-actions/orderly.spec.ts:24:1 › the order list has rows (341ms)
+  3 passed (4.4s)

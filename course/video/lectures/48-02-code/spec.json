@@ -1,0 +1,89 @@
+{
+ "lecture": "48-02",
+ "title": "Installing the CLI and its skills",
+ "file": "first-snapshot.spec.ts",
+ "code_from": "course/lessons/48-02-installing-the-cli-and-its-skills/first-snapshot.spec.ts",
+ "voice": "lectures/48-02-code/voice",
+ "narration": "lectures/48-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/48-02/run/run.mp4",
+   "terminal": "lectures/48-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 4,
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 4,
+   "focus": [
+    3,
+    4
+   ],
+   "method": {
+    "signature": "npm install -D @playwright/cli@0.1.26\nnpx playwright-cli install\nnpx playwright-cli install --skills\nnpx playwright-cli install --skills=agents",
+    "text": "Initialise the workspace, then install the skill for Claude Code, or for other agents."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 4,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 6,
+     "text": "page.goto('/login')",
+     "note": "the sign-in page"
+    },
+    {
+     "line": 8,
+     "text": "toMatchAriaSnapshot(",
+     "note": "the tree, by role"
+    },
+    {
+     "line": 12,
+     "text": "- button \"Sign in\" [disabled]",
+     "note": "disabled until you type"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Installing playwright-cli",
+   "points": [
+    "npm install -D @playwright/cli, pinned",
+    "install initialises the workspace",
+    "install --skills writes the skill file",
+    "open, then snapshot: roles and names"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Sessions and snapshots"
+  }
+ ]
+}
