@@ -699,7 +699,11 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "16.8": {
-   "id": 60061427
+   "id": 60061427,
+   "sha256": "26716e339fd2e03568572e20a260d043ebd34c9d1bae536653417e02de2431b1",
+   "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/16-08-code, EC2 worker --cs (s3://course-video-830749667050/lectures/16-08/); interview: whole film from CourseSmith; OCR flag at 34 s was sketch art",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "17.1": {
    "id": 60061429
