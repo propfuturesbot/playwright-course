@@ -1,0 +1,190 @@
+{
+ "lecture": "41-03",
+ "title": "Steps, labels and attachments",
+ "file": "create-order.spec.ts",
+ "code_from": "course/lessons/41-03-steps-labels-and-attachments/create-order.spec.ts",
+ "voice": "lectures/41-03-code/voice",
+ "narration": "lectures/41-03-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "41-03/"
+  ],
+  "cmd": "npx playwright test -c course/lessons/41-03-steps-labels-and-attachments/allure.config.ts"
+ },
+ "runs": {
+  "run": {
+   "video": "lectures/41-03/run/run.mp4",
+   "terminal": "lectures/41-03/run/run-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 2,
+     "text": "import * as allure from 'allure-js-commons'",
+     "note": "the runtime API"
+    },
+    {
+     "line": 9,
+     "text": "allure.owner('Orders team')",
+     "note": "who owns it"
+    },
+    {
+     "line": 10,
+     "text": "allure.tags('orders', 'smoke')",
+     "note": "tags to filter by"
+    },
+    {
+     "line": 11,
+     "text": "allure.severity('critical')",
+     "note": "how much it matters"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 13,
+     "text": "allure.step('Sign in as an admin'",
+     "note": "a business step"
+    },
+    {
+     "line": 18,
+     "text": "allure.step('Fill in the order form'",
+     "note": "named in plain words"
+    },
+    {
+     "line": 29,
+     "text": "allure.step('Place the order'",
+     "note": "one step per action"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 39,
+   "showLines": 51,
+   "marks": [
+    {
+     "line": 46,
+     "text": "allure.attachmentPath(",
+     "note": "attach the invoice"
+    },
+    {
+     "line": 47,
+     "text": "contentType: 'application/pdf'",
+     "note": "a PDF"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 51,
+   "showLines": 73,
+   "marks": [
+    {
+     "line": 55,
+     "text": "@allure.label.owner:Orders_team",
+     "note": "a label in the title"
+    },
+    {
+     "line": 61,
+     "text": "test.step('Open the orders list'",
+     "note": "Playwright's own step"
+    },
+    {
+     "line": 68,
+     "text": "test.info().attach('orders page'",
+     "note": "Playwright's own attach"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 73,
+   "focus": [
+    9,
+    11
+   ],
+   "method": {
+    "signature": "detail: false,",
+    "text": "allure.config.ts: the reporter option detail set to false hides the automatic hook and fixture steps, so only the named steps are left."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "run",
+   "beat": "docs"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "run",
+   "beat": "form",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "run",
+   "beat": "steps",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "run",
+   "beat": "labels",
+   "continue": true
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "run",
+   "beat": "attachment",
+   "continue": true
+  },
+  {
+   "id": "c11",
+   "kind": "run",
+   "run": "run",
+   "beat": "plain",
+   "continue": true
+  },
+  {
+   "id": "c12",
+   "kind": "remember",
+   "heading": "A report a manager can read",
+   "points": [
+    "Name steps in business words",
+    "Owner, tags and severity as labels",
+    "Attach the evidence to its step",
+    "Playwright's test.step and attach work too"
+   ]
+  },
+  {
+   "id": "c13",
+   "kind": "outro",
+   "next": "History and trends, and their limits"
+  }
+ ]
+}

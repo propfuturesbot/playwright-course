@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Management asked for an Allure report, and the first try was a folder of JSON. That's by design. The config keeps line, so the terminal still shows the run, and adds allure-playwright next to it. Its results dir option says where the raw results go: a folder in this lesson."
+  },
+  {
+   "id": "c02",
+   "text": "The rest is the usual Orderly setup: the base URL, and the web server that starts the app if it isn't running."
+  },
+  {
+   "id": "c03",
+   "text": "The second piece is the Allure 3 command line tool, from the npm package called allure. Its config file, allure r c, sits in the folder where it runs: the report's name, the output folder, and the awesome plugin, which is the report you'll see."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it. The docs' setup is two packages: allure playwright, the reporter, and allure, the tool. The current reporter needs Playwright 1.62 or newer; we're on 1.66."
+  },
+  {
+   "id": "c05",
+   "text": "Three passed. And the results folder holds one JSON file per test. That's the negative, not the print. The reporter only writes raw results."
+  },
+  {
+   "id": "c06",
+   "text": "The lab is the second step. From the lesson folder, allure generate reads the results and writes the report. Then allure open serves it."
+  },
+  {
+   "id": "c07",
+   "text": "The overview: the report's name, Orderly, three passed, a hundred percent. And the suite, grouped by spec file."
+  },
+  {
+   "id": "c08",
+   "text": "One test page: its status, its labels, and the test body as steps: before hooks, navigate, fill, the expect, after hooks."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. allure-playwright writes raw results, nothing more. The allure tool turns them into a report: generate, then open. Keep a built-in reporter alongside, so nothing is lost. And this reporter needs Playwright 1.62 or newer."
+  },
+  {
+   "id": "c10",
+   "text": "Next, steps, labels and attachments. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

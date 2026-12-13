@@ -1,0 +1,184 @@
+{
+ "lecture": "40-05",
+ "title": "A Slack notification from the custom reporter",
+ "file": "slack-reporter.ts",
+ "code_from": "course/lessons/40-05-a-slack-notification-from-the-custom-reporter/slack-reporter.ts",
+ "voice": "lectures/40-05-code/voice",
+ "narration": "lectures/40-05-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "40-05/"
+  ],
+  "cmd": "npx playwright test -c course/lessons/40-05-a-slack-notification-from-the-custom-reporter/slack.config.ts"
+ },
+ "runs": {
+  "main": {
+   "video": "lectures/40-05/run/run.mp4",
+   "terminal": "lectures/40-05/run/main-terminal.txt"
+  },
+  "feature": {
+   "video": "lectures/40-05/run/run.mp4",
+   "terminal": "lectures/40-05/run/feature-terminal.txt"
+  },
+  "down": {
+   "video": "lectures/40-05/run/run.mp4",
+   "terminal": "lectures/40-05/run/down-terminal.txt"
+  },
+  "ci": {
+   "video": "lectures/40-05/run/run.mp4",
+   "terminal": "lectures/40-05/run/ci-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 16,
+   "marks": [
+    {
+     "line": 10,
+     "text": "implements Reporter",
+     "note": "the 40.4 pattern"
+    },
+    {
+     "line": 14,
+     "text": "this.last.set(test, result)",
+     "note": "latest attempt per test"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 16,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 17,
+     "text": "async onEnd(result: FullResult)",
+     "note": "once, after the run"
+    },
+    {
+     "line": 21,
+     "text": "if (!webhook || branch !== 'main') return;",
+     "note": "main branch, secret set"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 22,
+   "showLines": 40,
+   "marks": [
+    {
+     "line": 25,
+     "text": "t.outcome() === outcome",
+     "note": "count by outcome"
+    },
+    {
+     "line": 28,
+     "text": "`• ${t.title}`",
+     "note": "failed test titles"
+    },
+    {
+     "line": 32,
+     "text": "actions/runs/${env.GITHUB_RUN_ID}",
+     "note": "link to the run"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 40,
+   "showLines": 55,
+   "marks": [
+    {
+     "line": 45,
+     "text": "JSON.stringify({ text })",
+     "note": "Slack's message body"
+    },
+    {
+     "line": 50,
+     "text": "Slack message not sent",
+     "note": "logged, never thrown"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 55,
+   "focus": [
+    17,
+    21
+   ],
+   "method": {
+    "signature": "SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}",
+    "text": "nightly.yml runs on a schedule and passes the webhook URL from a repository secret. The URL is a credential: never in the code."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "main",
+   "beat": "main"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "main",
+   "beat": "main",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "feature",
+   "beat": "feature"
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "down",
+   "beat": "down"
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "ci",
+   "beat": "ci"
+  },
+  {
+   "id": "c11",
+   "kind": "run",
+   "run": "ci",
+   "beat": "npm",
+   "continue": true
+  },
+  {
+   "id": "c12",
+   "kind": "remember",
+   "heading": "One Slack message per run",
+   "points": [
+    "Send from onEnd, once per run",
+    "Only on main, only with the secret",
+    "Log Slack errors, never throw",
+    "The webhook URL lives in a secret"
+   ]
+  },
+  {
+   "id": "c13",
+   "kind": "outro",
+   "next": "Allure Report 2 and Allure Report 3"
+  }
+ ]
+}

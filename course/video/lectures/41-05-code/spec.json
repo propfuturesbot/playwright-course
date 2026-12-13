@@ -1,0 +1,164 @@
+{
+ "lecture": "41-05",
+ "title": "Publishing Allure to GitHub Pages from Actions",
+ "file": "allure-pages.yml",
+ "code_from": "course/lessons/41-05-publishing-allure-to-github-pages-from-actions/allure-pages.yml",
+ "voice": "lectures/41-05-code/voice",
+ "narration": "lectures/41-05-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "41-05/"
+  ],
+  "cmd": "gh workflow run lesson-41-5-allure-pages.yml"
+ },
+ "runs": {
+  "ci": {
+   "video": "lectures/41-05/run/run.mp4",
+   "terminal": "lectures/41-05/run/ci-terminal.txt"
+  },
+  "pages": {
+   "video": "lectures/41-05/run/run.mp4",
+   "terminal": "lectures/41-05/run/pages-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 3,
+     "text": "Allure 3's own recipe keeps no history",
+     "note": "our build, said plainly"
+    },
+    {
+     "line": 9,
+     "text": "contents: write",
+     "note": "it pushes a branch"
+    },
+    {
+     "line": 11,
+     "text": "group: allure-pages",
+     "note": "one publish at a time"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 15,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 23,
+     "text": "npm ci",
+     "note": "allure comes from npm"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 26,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 29,
+     "text": "git fetch --depth=1 origin gh-pages",
+     "note": "fetch last publish"
+    },
+    {
+     "line": 30,
+     "text": "history.jsonl > $L/history.jsonl",
+     "note": "restore the diary"
+    },
+    {
+     "line": 37,
+     "text": "npx allure generate allure-results",
+     "note": "append and generate"
+    },
+    {
+     "line": 38,
+     "text": "cp history.jsonl allure-report/history.jsonl",
+     "note": "save it with the report"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 39,
+   "showLines": 50,
+   "marks": [
+    {
+     "line": 41,
+     "text": "peaceiris/actions-gh-pages@v4",
+     "note": "publish the folder"
+    },
+    {
+     "line": 44,
+     "text": "publish_dir:",
+     "note": "the report folder"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "ci",
+   "beat": "docs"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "ci",
+   "beat": "runs",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pages",
+   "beat": "branch"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pages",
+   "beat": "report",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "pages",
+   "beat": "action",
+   "continue": true
+  },
+  {
+   "id": "c10",
+   "kind": "remember",
+   "heading": "Publishing with history",
+   "points": [
+    "Restore history.jsonl before generate",
+    "Publish it along with the report",
+    "The job needs contents: write",
+    "Pages must be on for the link to work"
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "outro",
+   "next": "Environment, categories, and Allure versus the HTML report"
+  }
+ ],
+ "language": "yaml"
+}

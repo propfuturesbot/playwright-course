@@ -1,28 +1,44 @@
 # 41.5 Publishing Allure to GitHub Pages from Actions
 
 - **Type:** demo
-- **Code:** `research/04-integrations.md`
+- **Code:** `allure-pages.yml`, `pages.config.ts`, `allurerc.mjs`, `orderly.spec.ts`, `.github/workflows/lesson-41-5-allure-pages.yml`, `ci-run.txt`, `ci-log.txt`
 - **Playwright:** 1.66.0
-
-NOT DONE (2026-12-12). No lesson code exists yet. `research/04-integrations.md` is named only because it holds the
-verified path this lecture will follow; it is not code for this lecture.
-
-Blocked: Allure needs three npm packages the repository does not have: `allure-playwright` (the reporter), `allure-js-commons` (the runtime API) and `allure` (the Allure 3 command-line tool, which needs Node 22.18 or newer). Lessons may not change `package.json` or `package-lock.json`, so adding them is an owner decision (the same blocker as 20.7). It also needs a GitHub repository with Pages enabled and at least three real Actions runs.
 
 ## What it demonstrates
 
-Planned: A workflow that restores `history.jsonl` from `gh-pages`, runs `allure generate` and publishes with `peaceiris/actions-gh-pages`.
+`allure-pages.yml` (copied unchanged to `.github/workflows/lesson-41-5-allure-pages.yml`, started by hand only):
+`contents: write`, a concurrency group, then restore `history.jsonl` from the `gh-pages` branch
+(`continue-on-error`, because the first run has no branch), run the tests, `npx allure generate`, copy
+`history.jsonl` into the report, publish the report folder to `gh-pages` with `peaceiris/actions-gh-pages@v4`, and
+upload it as an artifact. Allure's official Allure 3 recipe says it does not carry history between runs: the
+restore and save steps are this course's build. `allure-framework/allure-action` (pull-request summary) is named
+only.
 
 ## Commands on camera
 
-None yet. Nothing was run.
+`gh workflow run lesson-41-5-allure-pages.yml`, three times. Real runs on 2026-12-13, all `success`:
+
+- 49127439892: the restore step failed as expected, `fatal: couldn't find remote ref gh-pages`; the publish created
+  the `gh-pages` branch.
+- 49127598398 and 49127609320: the restore step fetched `gh-pages`.
+
+After the third run, `git show origin/gh-pages:history.jsonl | wc -l` prints 3, and the published report's
+"Status dynamics" has three bars. `ci-run.txt` and `ci-log.txt` hold the real `gh run list` and restore-step logs.
+
+GitHub Pages is not switched on for the course repository (`gh api repos/<owner>/<repo>/pages`: 404), so there is
+no public link yet. The recording serves the `gh-pages` branch locally with `npx allure open`: the same files
+Pages would serve. Turning Pages on (source: the `gh-pages` branch) is an owner decision; note 37.7 deploys with
+`actions/deploy-pages`, which needs the source "GitHub Actions": the two cannot both be the Pages source.
+
+Recorded by `course/video/captures/41-05/capture.spec.ts` (the docs' GitHub Pages guide, the runs, the branch, the
+report, the allure-action page).
 
 ## Deliberate failure
 
-None.
+None. The first run's failed restore step is expected and does not fail the job.
 
 ## VERIFY
 
-- Resolved: the plan above follows the outline entry and `research/04-integrations.md`; nothing in it was run.
-- Open (blocking): the packages above, a repository with Pages and `contents: write`.
-- Open: carrying `history.jsonl` between runs is a course build, not a documented recipe: run it at least three times. Check action versions on recording day.
+- Resolved: the Allure 3 GitHub Pages recipe and its no-history warning, https://allurereport.org/docs/guides/github-pages/
+  (read 2026-12-13); three real runs above.
+- Open (owner): enable GitHub Pages from the `gh-pages` branch to get a public link.

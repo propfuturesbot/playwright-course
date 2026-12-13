@@ -1,0 +1,23 @@
+gh run view 49127439892 --log | grep 'Restore the history' | cut -f3- | cut -d' ' -f2- | sed 's/\^\[\[[0-9;]*m//g'
+##[group]Run git fetch --depth=1 origin gh-pages
+git fetch --depth=1 origin gh-pages
+git show origin/gh-pages:history.jsonl > $L/history.jsonl
+shell: /usr/bin/bash -e {0}
+env:
+  L: course/lessons/41-05-publishing-allure-to-github-pages-from-actions
+##[endgroup]
+fatal: couldn't find remote ref gh-pages
+##[error]Process completed with exit code 128.
+
+gh run view 49127609320 --log | grep 'Restore the history' | cut -f3- | cut -d' ' -f2- | sed 's/\^\[\[[0-9;]*m//g'
+##[group]Run git fetch --depth=1 origin gh-pages
+git fetch --depth=1 origin gh-pages
+git show origin/gh-pages:history.jsonl > $L/history.jsonl
+shell: /usr/bin/bash -e {0}
+env:
+  L: course/lessons/41-05-publishing-allure-to-github-pages-from-actions
+##[endgroup]
+From https://github.com/propfuturesbot/playwright-course
+ * branch            gh-pages   -> FETCH_HEAD
+ * [new branch]      gh-pages   -> origin/gh-pages
+

@@ -1,0 +1,56 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A manager couldn't read the raw list of clicks, so the order test gets a story. The runtime API comes from allure js commons. The test says who owns it, its tags, and its severity."
+  },
+  {
+   "id": "c02",
+   "text": "Then business steps, each named in plain words: sign in as an admin, fill in the order form, place the order. Inside, the usual Playwright code."
+  },
+  {
+   "id": "c03",
+   "text": "The last step downloads the invoice and attaches the PDF to the report, inside that step."
+  },
+  {
+   "id": "c04",
+   "text": "The second test uses no Allure API. The owner is a label in the title. The step is Playwright's own test step, and the screenshot is Playwright's own attach. Allure's docs say both are supported."
+  },
+  {
+   "id": "c05",
+   "text": "One reporter option in the config: detail, set to false. It hides the automatic hook and fixture steps, so the page isn't buried in noise."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it, then regenerate the report. The docs' runtime API parts: metadata, steps, and attachments."
+  },
+  {
+   "id": "c07",
+   "text": "This is the flow the test drives: the order form, a customer, a product, place order."
+  },
+  {
+   "id": "c08",
+   "text": "And here's the test page now. Four steps a manager can read: sign in, fill in the order form, place the order, download the invoice."
+  },
+  {
+   "id": "c09",
+   "text": "The labels: owner, Orders team. Tags, orders and smoke. Severity, critical."
+  },
+  {
+   "id": "c10",
+   "text": "Open the last step, and the invoice PDF is attached right there."
+  },
+  {
+   "id": "c11",
+   "text": "The second test: the owner came from the title, though it shows up twice, and the title text became a tag too. Playwright's own step and the screenshot appear without the Allure API."
+  },
+  {
+   "id": "c12",
+   "text": "So, remember. Name steps in business words. Owner, tags and severity are labels. Attach the evidence to the step it belongs to. And Playwright's own test step and attach show up too, so a framework can keep Allure calls in one place instead of every test."
+  },
+  {
+   "id": "c13",
+   "text": "Next, history and trends, and their limits. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

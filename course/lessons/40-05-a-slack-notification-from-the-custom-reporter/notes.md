@@ -1,7 +1,7 @@
 # 40.5 A Slack notification from the custom reporter
 
 - **Type:** demo
-- **Code:** `slack-reporter.ts`, `slack.config.ts`, `nightly.yml`, `results.spec.ts`
+- **Code:** `slack-reporter.ts`, `slack.config.ts`, `nightly.yml`, `results.spec.ts`, `.github/workflows/lesson-40-5-nightly-slack.yml`, `ci-run.txt`, `ci-log.txt`
 - **Playwright:** 1.66.0
 
 ## What it demonstrates
@@ -36,6 +36,17 @@ Real results on 2026-12-12. Each run ends `1 failed`, `1 flaky`, `3 passed`, exi
 - nothing listening: `Slack message not sent: TypeError: fetch failed`; the exit code stays 1 because of the
   demo failure, not because of Slack.
 
+On GitHub Actions: `.github/workflows/lesson-40-5-nightly-slack.yml` is `nightly.yml` without its schedule
+(started by hand only). Real run 49127436852 on 2026-12-13, `success`: the repository has no
+`SLACK_WEBHOOK_URL` secret yet, so the step's env shows `SLACK_WEBHOOK_URL:` empty, the run ends `2 skipped`,
+`3 passed (3.1s)` and there is no `Slack:` line: the reporter returned before sending. `ci-run.txt` and
+`ci-log.txt` hold the real `gh run view` output. Job logs on github.com need a sign-in, so the recording shows the
+run page's step list and the saved log text.
+
+Recorded by `course/video/captures/40-05/capture.spec.ts`: the three local runs above against a stand-in
+(`course/video/captures/40-05/slack-stand-in.mjs`, HTTP 200 `ok`, logs each request), Slack's webhook docs, the
+real CI run, and the `playwright-slack-report` page on npm.
+
 With the repo config: `python3 course/tools/verify-lesson.py <folder>`: `VERIFY PASS` on 2026-12-12 (2 skipped, 3 passed (1.8s), chromium).
 
 ## Deliberate failure
@@ -66,7 +77,8 @@ The flaky stand-in fails its first attempt with `Error: first attempt fails` / `
 - Resolved: `Reporter.onEnd` may return a promise (`onEnd?(result: FullResult): Promise<...> | void` in the
   installed 1.66.0 types), so the run waits for the post.
 - Open (needs a free Slack workspace): create an incoming webhook, store it as the `SLACK_WEBHOOK_URL` secret, and
-  record one real main-branch CI run posting to the channel. `nightly.yml` parses as YAML but was not run on GitHub.
+  record one real main-branch CI run posting to the channel. The workflow itself ran on GitHub (run 49127436852,
+  no secret, nothing sent).
 - Open: `playwright-slack-report` (npm) and Allure 3's `slack` plugin are named only; read their pages on
   recording day.
 - Open: with shards, each shard runs its own reporter: send from the merge job instead (`merge-reports`, 37.4).

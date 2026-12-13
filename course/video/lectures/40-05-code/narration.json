@@ -1,0 +1,56 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Nobody at Orderly opens CI at night, so the morning message has to say what failed. This reporter builds on the one from the last lecture. It keeps the latest result of every test in a map, and it sends one Slack message per run, from on end. Not one per test, or the channel gets muted."
+  },
+  {
+   "id": "c02",
+   "text": "On end can return a promise, so the run waits for the post. It reads two environment variables: the Slack webhook URL, and GitHub's ref name, the short name of the branch. No webhook, or not main? It returns and sends nothing."
+  },
+  {
+   "id": "c03",
+   "text": "Then the message text: the run's status, passed, failed and flaky counts, a line for each failed test, and a link to the CI run. GitHub builds that link from its server URL, the repository and the run ID."
+  },
+  {
+   "id": "c04",
+   "text": "Slack's incoming webhook takes a POST with a JSON body that has a text field, and answers two hundred with the word ok. If anything goes wrong, the error is logged, never thrown. A Slack problem must never change the test result."
+  },
+  {
+   "id": "c05",
+   "text": "In the nightly workflow, the webhook URL comes from a repository secret. That URL is a credential. Keep it out of version control; Slack scans for leaked webhook URLs and revokes them."
+  },
+  {
+   "id": "c06",
+   "text": "The course has no Slack workspace yet, so locally we post to a stand-in that answers like Slack's webhook. Let's run it on main, with the demo tests on."
+  },
+  {
+   "id": "c07",
+   "text": "One failed, one flaky, three passed. The last line says Slack two hundred. And the stand-in got exactly one POST, JSON, with the status, the counts, the failed test, open orders count, and the report link."
+  },
+  {
+   "id": "c08",
+   "text": "Same run with the branch set to feature. Same results, and no Slack line at all. Nothing was sent."
+  },
+  {
+   "id": "c09",
+   "text": "And with nothing listening at the webhook address: Slack message not sent, fetch failed. The run still exits with the demo failure, not because of Slack."
+  },
+  {
+   "id": "c10",
+   "text": "Here's the real nightly workflow, started by hand on GitHub Actions. The repository has no Slack secret yet, so the webhook variable is empty. Three passed, two skipped, and no Slack line: the reporter stayed quiet, exactly as designed."
+  },
+  {
+   "id": "c11",
+   "text": "You don't have to build this. The playwright slack report package on npm does it ready-made, and Allure 3 has a slack command too."
+  },
+  {
+   "id": "c12",
+   "text": "So, remember. Send from on end, once per run. Only on main, and only when the secret exists. Log a Slack error, never throw it. And the webhook URL lives in a secret. With shards, each shard runs its own reporter, so send from the merge job instead."
+  },
+  {
+   "id": "c13",
+   "text": "Next, Allure Report 2 and Allure Report 3. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

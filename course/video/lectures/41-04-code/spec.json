@@ -1,0 +1,113 @@
+{
+ "lecture": "41-04",
+ "title": "History and trends, and their limits",
+ "file": "allurerc.mjs",
+ "code_from": "course/lessons/41-04-history-and-trends-and-their-limits/allurerc.mjs",
+ "voice": "lectures/41-04-code/voice",
+ "narration": "lectures/41-04-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "41-04/"
+  ],
+  "cmd": "npx playwright test -c course/lessons/41-04-history-and-trends-and-their-limits/history.config.ts"
+ },
+ "runs": {
+  "runs": {
+   "video": "lectures/41-04/run/run.mp4",
+   "terminal": "lectures/41-04/run/runs-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 7,
+   "marks": [
+    {
+     "line": 3,
+     "text": "one JSONL file",
+     "note": "history in one file"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 7,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 8,
+     "text": "historyPath: './history.jsonl'",
+     "note": "where history lives"
+    },
+    {
+     "line": 9,
+     "text": "appendHistory: true",
+     "note": "add this run"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 15,
+   "focus": [
+    8,
+    9
+   ],
+   "method": {
+    "signature": "const openOrders = process.env.BREAK ? '17' : '16';",
+    "text": "dashboard.spec.ts: with BREAK=1 the open orders test expects 17 and the seed has 16, so that one run fails on purpose."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "runs",
+   "beat": "docs"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "runs",
+   "beat": "config",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "runs",
+   "beat": "trend",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "runs",
+   "beat": "history",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "History is a diary you carry",
+   "points": [
+    "One JSONL file at historyPath",
+    "Each generate appends a run",
+    "A fresh CI runner has no history file",
+    "It's a trend, not a flaky-test detector"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Publishing Allure to GitHub Pages from Actions"
+  }
+ ]
+}

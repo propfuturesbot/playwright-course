@@ -1,21 +1,38 @@
 # 41.3 Steps, labels and attachments
 
 - **Type:** demo
-- **Code:** `research/04-integrations.md`
+- **Code:** `create-order.spec.ts`, `allure.config.ts`, `allurerc.mjs`
 - **Playwright:** 1.66.0
-
-NOT DONE (2026-12-12). No lesson code exists yet. `research/04-integrations.md` is named only because it holds the
-verified path this lecture will follow; it is not code for this lecture.
-
-Blocked: Allure needs three npm packages the repository does not have: `allure-playwright` (the reporter), `allure-js-commons` (the runtime API) and `allure` (the Allure 3 command-line tool, which needs Node 22.18 or newer). Lessons may not change `package.json` or `package-lock.json`, so adding them is an owner decision (the same blocker as 20.7).
 
 ## What it demonstrates
 
-Planned: The Orderly "create order" test with business steps, an owner label, tags and the downloaded invoice attached through `allure-js-commons`, and the label-in-title form.
+"place an order" uses the runtime API from `allure-js-commons`: `allure.owner('Orders team')`, `allure.tags('orders',
+'smoke')`, `allure.severity('critical')`, four business steps with `allure.step`, and the downloaded invoice
+attached inside its step with `allure.attachmentPath(..., { contentType: 'application/pdf' })`. The reporter option
+`detail: false` hides the automatic hook and fixture steps.
+
+"orders list opens" uses no Allure API: the owner as a label in the title (`@allure.label.owner:Orders_team`),
+Playwright's own `test.step` and `test.info().attach`. Both show up in Allure (the outline's VERIFY question).
 
 ## Commands on camera
 
-None yet. Nothing was run.
+From the repository root, with `L=course/lessons/41-03-steps-labels-and-attachments`:
+
+```sh
+npx playwright test -c $L/allure.config.ts
+cd $L && npx allure generate allure-results
+npx allure open --port 9330 $L/allure-report
+```
+
+Real results on 2026-12-13: `2 passed`. The "place an order" page shows owner `Orders team`, tags `orders` and
+`smoke`, severity `critical`, the steps "Sign in as an admin", "Fill in the order form", "Place the order",
+"Download the invoice", and under the last one the attachment `invoice-ORD-1041.pdf` (application/pdf, 1.2 KiB).
+The "orders list opens" page shows the step "Open the orders list" and the `orders page` screenshot (image/png).
+Its owner label appears twice (`Orders_team Orders_team`) and the title text also becomes a tag
+`allure.label.owner:Orders_team`, because Playwright reads the `@...` word in the title as a tag.
+
+Recorded by `course/video/captures/41-03/capture.spec.ts` (the docs' metadata, steps and attachments parts,
+Orderly's order form, then both test pages).
 
 ## Deliberate failure
 
@@ -23,6 +40,7 @@ None.
 
 ## VERIFY
 
-- Resolved: the plan above follows the outline entry and `research/04-integrations.md`; nothing in it was run.
-- Open (blocking): the packages above.
-- Open: run and check whether Playwright's own `test.step` and attachments appear in Allure without the Allure API (outline VERIFY).
+- Resolved: runtime API calls and the label-in-title form from https://allurereport.org/docs/playwright/ (read
+  2026-12-13). The docs also say Playwright's `test.step()` and `TestInfo.attach()` are supported; the run above
+  confirms both.
+- Resolved: `detail: false` hides hook steps (the `detail` option in `allure-playwright` 3.16.0).

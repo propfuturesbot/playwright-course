@@ -1,0 +1,154 @@
+{
+ "lecture": "41-06",
+ "title": "Environment, categories, and Allure versus the HTML report",
+ "file": "both.config.ts",
+ "code_from": "course/lessons/41-06-environment-categories-and-allure-versus-the-html-report/both.config.ts",
+ "voice": "lectures/41-06-code/voice",
+ "narration": "lectures/41-06-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "41-06/"
+  ],
+  "cmd": "REPORTER_DEMO=1 npx playwright test -c course/lessons/41-06-environment-categories-and-allure-versus-the-html-report/both.config.ts"
+ },
+ "runs": {
+  "run": {
+   "video": "lectures/41-06/run/run.mp4",
+   "terminal": "lectures/41-06/run/run-terminal.txt"
+  },
+  "html": {
+   "video": "lectures/41-06/run/run.mp4",
+   "terminal": "lectures/41-06/run/html-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 12,
+     "text": "['line']",
+     "note": "the terminal"
+    },
+    {
+     "line": 13,
+     "text": "['html', { open: 'never'",
+     "note": "Playwright's HTML report"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 14,
+   "showLines": 27,
+   "marks": [
+    {
+     "line": 18,
+     "text": "environmentInfo: {",
+     "note": "the run context"
+    },
+    {
+     "line": 20,
+     "text": "base_url: baseURL",
+     "note": "which address"
+    },
+    {
+     "line": 22,
+     "text": "node_version: process.version",
+     "note": "which Node"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 27,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 27,
+     "text": "trace: 'retain-on-failure'",
+     "note": "a trace for failures"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 39,
+   "focus": [
+    18,
+    23
+   ],
+   "method": {
+    "signature": "variables: { 'App version': version },",
+    "text": "allurerc.mjs: reads the app version from Orderly’s version endpoint and shows it at the top of the report; categories group failures by rule."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "run",
+   "beat": "docs"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "run",
+   "beat": "environment",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "run",
+   "beat": "category",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "html",
+   "beat": "html"
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "html",
+   "beat": "trace",
+   "continue": true
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "html",
+   "beat": "pw-docs",
+   "continue": true
+  },
+  {
+   "id": "c11",
+   "kind": "remember",
+   "heading": "Which report?",
+   "points": [
+    "Every shared report needs its context",
+    "Allure: history, grouping, non-engineers",
+    "HTML report: the trace one click away",
+    "Many teams keep both"
+   ]
+  },
+  {
+   "id": "c12",
+   "kind": "outro",
+   "next": "Interview corner: Allure"
+  }
+ ]
+}

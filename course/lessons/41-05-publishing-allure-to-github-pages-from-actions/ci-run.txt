@@ -1,0 +1,4 @@
+gh run list -w lesson-41-5-allure-pages.yml -L 3
+completed	success	Lesson 41.5: Allure to GitHub Pages	Lesson 41.5: Allure to GitHub Pages	main	workflow_dispatch	49127609320	1m37s	2026-12-13T15:25:43Z
+completed	success	Lesson 41.5: Allure to GitHub Pages	Lesson 41.5: Allure to GitHub Pages	main	workflow_dispatch	49127598398	48s	2026-12-13T15:25:36Z
+completed	success	Lesson 41.5: Allure to GitHub Pages	Lesson 41.5: Allure to GitHub Pages	main	workflow_dispatch	49127439892	44s	2026-12-13T15:24:06Z

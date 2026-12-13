@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Management asks whether a test has been failing all week. One report can't say; it only knows today. History can. In Allure 3, the history lives in one file, in the J S O N lines format."
+  },
+  {
+   "id": "c02",
+   "text": "History path says where that file is. Each generate reads it, and with append history, which is true by default, adds the current run as a new line. There's also history base URL, which links history entries back to older published reports; we don't publish here."
+  },
+  {
+   "id": "c03",
+   "text": "The spec has three dashboard tests. With the BREAK variable set, open orders count expects seventeen, and the seed has sixteen. So we can make one run fail on purpose."
+  },
+  {
+   "id": "c04",
+   "text": "Three runs in a row: pass, break, pass. Each time we empty the results folder first, because the reporter doesn't, and generate after. The docs say it: set history path, and each generate adds a line."
+  },
+  {
+   "id": "c05",
+   "text": "First run, three passed, and history dot J S O N L has one line. Second run, with BREAK: open orders count fails, expected seventeen, received sixteen. Two lines. Third run passes again. Three lines."
+  },
+  {
+   "id": "c06",
+   "text": "Now the report's Graphs view. Status dynamics: one bar per run. Green, then a red slice for the broken run, then green again."
+  },
+  {
+   "id": "c07",
+   "text": "And the test that changed state. Its History tab lists the earlier runs: the failure and the first pass. That answers the manager's question."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Allure 3 keeps history in one file at history path. Each generate appends a run. History only exists if you bring that file from run to run; a fresh CI runner starts with none. Allure 2 did it differently: copy the history folder into the results before generating, keeping up to twenty runs. And history is a trend view, not a flaky test detector."
+  },
+  {
+   "id": "c09",
+   "text": "Next, publishing Allure to GitHub Pages from Actions, with the history kept. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+gh run view 49127436852 --log | grep 'Run Playwright tests' | cut -f3- | cut -d' ' -f2- | sed 's/\^\[\[[0-9;]*m//g'
+##[group]Run npx playwright test -c course/lessons/40-05-a-slack-notification-from-the-custom-reporter/slack.config.ts
+npx playwright test -c course/lessons/40-05-a-slack-notification-from-the-custom-reporter/slack.config.ts
+shell: /usr/bin/bash -e {0}
+env:
+  SLACK_WEBHOOK_URL: 
+##[endgroup]
+
+Running 5 tests using 1 worker
+
+  ✓  1 course/lessons/40-05-a-slack-notification-from-the-custom-reporter/results.spec.ts:14:1 › dashboard shows 60 customers (345ms)
+  ✓  2 course/lessons/40-05-a-slack-notification-from-the-custom-reporter/results.spec.ts:21:1 › orders table lists the seeded orders (213ms)
+  ✓  3 course/lessons/40-05-a-slack-notification-from-the-custom-reporter/results.spec.ts:28:1 › customers can be searched (1.0s)
+  -  4 course/lessons/40-05-a-slack-notification-from-the-custom-reporter/results.spec.ts:36:1 › open orders count
+  -  5 course/lessons/40-05-a-slack-notification-from-the-custom-reporter/results.spec.ts:45:1 › tasks due count
+
+  2 skipped
+  3 passed (3.1s)

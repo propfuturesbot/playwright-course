@@ -1,0 +1,128 @@
+{
+ "lecture": "41-02",
+ "title": "Setting up allure-playwright",
+ "file": "allure.config.ts",
+ "code_from": "course/lessons/41-02-setting-up-allure-playwright/allure.config.ts",
+ "voice": "lectures/41-02-code/voice",
+ "narration": "lectures/41-02-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "41-02/"
+  ],
+  "cmd": "npx playwright test -c course/lessons/41-02-setting-up-allure-playwright/allure.config.ts"
+ },
+ "runs": {
+  "run": {
+   "video": "lectures/41-02/run/run.mp4",
+   "terminal": "lectures/41-02/run/run-terminal.txt"
+  },
+  "report": {
+   "video": "lectures/41-02/run/run.mp4",
+   "terminal": "lectures/41-02/run/report-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 9,
+     "text": "['line']",
+     "note": "the built-in reporter stays"
+    },
+    {
+     "line": 11,
+     "text": "'allure-playwright'",
+     "note": "the Allure reporter"
+    },
+    {
+     "line": 12,
+     "text": "resultsDir",
+     "note": "where raw results go"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 14,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 18,
+     "text": "cwd: '../../../app'",
+     "note": "Orderly starts here"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 26,
+   "focus": [
+    9,
+    13
+   ],
+   "method": {
+    "signature": "output: './allure-report',",
+    "text": "allurerc.mjs: the Allure 3 tool reads it from the folder it runs in: the report name, the output folder, and the awesome plugin."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "run",
+   "beat": "docs"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "run",
+   "beat": "docs",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "report",
+   "beat": "generate"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "report",
+   "beat": "report",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "report",
+   "beat": "test",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Allure in two steps",
+   "points": [
+    "allure-playwright writes raw results",
+    "The allure tool generates the report",
+    "Keep a built-in reporter alongside",
+    "Reporter 3.16 needs Playwright 1.62+"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Steps, labels and attachments"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Management wants the Allure dashboard on a link that keeps its history. Allure's official Allure 3 recipe for GitHub Pages doesn't carry history between runs, so the restore and save steps here are our own build. The job needs contents write, because it pushes to a branch, and a concurrency group, so two publishes never overlap."
+  },
+  {
+   "id": "c02",
+   "text": "The usual setup: Node, the repository's packages, which include allure playwright and the allure tool, Orderly, and Chromium."
+  },
+  {
+   "id": "c03",
+   "text": "Restore: fetch the gh pages branch and copy last time's history file into the lesson folder. On the very first run there's no branch yet, so this step is allowed to fail. Run the tests. Generate, which appends this run to the history. Then copy the history file into the report, so it's published with it."
+  },
+  {
+   "id": "c04",
+   "text": "Publish pushes the report folder to the gh pages branch with peaceiris actions gh pages. And the report also goes up as an artifact."
+  },
+  {
+   "id": "c05",
+   "text": "The docs' GitHub Pages guide: load history, build, publish, and write access for the workflow. Its warning says the Allure 3 example doesn't carry history between runs."
+  },
+  {
+   "id": "c06",
+   "text": "We ran the workflow three times, all green. The first run's restore step failed: couldn't find remote ref gh pages. That's expected. Later runs fetched the branch."
+  },
+  {
+   "id": "c07",
+   "text": "Here's the gh pages branch on GitHub: the report files, and history dot J S O N L, now three lines long."
+  },
+  {
+   "id": "c08",
+   "text": "GitHub Pages isn't switched on for the course repository, so we serve the published branch locally: the same files Pages would serve. The trend shows three runs."
+  },
+  {
+   "id": "c09",
+   "text": "For pull requests, the Allure action posts a report summary as a comment. We only point to it here."
+  },
+  {
+   "id": "c10",
+   "text": "So, remember. Restore the history file before generate, and publish it with the report. The job needs contents write. And the repository's Pages setting has to serve the gh pages branch before the link works."
+  },
+  {
+   "id": "c11",
+   "text": "Next, environment, categories, and Allure versus the HTML report. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,28 +1,46 @@
 # 41.4 History and trends, and their limits
 
 - **Type:** demo
-- **Code:** `research/04-integrations.md`
+- **Code:** `allurerc.mjs`, `history.config.ts`, `dashboard.spec.ts`
 - **Playwright:** 1.66.0
-
-NOT DONE (2026-12-12). No lesson code exists yet. `research/04-integrations.md` is named only because it holds the
-verified path this lecture will follow; it is not code for this lecture.
-
-Blocked: Allure needs three npm packages the repository does not have: `allure-playwright` (the reporter), `allure-js-commons` (the runtime API) and `allure` (the Allure 3 command-line tool, which needs Node 22.18 or newer). Lessons may not change `package.json` or `package-lock.json`, so adding them is an owner decision (the same blocker as 20.7).
 
 ## What it demonstrates
 
-Planned: Three runs of Orderly with one test changing state, Allure 3 history in one JSONL file at `historyPath`, and Allure 2's history folder for comparison.
+Allure 3 keeps history in one JSONL file at `historyPath` (`./history.jsonl` in this folder, git-ignored).
+Each `generate` reads it and, with `appendHistory` (default `true`), appends the current run. `BREAK=1` makes
+"open orders count" expect 17 (the seed has 16), so three runs give pass, fail, pass. `historyBaseUrl` (links to
+older published reports) is named, not used: nothing is published here. For comparison, Allure 2 copies
+`allure-report/history` into `allure-results/history` before generating and keeps up to 20 runs.
 
 ## Commands on camera
 
-None yet. Nothing was run.
+From the repository root, with `L=course/lessons/41-04-history-and-trends-and-their-limits`, three times (the
+second with `BREAK=1`):
+
+```sh
+cd $L && rm -rf allure-results && npx playwright test -c history.config.ts
+cd $L && npx allure generate allure-results --clean
+wc -l $L/history.jsonl
+```
+
+then `npx allure open --port 9330 $L/allure-report`.
+
+Real results on 2026-12-13: run 1 `3 passed`, `history.jsonl` 1 line; run 2 `1 failed` (open orders count:
+`Expected substring: "17"`, `Received string: "Open orders16"`), `2 passed`, 2 lines; run 3 `3 passed`, 3 lines.
+The report's Graphs view, "Status dynamics": three bars (two from history plus "Latest"), the middle one with a
+red slice. The test's History tab lists the two earlier runs: the failure and the first pass.
+
+`allure-playwright` never empties `allure-results/`; without the `rm -rf`, a second run would add its results to
+the first run's. `--clean` empties `allure-report/` before writing.
+
+Recorded by `course/video/captures/41-04/capture.spec.ts`.
 
 ## Deliberate failure
 
-None.
+`BREAK=1` (never committed as failing): "open orders count" fails with the output above.
 
 ## VERIFY
 
-- Resolved: the plan above follows the outline entry and `research/04-integrations.md`; nothing in it was run.
-- Open (blocking): the packages above.
-- Open: run three times and confirm `historyPath`, `appendHistory` and `historyBaseUrl` against https://allurereport.org/docs/v3/configure/.
+- Resolved: `historyPath`, `appendHistory` and `historyBaseUrl` from https://allurereport.org/docs/v3/configure/
+  and https://allurereport.org/docs/history-and-retries/ (read 2026-12-13); three real runs above.
+- Resolved: Allure 2 history (copy the history folder, up to 20 runs) is from research/04-integrations.md; not run.

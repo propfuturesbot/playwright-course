@@ -1,0 +1,52 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Managers and engineers argue over which report to keep. So one run writes both: line for the terminal, Playwright's HTML report, and Allure."
+  },
+  {
+   "id": "c02",
+   "text": "Failed where, on which build? That's the first question on any shared report. Allure playwright's environment info option writes the run's context: the browser project, the base URL, the operating system and the Node version."
+  },
+  {
+   "id": "c03",
+   "text": "And a trace for every failed test, for the HTML report."
+  },
+  {
+   "id": "c04",
+   "text": "In the Allure config, the app version comes from Orderly's version endpoint, as a variable at the top of the report. And categories: rules that group failures. A failed test whose message mentions to contain text goes under Wrong number on screen."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it with the demo failure on. The docs: environment information in the reporter, and categories in Allure 3's config."
+  },
+  {
+   "id": "c06",
+   "text": "One failed, two passed. In Allure: the app version, zero point one point zero, and the metadata from environment info."
+  },
+  {
+   "id": "c07",
+   "text": "Categories: Wrong number on screen, one test. Open it, and the error: expected seventeen, received sixteen. Three clicks to the cause, and it also carries the Playwright trace as an attachment."
+  },
+  {
+   "id": "c08",
+   "text": "Now the same failure in Playwright's HTML report. One click on the test, and the error is right there, with the trace below."
+  },
+  {
+   "id": "c09",
+   "text": "One more click and we're in the trace, on the failed expect, with the dashboard as it was."
+  },
+  {
+   "id": "c10",
+   "text": "The HTML report needs nothing extra; it's built in."
+  },
+  {
+   "id": "c11",
+   "text": "So, remember. Every shared report should carry its context: browser, address, app version. Allure wins on history, grouping and readers who aren't engineers. The HTML report wins on the trace one click away and zero setup. And environment info keeps only the latest run's values when results are merged. A mechanic's manual and an owner's service booklet: both useful."
+  },
+  {
+   "id": "c12",
+   "text": "Next, the interview corner on Allure. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
