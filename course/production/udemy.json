@@ -1196,7 +1196,8 @@
    "id": 60061633
   },
   "30.7": {
-   "id": 60061635
+   "id": 60061635,
+   "wrong_upload": "2026-12-13: the 30.8 film (sha bd6bac74...) was uploaded into this slot by mistake (title prefix 'Follow the request' matched both). Remove or replace it; 30.7 itself has no film yet."
   },
   "30.8": {
    "id": 60061637,
