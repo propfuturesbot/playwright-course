@@ -1,0 +1,35 @@
+{
+ "lecture": "28-03",
+ "title": "Concurrency rules: ETag, If-Match and the idempotency key",
+ "file": "etag.spec.ts",
+ "code_from": "course/lessons/28-03-concurrency-rules-etag-if-match-and-the-idempotency-key/etag.spec.ts",
+ "voice": "lectures/28-03-code/voice",
+ "narration": "lectures/28-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/28-03/run/run.mp4",
+   "terminal": "lectures/28-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {"id": "c01", "kind": "type", "cps": 30, "typeFrom": 0, "showLines": 15,
+   "marks": [{"line": 7, "text": "createWorkspace(request)", "note": "a fresh workspace"},
+             {"line": 14, "text": "read.headers()['etag']", "note": "the version sticker"},
+             {"line": 15, "text": "toBe('\"1\"')", "note": "version one"}]},
+  {"id": "c02", "kind": "type", "cps": 30, "typeFrom": 15, "showLines": 23,
+   "marks": [{"line": 19, "text": "'If-Match': etag", "note": "the version it read"},
+             {"line": 22, "text": "toBeOK()", "note": "the save is accepted"},
+             {"line": 23, "text": "toBe('\"2\"')", "note": "now version two"}]},
+  {"id": "c03", "kind": "type", "cps": 30, "typeFrom": 23, "showLines": 40,
+   "marks": [{"line": 27, "text": "'If-Match': etag", "note": "still version one"},
+             {"line": 30, "text": "toBe(412)", "note": "the stale save refused"},
+             {"line": 39, "text": "toBe('gold')", "note": "nothing overwritten"}]},
+  {"id": "c04", "kind": "run", "run": "pass"},
+  {"id": "c05", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c06", "kind": "remember", "heading": "Lost-update protection",
+   "points": ["Read the record and keep its ETag", "Send it back in If-Match", "A stale version gets 412", "Read again: the first save survived"]},
+  {"id": "c07", "kind": "outro", "next": "Schema validation with Zod or ajv"}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "lecture": "28-02",
+ "title": "Negative tests: 409 and 422",
+ "file": "refusals.spec.ts",
+ "code_from": "course/lessons/28-02-negative-tests-409-and-422/refusals.spec.ts",
+ "voice": "lectures/28-02-code/voice",
+ "narration": "lectures/28-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/28-02/run/run.mp4",
+   "terminal": "lectures/28-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {"id": "c01", "kind": "type", "cps": 30, "typeFrom": 0, "showLines": 12,
+   "marks": [{"line": 6, "text": "test.beforeEach", "note": "a fresh workspace"},
+             {"line": 8, "text": "users.admin.token", "note": "the admin's token"},
+             {"line": 11, "text": "const valid", "note": "a good customer"}]},
+  {"id": "c02", "kind": "type", "cps": 30, "typeFrom": 12, "showLines": 44,
+   "marks": [{"line": 16, "text": "body: { email: valid.email }", "note": "no name"},
+             {"line": 28, "text": "country: 'USA'", "note": "three letters"},
+             {"line": 40, "text": "'x'.repeat(501)", "note": "one too many"}]},
+  {"id": "c03", "kind": "type", "cps": 30, "typeFrom": 44, "showLines": 62,
+   "marks": [{"line": 47, "text": "`422 for ${why}`", "note": "one test per row"},
+             {"line": 53, "text": "toBe(422)", "note": "the exact status"},
+             {"line": 54, "text": "toEqual({", "note": "the whole body"}]},
+  {"id": "c04", "kind": "type", "cps": 30, "typeFrom": 62, "showLines": 84,
+   "marks": [{"line": 69, "text": "data: valid", "note": "the first create"},
+             {"line": 76, "text": "'ROBIN@example.test'", "note": "other letter case"},
+             {"line": 78, "text": "toBe(409)", "note": "a conflict"},
+             {"line": 80, "text": "'duplicate_email'", "note": "the error code"}]},
+  {"id": "c05", "kind": "run", "run": "pass"},
+  {"id": "c06", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c07", "kind": "remember", "heading": "Negative tests",
+   "points": ["One table of bad payloads, one test per row", "422: the data itself is invalid", "409: it clashes with what's already there", "Assert the error body, not only the status"]},
+  {"id": "c08", "kind": "outro", "next": "Concurrency rules: ETag, If-Match and the idempotency key"}
+ ]
+}

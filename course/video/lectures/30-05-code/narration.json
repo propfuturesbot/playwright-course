@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Think of a building with separate flats, rooms, and a window into the next house: browser, context, page and frame. First, a small helper, role shown. It opens customers, clicks the Account button, and expects the text Role, followed by the role."
+  },
+  {
+   "id": "c02",
+   "text": "The first test asks for browser, the one the worker shares across its tests, and request. It makes a fresh workspace. Then two contexts from that one browser. A context is a fresh, empty browser profile with its own cookies. Each gets its own page. The admin signs in on one, the viewer on the other, and each page shows its own role."
+  },
+  {
+   "id": "c03",
+   "text": "Same browser, different session cookies. The two contexts' cookie values aren't the same, but both report the very same browser. So isolation comes from the context, not from a new browser. We opened these contexts, so we close them."
+  },
+  {
+   "id": "c04",
+   "text": "The second test uses the page fixture, which is a fresh context and page for this test. It signs in and opens the frames playground. Frame locator finds the payment form iframe, and its Pay button is visible. Then page dot frames lists every frame and we print their URLs. The first is the playground page itself, it includes the payment form, and page dot main frame is that first one."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Both pass. The admin and the viewer each saw their own role, from one browser. And the terminal shows the frame URLs. The playground page comes first, and the other frames from inside it are listed too: the payment form, the outer frame, a frame in a shadow root, and the inner one."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. One browser is shared by the tests in a worker. Each test gets its own context, with its own cookies. Pages live in a context. And frames live in a page, with the main frame first."
+  },
+  {
+   "id": "c08",
+   "text": "Next, what happens when you call page dot click. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

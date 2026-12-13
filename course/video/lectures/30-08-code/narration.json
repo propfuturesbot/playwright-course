@@ -1,0 +1,8 @@
+{"lines": [
+ {"id": "c01", "text": "People assume Playwright always drives a browser. It doesn't have to. It's like phoning the kitchen instead of walking through the dining room. The first test asks only for request. It makes a fresh workspace, then posts a new customer, Ines Moreau, straight to the customers endpoint with the admin's bearer token. That's HTTP sent from Node.js: no page, no browser. It expects two oh one, and the name back in the body."},
+ {"id": "c02", "text": "The second test creates the same customer the long way. It asks for page as well, signs in as the admin, opens the new customer form, fills in the name and email, and clicks Save. Then it expects the heading with her name."},
+ {"id": "c03", "text": "Let's run it."},
+ {"id": "c04", "text": "Both pass. The API test never asked for browser or page, and fixtures only start when they're asked for, so no browser was launched for it. In our debug run, the API test printed no browser lines at all, and the UI test printed the browser launching first. Compare the two times on the test lines."},
+ {"id": "c05", "text": "So, remember. Request sends HTTP from Node.js. If no test asks for a page, no browser starts. Fixtures start only when they're asked for. And that's why setting up by API, then checking in the UI, is fast."},
+ {"id": "c06", "text": "Next, where traces, videos, screenshots and reports come from. Thanks for watching, and I'll see you in the next one."}
+]}

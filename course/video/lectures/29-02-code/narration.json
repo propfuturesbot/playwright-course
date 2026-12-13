@@ -1,0 +1,10 @@
+{"lines": [
+ {"id": "c01", "text": "A toast saying saved isn't proof. It's like a receipt: you still check the bank statement. At the top, the shape of one audit entry: method, path and status. The test makes a fresh workspace and signs the browser in as its admin."},
+ {"id": "c02", "text": "Now act in the UI, the way a user would. Open the edit page for customer two, fill the Company field with Copperline Holdings, and click Save. The customer saved toast appears."},
+ {"id": "c03", "text": "Now ask the server what it stored. Page dot request shares the browser's session cookie, so it needs no separate login. It reads customer two, expects it to be OK, and the body has the new company, and version two."},
+ {"id": "c04", "text": "Last, the audit log. Orderly records every API call that changes something, and right now it's only exposed through the API. The entry might land a moment later, so expect dot poll keeps reading the audit endpoint until the items contain our save: a PUT to customer two, with status two hundred."},
+ {"id": "c05", "text": "Let's run it."},
+ {"id": "c06", "text": "It passes. The browser edits and saves, the toast shows, and then the API confirms the stored company, version two, and the audit entry for the PUT."},
+ {"id": "c07", "text": "So, remember. A toast isn't proof. Ask the server what it stored. Page dot request uses the browser's session. And expect dot poll waits for an entry that arrives late."},
+ {"id": "c08", "text": "Next, log in by API and reuse the session in the browser. Thanks for watching, and I'll see you in the next one."}
+]}

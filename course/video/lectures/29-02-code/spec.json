@@ -1,0 +1,37 @@
+{
+ "lecture": "29-02",
+ "title": "Act in the UI, assert by API: the audit log",
+ "file": "audit.spec.ts",
+ "code_from": "course/lessons/29-02-act-in-the-ui-assert-by-api-the-audit-log/audit.spec.ts",
+ "voice": "lectures/29-02-code/voice",
+ "narration": "lectures/29-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/29-02/run/run.mp4",
+   "terminal": "lectures/29-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {"id": "c01", "kind": "type", "cps": 30, "typeFrom": 0, "showLines": 12,
+   "marks": [{"line": 5, "text": "type AuditEntry", "note": "one audit line"},
+             {"line": 11, "text": "createWorkspace(request)", "note": "a fresh workspace"},
+             {"line": 12, "text": "signIn(page, admin)", "note": "signed in as admin"}]},
+  {"id": "c02", "kind": "type", "cps": 30, "typeFrom": 12, "showLines": 22,
+   "marks": [{"line": 17, "text": "fill('Copperline Holdings')", "note": "a new company"},
+             {"line": 20, "text": "'Customer saved'", "note": "the toast"}]},
+  {"id": "c03", "kind": "type", "cps": 30, "typeFrom": 22, "showLines": 30,
+   "marks": [{"line": 24, "text": "page.request.get", "note": "shares the browser's cookie"},
+             {"line": 28, "text": "version: 2", "note": "saved once"}]},
+  {"id": "c04", "kind": "type", "cps": 30, "typeFrom": 30, "showLines": 45,
+   "marks": [{"line": 33, "text": ".poll(", "note": "ask again until"},
+             {"line": 34, "text": "'/api/audit'", "note": "the audit log"},
+             {"line": 40, "text": "method: 'PUT'", "note": "the save we made"}]},
+  {"id": "c05", "kind": "run", "run": "pass"},
+  {"id": "c06", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c07", "kind": "remember", "heading": "Act in the UI, assert by API",
+   "points": ["A toast isn't proof", "Ask the server what it stored", "page.request uses the browser's session", "expect.poll waits for late entries"]},
+  {"id": "c08", "kind": "outro", "next": "Log in by API, reuse the session in the browser"}
+ ]
+}

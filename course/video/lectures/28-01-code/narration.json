@@ -1,0 +1,10 @@
+{"lines": [
+ {"id": "c01", "text": "One admin token for every API test hides every permission bug. So this file says who's calling. It imports test and expect from our own role fixtures file. Then a small table: admin, manager and viewer, with the status we expect for a create and for a delete. The viewer is refused both times."},
+ {"id": "c02", "text": "Here's the fixture. It makes a fresh workspace, then hands the test a function, as role. Give it a role, and it makes a new request context with the base URL and one extra header: Authorization, Bearer, and that role's token. After the test, it disposes every context it made. There's also an http credentials option, but that's for HTTP Basic auth only, and Orderly doesn't use it."},
+ {"id": "c03", "text": "The loop makes one test per role, and the title says what to expect. Each test gets its role's context and sends the same two requests: create a customer, then delete customer thirty. Admin gets two oh one and two hundred. Manager can create but gets four oh three on the delete. Viewer gets four oh three on both."},
+ {"id": "c04", "text": "Now the cookie way. A plain context posts the viewer's email and password to the login endpoint. Its storage state now holds the session cookie, so we take it and dispose the login context. A second context starts from that state, already signed in. It asks the me endpoint, and the role is viewer."},
+ {"id": "c05", "text": "Let's run it."},
+ {"id": "c06", "text": "Four pass. One title per role: admin create two oh one, delete two hundred. Manager create two oh one, delete four oh three. Viewer four oh three on both. And the cookie way, signed in as the viewer."},
+ {"id": "c07", "text": "So, remember. Make one request context per role. The token goes in extra HTTP headers. A login's storage state carries the cookie to a new context. And expect the refusals, not only the successes."},
+ {"id": "c08", "text": "Next, negative tests, four oh nine and four twenty-two. Thanks for watching, and I'll see you in the next one."}
+]}

@@ -1,0 +1,10 @@
+{"lines": [
+ {"id": "c01", "text": "Timeouts, and the question of why setup ran again, only make sense once you know the order things run in. So every fixture here prints a line when it starts and when it ends. There are three test fixtures: admin page, orders page and sales report. And one worker fixture, the workspace. Both kinds go into base dot extend."},
+ {"id": "c02", "text": "The workspace is worker-scoped, so it runs once per worker process. It prints workspace start, makes its own API context, and creates a fresh Orderly workspace. Use hands it over, and everything after use is teardown: print workspace end, and dispose the context."},
+ {"id": "c03", "text": "Admin page asks for the page and the workspace, and signs in as that workspace's admin. Orders page builds on admin page and opens the orders list. Each prints start before use and end after it. And sales report: no test asks for this one."},
+ {"id": "c04", "text": "The spec has a print in before all, which asks for the workspace, and in before each, after each and after all. Each test body prints too, and both tests ask only for orders page."},
+ {"id": "c05", "text": "Let's run it."},
+ {"id": "c06", "text": "Two pass, on one worker. Read the lines in order. Workspace start comes first, because before all asks for it. Then before all, and before each. Then admin page start and orders page start: the fixtures a test asks for are set up when it needs them. Then the body, after each, and teardown in reverse: orders page ends before admin page. After all comes after the last test, and workspace end only when the worker shuts down. And sales report start never appears."},
+ {"id": "c07", "text": "So, remember. Worker fixtures come first and are torn down last. A fixture starts when something asks for it. Teardown runs in reverse. And a fixture no one asks for never starts."},
+ {"id": "c08", "text": "Next, browser, context, page and frame: the object model. Thanks for watching, and I'll see you in the next one."}
+]}

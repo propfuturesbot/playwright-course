@@ -1,0 +1,40 @@
+{
+ "lecture": "28-05",
+ "title": "Pagination, sorting and filtering",
+ "file": "list.spec.ts",
+ "code_from": "course/lessons/28-05-pagination-sorting-and-filtering/list.spec.ts",
+ "voice": "lectures/28-05-code/voice",
+ "narration": "lectures/28-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/28-05/run/run.mp4",
+   "terminal": "lectures/28-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {"id": "c01", "kind": "type", "cps": 30, "typeFrom": 0, "showLines": 24,
+   "marks": [{"line": 5, "text": "type Page = {", "note": "the list's answer"},
+             {"line": 18, "text": "request.get<Page>", "note": "a typed call"},
+             {"line": 20, "text": "params,", "note": "the query string"}]},
+  {"id": "c02", "kind": "type", "cps": 30, "typeFrom": 24, "showLines": 40,
+   "marks": [{"line": 26, "text": "'every page, no duplicates'", "note": "walk every page"},
+             {"line": 34, "text": "new Set(seen).size", "note": "no id twice"},
+             {"line": 39, "text": "toHaveLength(10)", "note": "the last page"}]},
+  {"id": "c03", "kind": "type", "cps": 30, "typeFrom": 40, "showLines": 60,
+   "marks": [{"line": 43, "text": "sort: 'company'", "note": "the server sorts"},
+             {"line": 45, "text": "toLowerCase()", "note": "letter case ignored"},
+             {"line": 50, "text": "a[1].localeCompare(b[1])", "note": "ties broken by id"},
+             {"line": 58, "text": "toBe(12)", "note": "twelve leads"}]},
+  {"id": "c04", "kind": "type", "cps": 30, "typeFrom": 60, "showLines": 71,
+   "marks": [{"line": 64, "text": "items: [], total: 0", "note": "empty, not an error"},
+             {"line": 68, "text": "page: 7, pageSize: 10", "note": "past the end"},
+             {"line": 69, "text": "total: 60", "note": "the real total"}]},
+  {"id": "c05", "kind": "run", "run": "pass"},
+  {"id": "c06", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c07", "kind": "remember", "heading": "Testing a list endpoint",
+   "points": ["Walk every page: no duplicates, right total", "Check the order from the returned values", "A filter returns only its rows", "Empty results and past-the-end pages too"]},
+  {"id": "c08", "kind": "outro", "next": "Test data builders with Faker, and cleanup"}
+ ]
+}

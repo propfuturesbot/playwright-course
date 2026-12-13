@@ -1,0 +1,43 @@
+{
+ "lecture": "30-10",
+ "title": "What a failure does to a worker",
+ "file": "worker-restart.spec.ts",
+ "code_from": "course/lessons/30-10-what-a-failure-does-to-a-worker/worker-restart.spec.ts",
+ "voice": "lectures/30-10-code/voice",
+ "narration": "lectures/30-10-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/30-10/run/run.mp4",
+   "terminal": "lectures/30-10/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {"id": "c01", "kind": "type", "cps": 30, "typeFrom": 0, "showLines": 10,
+   "marks": [{"line": 6, "text": "{ mode: 'default', retries: 1 }", "note": "in order, one retry"},
+             {"line": 9, "text": "testInfo.workerIndex", "note": "which worker"}]},
+  {"id": "c02", "kind": "type", "cps": 30, "typeFrom": 10, "showLines": 28,
+   "marks": [{"line": 15, "text": "retry ${testInfo.retry}", "note": "which attempt"},
+             {"line": 23, "text": "test('customers'", "note": "the first test"}]},
+  {"id": "c03", "kind": "type", "cps": 30, "typeFrom": 28, "showLines": 49,
+   "marks": [{"line": 31, "text": "testInfo.retry === 0", "note": "first attempt only"},
+             {"line": 35, "text": "'orderly.fail', '503'", "note": "the fault switch"},
+             {"line": 40, "text": "/ORD-1040/", "note": "the newest order"},
+             {"line": 44, "text": "test('tasks'", "note": "after the failure"}]},
+  {"id": "c04", "kind": "run", "run": "pass"},
+  {"id": "c05", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c06", "kind": "edit", "edit": [
+     "test.describe.configure({ mode: 'default', retries: 1 });",
+     "test.describe.configure({ mode: 'default' });"],
+   "showLines": 49,
+   "marks": [{"line": 6, "text": "{ mode: 'default' }", "note": "no retry now"}]},
+  {"id": "c07", "kind": "edit", "edit": [
+     "test.describe.configure({ mode: 'default' });",
+     "test.describe.configure({ mode: 'default', retries: 1 });"],
+   "showLines": 49},
+  {"id": "c08", "kind": "remember", "heading": "A failure and its worker",
+   "points": ["A failure throws the worker away", "A new worker starts, beforeAll runs again", "The retry runs first in the new worker", "Never rely on state from the old worker"]},
+  {"id": "c09", "kind": "outro", "next": "Remote browsers and sharded CI"}
+ ]
+}

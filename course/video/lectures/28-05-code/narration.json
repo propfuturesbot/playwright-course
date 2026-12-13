@@ -1,0 +1,10 @@
+{"lines": [
+ {"id": "c01", "text": "List bugs hide at the edges: the last page, an empty result, ties in the sort. A UI test rarely gets past page one, so we test the list endpoint directly. At the top, a Customer type and a Page type: items, page, page size and total. The test makes a fresh workspace and uses the viewer's token. Then a small helper, list. It's a typed request dot get on the customers endpoint, and params becomes the query string. It checks the answer is OK and returns the body."},
+ {"id": "c02", "text": "Each case is its own test dot step. First, every page at twenty-five per page. The total is sixty on every page, and we collect every id. Sixty ids, and a set of them is still sixty, so no customer appears twice. Then the last page: page three is half full, ten customers."},
+ {"id": "c03", "text": "Next the sort. Ask for fifty, sorted by company. We take each company in lower case, with its id, sort a copy ourselves, ties broken by id, and expect the server's order to match. So the order is checked from the returned values. Then a filter: status lead gives a total of twelve, and every row is a lead."},
+ {"id": "c04", "text": "A search that matches nothing gives empty items and a total of zero. Not an error. And page seven at ten per page is past the end: empty items, page seven, and still the real total, sixty."},
+ {"id": "c05", "text": "Let's run it."},
+ {"id": "c06", "text": "It passes, and each edge is its own step: every page with no duplicates, the half-full last page, the sort with ties, the lead filter, the empty search, and the page past the end."},
+ {"id": "c07", "text": "So, remember. Walk every page, and check there are no duplicates and the total is right. Check the order from the returned values. A filter returns only its rows. And test the empty result and the page past the end too."},
+ {"id": "c08", "text": "Next, test data builders with Faker, and cleanup. Thanks for watching, and I'll see you in the next one."}
+]}

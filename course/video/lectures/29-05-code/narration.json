@@ -1,0 +1,10 @@
+{"lines": [
+ {"id": "c01", "text": "Put every check in the browser and the suite gets slow. You don't drive the whole car to test a light bulb. So here's the same set of checks at two levels, and a real run to compare them. This is the UI file. It imports the rules from a shared file, and a small map from each field to its label on the form."},
+ {"id": "c02", "text": "The rules file holds ten customer rules, written once. Each has the fields to send, the field that should complain, and the message. A missing name, a name of only spaces, names and companies that are too long, three kinds of bad email, a phone that's too long, and an email that's already used."},
+ {"id": "c03", "text": "One UI test per rule. It signs in as the admin, opens the new customer form, fills each field by its label, and clicks Save. Then it expects the rule's message on the page, and the URL is still the new customer form, so nothing was saved."},
+ {"id": "c04", "text": "And the API file checks the very same rules. It logs in through the login endpoint, posts the fields to the customers endpoint, and expects four oh nine or four twenty-two, with the same message for the same field in the error body. Same words, different level."},
+ {"id": "c05", "text": "Let's run both files."},
+ {"id": "c06", "text": "Twenty tests: ten UI and ten API. Each line shows how long that test took, so you can compare the UI lines with the API lines from this run. Those are the numbers to decide with. The HTML report's Speedboard tab sorts the same tests by duration."},
+ {"id": "c07", "text": "So, remember. Write the rules once. Put many fast checks at the API. Keep a few broad ones in the browser. And decide with your own run's numbers, not a slogan."},
+ {"id": "c08", "text": "Next, the interview corner, UI and API together. Thanks for watching, and I'll see you in the next one."}
+]}

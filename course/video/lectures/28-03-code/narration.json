@@ -1,0 +1,9 @@
+{"lines": [
+ {"id": "c01", "text": "Two people editing one record is where the costly bugs live: one save quietly overwrites the other. And it's hard to make happen from one browser. This test makes a fresh workspace and keeps the admin's token. Then both users, in effect, read customer two. The response carries an ETag header, a version sticker, and it's version one."},
+ {"id": "c02", "text": "The first save sends that version back in the If-Match header, and sets the tier to gold. It's accepted, so to be OK passes. And the answer carries a new ETag: version two."},
+ {"id": "c03", "text": "The second save still says If-Match version one. That's stale, so Orderly refuses it with four twelve, and the error code is precondition failed. Then a final read proves nothing was overwritten: the tier is still gold. The idempotency key half of this topic isn't here, because Orderly doesn't support an idempotency key."},
+ {"id": "c04", "text": "Let's run it."},
+ {"id": "c05", "text": "It passes. Version one is read, the first save makes version two, the stale save gets four twelve, and the customer is still gold."},
+ {"id": "c06", "text": "So, remember. Read the record and keep its ETag. Send it back in the If-Match header. A stale version gets four twelve. And read again to prove the first save survived."},
+ {"id": "c07", "text": "Next, schema validation with Zod or ajv. Thanks for watching, and I'll see you in the next one."}
+]}

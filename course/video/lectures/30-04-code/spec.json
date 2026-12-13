@@ -1,0 +1,38 @@
+{
+ "lecture": "30-04",
+ "title": "One test's life: fixtures, hooks, body, teardown",
+ "file": "fixtures.ts",
+ "code_from": "course/lessons/30-04-one-test-s-life-fixtures-hooks-body-teardown/fixtures.ts",
+ "voice": "lectures/30-04-code/voice",
+ "narration": "lectures/30-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/30-04/run/run.mp4",
+   "terminal": "lectures/30-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {"id": "c01", "kind": "type", "cps": 30, "typeFrom": 0, "showLines": 14,
+   "marks": [{"line": 7, "text": "type TestFixtures", "note": "three test fixtures"},
+             {"line": 12, "text": "type WorkerFixtures", "note": "one worker fixture"},
+             {"line": 14, "text": "base.extend<TestFixtures, WorkerFixtures>", "note": "both kinds"}]},
+  {"id": "c02", "kind": "type", "cps": 30, "typeFrom": 14, "showLines": 26,
+   "marks": [{"line": 17, "text": "console.log('workspace: start')", "note": "prints when it starts"},
+             {"line": 22, "text": "await use(users)", "note": "the tests run"},
+             {"line": 25, "text": "{ scope: 'worker' }", "note": "once per worker"}]},
+  {"id": "c03", "kind": "type", "cps": 30, "typeFrom": 26, "showLines": 50,
+   "marks": [{"line": 28, "text": "{ page, workspace }", "note": "needs the workspace"},
+             {"line": 35, "text": "{ adminPage }", "note": "builds on adminPage"},
+             {"line": 43, "text": "salesReport", "note": "nobody asks for it"}]},
+  {"id": "c04", "kind": "method", "showLines": 50, "focus": [35, 35],
+   "method": {"signature": "test('the orders list is shown', async ({ ordersPage }) => { ... })",
+              "text": "life.spec.ts prints a line from beforeAll, beforeEach, afterEach and afterAll, and both its tests ask for ordersPage."}},
+  {"id": "c05", "kind": "run", "run": "pass"},
+  {"id": "c06", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c07", "kind": "remember", "heading": "One test's life",
+   "points": ["Worker fixtures first, torn down last", "Fixtures start when something asks for them", "Teardown runs in reverse", "A fixture no one asks for never starts"]},
+  {"id": "c08", "kind": "outro", "next": "Browser, context, page, frame: the object model"}
+ ]
+}

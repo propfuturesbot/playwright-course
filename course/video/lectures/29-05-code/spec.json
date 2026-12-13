@@ -1,0 +1,37 @@
+{
+ "lecture": "29-05",
+ "title": "Choosing the level for a check, with a real speed comparison",
+ "file": "rules-ui.spec.ts",
+ "code_from": "course/lessons/29-05-choosing-the-level-for-a-check-with-a-real-speed-comparison/rules-ui.spec.ts",
+ "voice": "lectures/29-05-code/voice",
+ "narration": "lectures/29-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/29-05/run/run.mp4",
+   "terminal": "lectures/29-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {"id": "c01", "kind": "type", "cps": 30, "typeFrom": 0, "showLines": 11,
+   "marks": [{"line": 3, "text": "from './rules'", "note": "the shared rules"},
+             {"line": 5, "text": "const labels", "note": "field to label"}]},
+  {"id": "c02", "kind": "method", "showLines": 11, "focus": [3, 3],
+   "method": {"signature": "export const rules: Rule[] = [ ... ]",
+              "text": "rules.ts holds ten customer rules, once: the fields to send, the field that complains, and its message."}},
+  {"id": "c03", "kind": "type", "cps": 30, "typeFrom": 11, "showLines": 30,
+   "marks": [{"line": 13, "text": "`UI: ${rule}`", "note": "one test per rule"},
+             {"line": 18, "text": "page.goto('/customers/new')", "note": "the real form"},
+             {"line": 25, "text": "name: 'Save' }).click()", "note": "submit it"},
+             {"line": 27, "text": "page.getByText(message)", "note": "the inline message"}]},
+  {"id": "c04", "kind": "method", "showLines": 30, "focus": [12, 13],
+   "method": {"signature": "test(`API: ${rule}`, async ({ request }) => { ... })",
+              "text": "rules-api.spec.ts sends the same fields straight to the customers endpoint and expects the same message in the error body."}},
+  {"id": "c05", "kind": "run", "run": "pass"},
+  {"id": "c06", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c07", "kind": "remember", "heading": "Pick the level",
+   "points": ["Write the rules once", "Many fast checks at the API", "A few broad ones in the browser", "Decide with your own run's numbers"]},
+  {"id": "c08", "kind": "outro", "next": "Interview corner: UI and API together"}
+ ]
+}

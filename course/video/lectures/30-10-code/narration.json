@@ -1,0 +1,11 @@
+{"lines": [
+ {"id": "c01", "text": "What happens to a worker when a test fails? This file shows it. Describe dot configure sets mode default, so the three tests run in order in one worker, and gives them one retry. Before all prints which worker it's running in."},
+ {"id": "c02", "text": "Before each prints the test's title, the worker index and the retry number, then signs in as the viewer. The first test, customers, just expects the customers table."},
+ {"id": "c03", "text": "The orders test has a planted failure. On the first attempt only, it turns on Orderly's fault switch, so the page's API calls answer five oh three. The orders page then can't load, so the row for ORD 1040, the newest seeded order, never appears. On the retry the switch is off. And then tasks, which runs after the failure."},
+ {"id": "c04", "text": "Let's run it."},
+ {"id": "c05", "text": "One flaky, two passed. Read the log lines. Before all runs in worker zero, and customers passes there. Orders fails in worker zero. Then before all runs again, in worker one: the failure threw the whole worker away, browser and all, and a new one started. The new worker begins with the retry of orders, which passes. And tasks carries on in worker one."},
+ {"id": "c06", "text": "Now take the retry away. In our recorded run, the worker is still replaced and before all still runs twice, in worker zero and worker one. But orders isn't retried, tasks runs in worker one, and the run is red: one failed, two passed."},
+ {"id": "c07", "text": "Put the retry back."},
+ {"id": "c08", "text": "So, remember. A failure throws the worker away. A new worker starts, and before all runs again there. With retries on, the retry runs first in the new worker. So never rely on state left over from the old worker."},
+ {"id": "c09", "text": "Next, remote browsers and sharded CI. Thanks for watching, and I'll see you in the next one."}
+]}

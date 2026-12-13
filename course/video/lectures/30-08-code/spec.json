@@ -1,0 +1,33 @@
+{
+ "lecture": "30-08",
+ "title": "Follow the request: an API test, with no browser",
+ "file": "api-and-ui.spec.ts",
+ "code_from": "course/lessons/30-08-follow-the-request-an-api-test-with-no-browser/api-and-ui.spec.ts",
+ "voice": "lectures/30-08-code/voice",
+ "narration": "lectures/30-08-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/30-08/run/run.mp4",
+   "terminal": "lectures/30-08/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {"id": "c01", "kind": "type", "cps": 30, "typeFrom": 0, "showLines": 19,
+   "marks": [{"line": 6, "text": "request,", "note": "only request"},
+             {"line": 11, "text": "request.post('/api/customers'", "note": "HTTP from Node.js"},
+             {"line": 12, "text": "users.admin.token", "note": "the admin's token"},
+             {"line": 16, "text": "toBe(201)", "note": "a customer created"}]},
+  {"id": "c02", "kind": "type", "cps": 30, "typeFrom": 19, "showLines": 36,
+   "marks": [{"line": 22, "text": "page,", "note": "a browser this time"},
+             {"line": 28, "text": "page.goto('/customers/new')", "note": "the same customer"},
+             {"line": 31, "text": "name: 'Save' }).click()", "note": "through the form"},
+             {"line": 34, "text": "{ name: 'Ines Moreau' }", "note": "the detail heading"}]},
+  {"id": "c03", "kind": "run", "run": "pass"},
+  {"id": "c04", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c05", "kind": "remember", "heading": "API tests skip the browser",
+   "points": ["request sends HTTP from Node.js", "No page asked for, no browser started", "Fixtures start only when asked for", "Set up by API, check in the UI"]},
+  {"id": "c06", "kind": "outro", "next": "Where traces, videos, screenshots and reports come from"}
+ ]
+}

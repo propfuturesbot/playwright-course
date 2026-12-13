@@ -1,0 +1,10 @@
+{"lines": [
+ {"id": "c01", "text": "Happy-path tests prove a feature exists. Negative tests prove the rules hold. And the website's form blocks most bad input before it's sent, so only the API can reach these cases. Before each test we make a fresh workspace and keep the admin's bearer token. Then one valid customer: a name and an email."},
+ {"id": "c02", "text": "Now a table of bad payloads. Each row says why it's wrong, the body to send, the field that should complain, and the message. No name. A bad email. A three-letter country. An unknown tier, diamond. And notes of five hundred and one characters, one over the limit."},
+ {"id": "c03", "text": "One loop turns every row into its own test, titled four twenty-two for, and the reason. It posts the body as the admin. Then the exact status, four twenty-two. And to equal on the whole error body: the code validation error, the message, and only the field from that row with its message. So the right field failed, not just something."},
+ {"id": "c04", "text": "Then a conflict. Create Robin once, and that's two oh one. Then create Robin again with the same email in capitals. Orderly lower-cases emails, so it's the same customer, and the answer is four oh nine. The error code is duplicate email, and the email field says a customer with this email already exists."},
+ {"id": "c05", "text": "Let's run it."},
+ {"id": "c06", "text": "Six pass. Five four twenty-two tests, one per row of the table, and the four oh nine for the duplicate email."},
+ {"id": "c07", "text": "So, remember. One table of bad payloads gives you one test per row. Four twenty-two means the data itself is invalid. Four oh nine means it clashes with what's already there. And assert the error body, not only the status."},
+ {"id": "c08", "text": "Next, ETags, If-Match and the idempotency key. Thanks for watching, and I'll see you in the next one."}
+]}

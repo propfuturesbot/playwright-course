@@ -1,0 +1,38 @@
+{
+ "lecture": "29-01",
+ "title": "Seed by API, assert in the UI",
+ "file": "seed-fixtures.ts",
+ "code_from": "course/lessons/29-01-seed-by-api-assert-in-the-ui/seed-fixtures.ts",
+ "voice": "lectures/29-01-code/voice",
+ "narration": "lectures/29-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/29-01/run/run.mp4",
+   "terminal": "lectures/29-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {"id": "c01", "kind": "type", "cps": 30, "typeFrom": 0, "showLines": 16,
+   "marks": [{"line": 6, "text": "type Seeded = {", "note": "what the test gets"},
+             {"line": 13, "text": "{ request, page }", "note": "API and browser"},
+             {"line": 15, "text": "admin.token", "note": "the admin's token"}]},
+  {"id": "c02", "kind": "type", "cps": 30, "typeFrom": 16, "showLines": 36,
+   "marks": [{"line": 19, "text": "request.post('/api/customers'", "note": "a customer by API"},
+             {"line": 25, "text": "request.post('/api/orders'", "note": "an order for them"},
+             {"line": 35, "text": "signIn(page, admin)", "note": "a signed-in browser"},
+             {"line": 36, "text": "await use({ admin, customer, order })", "note": "the test runs here"}]},
+  {"id": "c03", "kind": "type", "cps": 30, "typeFrom": 36, "showLines": 49,
+   "marks": [{"line": 41, "text": "status: 'cancelled'", "note": "cancel the order"},
+             {"line": 43, "text": "request.delete", "note": "then delete the customer"}]},
+  {"id": "c04", "kind": "method", "showLines": 49, "focus": [36, 36],
+   "method": {"signature": "test('the seeded customer is in the table', async ({ page, seeded }) => { ... })",
+              "text": "seeded.spec.ts searches the customers table for the seeded name, and finds the seeded order on the orders page."}},
+  {"id": "c05", "kind": "run", "run": "pass"},
+  {"id": "c06", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c07", "kind": "remember", "heading": "Seed by API, check in the UI",
+   "points": ["The API sets the stage, fast", "The browser checks what users see", "Setup lives in a fixture", "Tidy up after use"]},
+  {"id": "c08", "kind": "outro", "next": "Act in the UI, assert by API: the audit log"}
+ ]
+}

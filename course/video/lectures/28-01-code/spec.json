@@ -1,0 +1,37 @@
+{
+ "lecture": "28-01",
+ "title": "Token and cookie auth in API tests",
+ "file": "roles.spec.ts",
+ "code_from": "course/lessons/28-01-token-and-cookie-auth-in-api-tests/roles.spec.ts",
+ "voice": "lectures/28-01-code/voice",
+ "narration": "lectures/28-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/28-01/run/run.mp4",
+   "terminal": "lectures/28-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {"id": "c01", "kind": "type", "cps": 30, "typeFrom": 0, "showLines": 8,
+   "marks": [{"line": 2, "text": "from './role-fixtures'", "note": "our own test"},
+             {"line": 7, "text": "{ role: 'viewer', create: 403, remove: 403 }", "note": "refused both times"}]},
+  {"id": "c02", "kind": "method", "showLines": 8, "focus": [2, 2],
+   "method": {"signature": "asRole: async ({ users, baseURL, playwright }, use) => { ... }",
+              "text": "role-fixtures.ts makes one request context per role, each sending that role's bearer token."}},
+  {"id": "c03", "kind": "type", "cps": 30, "typeFrom": 8, "showLines": 24,
+   "marks": [{"line": 11, "text": "`${role}: create ${create}, delete ${remove}`", "note": "one title per role"},
+             {"line": 14, "text": "asRole(role)", "note": "this role's context"},
+             {"line": 21, "text": "'/api/customers/cus_030'", "note": "the same delete"}]},
+  {"id": "c04", "kind": "type", "cps": 30, "typeFrom": 24, "showLines": 48,
+   "marks": [{"line": 31, "text": "'/api/auth/login'", "note": "log in as viewer"},
+             {"line": 37, "text": "login.storageState()", "note": "the session cookie"},
+             {"line": 43, "text": "storageState: state", "note": "starts signed in"}]},
+  {"id": "c05", "kind": "run", "run": "pass"},
+  {"id": "c06", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c07", "kind": "remember", "heading": "Auth in API tests",
+   "points": ["One request context per role", "The token goes in extraHTTPHeaders", "A login's storageState carries the cookie", "Expect the refusals, not only the successes"]},
+  {"id": "c08", "kind": "outro", "next": "Negative tests: 409 and 422"}
+ ]
+}

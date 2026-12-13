@@ -1,0 +1,40 @@
+{
+ "lecture": "30-05",
+ "title": "Browser, context, page, frame: the object model",
+ "file": "object-model.spec.ts",
+ "code_from": "course/lessons/30-05-browser-context-page-frame-the-object-model/object-model.spec.ts",
+ "voice": "lectures/30-05-code/voice",
+ "narration": "lectures/30-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/30-05/run/run.mp4",
+   "terminal": "lectures/30-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {"id": "c01", "kind": "type", "cps": 30, "typeFrom": 0, "showLines": 10,
+   "marks": [{"line": 6, "text": "async function roleShown", "note": "which user is this"},
+             {"line": 9, "text": "`Role: ${role}`", "note": "the role shown"}]},
+  {"id": "c02", "kind": "type", "cps": 30, "typeFrom": 10, "showLines": 28,
+   "marks": [{"line": 13, "text": "browser,", "note": "shared by the worker"},
+             {"line": 19, "text": "browser.newContext()", "note": "a fresh profile"},
+             {"line": 21, "text": "adminContext.newPage()", "note": "a page inside it"},
+             {"line": 27, "text": "roleShown(viewerPage, 'viewer')", "note": "two users at once"}]},
+  {"id": "c03", "kind": "type", "cps": 30, "typeFrom": 28, "showLines": 37,
+   "marks": [{"line": 32, "text": "not.toBe(viewerCookies[0].value)", "note": "different session cookies"},
+             {"line": 33, "text": "toBe(viewerContext.browser())", "note": "the same browser"},
+             {"line": 35, "text": "adminContext.close()", "note": "close what you open"}]},
+  {"id": "c04", "kind": "type", "cps": 30, "typeFrom": 37, "showLines": 59,
+   "marks": [{"line": 39, "text": "{ page }", "note": "a fresh context and page"},
+             {"line": 47, "text": "iframe[title=\"Payment form\"]", "note": "the payment frame"},
+             {"line": 52, "text": "page.frames()", "note": "every frame"},
+             {"line": 58, "text": "page.mainFrame()", "note": "the page itself"}]},
+  {"id": "c05", "kind": "run", "run": "pass"},
+  {"id": "c06", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c07", "kind": "remember", "heading": "The object model",
+   "points": ["One browser, shared in a worker", "A context per test: its own cookies", "Pages live in a context", "Frames live in a page; the main frame first"]},
+  {"id": "c08", "kind": "outro", "next": "What happens on page.click()"}
+ ]
+}
