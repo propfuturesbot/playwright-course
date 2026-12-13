@@ -6,9 +6,11 @@ export default defineConfig({
   outputDir: './test-results',
   // Single tests, not whole files, go to workers and to shards.
   fullyParallel: true,
-  // Workers: processes on THIS machine. One on CI, as the docs advise;
-  // WORKERS overrides it so we can compare.
-  workers: process.env.WORKERS ? Number(process.env.WORKERS) : process.env.CI ? 1 : undefined,
+  // Workers: processes on THIS machine. One on CI, as
+  // the docs advise; WORKERS overrides it so we can compare.
+  workers: process.env.WORKERS
+    ? Number(process.env.WORKERS)
+    : process.env.CI ? 1 : undefined,
   reporter: 'list',
   use: { baseURL: 'http://localhost:4100' },
   webServer: {

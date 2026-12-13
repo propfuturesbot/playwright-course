@@ -29,7 +29,7 @@
    "id": "c01",
    "kind": "type",
    "typeFrom": 0,
-   "showLines": 11,
+   "showLines": 13,
    "marks": [
     {
      "line": 8,
@@ -38,11 +38,11 @@
     },
     {
      "line": 11,
-     "text": "process.env.WORKERS ?",
+     "text": "process.env.WORKERS",
      "note": "override to compare"
     },
     {
-     "line": 11,
+     "line": 13,
      "text": "process.env.CI ? 1",
      "note": "one worker on CI"
     }
@@ -52,16 +52,16 @@
   {
    "id": "c02",
    "kind": "type",
-   "typeFrom": 11,
-   "showLines": 24,
+   "typeFrom": 13,
+   "showLines": 26,
    "marks": [
     {
-     "line": 14,
+     "line": 16,
      "text": "webServer: {",
      "note": "starts Orderly"
     },
     {
-     "line": 22,
+     "line": 24,
      "text": "reuseExistingServer: !process.env.CI",
      "note": "reuse it locally"
     }
@@ -91,10 +91,10 @@
   {
    "id": "c06",
    "kind": "method",
-   "showLines": 24,
+   "showLines": 26,
    "focus": [
     9,
-    11
+    13
    ],
    "method": {
     "signature": "workers-vs-shards.yml",

@@ -1,7 +1,7 @@
 # 37.1 Workers versus shards
 
 - **Type:** concept, with a demo
-- **Code:** `workers.config.ts`, `workers-vs-shards.yml`, `ci-run.txt` (the suite is 37.2's `suite/`)
+- **Code:** `workers.config.ts`, `workers-vs-shards.yml`, `ci-run.txt` (the suite is the one in 37.2's lesson folder)
 - **Playwright:** 1.66.0
 
 ## What it demonstrates
