@@ -16,7 +16,11 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "1.3": {
-   "id": 60061173
+   "id": 60061173,
+   "sha256": "8c16a760cf1a3fb24845ffcab8a758d613ae2208f4dbf0da496c87e3dfd7c7a8",
+   "made_with": "CourseSmith/Gemini explanation + real code walk and run (EC2 worker --cs, s3://course-video-830749667050/lectures/01-03/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "1.4": {
    "id": 60061175,
@@ -96,7 +100,11 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "3.2": {
-   "id": 60061197
+   "id": 60061197,
+   "sha256": "0795e9215ca09867dd5c24d04a8a950028fc336d07807e265440fb8b80fa25d9",
+   "made_with": "CourseSmith/Gemini explanation + real code walk and run (EC2 worker --cs, s3://course-video-830749667050/lectures/03-02/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "3.3": {
    "id": 60061199,
@@ -1029,7 +1037,11 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "20.7": {
-   "id": 60061483
+   "id": 60061483,
+   "sha256": "d9b1979be37b46cf8b93a67d2f9159083d07e1638f6a566c79d11734a77b6f4e",
+   "made_with": "CourseSmith/Gemini explanation + real code walk and run (EC2 worker --cs, s3://course-video-830749667050/lectures/20-07/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "20.8": {
    "id": 60061485,
@@ -1089,7 +1101,11 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "21.8": {
-   "id": 60061501
+   "id": 60061501,
+   "sha256": "3831335057460ad51452ca7b4cf6871d2a8dffa0c29a3c5d7af0863e13478c94",
+   "made_with": "CourseSmith/Gemini explanation + real code walk and run (EC2 worker --cs, s3://course-video-830749667050/lectures/21-08/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "21.9": {
    "id": 60061503,
@@ -1214,10 +1230,18 @@
    "replaced": "code walk added 2026-12-13, replace Udemy video -> done 2026-12-13 (old sha 661ae8f8b11e)"
   },
   "24.2": {
-   "id": 60061539
+   "id": 60061539,
+   "sha256": "d8afd413fd811b93afb851d45ac595b8f351963cd060c09f618d4afe102fad0a",
+   "made_with": "CourseSmith/Gemini explanation + real code walk and run (EC2 worker --cs, s3://course-video-830749667050/lectures/24-02/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "24.3": {
-   "id": 60061541
+   "id": 60061541,
+   "sha256": "b04d95bdd5bf7d50a5732af78fb9d335f3e4ba2002eaea5435ea8bc9ad6a7c02",
+   "made_with": "CourseSmith/Gemini explanation + real code walk and run (EC2 worker --cs, s3://course-video-830749667050/lectures/24-03/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "24.4": {
    "id": 60061543,
@@ -1227,7 +1251,11 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "25.1": {
-   "id": 60061545
+   "id": 60061545,
+   "sha256": "86d52ca0512226939a0dacd8b7ae596794eeb92d76eed79293edf05313ec5020",
+   "made_with": "CourseSmith/Gemini explanation + real code walk and run (EC2 worker --cs, s3://course-video-830749667050/lectures/25-01/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "25.2": {
    "id": 60061547,
@@ -1237,10 +1265,18 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "25.3": {
-   "id": 60061549
+   "id": 60061549,
+   "sha256": "aecd18380292d86bb656501da01369e82b52501bd2314c792685a7c1a0203d13",
+   "made_with": "CourseSmith/Gemini explanation + real code walk and run (EC2 worker --cs, s3://course-video-830749667050/lectures/25-03/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "25.4": {
-   "id": 60061551
+   "id": 60061551,
+   "sha256": "d904f7f3adf80a6f75204b7f21252b11fd39d0f06321a04ae07b8b1dacf629ee",
+   "made_with": "CourseSmith/Gemini explanation + real code walk and run (EC2 worker --cs, s3://course-video-830749667050/lectures/25-04/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "25.5": {
    "id": 60061553,
@@ -1266,11 +1302,11 @@
   },
   "25.8": {
    "id": 60061559,
-   "sha256": "d2544a4fb16c351b460f34152426440e3de24508ea4873de3377ad2532710a39",
-   "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + EC2 worker --cs (s3://course-video-830749667050/lectures/25-08/); bulk upload 2026-12-13",
+   "sha256": "b1338fa4c134ef98201d78b56b9bb5e8e491ea7ea5b6b514859a01e85a8e489f",
+   "made_with": "CourseSmith/Gemini explanation + real code walk and run (EC2 worker --cs, s3://course-video-830749667050/lectures/25-08/)",
    "owner_review": "pending",
    "uploaded": "udemy 2026-12-13 (processing)",
-   "redo": "stale claim fixed 2026-12-13, replace Udemy video"
+   "replaced": "stale claim fixed 2026-12-13, replace Udemy video -> done 2026-12-13 (old sha d2544a4fb16c)"
   },
   "26.1": {
    "id": 60061561,
@@ -1396,7 +1432,11 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "28.4": {
-   "id": 60061599
+   "id": 60061599,
+   "sha256": "51b31cbe34fcea9f03505245ad0fb55c89f07364b72890cbbe506d35cab8c87b",
+   "made_with": "CourseSmith/Gemini explanation + real code walk and run (EC2 worker --cs, s3://course-video-830749667050/lectures/28-04/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "28.5": {
    "id": 60061601,
@@ -1406,10 +1446,18 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "28.6": {
-   "id": 60061605
+   "id": 60061605,
+   "sha256": "e929ebbb381ec85786b114b147016b7c5447cc9a5389397a717afd37e4a0abaa",
+   "made_with": "CourseSmith/Gemini explanation + real code walk and run (EC2 worker --cs, s3://course-video-830749667050/lectures/28-06/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "28.7": {
-   "id": 60061607
+   "id": 60061607,
+   "sha256": "995f3fe4dbdb6dbfed560b2401c21aa69ba0193fc6bb1ff205e90f31071337ac",
+   "made_with": "CourseSmith/Gemini explanation + real code walk and run (EC2 worker --cs, s3://course-video-830749667050/lectures/28-07/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "28.8": {
    "id": 60061609,
@@ -1440,7 +1488,11 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "29.4": {
-   "id": 60061617
+   "id": 60061617,
+   "sha256": "5c70c6551e2c972a736615397cd2dec3fa650109394f04ebb208fa10de7aefd2",
+   "made_with": "CourseSmith/Gemini explanation + real code walk and run (EC2 worker --cs, s3://course-video-830749667050/lectures/29-04/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "29.5": {
    "id": 60061619,
