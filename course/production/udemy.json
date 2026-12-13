@@ -63,7 +63,8 @@
    "uploaded": "coursesmith script 974c944b-ef56-40d5-8a64-40e2cd23a905",
    "sha256": "39c36e817c4c7f70c05228a19c3deb5957bbebe8cd16fe9c6c2b8cde501cbf96",
    "made_with": "CourseSmith + Claude (Codex at limit)",
-   "owner_review": "pending"
+   "owner_review": "pending",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "2.7": {
    "id": 60061193,
@@ -242,7 +243,8 @@
    "uploaded": "coursesmith script 88c14b98-29a9-4177-958f-9747cba2a349",
    "sha256": "6dfe5fb4af1152cb98bd14762aabbc816cac747ff62f639e5d96b58ea1420809",
    "made_with": "CourseSmith + Claude (Codex at limit)",
-   "owner_review": "pending"
+   "owner_review": "pending",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "7.2": {
    "id": 60061255,
@@ -379,7 +381,8 @@
    "uploaded": "coursesmith script 33b7d9dd-a81c-44e4-9c32-0840e1cd0c5e",
    "sha256": "9c55160ecfb51940f95a598645461c77cb928f8a0fdf7f65a3cfca5111d3ab60",
    "made_with": "CourseSmith + Claude (Codex at limit)",
-   "owner_review": "pending"
+   "owner_review": "pending",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "9.2": {
    "id": 60061303,
@@ -418,7 +421,8 @@
    "uploaded": "coursesmith script a4dbb991-0e95-4e39-96c8-5ccd2f9e26e3",
    "sha256": "c72c1cbe9fd695cb52a0fd3347c2257c4effb755c213dce1576116898ad00afd",
    "made_with": "CourseSmith + Claude (Codex at limit)",
-   "owner_review": "pending"
+   "owner_review": "pending",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "10.2": {
    "id": 60061315,
