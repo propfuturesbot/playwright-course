@@ -11,7 +11,7 @@ means = [sum(raw[i * w * h:(i + 1) * w * h]) / (w * h) for i in range(n)]
 for i in range(n):
     t = i / fps
     if t >= after and all(m < 45 for m in means[i:i + 10]):
-        print(f"{t:.1f}")
+        print(f"{t + 0.4:.1f}")  # the card cross-fades out for ~0.4 s after it darkens
         break
 else:
     print("not found")
