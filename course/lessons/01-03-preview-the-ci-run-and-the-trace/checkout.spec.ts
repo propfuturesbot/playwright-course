@@ -28,6 +28,10 @@ test('a placed order keeps the total of its lines', async ({
     .getByRole('button', { name: 'Place order' })
     .click();
 
+  // The saved order's own page, not the form we just filled.
+  await expect(
+    page.getByRole('heading', { name: /^Order ORD-/ }),
+  ).toBeVisible();
   // Three notebooks at $4.50: the saved order must say $13.50.
   await expect(page.getByTestId('order-total')).toHaveText(
     '$13.50',
