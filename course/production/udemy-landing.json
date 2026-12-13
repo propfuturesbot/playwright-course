@@ -1,28 +1,29 @@
 {
  "title": "Playwright Test Automation: Basics to Mastery",
- "subtitle": "Playwright with TypeScript: UI and API tests, an enterprise framework, CI at scale, debugging and AI agents",
+ "subtitle": "Playwright with TypeScript: UI and API tests, a real framework, CI at scale, cloud grids and AI agents with MCP",
  "level": "All levels",
  "language": "English (US)",
  "category": "Development > Software Testing > Playwright",
- "description_html": "<p>This course contains the use of artificial intelligence.</p><p>Learn Playwright with TypeScript from your first test to an enterprise framework your team can run for years. You test Orderly, a real store and back office built for this course, so every lesson runs on your own machine with your own data.</p><p><strong>What makes this course different</strong></p><ul><li>How Playwright really works: the test runner, workers, browser contexts and the browser, followed through real captured logs, for UI tests and API tests.</li><li>Every feature from the current documentation (Playwright 1.66): locators, actions, auto-waiting, assertions, fixtures, projects, parallelism, test locks, retries, network mocking, the clock, visual and aria snapshots, accessibility, API testing.</li><li>An enterprise framework built layer by layer: config, API clients, page and component objects, flows, fixtures, data builders, custom matchers and lint rules, drawn as real UML.</li><li>CI at scale with GitHub Actions: sharding, merged reports, fixing red builds from traces, Docker.</li><li>Reporting and cloud grids: Allure, Datadog, BrowserStack, Sauce Labs, Jira and TestRail.</li><li>AI that follows your rules: Playwright MCP, the Playwright CLI and skills, test agents, and AGENTS.md and skills files that teach an AI your framework.</li><li>Interview questions in every lecture and an interview corner at the end of every section.</li></ul><p>All code is in a public GitHub repository and runs in CI, so what you see in the videos is what you get.</p>",
+ "description_html": "<p>This course contains the use of artificial intelligence. </p><p>Learn Playwright with TypeScript from your very first test to an enterprise framework your team can run for years. The course has 54 sections and 402 lectures: in every lecture you watch real code and real test runs. </p><p><strong>What makes this course different. </strong></p><ul><li><strong>Real code and real runs in every lesson</strong>: each lecture walks through code from the course repository and shows it running, with the real terminal output, report or trace, not slides. </li><li><strong>A real app to test</strong>: Orderly, a store and back office built for this course, with a REST API, a reset endpoint and a deliberately buggy build, so you can break things on purpose. </li><li><strong>How Playwright really works</strong>: the test runner, workers, browser contexts and the browser, followed through real captured logs, for UI tests and API tests. </li><li><strong>Every current feature</strong> from the Playwright 1.66 documentation: locators, actions, auto-waiting, assertions, fixtures, projects, parallelism, test locks, retries, network mocking, the clock, visual and aria snapshots, accessibility and API testing. </li><li><strong>An enterprise framework built layer by layer</strong>: config, API clients, page and component objects, flows, fixtures, data builders, custom matchers and lint rules. </li><li><strong>Real CI</strong>: GitHub Actions workflows that really ran, with sharding, merged reports, artifacts, Docker, and red builds fixed from their traces. </li><li><strong>Real integrations</strong>: runs on BrowserStack and Sauce Labs, results in Datadog Test Optimization and Allure, and a reporter that files and updates Jira bugs, all recorded from real accounts; TestRail with trcli is covered too. </li><li><strong>AI agents under your rules</strong>: Playwright MCP, the Playwright CLI and skills, the planner, generator and healer test agents, and instruction files that teach an AI agent your framework, with real recorded agent sessions. </li><li><strong>Interview ready</strong>: interview questions in the lectures, an interview corner at the end of sections and a full interview preparation section. </li></ul><p>You start from zero: what a browser and a test are, setup on Mac and Windows, and just enough TypeScript. Then you go deep, section by section, until you can design the framework, run it in CI at scale and let AI agents help without losing control. </p><p>All code is in a public GitHub repository and runs in CI, so what you see in the videos is what you get. The explanation scenes in the videos are made with AI tools and the narration uses an AI voice of the instructor; the code, the runs and the recordings are real. </p>",
  "objectives": [
-  "Write reliable Playwright tests in TypeScript for real web apps, using locators, actions and web-first assertions the way the docs recommend",
+  "Write reliable Playwright tests in TypeScript using locators, actions and web-first assertions the way the docs recommend",
   "Test REST APIs with Playwright and combine UI and API steps in the same test",
-  "Explain how Playwright runs a UI test and an API test, component by component, and debug failures with the trace viewer",
+  "Explain how Playwright runs a UI test and an API test, and debug any failure with the trace viewer",
   "Build a layered, reusable test framework with fixtures, page and component objects, flows and data builders",
-  "Run large suites in GitHub Actions with sharding, merged reports and a clear flaky-test policy",
-  "Report results with Allure and Datadog, run on BrowserStack and Sauce Labs, and link tests to Jira and TestRail",
-  "Use Playwright MCP, the Playwright CLI and test agents, and teach an AI agent your framework's rules with AGENTS.md and skills",
-  "Answer Playwright interview questions with confidence"
+  "Run large suites in GitHub Actions with sharding, merged reports, Docker and a clear flaky-test policy",
+  "Run tests on BrowserStack and Sauce Labs, report to Allure and Datadog, and file bugs in Jira automatically",
+  "Use Playwright MCP, the Playwright CLI and test agents, and teach an AI agent your framework's rules",
+  "Answer Playwright interview questions with confidence and show a finished capstone framework"
  ],
  "requirements": [
   "A computer with Windows, macOS or Linux and an internet connection",
-  "Basic comfort with a terminal; no testing or TypeScript experience needed (a short TypeScript section is included)"
+  "Basic comfort with a terminal; no testing or TypeScript experience needed (a short TypeScript section is included)",
+  "Free accounts are enough for most of the course; paid tools like BrowserStack, Sauce Labs and Datadog are shown on trials and are optional"
  ],
  "audience": [
   "Manual testers moving into test automation",
   "Test engineers coming from Selenium or Cypress who want to master Playwright",
   "Developers who want to test their own web apps and APIs",
-  "QA leads who need a framework and CI setup a whole team can maintain"
+  "QA leads and SDETs who need a framework, CI and AI workflow a whole team can maintain"
  ]
 }
