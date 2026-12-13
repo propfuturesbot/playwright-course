@@ -1,0 +1,104 @@
+{
+ "lecture": "45-03",
+ "title": "Xray or Zephyr: importing results from JUnit",
+ "file": "sign-in.spec.ts",
+ "code_from": "course/lessons/45-03-xray-or-zephyr-importing-results-from-junit/sign-in.spec.ts",
+ "voice": "lectures/45-03-code/voice",
+ "narration": "lectures/45-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/45-03/run/run.mp4",
+   "terminal": "lectures/45-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 7,
+   "marks": [
+    {
+     "line": 5,
+     "text": "test_key annotation",
+     "note": "ties a test to Xray"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 7,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 8,
+     "text": "the sign-in page of Orderly",
+     "note": "first test"
+    },
+    {
+     "line": 17,
+     "text": "type: 'test_description'",
+     "note": "becomes a property"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 28,
+   "focus": [
+    15,
+    19
+   ],
+   "method": {
+    "signature": "  reporter: [\n    ['list'],\n    ['@xray-app/playwright-junit-reporter', {\n      embedAnnotationsAsProperties: true,\n      textContentAnnotations: ['test_description'],\n      outputFile: 'test-results/xray-report.xml',\n    }],\n  ],",
+    "text": "xray.config.ts: the reporter maintained by Xray staff, installed in the workflow only."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 28,
+   "focus": [
+    15,
+    19
+   ],
+   "method": {
+    "signature": "      - name: Import the results into Xray\n        if: ${{ !cancelled() }}\n        run: |\n          body=$(jq -n --arg id \"$XRAY_CLIENT_ID\" \\\n            --arg secret \"$XRAY_CLIENT_SECRET\" \\\n            '{client_id: $id, client_secret: $secret}')\n          token=$(curl -sf -H \"Content-Type: application/json\" \\\n            -X POST --data \"$body\" \\\n            https://xray.cloud.getxray.app/api/v2/authenticate | tr -d '\"')\n          echo \"::add-mask::$token\"\n          curl -sf -H \"Content-Type: text/xml\" \\\n            -H \"Authorization: Bearer $token\" \\\n            -X POST --data @\"$XML\" \\\n            \"https://xray.cloud.getxray.app/api/v2/import/execution/junit?projectKey=$PROJECT\"",
+    "text": "xray-import.yml: the import step; it has not run, Xray is not installed."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Results into Xray",
+   "points": [
+    "JUnit XML is the shared format",
+    "Xray's reporter keeps annotations as properties",
+    "test_key ties a test to its Test issue",
+    "Import with Xray's own client credentials"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "TestRail with trcli"
+  }
+ ]
+}

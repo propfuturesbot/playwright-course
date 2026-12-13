@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's QA lead tracks test cases in Xray, so the automated results must land there too. The comment says how a test finds its Test issue: on the first import, Xray creates a Test issue for each test case it doesn't know. After that, a test key annotation with the key Xray created ties the test to it. We don't invent a key here: Xray isn't installed on our Jira site."
+  },
+  {
+   "id": "c02",
+   "text": "Two ordinary Orderly tests. The first checks the sign-in page. The second signs in as the seeded viewer, and carries an annotation of type test description: the reporter turns it into a property in the XML."
+  },
+  {
+   "id": "c03",
+   "text": "The config uses the JUnit reporter package maintained by Xray staff, because Playwright's built-in JUnit reporter no longer documents embedding annotations as properties. Embed annotations as properties, test description as text content, written to xray report dot xml. In a real local run, both tests passed, and the XML held both test cases, with the description in a property."
+  },
+  {
+   "id": "c04",
+   "text": "And the import step of the workflow. It runs even after failures. It signs in with the Xray client id and secret, not the Jira token, masks the token it gets back, and posts the XML to the JUnit import endpoint with the project key. Xray would then create a Test Execution. This step has never run for us, so we don't show a result."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Both tests pass on Orderly. Those are the results the XML would carry to Xray."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. JUnit XML is the shared format. Xray's reporter keeps annotations as properties. A test key ties a test to its Test issue. And the import uses Xray's own client credentials."
+  },
+  {
+   "id": "c08",
+   "text": "Next, testRail with trcli. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
