@@ -2378,10 +2378,18 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "45.4": {
-   "id": 60061875
+   "id": 60061875,
+   "sha256": "2df725ec3037a0994bf70b86ba2f8042176236f377f7354c9bd8a06dfda6e420",
+   "made_with": "CourseSmith/Gemini explanation + real code walk and run, real TestRail upload (EC2 worker --cs, s3://course-video-830749667050/lectures/45-04/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "45.5": {
-   "id": 60061877
+   "id": 60061877,
+   "sha256": "46a839dbfd9474690dfb4ca2f8e87ba43a58db0a421022b1c7db2d3fdc064b87",
+   "made_with": "CourseSmith/Gemini explanation + real code walk and run, real TestRail upload (EC2 worker --cs, s3://course-video-830749667050/lectures/45-05/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "45.6": {
    "id": 60061879,
