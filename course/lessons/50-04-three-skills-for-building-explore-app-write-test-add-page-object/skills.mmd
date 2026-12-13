@@ -1,0 +1,8 @@
+flowchart LR
+  E[explore-app] -->|writes| S[scenarios/]
+  P[add-page-object] -->|writes| PO[pages/]
+  P -->|registers| F[fixtures.ts]
+  W[write-test] -->|reads| S
+  W -->|uses| F
+  W -->|writes| T[*.spec.ts]
+  F --> PO

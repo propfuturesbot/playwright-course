@@ -1,0 +1,9 @@
+---
+description: "Rules for Playwright test files"
+globs: **/*.spec.ts
+alwaysApply: false
+---
+
+This is a Playwright test. Follow the "Rules for tests" in
+`AGENTS.md`. Run `python3 course/tools/verify-lesson.py <folder>`
+before you say it is done.

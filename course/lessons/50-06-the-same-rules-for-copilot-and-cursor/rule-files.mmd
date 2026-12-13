@@ -1,0 +1,10 @@
+flowchart LR
+  A[AGENTS.md: the one handbook]
+  C[.github/copilot-instructions.md] -->|points to| A
+  I[.github/instructions/tests.instructions.md] -->|points to| A
+  R[.cursor/rules/tests.mdc] -->|points to| A
+  Copilot --> C
+  Copilot --> I
+  Copilot --> A
+  Cursor --> R
+  Cursor --> A

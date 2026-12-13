@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "playwright-viewer": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@0.0.87",
+        "--isolated",
+        "--storage-state=playwright/.auth/mcp-viewer.json"
+      ]
+    }
+  }
+}

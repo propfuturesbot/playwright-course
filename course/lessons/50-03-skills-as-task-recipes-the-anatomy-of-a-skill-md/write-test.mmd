@@ -1,0 +1,8 @@
+flowchart TD
+  A[1. Know the scenario] --> B[2. Read before writing]
+  B --> C[3. Decide the lowest layer]
+  C --> D[4. Write it where it goes]
+  D --> E[5. Prove it: verify, then repeat-each]
+  E -->|red| D
+  E -->|VERIFY PASS| F[6. Report]
+  F --> G[7. Stop: no commit]

@@ -1,0 +1,11 @@
+Usage: npx playwright init-agents [options]
+
+Initialize repository agents
+
+Options:
+  --loop <loop>        Agentic loop provider (choices: "claude", "codex",
+                       "copilot", "opencode", "vscode", "vscode-legacy")
+  -c, --config <file>  Configuration file to find a project to use for seed test
+  --project <project>  Project to use for seed test
+  --prompts            Whether to include prompts in the agent initialization
+  -h, --help           display help for command
