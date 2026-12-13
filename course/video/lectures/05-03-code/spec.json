@@ -27,7 +27,7 @@
      "note": "fail on purpose"
     },
     {
-     "line": 11,
+     "line": 12,
      "text": "'forced_failure'",
      "note": "the error code"
     },
