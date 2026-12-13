@@ -149,7 +149,11 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "4.7": {
-   "id": 60061221
+   "id": 60061221,
+   "sha256": "adf8a974d90c5254ce454c94b07589c6eb7ec904a39bd316f523b4bca1b80179",
+   "made_with": "CourseSmith/Gemini explanation (script 8c79a5e7-7406-448d-8af5-387e82a19abe, motioncraft) + code walk lectures/04-07-code, EC2 worker --cs; worker OCR flag at 34 s checked: a chip edge, not code",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "4.8": {
    "id": 60061223,
