@@ -10,7 +10,7 @@
   },
   {
    "id": "c03",
-   "text": "Sorting: click the Name header twice. The header's aria sort says descending, and the first name is now Jonas Lowry, the last one alphabetically. Editing starts from the row's actions menu: Edit, a new company name, save, and the page shows Ingram and Daughters."
+   "text": "Sorting: the table opens sorted by name, so we sort by company first, then click the Name header twice. Each click waits until the header shows the new order. The header's aria sort says descending, and the first name is now Jonas Lowry, the last one alphabetically. Editing starts from the row's actions menu: Edit, a new company name, save, and the page shows Ingram and Daughters."
   },
   {
    "id": "c04",

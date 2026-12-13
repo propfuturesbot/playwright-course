@@ -45,7 +45,8 @@ run page's step list and the saved log text.
 
 Recorded by `course/video/captures/40-05/capture.spec.ts`: the three local runs above against a stand-in
 (`course/video/captures/40-05/slack-stand-in.mjs`, HTTP 200 `ok`, logs each request), Slack's webhook docs, the
-real CI run, and the `playwright-slack-report` page on npm.
+real CI run, and the `playwright-slack-report` repository on GitHub (npmjs.com shows a Cloudflare bot check to
+the EC2 recording workers, so the package's own GitHub page stands in for its npm page).
 
 With the repo config: `python3 course/tools/verify-lesson.py <folder>`: `VERIFY PASS` on 2026-12-12 (2 skipped, 3 passed (1.8s), chromium).
 

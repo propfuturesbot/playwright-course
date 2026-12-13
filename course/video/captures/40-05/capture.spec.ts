@@ -1,7 +1,8 @@
 // 40.5 The Slack message from onEnd. No Slack workspace exists for the course, so the local runs post to a stand-in
 // that answers like Slack's incoming webhook (slack-stand-in.mjs): main posts once, another branch sends nothing,
 // nothing listening logs the error and leaves the result alone. Then the real GitHub Actions run of the nightly
-// workflow (no SLACK_WEBHOOK_URL secret yet, so nothing is sent), and the ready-made package on npm.
+// workflow (no SLACK_WEBHOOK_URL secret yet, so nothing is sent), and the ready-made package's repository on GitHub
+// (npmjs.com puts a Cloudflare bot check in front of the recording workers, so the package page is GitHub's).
 import { test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,7 +13,7 @@ const L = 'course/lessons/40-05-a-slack-notification-from-the-custom-reporter';
 const C = `${L}/slack.config.ts`;
 const RUN = 'https://github.com/propfuturesbot/playwright-course/actions/runs/49127436852/job/151122410698';
 const SLACK = 'https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks';
-const NPM = 'https://www.npmjs.com/package/playwright-slack-report';
+const NPM = 'https://github.com/ryanrosello-og/playwright-slack-report';
 let standIn: Awaited<ReturnType<typeof serve>>;
 
 test.beforeAll(async () => {

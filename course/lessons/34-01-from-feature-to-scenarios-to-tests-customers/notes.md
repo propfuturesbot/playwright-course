@@ -29,21 +29,27 @@ Scenario list (level in brackets):
 npx playwright test customers.spec.ts --reporter=list
 ```
 
-Real result on 2026-12-12 (`python3 course/tools/verify-lesson.py`, chromium, fresh Orderly, `…` is the lesson
-path), then `VERIFY PASS`:
+Real result on 2026-12-13 (from the repo root with the repo config, chromium, Orderly on :4100, `…` is the lesson
+path):
 
 ```text
 Running 6 tests using 6 workers
 
-  ✓  1 [chromium] › …/customers.spec.ts:107:3 › customers › a bad email shows an error on the field (332ms)
-  ✓  3 [chromium] › …/customers.spec.ts:48:3 › customers › sorting by name twice sorts descending (344ms)
-  ✓  4 [chromium] › …/customers.spec.ts:15:3 › customers › an admin creates a customer @smoke (410ms)
-  ✓  5 [chromium] › …/customers.spec.ts:63:3 › customers › an admin edits a company name (481ms)
-  ✓  2 [chromium] › …/customers.spec.ts:35:3 › customers › search finds customers by company @smoke (1.1s)
-  ✓  6 [chromium] › …/customers.spec.ts:79:3 › customers › bulk delete removes the selected customers (1.2s)
+  ✓  1 [chromium] › …/customers.spec.ts:108:3 › customers › a bad email shows an error on the field (332ms)
+  ✓  4 [chromium] › …/customers.spec.ts:15:3 › customers › an admin creates a customer @smoke (423ms)
+  ✓  2 [chromium] › …/customers.spec.ts:64:3 › customers › an admin edits a company name (458ms)
+  ✓  3 [chromium] › …/customers.spec.ts:48:3 › customers › sorting by name twice sorts descending (474ms)
+  ✓  6 [chromium] › …/customers.spec.ts:35:3 › customers › search finds customers by company @smoke (1.1s)
+  ✓  5 [chromium] › …/customers.spec.ts:80:3 › customers › bulk delete removes the selected customers (1.2s)
 
-  6 passed (2.1s)
+  6 passed (1.7s)
 ```
+
+Sorting fix (2026-12-13): the table opens sorted by Name ascending, so two clicks on Name end ascending. The old test
+(two Name clicks, no wait) passed at full speed only because the second click landed before React re-rendered and
+read the stale order; under the recording's slowMo 500 it failed every time. Now the test sorts by Company first,
+and `CustomersTable.sortBy` waits until the clicked header's `aria-sort` changes before returning, so each click
+reads the new state (no sleeps). Passes 30/30 with `--repeat-each 5` and with the worker's slowMo 500 record config.
 
 ## Deliberate failure
 

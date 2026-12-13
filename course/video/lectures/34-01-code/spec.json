@@ -77,25 +77,25 @@
    "kind": "type",
    "cps": 30,
    "typeFrom": 47,
-   "showLines": 78,
+   "showLines": 79,
    "marks": [
     {
-     "line": 53,
+     "line": 54,
      "text": "sortBy('Name')",
      "note": "click the header"
     },
     {
-     "line": 57,
+     "line": 58,
      "text": "'aria-sort'",
      "note": "the sort state"
     },
     {
-     "line": 60,
+     "line": 61,
      "text": "'Jonas Lowry'",
      "note": "last by name"
     },
     {
-     "line": 67,
+     "line": 68,
      "text": "openActions('Avery Ingram')",
      "note": "the row's menu"
     }
@@ -105,26 +105,26 @@
    "id": "c04",
    "kind": "type",
    "cps": 30,
-   "typeFrom": 78,
-   "showLines": 120,
+   "typeFrom": 79,
+   "showLines": 121,
    "marks": [
     {
-     "line": 89,
+     "line": 90,
      "text": "select('Avery Garrow')",
      "note": "two rows selected"
     },
     {
-     "line": 95,
+     "line": 96,
      "text": "'Delete 2 customers?'",
      "note": "confirm in the dialog"
     },
     {
-     "line": 115,
+     "line": 116,
      "text": "toHaveAccessibleDescription(",
      "note": "the error on the field"
     },
     {
-     "line": 118,
+     "line": 119,
      "text": "toHaveURL('/customers/new')",
      "note": "never saved"
     }

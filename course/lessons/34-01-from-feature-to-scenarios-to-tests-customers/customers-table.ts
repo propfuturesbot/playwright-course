@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 // The customers table and the filters above it.
 export class CustomersTable {
@@ -22,10 +22,13 @@ export class CustomersTable {
     return this.table.getByRole('columnheader', { name });
   }
 
+  // Click a header's sort button and wait until the header shows the
+  // new order, so a second click reads the new state, not the old one.
   async sortBy(name: string): Promise<void> {
-    await this.header(name)
-      .getByRole('button', { name })
-      .click();
+    const header = this.header(name);
+    const before = await header.getAttribute('aria-sort');
+    await header.getByRole('button', { name }).click();
+    await expect(header).not.toHaveAttribute('aria-sort', before ?? '');
   }
 
   row(name: string): Locator {

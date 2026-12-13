@@ -50,6 +50,7 @@ test.describe('customers', () => {
   }) => {
     const customers = new CustomersTable(page);
     await customers.open();
+    await customers.sortBy('Company');
     await customers.sortBy('Name');
     await customers.sortBy('Name');
 
