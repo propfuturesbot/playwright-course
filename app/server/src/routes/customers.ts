@@ -1,4 +1,5 @@
 import { createRoute, z } from '@hono/zod-openapi';
+import { isBuggy } from '../build.ts';
 import { MAX_FILE_BYTES, MAX_FILES } from '../config.ts';
 import { type Db, type Param, all, get, makeId, nextCounter, run, transaction } from '../db.ts';
 import { ApiError, invalid, notFound } from '../errors.ts';
@@ -35,20 +36,25 @@ const toAttachment = (r: AttachmentRow): Attachment => ({
 const SORT_COLUMNS = { name: 'name', company: 'company', createdAt: 'created_at', status: 'status' } as const;
 
 /** WHERE clause shared by the list and the CSV export. Always scoped to the workspace. */
-function customerFilter(workspaceId: string, query: CustomerQuery): { where: string; params: Param[]; orderBy: string } {
+function customerFilter(workspaceId: string, query: CustomerQuery, buggy = false): { where: string; params: Param[]; orderBy: string } {
   const clauses = ['workspace_id = ?'];
   const params: Param[] = [workspaceId];
   const q = query.q?.trim();
   if (q) {
-    clauses.push(`(name LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\' OR company LIKE ? ESCAPE '\\')`);
     const pattern = likePattern(q);
-    params.push(pattern, pattern, pattern);
+    if (buggy) {
+      clauses.push(`(name LIKE ? ESCAPE '\\' OR company LIKE ? ESCAPE '\\')`);
+      params.push(pattern, pattern);
+    } else {
+      clauses.push(`(name LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\' OR company LIKE ? ESCAPE '\\')`);
+      params.push(pattern, pattern, pattern);
+    }
   }
   if (query.status) { clauses.push('status = ?'); params.push(query.status); }
   if (query.tier) { clauses.push('tier = ?'); params.push(query.tier); }
   if (query.country) { clauses.push('country = ?'); params.push(query.country.toUpperCase()); }
   const column = SORT_COLUMNS[query.sort ?? 'name'];
-  const direction = query.order === 'desc' ? 'DESC' : 'ASC';
+  const direction = query.order === 'desc' && !(buggy && column === 'name') ? 'DESC' : 'ASC';
   return { where: clauses.join(' AND '), params, orderBy: `${column} COLLATE NOCASE ${direction}, id ASC` };
 }
 
@@ -102,8 +108,9 @@ export function registerCustomers(app: App, { db }: Deps): void {
       const query = c.req.valid('query');
       const page = Number(query.page ?? '1');
       const pageSize = Number(query.pageSize ?? '10');
-      const { where, params, orderBy } = customerFilter(auth.workspaceId, query);
-      const total = get<{ n: number }>(db, `SELECT COUNT(*) AS n FROM customers WHERE ${where}`, ...params)?.n ?? 0;
+      const { where, params, orderBy } = customerFilter(auth.workspaceId, query, isBuggy(c));
+      const count = get<{ n: number }>(db, `SELECT COUNT(*) AS n FROM customers WHERE ${where}`, ...params)?.n ?? 0;
+      const total = isBuggy(c) && count > 0 ? count - 1 : count;
       const rows = all<CustomerRow>(
         db, `SELECT * FROM customers WHERE ${where} ORDER BY ${orderBy} LIMIT ? OFFSET ?`,
         ...params, pageSize, (page - 1) * pageSize,
@@ -186,7 +193,7 @@ export function registerCustomers(app: App, { db }: Deps): void {
       const input = c.req.valid('json');
       const ws = auth.workspaceId;
       const customer = transaction(db, () => {
-        if (get(db, 'SELECT 1 AS x FROM customers WHERE workspace_id = ? AND email = ?', ws, input.email)) throw duplicateEmail();
+        if (!isBuggy(c) && get(db, 'SELECT 1 AS x FROM customers WHERE workspace_id = ? AND email = ?', ws, input.email)) throw duplicateEmail();
         const id = makeId('cus', nextCounter(db, ws, 'customer'));
         const now = new Date().toISOString();
         run(
@@ -237,6 +244,7 @@ export function registerCustomers(app: App, { db }: Deps): void {
         const current = toCustomer(findCustomer(db, ws, id));
         checkIfMatch(c.req.header('if-match'), current.version, 'customer');
         const next = { ...current, ...input };
+        if (isBuggy(c)) next.email = current.email;
         if (next.email !== current.email
           && get(db, 'SELECT 1 AS x FROM customers WHERE workspace_id = ? AND email = ? AND id <> ?', ws, next.email, id)) {
           throw duplicateEmail();
@@ -263,7 +271,7 @@ export function registerCustomers(app: App, { db }: Deps): void {
       responses: { 200: json(OkSchema, 'Deleted'), ...errors(401, 403, 404, 409) },
     }),
     (c) => {
-      const auth = requireRole(c, 'admin');
+      const auth = isBuggy(c) ? requireAuth(c) : requireRole(c, 'admin');
       const ws = auth.workspaceId;
       const { id } = c.req.valid('param');
       transaction(db, () => {

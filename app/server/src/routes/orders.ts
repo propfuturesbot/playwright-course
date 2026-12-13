@@ -1,4 +1,5 @@
 import { createRoute, z } from '@hono/zod-openapi';
+import { isBuggy } from '../build.ts';
 import { type Db, type Param, all, get, makeId, nextCounter, run, transaction } from '../db.ts';
 import { type Fields, ApiError, invalid, notFound } from '../errors.ts';
 import {
@@ -44,7 +45,7 @@ export const TRANSITIONS: Record<Order['status'], Order['status'][]> = {
 };
 
 /** Prices come from the products table, never from the client. */
-function priceLines(db: Db, workspaceId: string, lines: { productId: string; quantity: number }[]): OrderLine[] {
+function priceLines(db: Db, workspaceId: string, lines: { productId: string; quantity: number }[], buggy = false): OrderLine[] {
   const fields: Fields = {};
   const priced = lines.map((line, i) => {
     const product = get<{ id: string; name: string; sku: string; price: number }>(
@@ -56,7 +57,7 @@ function priceLines(db: Db, workspaceId: string, lines: { productId: string; qua
     }
     return {
       productId: product.id, productName: product.name, sku: product.sku, quantity: line.quantity,
-      unitPrice: product.price, lineTotal: product.price * line.quantity,
+      unitPrice: product.price, lineTotal: buggy ? product.price : product.price * line.quantity,
     };
   });
   if (Object.keys(fields).length > 0) throw invalid(fields);
@@ -89,7 +90,8 @@ export function registerOrders(app: App, { db }: Deps): void {
       const query = c.req.valid('query');
       const clauses = ['o.workspace_id = ?'];
       const params: Param[] = [auth.workspaceId];
-      if (query.status) { clauses.push('o.status = ?'); params.push(query.status); }
+      if (query.status === 'placed' && isBuggy(c)) clauses.push(`o.status IN ('placed', 'paid')`);
+      else if (query.status) { clauses.push('o.status = ?'); params.push(query.status); }
       if (query.priority) { clauses.push('o.priority = ?'); params.push(query.priority); }
       if (query.customerId) { clauses.push('o.customer_id = ?'); params.push(query.customerId); }
       const q = query.q?.trim();
@@ -117,7 +119,7 @@ export function registerOrders(app: App, { db }: Deps): void {
       const input = c.req.valid('json');
       const order = transaction(db, () => {
         requireCustomer(db, ws, input.customerId);
-        const lines = priceLines(db, ws, input.lines);
+        const lines = priceLines(db, ws, input.lines, isBuggy(c));
         const discount = input.discountPercent ?? 0;
         const { subtotal, total } = totals(lines, discount);
         const n = nextCounter(db, ws, 'order');
@@ -175,7 +177,7 @@ export function registerOrders(app: App, { db }: Deps): void {
           throw new ApiError(409, 'order_locked', `A ${current.status} order cannot be edited.`);
         }
         if (input.customerId !== undefined) requireCustomer(db, ws, input.customerId);
-        const lines = input.lines ? priceLines(db, ws, input.lines) : current.lines;
+        const lines = input.lines ? priceLines(db, ws, input.lines, isBuggy(c)) : current.lines;
         const discount = input.discountPercent ?? current.discountPercent;
         const { subtotal, total } = totals(lines, discount);
         run(
@@ -210,7 +212,8 @@ export function registerOrders(app: App, { db }: Deps): void {
       const { status, reason } = c.req.valid('json');
       const order = transaction(db, () => {
         const current = findOrder(db, ws, id);
-        if (!TRANSITIONS[current.status].includes(status)) {
+        const shippedCancel = isBuggy(c) && current.status === 'shipped' && status === 'cancelled';
+        if (!shippedCancel && !TRANSITIONS[current.status].includes(status)) {
           throw new ApiError(409, 'illegal_status_transition', `An order cannot move from ${current.status} to ${status}.`);
         }
         run(

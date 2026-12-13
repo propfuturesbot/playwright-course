@@ -1,4 +1,5 @@
 import type { OpenAPIHono, z } from '@hono/zod-openapi';
+import type { Build } from './build.ts';
 import type { Config } from './config.ts';
 import type { Db } from './db.ts';
 import { ApiError, forbidden, unauthorized } from './errors.ts';
@@ -13,7 +14,7 @@ export interface Auth {
   user: { id: string; name: string; email: string; role: Role; locked: boolean };
 }
 
-export type AppEnv = { Variables: { auth: Auth | null } };
+export type AppEnv = { Variables: { auth: Auth | null; build: Build } };
 export type App = OpenAPIHono<AppEnv>;
 export interface Deps {
   db: Db;

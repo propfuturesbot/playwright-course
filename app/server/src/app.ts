@@ -6,6 +6,7 @@ import { HTTPException } from 'hono/http-exception';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
 import { type Config, DEMO_WORKSPACE_ID, MAX_JSON_BYTES, MAX_UPLOAD_BYTES, SESSION_COOKIE, VERSION } from './config.ts';
 import { type Db, get, openDb, run } from './db.ts';
+import { readBuild } from './build.ts';
 import { docsPage } from './docs.ts';
 import { type Fields, ApiError, errorBody } from './errors.ts';
 import type { App, AppEnv, Deps } from './http.ts';
@@ -59,6 +60,12 @@ export async function createApp(config: Config): Promise<Orderly> {
     c.header('X-Frame-Options', 'SAMEORIGIN');
     c.header('Referrer-Policy', 'same-origin');
     if (c.req.path.startsWith('/api/') && !c.res.headers.has('Cache-Control')) c.header('Cache-Control', 'no-store');
+  });
+
+  // Normal or buggy build (see build.ts), decided once per request.
+  app.use('*', async (c, next) => {
+    c.set('build', readBuild(c));
+    await next();
   });
 
   const tooLarge = () => {

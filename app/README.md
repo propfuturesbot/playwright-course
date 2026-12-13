@@ -135,6 +135,18 @@ localStorage.setItem('orderly.delay', '2000'); // every API call of the UI now t
 localStorage.removeItem('orderly.delay');
 ```
 
+## The buggy build
+
+The same Orderly with planted defects, for the capstone (course section 53) and the triage lessons. It is off unless a
+request asks for it, so the normal build never changes:
+
+| How | Effect |
+|---|---|
+| `x-orderly-build: buggy` request header | That call runs on the buggy build. A Playwright project sets it with `use.extraHTTPHeaders`, which covers the page and the `request` fixture. |
+| `?build=buggy` on a page URL | Sets the `orderly_build` cookie, so the web app's own calls run on the buggy build until a page is opened with `?build=normal`. |
+
+The defects are not listed: finding them is the exercise. Every route, label and test id is the same on both builds.
+
 ## Layout
 
 | Folder | Content |

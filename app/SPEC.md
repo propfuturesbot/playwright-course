@@ -151,5 +151,7 @@ Auth guard: any app route without a session redirects to `/login?next=<path>`. P
 WebSocket order feed and SSE notifications, GraphQL endpoint, i18n (English, German, one right-to-left language),
 responsive layout with a hamburger menu, visual gallery with `?bug=n` switches, clean and broken accessibility pages,
 service worker page, cookie banner and A/B cookie, geolocation "nearest warehouse", session expiry dialog,
-TOTP second factor, in-app mailbox for forgot-password, audit log page, the buggy build (`?build=buggy`),
-Dockerfile and optional hosted deployment.
+TOTP second factor, in-app mailbox for forgot-password, audit log page, Dockerfile and optional hosted deployment.
+
+Built ahead of its slice: the buggy build (`?build=buggy` or the `x-orderly-build: buggy` header; `server/src/build.ts`,
+`server/test/build.test.ts`, README "The buggy build"). Off by default; routes, labels and test ids unchanged.
