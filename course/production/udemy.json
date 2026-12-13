@@ -646,7 +646,11 @@
    "id": 60061395
   },
   "15.3": {
-   "id": 60061397
+   "id": 60061397,
+   "sha256": "49d47a81df5796856f188e2c9c1bf645c7108345d4f7b8055f0bd40fa946f787",
+   "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/15-03-code, EC2 worker --cs (s3://course-video-830749667050/lectures/15-03/); OCR flag was a diagram arrow",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "15.4": {
    "id": 60061399
