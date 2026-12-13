@@ -1,0 +1,9 @@
+{"lines": [
+ {"id": "c01", "text": "Here's the list test. Look at the top: it's all imports. The first line is in every test file you'll write: test and expect, imported from Playwright Test. Then signIn from our shared folder, fullName from a file right next door, and, with import type, the Person type."},
+ {"id": "c02", "text": "So where does fullName come from? A small file called customer-name. It exports two names: the function fullName, and the type Person. That's the whole module. Written once, and borrowed by every test that needs it."},
+ {"id": "c03", "text": "Avery is declared as a Person, so TypeScript checks the shape: a first and a last name. The test signs in, opens the customers page, and expects a link named with fullName of Avery. That's Avery Abbot. The detail page test imports the same helper, the same way."},
+ {"id": "c04", "text": "Now let's run both tests."},
+ {"id": "c05", "text": "Both pass. The list shows the link, and the detail page shows the heading, and neither test has its own copy of the helper."},
+ {"id": "c06", "text": "So, remember. Export a name from the file that owns it. Import it by that exact name where you need it. Import type brings in only a type. And keep one copy of shared code, not one per test."},
+ {"id": "c07", "text": "Next up, classes. Thanks for watching, and I'll see you in the next one."}
+]}

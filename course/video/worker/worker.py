@@ -5,6 +5,10 @@
     python3 worker.py 07-03 --reuse      # keep the lecture's earlier outputs; skip Codex if its deliverables exist
     python3 worker.py 07-03 --no-upload  # everything except the S3 upload
     python3 worker.py 07-03 --dry        # stop after the brief (pull, secrets, Orderly, record, brief); no upload
+    python3 worker.py 07-03 --cs         # CourseSmith mode: no Codex. The explanation comes from CourseSmith
+                                         # (s3://<bucket>/lectures/<id>/cs/explain.mp4 + cs.json {"cut", "transcript"}),
+                                         # the code walk from the repo's lectures/<id>-code/spec.json + narration.json
+                                         # (its last step says the closing line); the worker voices, records, renders, joins.
 
 Stages (each timed into check/report.json):
   pull      git pull (rebuilds Orderly's web app when app/ changed)
@@ -62,8 +66,8 @@ def norm_id(raw: str) -> str:
 
 
 class Job:
-    def __init__(self, lid, reuse, upload, dry=False):
-        self.lid, self.reuse, self.upload, self.dry = lid, reuse, upload and not dry, dry
+    def __init__(self, lid, reuse, upload, dry=False, cs=False):
+        self.lid, self.reuse, self.upload, self.dry, self.cs = lid, reuse, upload and not dry, dry, cs
         self.num = ".".join(str(int(x)) for x in lid.split("-"))
         self.out = VIDEO / "lectures" / lid
         self.code_dir = VIDEO / "lectures" / f"{lid}-code"
@@ -128,14 +132,16 @@ class Job:
         self.log(f"repo at {new[:10]}{' (dirty)' if git('status', '--porcelain', '--untracked-files=no') else ''}")
 
     def secrets(self):
-        auth = get_secret(SECRET_CODEX)
-        write_private(AUTH, auth)
-        self.auth_sha = sha(AUTH)
+        auth = ""
+        if not self.cs:
+            auth = get_secret(SECRET_CODEX)
+            write_private(AUTH, auth)
+            self.auth_sha = sha(AUTH)
         key = json.loads(get_secret(SECRET_ELEVEN))["ELEVENLABS_API_KEY"]
         write_private(ENVFILE, f"ELEVENLABS_API_KEY={key}\n")  # the only key in the env file
         self.eleven_before = eleven_used(key)
         del key, auth
-        self.log("secrets fetched (Codex sign-in, ElevenLabs key)")
+        self.log("secrets fetched (" + ("" if self.cs else "Codex sign-in, ") + "ElevenLabs key)")
 
     def services(self):
         if not Path(f"/tmp/.X{DISPLAY[1:]}-lock").exists():
@@ -288,6 +294,44 @@ class Job:
             if code != 0:
                 raise Stop("failed", f"codex exec failed (exit {code}): " + (errors[-1] if errors else failure_text.strip()[-300:]), 1)
 
+    def cs_inputs(self, has_code):
+        """CourseSmith mode: fetch the explanation film, cut it, voice the code walk, write the transcript."""
+        cs = self.out / "cs"
+        cs.mkdir(exist_ok=True)
+        src = f"s3://{BUCKET}/lectures/{self.lid}/cs"
+        for name in ("explain.mp4", "cs.json"):
+            r = subprocess.run(["aws", "s3", "cp", f"{src}/{name}", str(cs / name), "--only-show-errors"], capture_output=True, text=True)
+            if r.returncode:
+                raise Stop("failed", f"no {src}/{name}", 1)
+        meta = json.loads((cs / "cs.json").read_text())
+        cut = meta.get("cut")
+        trim = ["-t", f"{float(cut):.3f}"] if cut else []
+        fade = f",afade=t=out:st={max(0, float(cut) - 0.25):.3f}:d=0.25" if cut else ""
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(cs / "explain.mp4"), *trim,
+             "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30",
+             "-af", "aresample=48000,aformat=channel_layouts=stereo" + fade,
+             "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+             "-movflags", "+faststart", str(self.out / "part-a.mp4")])
+        said = [meta.get("transcript", "").strip()]
+        if has_code:
+            for need in (self.code_dir / "spec.json", self.code_dir / "narration.json"):
+                if not need.exists():
+                    raise Stop("failed", f"missing {need.relative_to(REPO)} (written in the repo before the run)", 1)
+            vdir = self.code_dir / "voice"
+            vdir.mkdir(exist_ok=True)
+            lines = json.loads((self.code_dir / "narration.json").read_text())["lines"]
+            for ln in lines:
+                mp3 = vdir / f"{ln['id']}.mp3"
+                if not mp3.exists():
+                    txt = cs / f"{ln['id']}.txt"
+                    txt.write_text(ln["text"])
+                    run(["python3", str(WORKER / "tej_voice.py"), "--text-file", str(txt), "--out", str(mp3)], log=self.out / "logs" / "voice.log")
+                said.append(ln["text"])
+            shutil.copy(self.code_dir / "narration.json", self.out / "code-narration.json")
+        (self.out / "transcript.md").write_text(f"# {self.num}\n\n" + "\n\n".join(s for s in said if s) + "\n")
+        self.title = meta.get("title", "")
+        self.log(f"coursesmith: part-a {duration(self.out / 'part-a.mp4'):.1f} s (cut {cut}), {len(said) - 1} code lines voiced")
+
     def sync_auth(self):
         """Codex refreshes its ChatGPT sign-in: put a changed auth.json back so the other workers get it."""
         if not AUTH.exists():
@@ -301,7 +345,13 @@ class Job:
 
     def render(self, has_code):
         parts = []
-        if has_code:
+        if self.cs:
+            if has_code:
+                run(["python3", "tools/codewalk.py", self.lid, "--render", "--out", str(self.out / "part-c.mp4")], cwd=VIDEO, log=self.out / "logs" / "codewalk.log")
+                parts = [self.out / "part-a.mp4", self.out / "part-c.mp4"]
+            else:
+                parts = [self.out / "part-a.mp4"]
+        elif has_code:
             need = [self.out / "part-a.mp4", self.out / "part-d.mp4", self.code_dir / "spec.json"]
             miss = [str(p) for p in need if not p.exists()]
             if miss:
@@ -335,7 +385,7 @@ class Job:
         # Real captures (docs pages, DevTools, terminals) are shown as they are and are not scanned: Codex lists them
         # in real-captures.json in its parts' own seconds; here they move into film time.
         starts = {"A": 0.0, "D": (code_span[1] if code_span else None)}
-        lens = {"A": duration(self.out / "part-a.mp4"), "D": duration(self.out / "part-d.mp4") if code_span else 0}
+        lens = {"A": duration(self.out / "part-a.mp4"), "D": duration(self.out / "part-d.mp4") if code_span and (self.out / "part-d.mp4").exists() else 0}
         real = []
         rc = self.out / "real-captures.json"
         if rc.exists():
@@ -461,7 +511,7 @@ class Job:
             # A fresh run: earlier outputs for this lecture move aside (Codex must not build on a stale spec).
             arch = HOME / "lecture-archive" / f"{self.lid}-{dt.datetime.now().strftime('%Y%m%d-%H%M%S')}"
             arch.mkdir(parents=True)
-            for d in (self.out, self.code_dir):
+            for d in ((self.out,) if self.cs else (self.out, self.code_dir)):  # cs: the code walk spec is the repo's
                 if d.exists():
                     shutil.move(str(d), arch / d.name)
         (self.out / "logs").mkdir(parents=True, exist_ok=True)
@@ -480,13 +530,20 @@ class Job:
             if has_code:
                 with self.stage("record"):
                     self.record()
-            with self.stage("brief"):
+            if self.cs:
+                with self.stage("coursesmith"):
+                    self.cs_inputs(has_code)
+                brief = None
+            else:
+              with self.stage("brief"):
                 brief = self.brief(has_code)
             if self.dry:
                 self.log(f"--dry: stopping after the brief ({self.out / 'brief.md'})")
                 return 0
             done = (self.out / "part-a.mp4").exists() and (not has_code or (self.out / "part-d.mp4").exists())
-            if self.reuse and done:
+            if self.cs:
+                pass
+            elif self.reuse and done:
                 self.notes.append("--reuse: Codex skipped, its earlier outputs were used")
             else:
                 with self.stage("codex"):
@@ -727,4 +784,4 @@ if __name__ == "__main__":
     ids = [a for a in args if not a.startswith("--")]
     if len(ids) != 1:
         sys.exit(__doc__)
-    sys.exit(Job(norm_id(ids[0]), "--reuse" in args, "--no-upload" not in args, "--dry" in args).main())
+    sys.exit(Job(norm_id(ids[0]), "--reuse" in args, "--no-upload" not in args, "--dry" in args, "--cs" in args).main())

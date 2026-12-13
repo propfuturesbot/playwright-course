@@ -1,0 +1,32 @@
+{
+ "lecture": "04-05",
+ "title": "Modules: import and export",
+ "file": "customer-list.spec.ts",
+ "code_from": "course/lessons/04-05-modules-import-and-export/customer-list.spec.ts",
+ "voice": "lectures/04-05-code/voice",
+ "narration": "lectures/04-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/04-05/run/run.mp4",
+   "terminal": "lectures/04-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {"id": "c01", "kind": "type", "cps": 30, "typeFrom": 0, "showLines": 4,
+   "marks": [{"line": 1, "text": "from '@playwright/test'", "note": "test and expect"},
+             {"line": 4, "text": "import type", "note": "a type only"}]},
+  {"id": "c02", "kind": "method", "showLines": 4, "focus": [3, 3],
+   "method": {"signature": "export function fullName({ first, last }: Person): string",
+              "text": "customer-name.ts exports two names: the function fullName and the type Person."}},
+  {"id": "c03", "kind": "type", "cps": 30, "typeFrom": 4, "showLines": 18,
+   "marks": [{"line": 6, "text": "const avery: Person", "note": "checked against Person"},
+             {"line": 16, "text": "fullName(avery)", "note": "the borrowed helper"}]},
+  {"id": "c04", "kind": "run", "run": "pass"},
+  {"id": "c05", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c06", "kind": "remember", "heading": "Modules in one minute",
+   "points": ["export a name from the file that owns it", "import it by that exact name where you need it", "import type brings in a type only", "One copy of shared code, not one per test"]},
+  {"id": "c07", "kind": "outro", "next": "Classes, and the useDefineForClassFields change"}
+ ]
+}

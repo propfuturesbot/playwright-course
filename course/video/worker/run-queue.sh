@@ -23,7 +23,7 @@ while read -r raw; do
   state=$(aws s3 cp "s3://$BUCKET/lectures/$id/status.json" - 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("state",""))' 2>/dev/null || true)
   if [ "$state" = "done" ]; then echo "queue: $id already done, skipped"; continue; fi
   echo "queue: $id start $(date -u +%FT%TZ)"
-  "$HERE/run-lecture.sh" "$id" < /dev/null
+  "$HERE/run-lecture.sh" "$id" ${WORKER_FLAGS:-} < /dev/null
   rc=$?
   echo "queue: $id exit $rc $(date -u +%FT%TZ)"
   case $rc in
