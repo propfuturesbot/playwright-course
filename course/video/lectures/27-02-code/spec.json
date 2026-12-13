@@ -1,0 +1,151 @@
+{
+ "lecture": "27-02",
+ "title": "Every verb and body: data, form, multipart, params",
+ "file": "verbs.spec.ts",
+ "code_from": "course/lessons/27-02-every-verb-and-body-data-form-multipart-params/verbs.spec.ts",
+ "voice": "lectures/27-02-code/voice",
+ "narration": "lectures/27-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/27-02/run/run.mp4",
+   "terminal": "lectures/27-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 8,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 14,
+     "text": "headers: auth",
+     "note": "a per-call header"
+    },
+    {
+     "line": 15,
+     "text": "data: { name: 'Robin Vale'",
+     "note": "sent as JSON"
+    },
+    {
+     "line": 20,
+     "text": "'/api/customers/cus_061'",
+     "note": "the new customer"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 22,
+   "showLines": 61,
+   "marks": [
+    {
+     "line": 29,
+     "text": "form: { name: 'Robin Vale'",
+     "note": "URL-encoded fields"
+    },
+    {
+     "line": 33,
+     "text": "toBe(415)",
+     "note": "the wrong packaging"
+    },
+    {
+     "line": 44,
+     "text": "multipart: {",
+     "note": "a file upload"
+    },
+    {
+     "line": 59,
+     "text": "size: 21",
+     "note": "twenty-one bytes stored"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 61,
+   "showLines": 95,
+   "marks": [
+    {
+     "line": 66,
+     "text": "params: { page: 2, pageSize: 25, sort: 'company' }",
+     "note": "builds the query"
+    },
+    {
+     "line": 79,
+     "text": "request.put('/api/customers/cus_030'",
+     "note": "change one field"
+    },
+    {
+     "line": 86,
+     "text": "request.delete('/api/customers/cus_030'",
+     "note": "remove it"
+    },
+    {
+     "line": 94,
+     "text": "toBe(404)",
+     "note": "really gone"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 95,
+   "showLines": 105,
+   "marks": [
+    {
+     "line": 98,
+     "text": "request.patch('/api/customers/cus_030'",
+     "note": "not in the contract"
+    },
+    {
+     "line": 104,
+     "text": "toBe(404)",
+     "note": "no such route"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Verbs and bodies",
+   "points": [
+    "data sends JSON",
+    "form sends URL-encoded fields",
+    "multipart sends files",
+    "params builds the query string"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Response assertions, toBeOK and typed request.get"
+  }
+ ]
+}

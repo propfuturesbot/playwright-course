@@ -1,0 +1,98 @@
+{
+ "lecture": "27-06",
+ "title": "Timing and connection details: apiResponse.timing()",
+ "file": "timing.spec.ts",
+ "code_from": "course/lessons/27-06-timing-and-connection-details-apiresponse-timing/timing.spec.ts",
+ "voice": "lectures/27-06-code/voice",
+ "narration": "lectures/27-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/27-06/run/run.mp4",
+   "terminal": "lectures/27-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 6,
+     "text": "'x-orderly-delay': '1500'",
+     "note": "a slow answer"
+    },
+    {
+     "line": 12,
+     "text": "fast.timing()",
+     "note": "the request itself"
+    },
+    {
+     "line": 14,
+     "text": "testInfo.attach('timings', {",
+     "note": "into the report"
+    },
+    {
+     "line": 20,
+     "text": "toBeGreaterThanOrEqual(1500)",
+     "note": "the first byte late"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 22,
+   "showLines": 32,
+   "marks": [
+    {
+     "line": 27,
+     "text": "response.serverAddr()",
+     "note": "who answered"
+    },
+    {
+     "line": 28,
+     "text": "toBe(4100)",
+     "note": "Orderly's port"
+    },
+    {
+     "line": 31,
+     "text": "securityDetails()",
+     "note": "no TLS here"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "remember",
+   "heading": "Response timing",
+   "points": [
+    "timing() measures the request, not your code",
+    "Attach the timings to the report",
+    "serverAddr() shows who answered",
+    "securityDetails() is null over http"
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "outro",
+   "next": "A separate API project with no browser"
+  }
+ ]
+}

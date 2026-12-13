@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's orders page shows due dates relative to today: due today, due in three days, overdue. That's handy for people, but a test that reads it changes its answer with the calendar. Before each test we sign in as the admin. Then two days. Order ten forty is due on January fifteenth, twenty twenty-six. On that day the label should say due today, and on the twelfth, due in three days."
+  },
+  {
+   "id": "c02",
+   "text": "The loop makes one test per day, with the date in its title. Each test calls page dot clock dot set fixed time before page dot goto. That fixes date dot now and new date in the page, while timers keep running. Then it finds the row for order ten forty and expects the cell with our label. The title holds the absolute date, January fifteenth, and that doesn't move with the clock."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "Both pass. The same order, two fixed todays, two labels: due today, and due in three days. Without the fake clock, that same row read overdue by three hundred thirty-one days on December twelfth. And the fake clock changes the browser only. The server's clock is untouched."
+  },
+  {
+   "id": "c05",
+   "text": "So, remember. Call set fixed time before the page loads. Date dot now and new date are fixed. Timers keep running. And the server's clock isn't touched."
+  },
+  {
+   "id": "c06",
+   "text": "Next up, time travel with the clock. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

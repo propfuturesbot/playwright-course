@@ -1,0 +1,108 @@
+{
+ "lecture": "27-05",
+ "title": "Cookies on a request context",
+ "file": "cookies.spec.ts",
+ "code_from": "course/lessons/27-05-cookies-on-a-request-context/cookies.spec.ts",
+ "voice": "lectures/27-05-code/voice",
+ "narration": "lectures/27-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/27-05/run/run.mp4",
+   "terminal": "lectures/27-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 7,
+     "text": "request.post('/api/auth/login'",
+     "note": "sets the cookie"
+    },
+    {
+     "line": 13,
+     "text": "request.cookies()",
+     "note": "read the jar"
+    },
+    {
+     "line": 20,
+     "text": "httpOnly: true",
+     "note": "checking its flags"
+    },
+    {
+     "line": 24,
+     "text": "toBe(200)",
+     "note": "signed in"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 24,
+   "showLines": 40,
+   "marks": [
+    {
+     "line": 27,
+     "text": "request.clearCookies({ name: 'orderly_session' })",
+     "note": "tear up the ticket"
+    },
+    {
+     "line": 29,
+     "text": "toBe(401)",
+     "note": "refused without it"
+    },
+    {
+     "line": 32,
+     "text": "request.addCookies([",
+     "note": "put it back"
+    },
+    {
+     "line": 36,
+     "text": "url: baseURL",
+     "note": "a url, or domain and path"
+    },
+    {
+     "line": 39,
+     "text": "toBe(200)",
+     "note": "signed in again"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "remember",
+   "heading": "Cookies on a request context",
+   "points": [
+    "cookies() reads the jar",
+    "clearCookies() simulates a lost session",
+    "addCookies() needs a url, or domain and path",
+    "All three since 1.64"
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "outro",
+   "next": "Timing and connection details"
+  }
+ ]
+}

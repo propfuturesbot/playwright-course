@@ -1,0 +1,131 @@
+{
+ "lecture": "22-03",
+ "title": "Page scripts: addInitScript, mocking browser APIs, exposeFunction",
+ "file": "page-scripts.spec.ts",
+ "code_from": "course/lessons/22-03-page-scripts-addinitscript-mocking-browser-apis-exposefunction/page-scripts.spec.ts",
+ "voice": "lectures/22-03-code/voice",
+ "narration": "lectures/22-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/22-03/run/run.mp4",
+   "terminal": "lectures/22-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 18,
+   "marks": [
+    {
+     "line": 13,
+     "text": "copies.length = 0",
+     "note": "fresh for each test"
+    },
+    {
+     "line": 15,
+     "text": "page.exposeFunction('recordCopy'",
+     "note": "a phone line"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 18,
+   "showLines": 35,
+   "marks": [
+    {
+     "line": 22,
+     "text": "page.addInitScript((reason) => {",
+     "note": "before Orderly's scripts"
+    },
+    {
+     "line": 23,
+     "text": "Object.defineProperty(navigator, 'clipboard'",
+     "note": "a read-only property"
+    },
+    {
+     "line": 28,
+     "text": "'Blocked by policy'",
+     "note": "the argument"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 35,
+   "showLines": 62,
+   "marks": [
+    {
+     "line": 42,
+     "text": "recorder.recordCopy(text)",
+     "note": "rings the test"
+    },
+    {
+     "line": 54,
+     "text": "page.evaluate(",
+     "note": "one argument in"
+    },
+    {
+     "line": 58,
+     "text": "expect(copies).toEqual([",
+     "note": "both calls recorded"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 62,
+   "showLines": 75,
+   "marks": [
+    {
+     "line": 68,
+     "text": "window.localStorage.setItem('orderly.consent', choice)",
+     "note": "set before load"
+    },
+    {
+     "line": 73,
+     "text": "'Cookie consent'",
+     "note": "the banner"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Page scripts",
+   "points": [
+    "addInitScript runs before the page's own scripts",
+    "Pass a value in as the argument",
+    "exposeFunction lets the page call the test",
+    "page.evaluate takes one argument"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Permissions, geolocation and offline"
+  }
+ ]
+}

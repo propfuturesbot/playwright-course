@@ -1,0 +1,136 @@
+{
+ "lecture": "22-04",
+ "title": "Permissions, geolocation and offline",
+ "file": "location-and-network.spec.ts",
+ "code_from": "course/lessons/22-04-permissions-geolocation-and-offline/location-and-network.spec.ts",
+ "voice": "lectures/22-04-code/voice",
+ "narration": "lectures/22-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/22-04/run/run.mp4",
+   "terminal": "lectures/22-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 6,
+     "text": "geolocation: { latitude: 52.52, longitude: 13.405 }",
+     "note": "the browser in Berlin"
+    },
+    {
+     "line": 7,
+     "text": "permissions: ['geolocation']",
+     "note": "granted up front"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 19,
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 26,
+     "text": "navigator.geolocation.getCurrentPosition(",
+     "note": "what a page would do"
+    },
+    {
+     "line": 41,
+     "text": "context.setGeolocation({",
+     "note": "move mid-test"
+    },
+    {
+     "line": 45,
+     "text": "'38.7223,-9.1393'",
+     "note": "now in Lisbon"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 46,
+   "showLines": 71,
+   "marks": [
+    {
+     "line": 62,
+     "text": "toBe('denied')",
+     "note": "no, by default"
+    },
+    {
+     "line": 64,
+     "text": "context.grantPermissions(['notifications'], {",
+     "note": "for one origin"
+    },
+    {
+     "line": 69,
+     "text": "context.clearPermissions()",
+     "note": "take it all back"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 71,
+   "showLines": 93,
+   "marks": [
+    {
+     "line": 77,
+     "text": "context.setOffline(true)",
+     "note": "cut the network"
+    },
+    {
+     "line": 83,
+     "text": "'Customers failed to load'",
+     "note": "Orderly's alert"
+    },
+    {
+     "line": 87,
+     "text": "'Try again'",
+     "note": "back online"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Permissions, location, offline",
+   "points": [
+    "Grant permissions in the context, not the prompt",
+    "geolocation in test.use, setGeolocation mid-test",
+    "clearPermissions takes the grants back",
+    "setOffline cuts the network"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Clipboard and web storage"
+  }
+ ]
+}

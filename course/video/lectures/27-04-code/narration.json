@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A test passes in the browser and the API refuses it. Here's why. We import request from Playwright Test as well. Before each test we sign in as the viewer, so the session cookie lands in the browser context, and we open the dashboard."
+  },
+  {
+   "id": "c02",
+   "text": "Page dot request shares the browser's cookies: it sends them, and applies set cookie. So slash API slash me answers as the viewer. Request dot new context makes a context with its own empty jar. Same call, four oh one. Then dispose, because we made it ourselves."
+  },
+  {
+   "id": "c03",
+   "text": "And the request fixture is isolated too. The browser is signed in, but the fixture gets four oh one. One is borrowing your flatmate's keys. The other arrives with empty pockets."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass. Two hundred through page dot request, and four oh one twice."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Page dot request shares the browser's cookies. Request dot new context has its own jar. The request fixture is isolated per test. And dispose the contexts you create."
+  },
+  {
+   "id": "c07",
+   "text": "Next, cookies on a request context. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

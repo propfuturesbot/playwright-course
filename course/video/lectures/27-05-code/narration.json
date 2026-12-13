@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "What happens when a session is lost? We tear up the cookie on purpose. The test logs in through the request fixture, and the answer sets Orderly's session cookie in that context. Cookies reads the jar. The session cookie is on localhost, path slash, HTTP only, same site lax, and not secure, because this is plain http. And slash API slash me answers two hundred."
+  },
+  {
+   "id": "c02",
+   "text": "Clear cookies with a name filter tears up the ticket. The jar is empty, and the next call is four oh one. Add cookies puts the same value back. A cookie needs either a url, or a domain and a path, and we give it the url. And the call is two hundred again."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "It passes, with three statuses: two hundred, four oh one, two hundred."
+  },
+  {
+   "id": "c05",
+   "text": "So, remember. Cookies reads the jar. Clear cookies simulates a lost session. Add cookies needs a url, or a domain and a path. And all three arrived in Playwright one point six four."
+  },
+  {
+   "id": "c06",
+   "text": "Next, timing and connection details. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

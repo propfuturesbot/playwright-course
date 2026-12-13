@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "OK only tells you the status was in the two hundreds. Real checks need the exact status, the fields and the types. At the top, a Customer type and a Customer List type. Before each test we sign in as the viewer and keep the bearer token."
+  },
+  {
+   "id": "c02",
+   "text": "The first test reads customer one. To be OK checks the status is between two hundred and two ninety-nine. Then the exact status, two hundred. The content type header is application JSON, and the etag is one. And the body must match these fields: id, name, company and country. Other fields may be there too."
+  },
+  {
+   "id": "c03",
+   "text": "For a list, to contain equal with object containing finds customer one somewhere in the items. Then a typed call: request dot get with Customer List. Now json is typed, so the editor knows customer dot status, and a misspelt field fails the type check. But a type isn't proof of the shape at run time, so the values are still asserted: twelve leads, and every one is a lead."
+  },
+  {
+   "id": "c04",
+   "text": "Last, a refusal. A wrong token gets four oh one, and not dot to be OK makes the opposite check."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "All four pass. Status, headers and body, the list, the typed call, and the refusal."
+  },
+  {
+   "id": "c07",
+   "text": "Now break the expected company: Bluefern Supplies. To match object fails with a readable diff: expected Bluefern Supplies, received Bluefern Supply, with the other fields shown around it."
+  },
+  {
+   "id": "c08",
+   "text": "Put it back."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. To be OK means two hundred to two ninety-nine. Check the exact status, the headers and the body. To match object checks only the fields you list. And a type isn't proof, so still assert the values."
+  },
+  {
+   "id": "c10",
+   "text": "Next, two kinds of request context. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

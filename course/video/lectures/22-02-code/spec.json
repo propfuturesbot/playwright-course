@@ -1,0 +1,132 @@
+{
+ "lecture": "22-02",
+ "title": "Time travel: install, pauseAt, fastForward, runFor",
+ "file": "timers.spec.ts",
+ "code_from": "course/lessons/22-02-time-travel-install-pauseat-fastforward-runfor/timers.spec.ts",
+ "voice": "lectures/22-02-code/voice",
+ "narration": "lectures/22-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/22-02/run/run.mp4",
+   "terminal": "lectures/22-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 10,
+     "text": "page.clock.install({",
+     "note": "first, before goto"
+    },
+    {
+     "line": 11,
+     "text": "new Date('2026-01-15T09:00:00Z')",
+     "note": "the starting time"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 13,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 19,
+     "text": "page.clock.pauseAt",
+     "note": "stop the clock"
+    },
+    {
+     "line": 26,
+     "text": "page.clock.runFor(2000)",
+     "note": "two seconds"
+    },
+    {
+     "line": 30,
+     "text": "toBeEnabled()",
+     "note": "three seconds in"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 31,
+   "showLines": 53,
+   "marks": [
+    {
+     "line": 48,
+     "text": "page.clock.fastForward('05:00')",
+     "note": "lid closed"
+    },
+    {
+     "line": 52,
+     "text": "page.clock.resume()",
+     "note": "normal time"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "  await page.clock.runFor(1000);",
+    "  await page.clock.runFor(999);"
+   ],
+   "showLines": 53,
+   "marks": [
+    {
+     "line": 29,
+     "text": "runFor(999)",
+     "note": "one millisecond short"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "  await page.clock.runFor(999);",
+    "  await page.clock.runFor(1000);"
+   ],
+   "showLines": 53
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Time travel",
+   "points": [
+    "install comes before any other clock call",
+    "pauseAt stops the clock",
+    "runFor fires timers tick by tick",
+    "fastForward jumps; resume gives time back"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Page scripts: addInitScript, mocking browser APIs, exposeFunction"
+  }
+ ]
+}

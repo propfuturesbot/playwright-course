@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Some browser features have no switch in Playwright, so we set the stage before Orderly's own scripts start. At the top, a copies array. Before each test we sign in, empty the array, and call page dot expose function. It puts a function called record copy in the page, and that function runs here, in the test. A phone line from the page back to our office."
+  },
+  {
+   "id": "c02",
+   "text": "The first test uses page dot add init script. It runs before Orderly's own scripts, on every navigation. Navigator dot clipboard is read-only, so we replace it with object dot define property, and its write text always rejects with the reason we pass in as the argument. Then Copy email on customer one, and Orderly shows its own error: Copying is not allowed in this browser."
+  },
+  {
+   "id": "c03",
+   "text": "The second mock forwards every write text call to record copy. Click Copy email, and the page says Email copied. Then page dot evaluate takes one argument from the test, hello from the test, and writes it from inside the page. Both calls land in our array: Avery's email address, and our hello."
+  },
+  {
+   "id": "c04",
+   "text": "The third test sets a local storage value before the page loads, so Orderly's cookie banner asks for consent. And the cookie consent region is visible."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run all three."
+  },
+  {
+   "id": "c06",
+   "text": "All three pass. The blocked copy shows the error toast, every copy is recorded in the test, and the banner shows up."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Add init script runs before the page's own scripts. Pass a value in as the argument. Expose function lets the page call into the test. And page dot evaluate takes one argument from the test."
+  },
+  {
+   "id": "c08",
+   "text": "Next, permissions, geolocation and offline. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

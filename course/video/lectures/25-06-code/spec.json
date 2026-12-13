@@ -1,0 +1,122 @@
+{
+ "lecture": "25-06",
+ "title": "Recordings: video options and page.screencast",
+ "file": "order-film.spec.ts",
+ "code_from": "course/lessons/25-06-recordings-video-options-and-page-screencast/order-film.spec.ts",
+ "voice": "lectures/25-06-code/voice",
+ "narration": "lectures/25-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/25-06/run/run.mp4",
+   "terminal": "lectures/25-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 10,
+     "text": "mode: 'on'",
+     "note": "same modes as trace"
+    },
+    {
+     "line": 12,
+     "text": "show: {",
+     "note": "labels on the film"
+    },
+    {
+     "line": 20,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 22,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 28,
+     "text": "name: 'Imani Abbot'",
+     "note": "the customer"
+    },
+    {
+     "line": 33,
+     "text": "'$378.00'",
+     "note": "two task chairs"
+    },
+    {
+     "line": 37,
+     "text": "getByRole('button', { name: 'Place order' })",
+     "note": "confirm in the dialog"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 42,
+   "showLines": 65,
+   "marks": [
+    {
+     "line": 49,
+     "text": "await page.close()",
+     "note": "the file is written"
+    },
+    {
+     "line": 55,
+     "text": "page.screencast.start({ path: film })",
+     "note": "our own film"
+    },
+    {
+     "line": 56,
+     "text": "showChapter('Placing an order'",
+     "note": "a title card"
+    },
+    {
+     "line": 63,
+     "text": "page.screencast.stop()",
+     "note": "the film is saved"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Recordings",
+   "points": [
+    "Traces for debugging, video for showing",
+    "video takes mode, size and show",
+    "The file exists after the page closes",
+    "page.screencast adds chapters and actions"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Awareness: WebView2 and Selenium Grid"
+  }
+ ]
+}

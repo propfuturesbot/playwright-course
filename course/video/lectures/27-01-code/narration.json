@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The request fixture sends HTTP from Node, with no page at all. This file uses test dot use to set extra HTTP headers, so every request in it carries a token. The token comes from the ORDERLY TOKEN environment variable. When that isn't set, which is the normal case, the option signs in once as the viewer with its own API context, takes the fresh token, disposes the context, and hands over the authorization header."
+  },
+  {
+   "id": "c02",
+   "text": "Who am I just gets slash API slash me. There's no header in the call, and the answer is the viewer, in the Demo Company workspace. The second test passes its own headers option for one call. A per-call header wins over the file's, so the fake token gets four oh one."
+  },
+  {
+   "id": "c03",
+   "text": "The other file, health dot spec, is the simplest API test there is. Request dot get with just the path, because base URL is set in the config. Then to be OK, and the body: status ok, version zero point one point zero."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run both files."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass, with no browser at all. Orderly is healthy, the token belongs to the viewer, and the fake token is refused with four oh one."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The request fixture sends HTTP from Node, with no page. Base URL keeps addresses out of your tests. Extra HTTP headers go on every call. And a per-call header wins."
+  },
+  {
+   "id": "c07",
+   "text": "Next, every verb and every kind of body. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

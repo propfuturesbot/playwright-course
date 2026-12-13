@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A guest list can mean these people must be here, or only these people may be here. Aria snapshots match with contain by default, so extra items pass silently. Before each test we sign in and open customers. The first test takes the Main navigation and puts children equal under the list. Now it must be exactly these five links, in this order."
+  },
+  {
+   "id": "c02",
+   "text": "The table header goes further with deep equal: the exact list, and exact all the way down. Every column header, and the checkbox or button inside it."
+  },
+  {
+   "id": "c03",
+   "text": "The third test stores its snapshot in a file. Main navigation dot aria dot yml has no browser or platform in its name: one file for every browser. It's committed next to the spec, with the full tree and every url. And when an inline template is out of date, dash u writes a patch you apply with git apply, while update source method three way writes conflict markers into the spec instead."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass. The exact navigation list, the header all the way down, and the file."
+  },
+  {
+   "id": "c06",
+   "text": "Now take Playground out of the exact list, as if a feature flag had added a stray link. It fails, and the diff shows link Playground as received. With the default, contain, the same template would pass."
+  },
+  {
+   "id": "c07",
+   "text": "Put Playground back."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. The default match is contain. Children equal means exactly these, in order. Deep equal holds all the way down. And one aria dot yml file serves every browser."
+  },
+  {
+   "id": "c09",
+   "text": "Next, to match snapshot, and when snapshot tests help or hurt. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -201,7 +201,16 @@ class Job:
             walk(s)
         tests.sort(key=lambda t: t["startTime"] or "")
         if not tests:
-            raise Stop("failed", "the run produced no video", 1)
+            if not self.cs:
+                raise Stop("failed", "the run produced no video", 1)
+            # API-only tests (request fixture) or a test that launches its own browser: no page video. The code walk
+            # shows the real terminal; the browser area is a plain dark frame.
+            run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=0x1e1e1e:s=1280x720:r=30:d=4",
+                 "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", str(run_dir / "run.mp4")])
+            (run_dir / "run-index.json").write_text(json.dumps({"video": "run.mp4", "size": [1280, 720], "fps": 30, "tests": []}) + "\n")
+            self.notes.append("the run opened no browser page (API-only or own browser): plain frame beside the terminal")
+            self.log("run.mp4: no page video, 4 s plain frame")
+            return
         inputs, chains = [], []
         for i, t in enumerate(tests):
             inputs += ["-i", t["video"]]

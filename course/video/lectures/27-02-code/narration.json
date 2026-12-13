@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Each option packs the body differently. Before each test we make a fresh workspace, so creates and deletes are ours, and keep its admin token. Every call sends it with a per-call headers option. Post with data sends JSON. Orderly answers two oh one, created, with a location header pointing at the new customer, cus zero six one."
+  },
+  {
+   "id": "c02",
+   "text": "Form sends the same fields URL-encoded. Orderly's contract takes JSON only, so it answers four fifteen, unsupported media type. That's the common first mistake. Multipart uploads a file to customer two's attachments: a name, a mime type and a buffer. Two oh one, and the stored file is twenty-one bytes."
+  },
+  {
+   "id": "c03",
+   "text": "Params builds the query string: page two, twenty-five per page, sorted by company. Then put changes customer thirty's tier to gold, delete removes it, and a get proves it's gone: four oh four."
+  },
+  {
+   "id": "c04",
+   "text": "And patch. Orderly updates with put, so patch has no route, and the answer is four oh four."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "All six pass. JSON created a customer, the form was refused, the file was uploaded, the query was built, and put, delete and patch answered the way the contract says."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Data sends JSON. Form sends URL-encoded fields. Multipart sends files. And params builds the query string."
+  },
+  {
+   "id": "c08",
+   "text": "Next, response assertions. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

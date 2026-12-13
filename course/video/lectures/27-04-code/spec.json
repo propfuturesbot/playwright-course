@@ -1,0 +1,112 @@
+{
+ "lecture": "27-04",
+ "title": "Isolated or shared: two kinds of request context",
+ "file": "two-contexts.spec.ts",
+ "code_from": "course/lessons/27-04-isolated-or-shared-two-kinds-of-request-context/two-contexts.spec.ts",
+ "voice": "lectures/27-04-code/voice",
+ "narration": "lectures/27-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/27-04/run/run.mp4",
+   "terminal": "lectures/27-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 1,
+     "text": "request }",
+     "note": "the request namespace"
+    },
+    {
+     "line": 6,
+     "text": "signIn(page, {",
+     "note": "a cookie in the browser"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 14,
+   "showLines": 35,
+   "marks": [
+    {
+     "line": 19,
+     "text": "page.request.get('/api/me')",
+     "note": "the browser's cookie jar"
+    },
+    {
+     "line": 30,
+     "text": "request.newContext({ baseURL })",
+     "note": "its own empty jar"
+    },
+    {
+     "line": 33,
+     "text": "toBe(401)",
+     "note": "not signed in"
+    },
+    {
+     "line": 34,
+     "text": "isolated.dispose()",
+     "note": "we made it, we clean up"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 35,
+   "showLines": 43,
+   "marks": [
+    {
+     "line": 40,
+     "text": "await request.get('/api/me')",
+     "note": "the request fixture"
+    },
+    {
+     "line": 42,
+     "text": "toBe(401)",
+     "note": "isolated too"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Two kinds of request context",
+   "points": [
+    "page.request shares the browser's cookies",
+    "request.newContext has its own jar",
+    "The request fixture is isolated per test",
+    "dispose what you create"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Cookies on a request context"
+  }
+ ]
+}

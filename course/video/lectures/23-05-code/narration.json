@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Pixel photos break on every font change. The accessibility tree says what the page means. We sign in and open the new customer form. Then to match aria snapshot, with a YAML template. Each line is a role, a name, and maybe an attribute: textbox Name, required. The status radio group lists only one of its children, Active, checked. And the Cancel link has its url. Plain text and several fields are left out: a template is a constraint, not a full dump."
+  },
+  {
+   "id": "c02",
+   "text": "The second test opens the customers page: the heading, the New customer link with its url, and a paragraph matched by a regex, so the count may change. Inside a template literal the backslash is doubled. The matcher reads backslash d plus."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "Both pass. The form means what it should, and the customers page matches its regex."
+  },
+  {
+   "id": "c05",
+   "text": "Now change Save to lowercase. It fails, because names are case-sensitive. The diff shows nine expected lines against the whole received form tree, thirty-two lines, including button Save with a capital S."
+  },
+  {
+   "id": "c06",
+   "text": "Put the capital back."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. An aria snapshot asserts roles, names and attributes. A template is a constraint, not a dump. Use a regex where the text may change. And names are case-sensitive."
+  },
+  {
+   "id": "c08",
+   "text": "Next, strict matching, snapshot files and updates. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

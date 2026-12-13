@@ -1,0 +1,117 @@
+{
+ "lecture": "22-05",
+ "title": "Clipboard and web storage: page.localStorage, page.sessionStorage",
+ "file": "clipboard-and-storage.spec.ts",
+ "code_from": "course/lessons/22-05-clipboard-and-web-storage-page-localstorage-page-sessionstorage/clipboard-and-storage.spec.ts",
+ "voice": "lectures/22-05-code/voice",
+ "narration": "lectures/22-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/22-05/run/run.mp4",
+   "terminal": "lectures/22-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 16,
+     "text": "'clipboard-read'",
+     "note": "read and write"
+    },
+    {
+     "line": 23,
+     "text": "navigator.clipboard.readText()",
+     "note": "read it back"
+    },
+    {
+     "line": 25,
+     "text": "toBe('avery.abbot@example.test')",
+     "note": "the copied email"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 26,
+   "showLines": 38,
+   "marks": [
+    {
+     "line": 30,
+     "text": "page.localStorage.setItem('orderly.theme', 'dark')",
+     "note": "no evaluate needed"
+    },
+    {
+     "line": 35,
+     "text": "toBeChecked()",
+     "note": "dark theme on"
+    },
+    {
+     "line": 36,
+     "text": "page.localStorage.getItem",
+     "note": "read it back"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 38,
+   "showLines": 57,
+   "marks": [
+    {
+     "line": 46,
+     "text": "page.sessionStorage.setItem('draft', 'ORD-1040')",
+     "note": "a session value"
+    },
+    {
+     "line": 48,
+     "text": "page.sessionStorage.items()",
+     "note": "everything in it"
+    },
+    {
+     "line": 56,
+     "text": "not.toContain('ORD-1040')",
+     "note": "not saved"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Clipboard and web storage",
+   "points": [
+    "Grant clipboard-read and clipboard-write",
+    "page.localStorage: setItem and getItem",
+    "page.sessionStorage.items() lists it all",
+    "Storage state skips session storage"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: time, browser APIs and page scripts"
+  }
+ ]
+}

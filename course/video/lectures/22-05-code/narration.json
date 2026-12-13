@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Staff preferences and copied emails live in the browser, not the database, so we open those drawers ourselves. The first test grants clipboard read and clipboard write, opens customer one, and clicks Copy email. Then it reads the clipboard back from the page, and expects Avery's address."
+  },
+  {
+   "id": "c02",
+   "text": "Next, a stored preference. Page dot local storage dot set item stores the theme as dark, with no page dot evaluate in between. Reload, and the Dark theme radio is checked. Get item reads the value back."
+  },
+  {
+   "id": "c03",
+   "text": "The last test puts the theme in local storage and a draft in session storage. Items lists everything in session storage. Then context dot storage state. Cookies and local storage are saved in it. Session storage is not."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass. The copied email came back from the clipboard, the stored theme changed the page, and the storage state had the theme but not the draft."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Grant clipboard read and clipboard write to read the clipboard back. Page dot local storage gives you set item and get item. Session storage items lists everything. And storage state doesn't save session storage."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the interview corner on time, browser APIs and page scripts. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

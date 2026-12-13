@@ -1,0 +1,132 @@
+{
+ "lecture": "23-06",
+ "title": "Aria snapshots: strict matching, files and updates",
+ "file": "navigation.spec.ts",
+ "code_from": "course/lessons/23-06-aria-snapshots-strict-matching-files-and-updates/navigation.spec.ts",
+ "voice": "lectures/23-06-code/voice",
+ "narration": "lectures/23-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/23-06/run/run.mp4",
+   "terminal": "lectures/23-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 13,
+     "text": "getByRole('navigation', { name: 'Main' })",
+     "note": "the main navigation"
+    },
+    {
+     "line": 16,
+     "text": "- /children: equal",
+     "note": "exactly these, in order"
+    },
+    {
+     "line": 26,
+     "text": "link \"Playground\"",
+     "note": "the fifth link"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 28,
+   "showLines": 53,
+   "marks": [
+    {
+     "line": 37,
+     "text": "- /children: deep-equal",
+     "note": "exact, all the way down"
+    },
+    {
+     "line": 39,
+     "text": "checkbox \"Select all customers on this page\"",
+     "note": "inside the header"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 53,
+   "showLines": 60,
+   "marks": [
+    {
+     "line": 56,
+     "text": "main-navigation.aria.yml",
+     "note": "one file, every browser"
+    },
+    {
+     "line": 59,
+     "text": "{ name: 'main-navigation.aria.yml' }",
+     "note": "a snapshot file"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "        - link \"Tasks\"\n      - listitem:\n        - link \"Playground\"",
+    "        - link \"Tasks\""
+   ],
+   "showLines": 58,
+   "marks": [
+    {
+     "line": 24,
+     "text": "link \"Tasks\"",
+     "note": "Playground removed"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "        - link \"Tasks\"",
+    "        - link \"Tasks\"\n      - listitem:\n        - link \"Playground\""
+   ],
+   "showLines": 60
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Strict aria snapshots",
+   "points": [
+    "The default is contain",
+    "children: equal means exactly these",
+    "deep-equal holds all the way down",
+    "One .aria.yml file for every browser"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "toMatchSnapshot, and when snapshot tests help or hurt"
+  }
+ ]
+}

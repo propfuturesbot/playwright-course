@@ -1,0 +1,117 @@
+{
+ "lecture": "26-04",
+ "title": "Reading Orderly's OpenAPI page, and what an API test proves",
+ "file": "contract.spec.ts",
+ "code_from": "course/lessons/26-04-reading-orderly-s-openapi-page-and-what-an-api-test-proves/contract.spec.ts",
+ "voice": "lectures/26-04-code/voice",
+ "narration": "lectures/26-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/26-04/run/run.mp4",
+   "terminal": "lectures/26-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 7,
+     "text": "request.get('/api/openapi.json')",
+     "note": "the contract"
+    },
+    {
+     "line": 13,
+     "text": "doc.paths['/api/customers'].get",
+     "note": "the customers list"
+    },
+    {
+     "line": 20,
+     "text": "Object.keys(list.responses)",
+     "note": "its documented answers"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 25,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 29,
+     "text": "request.post('/api/auth/login'",
+     "note": "sign in first"
+    },
+    {
+     "line": 35,
+     "text": "Authorization: `Bearer ${token}`",
+     "note": "the bearer token"
+    },
+    {
+     "line": 40,
+     "text": "toBe(60)",
+     "note": "sixty in total"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 42,
+   "showLines": 65,
+   "marks": [
+    {
+     "line": 55,
+     "text": "params: { pageSize: 11 }",
+     "note": "the form never sends"
+    },
+    {
+     "line": 57,
+     "text": "toBe(422)",
+     "note": "refused with 422"
+    },
+    {
+     "line": 62,
+     "text": "'Page size must be 10, 25 or 50.'",
+     "note": "the exact rule"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "What an API test proves",
+   "points": [
+    "The OpenAPI document is the contract",
+    "Exact status codes and error bodies",
+    "Rules the UI never lets you reach",
+    "Fast, with no browser window"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: APIs and HTTP"
+  }
+ ]
+}

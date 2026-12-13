@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A test can't click the browser's own permission prompt, so we grant the permission in the context instead, where it's repeatable. Test dot use puts the browser in Berlin and grants geolocation. Before each test we sign in and open the dashboard."
+  },
+  {
+   "id": "c02",
+   "text": "Where am I asks the browser for its location, the way a page script would. Orderly has no nearest warehouse page yet, so we read the browser's own answer. The first test expects Berlin. Then context dot set geolocation moves it to Lisbon, mid-test, and the next answer is Lisbon."
+  },
+  {
+   "id": "c03",
+   "text": "Permission asks what the page sees for a permission. Headless Chromium says denied for notifications until you grant it. Grant permissions for our origin, and it's granted. Clear permissions takes every grant back, so even geolocation goes back to prompt."
+  },
+  {
+   "id": "c04",
+   "text": "And offline. Set offline true, click Customers, and Orderly shows its alert: Customers failed to load. Set offline false, click Try again, and the sixty customers load."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "All three pass. Berlin, then Lisbon. Denied, then granted, then cleared. And the customer list failing offline, then loading again."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Grant permissions in the context, never through the prompt. Set geolocation in test dot use, and move it mid-test with set geolocation. Clear permissions takes the grants back. And set offline cuts the network."
+  },
+  {
+   "id": "c08",
+   "text": "Next, the clipboard and web storage. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

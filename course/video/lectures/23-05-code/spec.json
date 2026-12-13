@@ -1,0 +1,118 @@
+{
+ "lecture": "23-05",
+ "title": "Aria snapshots: asserting the accessibility tree",
+ "file": "customer-form.spec.ts",
+ "code_from": "course/lessons/23-05-aria-snapshots-asserting-the-accessibility-tree/customer-form.spec.ts",
+ "voice": "lectures/23-05-code/voice",
+ "narration": "lectures/23-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/23-05/run/run.mp4",
+   "terminal": "lectures/23-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 19,
+     "text": "toMatchAriaSnapshot(`",
+     "note": "a YAML template"
+    },
+    {
+     "line": 20,
+     "text": "textbox \"Name\" [required]",
+     "note": "role, name, attribute"
+    },
+    {
+     "line": 23,
+     "text": "radiogroup \"Status\":",
+     "note": "only one child listed"
+    },
+    {
+     "line": 28,
+     "text": "- /url: /customers",
+     "note": "where the link goes"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 30,
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 36,
+     "text": "heading \"Customers\" [level=1]",
+     "note": "the page heading"
+    },
+    {
+     "line": 39,
+     "text": "/Showing 1 to 10 of \\\\d+ customers/",
+     "note": "a regex name"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "edit": [
+    "    - button \"Save\"",
+    "    - button \"save\""
+   ],
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 26,
+     "text": "button \"save\"",
+     "note": "lowercase on purpose"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "    - button \"save\"",
+    "    - button \"Save\""
+   ],
+   "showLines": 41
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Aria snapshots",
+   "points": [
+    "Assert roles, names and attributes",
+    "A template is a constraint, not a dump",
+    "Use a regex where text may change",
+    "Names are case-sensitive"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Aria snapshots: strict matching, files and updates"
+  }
+ ]
+}

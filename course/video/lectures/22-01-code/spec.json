@@ -1,0 +1,93 @@
+{
+ "lecture": "22-01",
+ "title": "Fixing the date with page.clock.setFixedTime",
+ "file": "due-labels.spec.ts",
+ "code_from": "course/lessons/22-01-fixing-the-date-with-page-clock-setfixedtime/due-labels.spec.ts",
+ "voice": "lectures/22-01-code/voice",
+ "narration": "lectures/22-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/22-01/run/run.mp4",
+   "terminal": "lectures/22-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 4,
+     "text": "test.beforeEach",
+     "note": "sign in first"
+    },
+    {
+     "line": 13,
+     "text": "label: 'Due today'",
+     "note": "on the due day"
+    },
+    {
+     "line": 14,
+     "text": "label: 'Due in 3 days'",
+     "note": "three days early"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 15,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 18,
+     "text": "test(`ORD-1040 on ${today.slice(0, 10)}`",
+     "note": "one test per day"
+    },
+    {
+     "line": 20,
+     "text": "page.clock.setFixedTime(new Date(today))",
+     "note": "before the page starts"
+    },
+    {
+     "line": 27,
+     "text": "row.getByTitle('Jan 15, 2026')",
+     "note": "the absolute date"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "remember",
+   "heading": "page.clock.setFixedTime",
+   "points": [
+    "Call it before the page loads",
+    "Date.now() and new Date() are fixed",
+    "Timers keep running",
+    "The server's clock is untouched"
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "outro",
+   "next": "Time travel: install, pauseAt, fastForward, runFor"
+  }
+ ]
+}

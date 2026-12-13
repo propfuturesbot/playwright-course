@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Nobody can wait half an hour in a test, so we make the page's time jump instead. Before each test we sign in, then call page dot clock dot install with a start time. Install has to come first: before goto, and before any other clock call."
+  },
+  {
+   "id": "c02",
+   "text": "The first test stops the clock with pause at. Now timers fire only when we say so. On the waiting playground, a three-second timer enables the Confirm booking button. So it starts disabled. Run for two thousand milliseconds, and it's still disabled. One thousand more, and it's enabled. Run for fires every timer on the way, like watching a film at high speed, frame by frame."
+  },
+  {
+   "id": "c03",
+   "text": "The second test opens the dialogs playground, pauses the clock, and clicks Show success toast. The toast has a four-second timer. Fast forward five minutes is like closing the laptop lid and opening it later: due timers fire once, and the toast is gone at once. Then resume gives normal time back for the rest of the test."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass, and both finish in well under a second. A three-second button and a four-second toast, with no real waiting."
+  },
+  {
+   "id": "c06",
+   "text": "Now show that time doesn't move by itself. Make the last tick nine hundred ninety-nine milliseconds. After the five-second expect timeout, it fails: expected enabled, received disabled. The clock only moves when we move it."
+  },
+  {
+   "id": "c07",
+   "text": "Put it back."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Install comes before any other clock call. Pause at stops the clock. Run for fires timers tick by tick. Fast forward jumps ahead, and resume gives normal time back."
+  },
+  {
+   "id": "c09",
+   "text": "Next, page scripts. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

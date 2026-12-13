@@ -1,0 +1,106 @@
+{
+ "lecture": "25-02",
+ "title": "Testing a Chrome extension",
+ "file": "fixtures.ts",
+ "code_from": "course/lessons/25-02-testing-a-chrome-extension/fixtures.ts",
+ "voice": "lectures/25-02-code/voice",
+ "narration": "lectures/25-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/25-02/run/run.mp4",
+   "terminal": "lectures/25-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 5,
+     "text": "path.join(__dirname, 'orderly-helper')",
+     "note": "the sample extension"
+    },
+    {
+     "line": 13,
+     "text": "chromium.launchPersistentContext('', {",
+     "note": "a persistent context"
+    },
+    {
+     "line": 14,
+     "text": "channel: 'chromium'",
+     "note": "so headless works"
+    },
+    {
+     "line": 17,
+     "text": "`--load-extension=${pathToExtension}`",
+     "note": "load our extension"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 22,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 26,
+     "text": "context.waitForEvent('serviceworker')",
+     "note": "wait if it is empty"
+    },
+    {
+     "line": 28,
+     "text": "serviceWorker.url().split('/')[2]",
+     "note": "the extension's id"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 33,
+   "focus": [
+    23,
+    30
+   ],
+   "method": {
+    "signature": "test('the popup opens', async ({ page, extensionId }) => { ... })",
+    "text": "extension.spec.ts imports test and expect from these fixtures and has three tests."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Chrome extensions",
+   "points": [
+    "A persistent context in bundled Chromium",
+    "channel: 'chromium' runs headless",
+    "Read the id from the worker's url",
+    "Manifest v2 is gone since 1.55"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Passkeys and storage state extras"
+  }
+ ]
+}

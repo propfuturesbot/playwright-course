@@ -1,0 +1,166 @@
+{
+ "lecture": "27-03",
+ "title": "Response assertions, toBeOK and typed request.get<T>()",
+ "file": "customer.spec.ts",
+ "code_from": "course/lessons/27-03-response-assertions-tobeok-and-typed-request-get-t/customer.spec.ts",
+ "voice": "lectures/27-03-code/voice",
+ "narration": "lectures/27-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/27-03/run/run.mp4",
+   "terminal": "lectures/27-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 3,
+     "text": "type Customer = {",
+     "note": "the expected shape"
+    },
+    {
+     "line": 14,
+     "text": "type CustomerList",
+     "note": "a page of customers"
+    },
+    {
+     "line": 22,
+     "text": "auth.Authorization",
+     "note": "the viewer's token"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 23,
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 30,
+     "text": "expect(response).toBeOK()",
+     "note": "200 to 299"
+    },
+    {
+     "line": 31,
+     "text": "toBe(200)",
+     "note": "the exact status"
+    },
+    {
+     "line": 35,
+     "text": "response.headers()['etag']",
+     "note": "a header"
+    },
+    {
+     "line": 38,
+     "text": "toMatchObject({",
+     "note": "only these fields"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 44,
+   "showLines": 75,
+   "marks": [
+    {
+     "line": 53,
+     "text": "toContainEqual(",
+     "note": "somewhere in the list"
+    },
+    {
+     "line": 64,
+     "text": "request.get<CustomerList>(",
+     "note": "a typed call"
+    },
+    {
+     "line": 73,
+     "text": "customer.status",
+     "note": "the editor knows this"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 75,
+   "showLines": 85,
+   "marks": [
+    {
+     "line": 80,
+     "text": "'Bearer expired-token'",
+     "note": "a wrong token"
+    },
+    {
+     "line": 83,
+     "text": "not.toBeOK()",
+     "note": "the opposite check"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "    company: 'Bluefern Supply',",
+    "    company: 'Bluefern Supplies',"
+   ],
+   "showLines": 85,
+   "marks": [
+    {
+     "line": 41,
+     "text": "'Bluefern Supplies'",
+     "note": "wrong on purpose"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "    company: 'Bluefern Supplies',",
+    "    company: 'Bluefern Supply',"
+   ],
+   "showLines": 85
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Response assertions",
+   "points": [
+    "toBeOK means 200 to 299",
+    "Check the exact status, headers and body",
+    "toMatchObject checks only the fields you list",
+    "A type is not proof: still assert"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Isolated or shared: two kinds of request context"
+  }
+ ]
+}

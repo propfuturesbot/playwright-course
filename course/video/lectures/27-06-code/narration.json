@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A slow endpoint complaint needs a number. A stopwatch around the call would measure your test code too. Response dot timing reports the request itself. The test gets the health endpoint twice: normally, and with Orderly's x orderly delay header set to fifteen hundred milliseconds. Both timings are attached to the report as JSON. Times are in milliseconds, counted from the start time. The slow call's response start is at least fifteen hundred, and the fast one's is under it."
+  },
+  {
+   "id": "c02",
+   "text": "The second test asks who answered. Server address gives the IP address and port: four thousand one hundred. And security details is null over plain http."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "Both pass. The timings are attached to the report, and the slow call's first byte came after the delay. There's no hard time limit in these tests: a functional suite isn't a load test."
+  },
+  {
+   "id": "c05",
+   "text": "So, remember. Timing measures the request, not your test code. Attach the timings to the report. Server address shows who answered. And security details is null over plain http."
+  },
+  {
+   "id": "c06",
+   "text": "Next, a separate API project with no browser. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

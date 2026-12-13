@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Extensions only work in Chromium, with a persistent context. Our sample extension, Orderly helper, is a small manifest version three extension in the lesson folder. The fixtures file overrides context. It launches a persistent context in bundled Chromium, and channel chromium lets it run headless. The two arguments allow only our extension, and load it. After use, the context closes."
+  },
+  {
+   "id": "c02",
+   "text": "The extension id fixture finds the extension's service worker. Right after launch the list can still be empty, so it waits for the service worker event. The id is part of the worker's url."
+  },
+  {
+   "id": "c03",
+   "text": "The spec imports test and expect from this file. It opens the popup page by its chrome extension url and expects the Orderly helper heading. It checks the service worker is running. And it follows the popup's Open orders link to Orderly, which asks for a sign-in first."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass. The popup, the running worker, and the link to Orderly's sign-in page."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Extensions need a persistent context in bundled Chromium. Channel chromium lets it run headless. Read the extension id from the service worker's url. And manifest version two is gone since Playwright one point five five."
+  },
+  {
+   "id": "c07",
+   "text": "Next, passkeys and storage state extras. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

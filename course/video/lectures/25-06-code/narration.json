@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "For debugging in CI, the docs prefer traces. Video earns its place for demos and bug reports. Test dot use sets video as an object: mode on, a size, and show, which puts the actions top right and the test's title top left. Video has the same modes as trace. Before each test we create a fresh workspace and sign in as its admin."
+  },
+  {
+   "id": "c02",
+   "text": "Place an order fills Orderly's order form: customer Imani Abbot, a task chair, one more with Increase, and the total is three hundred seventy-eight dollars. Place order, confirm in the dialog, and the new order's heading appears."
+  },
+  {
+   "id": "c03",
+   "text": "The first test places the order and gets page dot video. The video file is only there after the page or context closes, so it closes the page, then checks the file exists. The second makes an annotated film for support: screencast start with a path, show chapter for a title card, show actions at the bottom, place the order, and stop. Then the film exists."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass. Each test placed an order for two task chairs, and the files were written: a video for each test, plus the annotated order flow film."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Traces are for debugging, video is for showing. Video takes a mode, a size and show labels. The file only exists after the page or context closes. And page dot screencast adds chapters and action labels."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, WebView2 and Selenium Grid. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

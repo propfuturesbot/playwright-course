@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The OpenAPI document is Orderly's contract: every endpoint, its parameters, and what it answers when things go wrong. Orderly's API docs page is built from it. The first test reads the document with the request fixture. It's OpenAPI three point one. The customers list endpoint has page, page size, sort and q among its parameters, and exactly three documented responses: two hundred, four oh one and four twenty-two."
+  },
+  {
+   "id": "c02",
+   "text": "The second test sends the call Swagger UI tried, once, from a test. It signs in, takes the token, and gets the customers list with a bearer header and a page size of ten. Sixty in total, ten on this page. That's a preview of the next section."
+  },
+  {
+   "id": "c03",
+   "text": "The third proves a rule the UI hides. The page size select only offers ten, twenty-five and fifty. Ask for eleven, and the API refuses with four twenty-two and an exact error body: page size must be ten, twenty-five or fifty."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass in milliseconds, and no browser window opens. The contract, one real call, and a rule the screen never lets you trigger."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The OpenAPI document is the contract. An API test proves exact status codes and error bodies, and rules the UI never lets you reach. And it's fast, with no browser window."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the interview corner on APIs and HTTP. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
