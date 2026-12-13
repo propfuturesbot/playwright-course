@@ -1,0 +1,51 @@
+# Lesson 37.1: the same suite on one runner with two workers, and as
+# two shards on two runners. A copy of the lesson's workers-vs-shards.yml;
+# it already runs only when started by hand.
+name: "Lesson 37.1: workers versus shards"
+on:
+  workflow_dispatch:
+env:
+  # The shell expands the glob to this lesson's config.
+  CONFIG: course/lessons/37-01-*/workers.config.ts
+jobs:
+  one-runner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - name: Install and build Orderly
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Two workers on one machine
+        run: npx playwright test -c $CONFIG
+        env:
+          WORKERS: 2
+  shards:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shardIndex: [1, 2]
+        shardTotal: [2]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - name: Install and build Orderly
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Shard ${{ matrix.shardIndex }} of ${{ matrix.shardTotal }}
+        run: >-
+          npx playwright test -c $CONFIG
+          --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
