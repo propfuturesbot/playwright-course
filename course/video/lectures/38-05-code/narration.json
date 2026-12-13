@@ -1,0 +1,12 @@
+{"lines": [
+ {"id": "c01", "text": "Tests that passed on the laptops are failing on the sale-weekend runners. Those runners are slower and busier, and three different things go wrong. This file holds the fixes. Notice test comes from our own fixtures file, and the tests may run in parallel. First, timing. The sales report takes a few seconds, so reading its badge once can catch it still running. To have text retries until it says Ready, and we give it ten seconds."},
+ {"id": "c02", "text": "So what's in fixtures? A worker-scoped fixture makes one workspace per worker, so no other worker can touch it. And an automatic fixture calls the reset endpoint before every test, puts the workspace back to the exact seed, then signs in."},
+ {"id": "c03", "text": "Second, data. Before, this test assumed sixty customers after another test had already added one. Now the fixture reset the workspace, so the seed is true, and sixty is the right number."},
+ {"id": "c04", "text": "Third, parallelism. Two tests creating the same customer at once means the second one gets a four oh nine. Now each test builds its email from its own test id, so the data never collides, and each create expects a two oh one."},
+ {"id": "c05", "text": "Let's run it."},
+ {"id": "c06", "text": "All four pass. The badge reached Ready, the list counted the sixty seeded customers, and both create calls got a two oh one."},
+ {"id": "c07", "text": "Here's the before version of the timing test. It reads the text content once, the moment the page opens. On the red run it expected Report status Ready, and received Report status Running."},
+ {"id": "c08", "text": "Put it back."},
+ {"id": "c09", "text": "So, remember. For timing, use a web-first assertion, never a fixed wait. For data, reset to the seed before every test. For parallelism, let each test make its own data. And a slower, busier runner shows you what the laptop hides."},
+ {"id": "c10", "text": "Next, part two: the machine itself looks different. Thanks for watching, and I'll see you in the next one."}
+]}

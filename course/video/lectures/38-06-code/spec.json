@@ -1,0 +1,37 @@
+{
+ "lecture": "38-06",
+ "title": "Passes locally, fails in CI (2): viewport, fonts, time zone",
+ "file": "machine.spec.ts",
+ "code_from": "course/lessons/38-06-passes-locally-fails-in-ci-2-viewport-fonts-time-zone/machine.spec.ts",
+ "voice": "lectures/38-06-code/voice",
+ "narration": "lectures/38-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/38-06/run/run.mp4",
+   "terminal": "lectures/38-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {"id": "c01", "kind": "type", "cps": 30, "typeFrom": 0, "showLines": 12,
+   "marks": [{"line": 5, "text": "viewport: { width: 1280, height: 720 }", "note": "the window is pinned"},
+             {"line": 10, "text": "name: 'Sign in'", "note": "hidden below 900 pixels"}]},
+  {"id": "c02", "kind": "type", "cps": 30, "typeFrom": 12, "showLines": 30,
+   "marks": [{"line": 22, "text": "toLocaleDateString('en-US'", "note": "the expected date"},
+             {"line": 26, "text": "timeZone: 'UTC'", "note": "the same as Orderly"},
+             {"line": 29, "text": "row.getByTitle(due)", "note": "the due label"}]},
+  {"id": "c03", "kind": "run", "run": "pass"},
+  {"id": "c04", "kind": "run", "run": "pass", "continue": true},
+  {"id": "c05", "kind": "edit",
+   "edit": ["    year: 'numeric',\n    timeZone: 'UTC',\n", "    year: 'numeric',\n"],
+   "showLines": 30,
+   "marks": [{"line": 25, "text": "year: 'numeric'", "note": "no time zone now"}]},
+  {"id": "c06", "kind": "edit",
+   "edit": ["    year: 'numeric',\n  });", "    year: 'numeric',\n    timeZone: 'UTC',\n  });"],
+   "showLines": 30},
+  {"id": "c07", "kind": "remember", "heading": "Make every machine look the same",
+   "points": ["Pin the viewport in the test or the config", "Orderly shows dates in UTC: expect them in UTC", "timezoneId changes the browser only", "The test process follows the TZ variable"]},
+  {"id": "c08", "kind": "outro", "next": "Visual baselines in CI via Docker"}
+ ]
+}

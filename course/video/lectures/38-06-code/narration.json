@@ -1,0 +1,10 @@
+{"lines": [
+ {"id": "c01", "text": "On the sale weekend, a due label is off by one day, but only on CI. These failures look random until you know the cause: the machine looks different. First, the window. Below nine hundred pixels, the store header hides its Sign in link. So a smaller window fails a test that's green on the laptop. The fix is to make the window size part of the test: twelve eighty by seven twenty."},
+ {"id": "c02", "text": "Second, the time zone. Orderly shows every date in UTC. The test signs in, opens the orders page, and builds the expected due date for ORD-1040. The key line is time zone UTC, so the test formats the date the same way Orderly does, on every machine. Then it looks for that title in the ORD-1040 row."},
+ {"id": "c03", "text": "Let's run it."},
+ {"id": "c04", "text": "Both pass. The store header shows Sign in, and the ORD-1040 row shows its due date."},
+ {"id": "c05", "text": "Now take out the time zone line. The date now follows the time zone of the machine running the test. West of UTC, like New York, it asks for January fourteenth, while Orderly shows January fifteenth, and the test fails. And timezone ID in the config wouldn't save you here. It changes the browser only. The test process follows the TZ variable."},
+ {"id": "c06", "text": "Put it back."},
+ {"id": "c07", "text": "So, remember. Pin the viewport, in the test or in the config. Orderly shows dates in UTC, so expect them in UTC. Timezone ID changes the browser only. And the test process follows the TZ variable."},
+ {"id": "c08", "text": "Next, visual baselines in CI with Docker. Thanks for watching, and I'll see you in the next one."}
+]}

@@ -1,0 +1,150 @@
+{
+ "lecture": "38-05",
+ "title": "Passes locally, fails in CI (1): timing, data, parallelism",
+ "file": "after.spec.ts",
+ "code_from": "course/lessons/38-05-passes-locally-fails-in-ci-1-timing-data-parallelism/after.spec.ts",
+ "voice": "lectures/38-05-code/voice",
+ "narration": "lectures/38-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/38-05/run/run.mp4",
+   "terminal": "lectures/38-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 1,
+     "text": "from './fixtures'",
+     "note": "our own test"
+    },
+    {
+     "line": 3,
+     "text": "mode: 'parallel'",
+     "note": "tests may run together"
+    },
+    {
+     "line": 8,
+     "text": "toHaveText(",
+     "note": "retries until Ready"
+    },
+    {
+     "line": 10,
+     "text": "timeout: 10_000",
+     "note": "ten seconds to wait"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "export const test = base.extend<TestFixtures, WorkerFixtures>({",
+    "text": "fixtures.ts gives each worker its own workspace and resets it to the seed before every test."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 12,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 14,
+     "text": "the fixture reset the workspace",
+     "note": "a fresh seed"
+    },
+    {
+     "line": 18,
+     "text": "of 60 customers",
+     "note": "the seeded count"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 20,
+   "showLines": 34,
+   "marks": [
+    {
+     "line": 28,
+     "text": "testInfo.testId",
+     "note": "unique per test"
+    },
+    {
+     "line": 32,
+     "text": "toBe(201)",
+     "note": "created, not 409"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "  await expect(page.getByTestId('report-status')).toHaveText(\n    'Report status: Ready',\n    { timeout: 10_000 },\n  );",
+    "  const status = page.getByTestId('report-status');\n  expect(await status.textContent()).toBe('Report status: Ready');"
+   ],
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 9,
+     "text": "status.textContent()",
+     "note": "read once, too early"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "  const status = page.getByTestId('report-status');\n  expect(await status.textContent()).toBe('Report status: Ready');",
+    "  await expect(page.getByTestId('report-status')).toHaveText(\n    'Report status: Ready',\n    { timeout: 10_000 },\n  );"
+   ],
+   "showLines": 34
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Green on the laptop, green on the runner",
+   "points": [
+    "Timing: a web-first assertion, never a fixed wait",
+    "Data: reset to the seed before every test",
+    "Parallelism: each test makes its own data",
+    "A slower, busier runner shows what the laptop hides"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Passes locally, fails in CI, part two"
+  }
+ ]
+}
