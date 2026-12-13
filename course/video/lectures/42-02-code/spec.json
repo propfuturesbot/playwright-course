@@ -1,12 +1,11 @@
 {
  "lecture": "42-02",
  "title": "Setup: dd-trace in agentless mode on GitHub Actions",
- "file": "datadog.yml",
- "code_from": "course/lessons/42-02-setup-dd-trace-in-agentless-mode-on-github-actions/datadog.yml",
+ "file": "orderly.spec.ts",
+ "code_from": "course/lessons/42-02-setup-dd-trace-in-agentless-mode-on-github-actions/orderly.spec.ts",
  "voice": "lectures/42-02-code/voice",
  "narration": "lectures/42-02-code/narration.json",
  "shots": [],
- "language": "yaml",
  "runs": {
   "ci": {
    "video": "lectures/42-02/run/run.mp4",
@@ -33,84 +32,86 @@
    "id": "c01",
    "kind": "type",
    "typeFrom": 0,
-   "showLines": 12,
+   "showLines": 6,
    "marks": [
     {
-     "line": 8,
-     "text": "workflow_dispatch:",
-     "note": "only when started by hand"
+     "line": 6,
+     "text": "loaded with NODE_OPTIONS",
+     "note": "the tracer does the work"
     }
    ],
    "cps": 30
   },
   {
    "id": "c02",
-   "kind": "type",
-   "typeFrom": 12,
-   "showLines": 26,
-   "marks": [
-    {
-     "line": 20,
-     "text": "dd-trace@6.28.0",
-     "note": "the tracer, not saved"
-    },
-    {
-     "line": 25,
-     "text": "NODE_OPTIONS only on this step",
-     "note": "the first trap"
-    }
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    5,
+    6
    ],
-   "cps": 30
+   "method": {
+    "signature": "      - name: Install the tracer\n        run: npm install --no-save dd-trace@6.28.0\n      # NODE_OPTIONS only on this step: set for the whole job,\n      # npm ci would try to load dd-trace before it exists.\n      - name: Run Playwright tests (reported to Datadog)",
+    "text": "datadog.yml: the tracer is installed without saving, and loaded on one step only."
+   }
   },
   {
    "id": "c03",
-   "kind": "type",
-   "typeFrom": 26,
-   "showLines": 44,
-   "marks": [
-    {
-     "line": 32,
-     "text": "-r dd-trace/ci/init",
-     "note": "loads the tracer"
-    },
-    {
-     "line": 33,
-     "text": "DD_CIVISIBILITY_AGENTLESS_ENABLED: true",
-     "note": "the second trap"
-    },
-    {
-     "line": 34,
-     "text": "secrets.DD_API_KEY",
-     "note": "from a secret"
-    },
-    {
-     "line": 36,
-     "text": "DD_SERVICE: orderly-e2e",
-     "note": "the service name"
-    }
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    5,
+    6
    ],
-   "cps": 30
+   "method": {
+    "signature": "        env:\n          NODE_OPTIONS: -r dd-trace/ci/init\n          DD_CIVISIBILITY_AGENTLESS_ENABLED: true\n          DD_API_KEY: ${{ secrets.DD_API_KEY }}\n          DD_SITE: ${{ vars.DD_SITE || 'datadoghq.com' }}\n          DD_SERVICE: orderly-e2e\n          DD_ENV: ci\n          DD_TEST_SESSION_NAME: orderly-e2e",
+    "text": "datadog.yml: the env of the test step, the only step that loads the tracer."
+   }
   },
   {
    "id": "c04",
-   "kind": "run",
-   "run": "ci",
-   "beat": "run"
+   "kind": "type",
+   "typeFrom": 6,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 8,
+     "text": "request.get('/api/health')",
+     "note": "Orderly is up"
+    },
+    {
+     "line": 18,
+     "text": "page.goto('/dashboard')",
+     "note": "signed in"
+    },
+    {
+     "line": 30,
+     "text": "not.toHaveCount(0)",
+     "note": "orders are listed"
+    }
+   ],
+   "cps": 30
   },
   {
    "id": "c05",
    "kind": "run",
    "run": "ci",
-   "beat": "job"
+   "beat": "run"
   },
   {
    "id": "c06",
+   "kind": "run",
+   "run": "ci",
+   "beat": "job"
+  },
+  {
+   "id": "c07",
    "kind": "run",
    "run": "dash",
    "beat": "datadog"
   },
   {
-   "id": "c07",
+   "id": "c08",
    "kind": "remember",
    "heading": "Agentless on GitHub Actions",
    "points": [
@@ -121,7 +122,7 @@
    ]
   },
   {
-   "id": "c08",
+   "id": "c09",
    "kind": "outro",
    "next": "Flaky-test features that support Playwright"
   }
