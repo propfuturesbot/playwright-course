@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's back those answers with one real file, five tests on Orderly. The first one is the library question. Inside it we use the library on its own: chromium dot launch, a new page, Orderly's sign in page, and we log its title. There's no runner doing the work here. Opening the browser was our job, and closing it is our job too."
+  },
+  {
+   "id": "c02",
+   "text": "The second test is the runner's side. It asks for the browser fixture and the test info, and logs three versions: Playwright's, Node's, and the browser's name and version. That's the version answer, with proof. Then the context question. A test's page starts with no cookies at all, and the customers page sends it to the login page. Nothing carried over from the test before."
+  },
+  {
+   "id": "c03",
+   "text": "Fourth, timeouts. The test logs its own budget. Then it waits for text that doesn't exist. The assertion gives up, and dot then turns that failure into a value, so we can log the timeout line and the test still passes. And last, the modern answer to old habits: fill the customers search, and a web first assertion on the rows. No element handles, no fixed waits."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Five passes. The library test logs the sign in page's title. Then the versions: Playwright one point six six point oh, then Node, and the Chromium build. Cookies at start: zero. The test timeout is thirty thousand milliseconds, and the assertion gave up after five thousand. That's thirty seconds per test and five per expect, read straight from the run."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The runner adds fixtures and cleanup on top of the library. Every test gets a fresh context. The defaults are thirty seconds per test and five per expect. And pin one version for the package, the docs and the image."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the question bank on locators, waiting and assertions. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "lecture": "49-06",
+ "title": "Regenerating after upgrades, and honest limits",
+ "file": "regenerate.spec.ts",
+ "code_from": "course/lessons/49-06-regenerating-after-upgrades-and-honest-limits/regenerate.spec.ts",
+ "voice": "lectures/49-06-code/voice",
+ "narration": "lectures/49-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/49-06/run/run.mp4",
+   "terminal": "lectures/49-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 16,
+   "marks": [
+    {
+     "line": 8,
+     "text": "Playwright 1.58.2 and with 1.66.0",
+     "note": "two real runs"
+    },
+    {
+     "line": 9,
+     "text": "'planner', 'generator', 'healer'",
+     "note": "the three agents"
+    },
+    {
+     "line": 14,
+     "text": "^tools: (.+)$",
+     "note": "each card's tool list"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 16,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 21,
+     "text": "const gone",
+     "note": "tools that left"
+    },
+    {
+     "line": 23,
+     "text": "const added",
+     "note": "tools that arrived"
+    },
+    {
+     "line": 30,
+     "text": "line !== old[i]",
+     "note": "any other changed line"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 37,
+   "showLines": 77,
+   "marks": [
+    {
+     "line": 44,
+     "text": "run-test-mcp-server",
+     "note": "the agents' own server"
+    },
+    {
+     "line": 54,
+     "text": "tools/list",
+     "note": "ask for its tools"
+    },
+    {
+     "line": 69,
+     "text": "card(version, 'planner')",
+     "note": "old card, new card"
+    },
+    {
+     "line": 75,
+     "text": "'browser_run_code'",
+     "note": "not in 1.66.0"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Upgrade, then regenerate",
+   "points": [
+    "Bump Playwright",
+    "Re-run init-agents",
+    "Review the diff of the cards",
+    "Old cards can name missing tools"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: test agents"
+  }
+ ]
+}

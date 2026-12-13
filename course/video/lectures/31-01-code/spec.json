@@ -1,0 +1,147 @@
+{
+ "lecture": "31-01",
+ "title": "A debugging method: reproduce, isolate, observe, fix, prove",
+ "file": "order-placed.spec.ts",
+ "code_from": "course/lessons/31-01-a-debugging-method-reproduce-isolate-observe-fix-prove/order-placed.spec.ts",
+ "voice": "lectures/31-01-code/voice",
+ "narration": "lectures/31-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/31-01/run/run.mp4",
+   "terminal": "lectures/31-01/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/31-01-a-debugging-method-reproduce-isolate-observe-fix-prove/prove.config.ts --repeat-each 3"
+  }
+ },
+ "record": {
+  "config": "course/lessons/31-01-a-debugging-method-reproduce-isolate-observe-fix-prove/prove.config.ts",
+  "args": [
+   "--repeat-each",
+   "3"
+  ],
+  "cmd": "npx playwright test -c course/lessons/31-01-a-debugging-method-reproduce-isolate-observe-fix-prove/prove.config.ts --repeat-each 3",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 13,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 6,
+     "text": "slower than a laptop",
+     "note": "why CI fails"
+    },
+    {
+     "line": 12,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 13,
+     "text": "signIn(page, users.admin)",
+     "note": "signed in as admin"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 13,
+   "showLines": 35,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 15,
+     "text": "test.step('fill in the order'",
+     "note": "named steps isolate"
+    },
+    {
+     "line": 28,
+     "text": "'orderly.delay', '1000'",
+     "note": "every call takes a second"
+    },
+    {
+     "line": 34,
+     "text": ".click()",
+     "note": "confirm the order"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "edit",
+   "edit": [
+    "    await expect(status).toHaveText('Status: Placed');",
+    "    expect(await status.isVisible()).toBe(true);"
+   ],
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 39,
+     "text": "isVisible()",
+     "note": "asks once, never waits"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "edit",
+   "edit": [
+    "    expect(await status.isVisible()).toBe(true);",
+    "    await expect(status).toHaveText('Status: Placed');"
+   ],
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 39,
+     "text": "toHaveText('Status: Placed')",
+     "note": "retries until it shows"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 41,
+   "focus": [
+    39,
+    39
+   ],
+   "method": {
+    "signature": "prove.config.ts: workers: 1, retries: 0",
+    "text": "One worker and no retries, so a retry can't hide a failure; the run adds repeat each 3."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Five steps, in order",
+   "points": [
+    "Reproduce: make it fail on purpose",
+    "Isolate: named steps point at one step",
+    "Observe: read the error before editing",
+    "Fix the cause, then prove it repeatedly"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Trace modes"
+  }
+ ]
+}

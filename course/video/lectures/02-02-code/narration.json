@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's read that tree from a test. Each test signs in as the seeded admin and opens slash customers. The first one takes the page header and asks for its aria snapshot. That's Playwright's text form of the accessibility tree, and we print it. Then we assert it: a level one heading called Customers, a button called Export CSV, and a link called New customer."
+  },
+  {
+   "id": "c02",
+   "text": "The second test asks for the role and the name. First, a button named New customer. We expect zero matches, because it only looks like a button. Then the same element by a CSS path: the second child of the page actions. It finds New customer today, but a redesign that moves it breaks that path. Finally, the link named New customer. We click it and expect the new customer form's address."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "Here's the printed tree: the heading Customers at level one, the button Export CSV, and the link New customer, with its address slash customers slash new. The snapshot matches, so the first test passes. In the second, no button by that name, the path finds the link, and clicking the link opens the new customer form. Two passed."
+  },
+  {
+   "id": "c05",
+   "text": "So, remember. An aria snapshot shows you the tree Playwright reads. Check the real role: New customer is a link. A CSS path follows the layout, so a redesign can break it. A role and a name follow what the user perceives."
+  },
+  {
+   "id": "c06",
+   "text": "Next up, HTTP basics: requests, responses, status codes and headers. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

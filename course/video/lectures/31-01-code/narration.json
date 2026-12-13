@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's that red order test, in code. The comment says why it only failed at night: the CI server is slower than a laptop. It gets a fresh workspace and signs in as the admin, so nothing from another test is in the way."
+  },
+  {
+   "id": "c02",
+   "text": "To isolate, the test is split into named steps, so a failure tells us which step broke. First, fill in the order: Avery Abbot and a notebook. Then, to reproduce the slow server on purpose, we turn on Orderly's delay switch, so every API call takes one second. Then place the order and confirm it."
+  },
+  {
+   "id": "c03",
+   "text": "This is the check the night build had. It asks once whether the status is visible, right after the click, while the order is still being saved. We ran it three times with repeat each. All three failed, in the step called check the status, with expected true, received false. That's reproduce, isolate and observe: the test looked before the page got there."
+  },
+  {
+   "id": "c04",
+   "text": "The fix isn't a sleep, and it isn't a bigger timeout. It's a web-first assertion: expect the status to have the text Status: Placed. It keeps checking until the order page shows it."
+  },
+  {
+   "id": "c05",
+   "text": "Now prove it. The config runs one worker with no retries, so a retry can't turn a failure green. And we repeat the test three times."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "Three runs of the same test, on the slow server. Each one fills in the order, places it, and waits for the status. Three passed, out of three. That's the proof: the fix holds every time, not just once."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Reproduce the failure on purpose, the way CI saw it. Isolate it with named steps. Observe the error before you change a line. Then fix the cause, and prove it with repeat each, with retries off."
+  },
+  {
+   "id": "c09",
+   "text": "Next up, trace modes: all seven, and where to use each. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

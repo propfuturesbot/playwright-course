@@ -1,0 +1,117 @@
+{
+ "lecture": "54-05",
+ "title": "Question bank: architecture and framework design",
+ "file": "answers.spec.ts",
+ "code_from": "course/lessons/54-05-question-bank-architecture-and-framework-design/answers.spec.ts",
+ "voice": "lectures/54-05-code/voice",
+ "narration": "lectures/54-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/54-05/run/run.mp4",
+   "terminal": "lectures/54-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 15,
+     "text": "constructor(private readonly page: Page)",
+     "note": "one page in"
+    },
+    {
+     "line": 16,
+     "text": "this.search =",
+     "note": "assigned in the constructor"
+    },
+    {
+     "line": 26,
+     "text": "async find",
+     "note": "actions as methods"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 29,
+   "showLines": 57,
+   "marks": [
+    {
+     "line": 37,
+     "text": "fresh workspace",
+     "note": "logs when it runs"
+    },
+    {
+     "line": 43,
+     "text": "new CustomersPage(page)",
+     "note": "hands over the page object"
+    },
+    {
+     "line": 49,
+     "text": "toBeRefused",
+     "note": "a named check"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 57,
+   "showLines": 80,
+   "marks": [
+    {
+     "line": 61,
+     "text": "customers.find('Abbot')",
+     "note": "no locators here"
+    },
+    {
+     "line": 72,
+     "text": "toBeRefused(403)",
+     "note": "the matcher in use"
+    },
+    {
+     "line": 77,
+     "text": "info.workerIndex",
+     "note": "what the runner hands over"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "id": "c04"
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "continue": true,
+   "id": "c05"
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Layers you can defend",
+   "points": [
+    "Locators live in page objects",
+    "Assign them in the constructor",
+    "Fixtures are lazy and compose",
+    "A matcher for a check that repeats"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Question bank: CI, flaky tests and debugging"
+  }
+ ]
+}

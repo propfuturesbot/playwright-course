@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's one feature, the quantity on an order, at all three levels in one file. The API test comes first. It gets a fresh workspace, and a small helper that posts an order for one customer and one product, with whatever quantity we pass. Quantity zero should be rejected with four twenty-two, and we print the field error. Quantity one should be created, and the saved order should really hold one."
+  },
+  {
+   "id": "c02",
+   "text": "The UI test checks what a person sees and does. It signs in, opens the new order form, picks Notebook A5 on line one, and presses Increase. Then it expects the quantity box to show two and the subtotal to show nine dollars. It stops there. Opening an invoice wouldn't tell us anything more about the plus button."
+  },
+  {
+   "id": "c03",
+   "text": "And one end-to-end journey. It signs in through the real login form, then places the same order: Avery Abbot, two notebooks, and it confirms Place order. It reads the order number from the heading, opens the invoice in its new tab, and checks the invoice carries that same number and a total of nine dollars. That's the handoff the lower levels can't see."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "The API test prints four twenty-two for quantity zero, with the message quantity must be at least one. Then two oh one for quantity one, with the new order's number. The UI test passes on the form. And the end-to-end test prints the invoice for its order number. Three passed. Notice how much more the last one had to do."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Put the rule in an API test, where trying many values is cheap. Put what a person sees in a focused UI test. Keep one end-to-end journey for the handoff, through to the right invoice."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, what Playwright is: Playwright Test, Playwright Library and the browsers. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

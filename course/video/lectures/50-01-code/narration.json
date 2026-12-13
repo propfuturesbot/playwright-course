@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Let's check the course's own rule files for one source. They were written later in this section, and this test reads them. rulesOf picks out the numbered rule lines. The first test prints CLAUDE dot md, the file Claude Code reads, checks it has the line at AGENTS dot md, which imports the handbook, and counts the rules in each file."
+  },
+  {
+   "id": "c02",
+   "text": "The second test covers the other helpers: Copilot's repository instructions, its file just for spec files, and Cursor's rule. Each one must name AGENTS dot md, and repeat none of its rules."
+  },
+  {
+   "id": "c03",
+   "text": "And the third test is written by the handbook's rules. A fresh workspace and our sign-in helper, that's rule five. getByRole locators, rule three. Web-first assertions, rule four. A manager adds a customer and sees the saved page."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass. CLAUDE dot md is a few lines: one sentence, the at AGENTS dot md line, and a note about skills. AGENTS dot md holds seven rules, CLAUDE dot md holds none. Copilot's two files and Cursor's rule each point to AGENTS dot md, with zero rules of their own. And the test written by the rules is green."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. AGENTS dot md holds the rules. CLAUDE dot md imports it with one line. Every other tool's file just points there. So when a rule changes, you change it once."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, writing the handbook: what belongs in it and what does not. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

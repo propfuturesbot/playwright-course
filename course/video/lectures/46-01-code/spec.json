@@ -1,0 +1,122 @@
+{
+ "lecture": "46-01",
+ "title": "What an LLM and a coding agent are, in plain words",
+ "file": "read-act-check.spec.ts",
+ "code_from": "course/lessons/46-01-what-an-llm-and-a-coding-agent-are-in-plain-words/read-act-check.spec.ts",
+ "voice": "lectures/46-01-code/voice",
+ "narration": "lectures/46-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/46-01/run/run.mp4",
+   "terminal": "lectures/46-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 5,
+     "text": "read the project, act, check",
+     "note": "the loop, by hand"
+    },
+    {
+     "line": 7,
+     "text": "createWorkspace",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 9,
+     "text": "'/customers'",
+     "note": "the customers page"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 15,
+     "text": "ariaSnapshot()",
+     "note": "the page as text"
+    },
+    {
+     "line": 17,
+     "text": "slice(0, 3)",
+     "note": "first three rows"
+    },
+    {
+     "line": 21,
+     "text": "'Customer list'",
+     "note": "a plausible guess"
+    },
+    {
+     "line": 24,
+     "text": "toHaveCount(0)",
+     "note": "matches nothing"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 25,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 31,
+     "text": "name: 'Customers'",
+     "note": "the real name"
+    },
+    {
+     "line": 34,
+     "text": "name: 'Name'",
+     "note": "a real column"
+    },
+    {
+     "line": 37,
+     "text": "Avery Abbot",
+     "note": "read from the page"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Read, act, check",
+   "points": [
+    "Read the project before writing",
+    "A plausible name can match nothing",
+    "Use the names the page really has",
+    "The run is the check"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Context, rule files, tools and MCP in one picture"
+  }
+ ]
+}

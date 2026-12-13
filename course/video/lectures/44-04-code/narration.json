@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's the comparison with our own files, not a vendor table. We already ran on two vendors: BrowserStack in lecture 43.2 and Sauce in 44.1. The first test reads both to-do specs, drops the comments, and expects the code to be identical. Same test, different route."
+  },
+  {
+   "id": "c02",
+   "text": "What differs is the config. The second test reads where each vendor's Playwright version lives: BrowserStack's is pinned in the 43.2 workflow, Sauce's in the Sauce config file. It prints them next to ours, and expects neither to be ours."
+  },
+  {
+   "id": "c03",
+   "text": "Third, the own car. We start our own browser server with playwright run-server, which is what the Playwright Docker image runs. The test connects to it, like a grid, opens Orderly's login page through it, and then compares that browser's version with the Chromium our own Playwright launches. They should match: no lag."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it. On screen beside it, the real BrowserStack run from 43.2."
+  },
+  {
+   "id": "c05",
+   "text": "Three passed. Same test on both: add a to-do item. Local 1.66.0, BrowserStack 1.65.2, Sauce 1.63.0. And the self-hosted server: remote and local Chromium, the same build. And here's the same test's real Sauce run from 44.1. Both vendor runs are green. The tests didn't change; the config and the bill did."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The test code stays the same. Each vendor pins its own Playwright version. Self-hosted, the server is always your version, and you run it. So pick the route by fit."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, interview corner: Sauce Labs and choosing a grid. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

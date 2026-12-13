@@ -1,0 +1,103 @@
+{
+ "lecture": "02-03",
+ "title": "HTTP basics: requests, responses, status codes and headers",
+ "file": "round-trip.spec.ts",
+ "code_from": "course/lessons/02-03-http-basics-requests-responses-status-codes-and-headers/round-trip.spec.ts",
+ "voice": "lectures/02-03-code/voice",
+ "narration": "lectures/02-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/02-03/run/run.mp4",
+   "terminal": "lectures/02-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 27,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 9,
+     "text": "Authorization: `Bearer",
+     "note": "a request header"
+    },
+    {
+     "line": 14,
+     "text": "request.get('/api/customers'",
+     "note": "method and address"
+    },
+    {
+     "line": 20,
+     "text": "response.statusText()",
+     "note": "the status line"
+    },
+    {
+     "line": 21,
+     "text": "content-type",
+     "note": "a response header"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 27,
+   "showLines": 51,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 31,
+     "text": "request.post('/api/customers'",
+     "note": "POST sends a body"
+    },
+    {
+     "line": 33,
+     "text": "data: {}",
+     "note": "an empty customer"
+    },
+    {
+     "line": 41,
+     "text": "error.fields",
+     "note": "the reason, by field"
+    },
+    {
+     "line": 48,
+     "text": "request.get('/api/customers')",
+     "note": "no token this time"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "remember",
+   "heading": "Read every exchange",
+   "points": [
+    "Request: method, address, headers, body",
+    "Response: status, headers, body",
+    "2xx worked, 4xx is the client's mistake",
+    "The body says why it failed"
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "outro",
+   "next": "UI, API and end-to-end tests"
+  }
+ ]
+}

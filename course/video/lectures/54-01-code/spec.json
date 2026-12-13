@@ -1,0 +1,117 @@
+{
+ "lecture": "54-01",
+ "title": "Question bank: Playwright fundamentals",
+ "file": "answers.spec.ts",
+ "code_from": "course/lessons/54-01-question-bank-playwright-fundamentals/answers.spec.ts",
+ "voice": "lectures/54-01-code/voice",
+ "narration": "lectures/54-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/54-01/run/run.mp4",
+   "terminal": "lectures/54-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 11,
+     "text": "chromium.launch()",
+     "note": "the library launches"
+    },
+    {
+     "line": 15,
+     "text": "library:",
+     "note": "log the page title"
+    },
+    {
+     "line": 18,
+     "text": "browser.close()",
+     "note": "closing is your job"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 19,
+   "showLines": 36,
+   "marks": [
+    {
+     "line": 23,
+     "text": "info.config.version",
+     "note": "the installed version"
+    },
+    {
+     "line": 26,
+     "text": "browser.version()",
+     "note": "the browser it runs"
+    },
+    {
+     "line": 33,
+     "text": "toEqual([])",
+     "note": "a fresh context"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 36,
+   "showLines": 56,
+   "marks": [
+    {
+     "line": 39,
+     "text": "info.timeout",
+     "note": "the test budget"
+    },
+    {
+     "line": 44,
+     "text": ".then(",
+     "note": "the failure as a value"
+    },
+    {
+     "line": 53,
+     "text": ".fill('Abbot')",
+     "note": "fill, not type"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "id": "c04"
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "continue": true,
+   "id": "c05"
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Answers with proof",
+   "points": [
+    "The runner adds fixtures and cleanup",
+    "Every test gets a fresh context",
+    "Thirty seconds per test, five per expect",
+    "Pin one version everywhere"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Question bank: locators, waiting and assertions"
+  }
+ ]
+}

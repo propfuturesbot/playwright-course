@@ -1,0 +1,122 @@
+{
+ "lecture": "02-04",
+ "title": "UI, API and end-to-end tests, and the test pyramid",
+ "file": "three-levels.spec.ts",
+ "code_from": "course/lessons/02-04-ui-api-and-end-to-end-tests-and-the-test-pyramid/three-levels.spec.ts",
+ "voice": "lectures/02-04-code/voice",
+ "narration": "lectures/02-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/02-04/run/run.mp4",
+   "terminal": "lectures/02-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 29,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 11,
+     "text": "request.post('/api/orders'",
+     "note": "straight to the service"
+    },
+    {
+     "line": 19,
+     "text": "order(0)",
+     "note": "the bad value"
+    },
+    {
+     "line": 27,
+     "text": "saved.lines[0].quantity",
+     "note": "what was saved"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 29,
+   "showLines": 47,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 37,
+     "text": "getByRole('group', { name: 'Line 1' })",
+     "note": "the first order line"
+    },
+    {
+     "line": 41,
+     "text": "name: 'Increase'",
+     "note": "press plus"
+    },
+    {
+     "line": 44,
+     "text": "order-subtotal",
+     "note": "what the person sees"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 47,
+   "showLines": 92,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 58,
+     "text": "name: 'Sign in'",
+     "note": "the real login form"
+    },
+    {
+     "line": 71,
+     "text": "name: 'Place order'",
+     "note": "place it"
+    },
+    {
+     "line": 84,
+     "text": "context.waitForEvent('page')",
+     "note": "the invoice tab"
+    },
+    {
+     "line": 87,
+     "text": "Invoice ${number}",
+     "note": "the same order"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Each check at its level",
+   "points": [
+    "API: the rule, many cases, no page",
+    "UI: what a person sees and does",
+    "E2E: one journey, the handoffs",
+    "Many cheap checks, few long ones"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "What Playwright is"
+  }
+ ]
+}

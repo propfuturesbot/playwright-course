@@ -1,0 +1,150 @@
+{
+ "lecture": "32-02",
+ "title": "The layers and the one rule of each",
+ "file": "new-customer-order.spec.ts",
+ "code_from": "course/lessons/32-02-the-layers-and-the-one-rule-of-each/new-customer-order.spec.ts",
+ "voice": "lectures/32-02-code/voice",
+ "narration": "lectures/32-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/32-02/run/run.mp4",
+   "terminal": "lectures/32-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 4,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 1,
+     "text": "'./fixtures'",
+     "note": "test comes from fixtures"
+    },
+    {
+     "line": 2,
+     "text": "'./flows/new-customer-order'",
+     "note": "the business task"
+    },
+    {
+     "line": 4,
+     "text": "it alone asserts",
+     "note": "the test's one rule"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 4,
+   "showLines": 21,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 7,
+     "text": "api",
+     "note": "handed over by name"
+    },
+    {
+     "line": 9,
+     "text": "orderForNewCustomer",
+     "note": "the flow gets the state"
+    },
+    {
+     "line": 15,
+     "text": "toHaveText(",
+     "note": "the test decides"
+    },
+    {
+     "line": 19,
+     "text": "customer.name",
+     "note": "the new customer"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 21,
+   "focus": [
+    7,
+    7
+   ],
+   "method": {
+    "signature": "fixtures.ts: test.extend<{ api: OrderlyApi }>",
+    "text": "Makes a fresh workspace, signs the page in and hands the test an api object; tests never construct it."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 21,
+   "focus": [
+    9,
+    13
+   ],
+   "method": {
+    "signature": "flows/new-customer-order.ts: orderForNewCustomer(page, api, product)",
+    "text": "Creates the customer by API, places the order through the page object, waits for the order page, and checks nothing."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 21,
+   "focus": [
+    9,
+    13
+   ],
+   "method": {
+    "signature": "pages/new-order-page.ts: chooseCustomer(name), chooseProduct(label), place()",
+    "text": "Locators assigned in the constructor, and single user actions; it never asserts."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "method",
+   "showLines": 21,
+   "focus": [
+    9,
+    13
+   ],
+   "method": {
+    "signature": "api/orderly-api.ts: createCustomer(customer) and data/customer-builder.ts: aNewCustomer()",
+    "text": "The client talks to the server and returns data; the builder makes a fresh name and email each time."
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "One rule per layer",
+   "points": [
+    "Tests alone assert",
+    "Fixtures build and hand over",
+    "Flows reach a state, check nothing",
+    "Pages act, clients return data"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Dependency direction: who may import whom"
+  }
+ ]
+}

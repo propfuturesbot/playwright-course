@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Let's see the fixes in real code. Shared state first: before every test, we make a fresh workspace and sign in, so no test borrows what another one left behind."
+  },
+  {
+   "id": "c02",
+   "text": "Here's the god page object, split. The customers page holds three components: the filters, the table and the pagination. Each one owns its own locators. And there's no base page to inherit from, just small objects held by a bigger one."
+  },
+  {
+   "id": "c03",
+   "text": "The first test uses them. Before searching, the list has more than one page. The filters component searches for Avery Abbot, the table component finds the row, and the pagination should now say Page 1 of 1. Every check is right here in the test. Helpers do, tests decide."
+  },
+  {
+   "id": "c04",
+   "text": "Now the sleep. Orderly's waiting page has a box where a courier arrives after one to four seconds, at random. We wait for the state: expect the courier to be visible, and the assertion retries until it is."
+  },
+  {
+   "id": "c05",
+   "text": "Here's the shortcut that keeps landing: sleep two seconds, then look once. We ran it six times. Four passed and two failed with expected true, received false, and every run took the full two seconds, even when the courier came sooner. Slow when the app is fast, flaky when it's slow."
+  },
+  {
+   "id": "c06",
+   "text": "So back to the web-first assertion. No clock, just the state we want."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "Each test signs in to its own workspace. The first opens the customers page, searches for Avery Abbot, and the pagination drops to one page. The second opens the waiting page and waits for the courier, however long it takes, within the timeout. Two passed."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Split a god page object into components. Keep the checks in the test. Wait for a state, never a clock. And give every test its own data, with small objects composed rather than long inheritance chains."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, folder structure and naming. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

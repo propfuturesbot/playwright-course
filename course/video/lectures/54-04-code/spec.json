@@ -1,0 +1,117 @@
+{
+ "lecture": "54-04",
+ "title": "Question bank: API testing",
+ "file": "answers.spec.ts",
+ "code_from": "course/lessons/54-04-question-bank-api-testing/answers.spec.ts",
+ "voice": "lectures/54-04-code/voice",
+ "narration": "lectures/54-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/54-04/run/run.mp4",
+   "terminal": "lectures/54-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 14,
+     "text": "async ({ request })",
+     "note": "no browser launched"
+    },
+    {
+     "line": 28,
+     "text": "post({}, valid)",
+     "note": "no token at all"
+    },
+    {
+     "line": 32,
+     "text": "[422, 201, 409, 401, 403]",
+     "note": "five answers, one line"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 33,
+   "showLines": 49,
+   "marks": [
+    {
+     "line": 38,
+     "text": "headers()['etag']",
+     "note": "read the version"
+    },
+    {
+     "line": 46,
+     "text": "toBe(412)",
+     "note": "the stale save"
+    },
+    {
+     "line": 48,
+     "text": "toBe('gold')",
+     "note": "nothing overwritten"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 49,
+   "showLines": 80,
+   "marks": [
+    {
+     "line": 54,
+     "text": "params: { status: 'active' }",
+     "note": "added, not replaced"
+    },
+    {
+     "line": 58,
+     "text": "body: CustomerList",
+     "note": "typed, still checked"
+    },
+    {
+     "line": 70,
+     "text": "page.request.post",
+     "note": "log in by API"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "id": "c04"
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "continue": true,
+   "id": "c05"
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "API answers you can show",
+   "points": [
+    "Request fixture: no browser",
+    "422, 409, 401, 403 for create",
+    "A stale If-Match gets 412",
+    "Log in by API, check in the UI"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Question bank: architecture and framework design"
+  }
+ ]
+}

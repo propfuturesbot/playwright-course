@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Let's check those four facts against the tools themselves, on one task: opening Orderly's sign-in page. The first test reads each tool's own help text. From MCP's help, the headless and isolated flags. From the CLI's open command, the headed and persistent flags. A flag tells you what the default isn't."
+  },
+  {
+   "id": "c02",
+   "text": "The second test is MCP. Our small test client starts it headless and isolated, so it can run on a server. We list its tools and measure their schemas in characters, then navigate to the sign-in page and measure the answer. Then we start it again with extra capabilities, and count the tools."
+  },
+  {
+   "id": "c03",
+   "text": "The third test is the CLI, with a session named lesson. We count the commands its help lists, then open the same sign-in page and measure what comes back, and close the session."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass. The help texts say it plainly: MCP is headed by default, and isolated is the flag that keeps its profile in memory. The CLI needs headed and persistent to get either. MCP starts with 25 core tools, 21,838 characters of schemas in every session, and 45 tools once we add the capabilities. The CLI lists 100 commands, all ready, with no schemas. And opening the sign-in page comes back as a few hundred characters from both."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. MCP is headed and persistent by default, with core tools first. The CLI is headless and in memory, with every command ready. MCP's schemas sit in every session. Pick by the task, and write the team's rule down."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the interview corner: Playwright CLI and skills. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

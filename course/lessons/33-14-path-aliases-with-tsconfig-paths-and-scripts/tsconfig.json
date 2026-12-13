@@ -1,0 +1,12 @@
+{
+  // The framework's own TypeScript settings: the root ones,
+  // plus one alias. Playwright reads `paths` from here too.
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@framework/*": ["./framework/*"]
+    }
+  },
+  "include": ["**/*.ts"],
+  "exclude": []
+}

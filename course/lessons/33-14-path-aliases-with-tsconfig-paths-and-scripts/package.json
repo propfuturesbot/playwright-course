@@ -1,0 +1,11 @@
+{
+  "name": "orderly-framework-scripts",
+  "private": true,
+  "description": "Lesson 33.14: named runs for the framework",
+  "scripts": {
+    "test:smoke": "playwright test -c aliases.config.ts --grep @smoke",
+    "test:api": "playwright test -c aliases.config.ts --grep @api",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "report": "playwright show-report"
+  }
+}

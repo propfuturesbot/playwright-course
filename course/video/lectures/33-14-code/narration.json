@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's a real spec, two folders down, in tests slash customers. Its only import is at framework slash fixtures. No dots, no counting folders."
+  },
+  {
+   "id": "c02",
+   "text": "Before the alias, the same line spelled out the route: up one, up two, then into framework. It works, we ran it, but move this spec one folder and the route is wrong."
+  },
+  {
+   "id": "c03",
+   "text": "With the alias, every spec asks for the framework the same way, wherever it lives."
+  },
+  {
+   "id": "c04",
+   "text": "The alias lives in this folder's tsconfig dot json. It extends the root one and adds paths: at framework slash star points to the framework folder. Playwright reads paths from the nearest tsconfig itself, so there's no extra tool."
+  },
+  {
+   "id": "c05",
+   "text": "The test asks for the customers page from the framework fixtures, opens it, and expects the table. Its title carries an at smoke tag. The API spec next to it carries at api."
+  },
+  {
+   "id": "c06",
+   "text": "And the package scripts give the common runs names. Test smoke greps at smoke, test api greps at api, typecheck runs tsc with this folder's tsconfig, and report opens the HTML report. We ran the first three: one passed, one passed, and no type errors."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run the whole folder."
+  },
+  {
+   "id": "c08",
+   "text": "Both specs import through the alias, and both load. The API spec lists customers, and the smoke spec opens the customers table. Two passed."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Paths in tsconfig maps one alias to the framework folder. Playwright honors it on its own. Every spec imports the same way, wherever it lives. And scripts give the common runs short, shared names."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, the interview corner: building the framework. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "lecture": "32-05",
+ "title": "What goes wrong in real frameworks",
+ "file": "review.spec.ts",
+ "code_from": "course/lessons/32-05-what-goes-wrong-in-real-frameworks/review.spec.ts",
+ "voice": "lectures/32-05-code/voice",
+ "narration": "lectures/32-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/32-05/run/run.mp4",
+   "terminal": "lectures/32-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 11,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 4,
+     "text": "CustomersPage",
+     "note": "the split page object"
+    },
+    {
+     "line": 8,
+     "text": "test.beforeEach",
+     "note": "runs before every test"
+    },
+    {
+     "line": 9,
+     "text": "createWorkspace(request)",
+     "note": "no shared state"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 11,
+   "focus": [
+    4,
+    4
+   ],
+   "method": {
+    "signature": "customers-page.ts: filters: Filters, table: CustomersTable, pagination: Pagination",
+    "text": "The page holds three small components, each owning its own locators; no base class to climb."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 11,
+   "showLines": 27,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 17,
+     "text": "not.toHaveText(",
+     "note": "more than one page"
+    },
+    {
+     "line": 21,
+     "text": "customers.filters.searchFor",
+     "note": "the component acts"
+    },
+    {
+     "line": 23,
+     "text": "customers.table.row('Avery Abbot')",
+     "note": "the component finds"
+    },
+    {
+     "line": 24,
+     "text": "toHaveText(",
+     "note": "the test decides"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 27,
+   "showLines": 38,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 32,
+     "text": "/playground/waiting",
+     "note": "Orderly's waiting page"
+    },
+    {
+     "line": 34,
+     "text": "Appears after 1 to 4 seconds",
+     "note": "a random delay"
+    },
+    {
+     "line": 36,
+     "text": "The courier has arrived",
+     "note": "wait for the state"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "edit": [
+    "  await expect(box.getByText('The courier has arrived'))\n    .toBeVisible();",
+    "  await new Promise((done) => setTimeout(done, 2000));\n  const arrived = box.getByText('The courier has arrived');\n  expect(await arrived.isVisible()).toBe(true);"
+   ],
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 36,
+     "text": "setTimeout(done, 2000)",
+     "note": "the fixed sleep"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "  await new Promise((done) => setTimeout(done, 2000));\n  const arrived = box.getByText('The courier has arrived');\n  expect(await arrived.isVisible()).toBe(true);",
+    "  await expect(box.getByText('The courier has arrived'))\n    .toBeVisible();"
+   ],
+   "showLines": 38,
+   "marks": [
+    {
+     "line": 37,
+     "text": ".toBeVisible()",
+     "note": "retries, no clock"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Name the pattern",
+   "points": [
+    "Split god pages into components",
+    "Helpers do, tests decide",
+    "Wait for state, never a clock",
+    "Fresh data per test, composition over chains"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Folder structure and naming"
+  }
+ ]
+}

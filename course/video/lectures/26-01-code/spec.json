@@ -1,0 +1,103 @@
+{
+ "lecture": "26-01",
+ "title": "What an API is: REST and HTTP methods",
+ "file": "methods.spec.ts",
+ "code_from": "course/lessons/26-01-what-an-api-is-rest-and-http-methods/methods.spec.ts",
+ "voice": "lectures/26-01-code/voice",
+ "narration": "lectures/26-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/26-01/run/run.mp4",
+   "terminal": "lectures/26-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 27,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 9,
+     "text": "Bearer ${admin.token}",
+     "note": "the admin's token"
+    },
+    {
+     "line": 12,
+     "text": "request.get('/api/customers'",
+     "note": "GET reads"
+    },
+    {
+     "line": 21,
+     "text": "request.post('/api/customers'",
+     "note": "POST creates"
+    },
+    {
+     "line": 26,
+     "text": "const { id }",
+     "note": "the new customer's id"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 27,
+   "showLines": 67,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 31,
+     "text": "email: 'noor.h@example.test'",
+     "note": "only the email"
+    },
+    {
+     "line": 32,
+     "text": "[1, 2]",
+     "note": "send it twice"
+    },
+    {
+     "line": 48,
+     "text": "request.patch(",
+     "note": "no PATCH route"
+    },
+    {
+     "line": 56,
+     "text": "request.delete(",
+     "note": "DELETE removes"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "remember",
+   "heading": "One resource, five methods",
+   "points": [
+    "GET reads, POST creates",
+    "Orderly's PUT changes only what you send",
+    "No PATCH route: read the contract",
+    "DELETE removes; the GET after is 404"
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "outro",
+   "next": "Status codes, headers and JSON"
+  }
+ ]
+}

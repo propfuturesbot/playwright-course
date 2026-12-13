@@ -1,0 +1,127 @@
+{
+ "lecture": "51-06",
+ "title": "Where a human must decide",
+ "file": "total-by-chance.spec.ts",
+ "code_from": "course/lessons/51-06-where-a-human-must-decide/total-by-chance.spec.ts",
+ "voice": "lectures/51-06-code/voice",
+ "narration": "lectures/51-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/51-06/run/run.mp4",
+   "terminal": "lectures/51-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 6,
+     "text": "createWorkspace",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 10,
+     "text": "placeOrder",
+     "note": "one helper"
+    },
+    {
+     "line": 13,
+     "text": "Dana Birch",
+     "note": "the customer"
+    },
+    {
+     "line": 20,
+     "text": "'Place order?'",
+     "note": "confirm the order"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 23,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 27,
+     "text": "Wireless keyboard ($59.00)",
+     "note": "one keyboard"
+    },
+    {
+     "line": 29,
+     "text": "'/orders'",
+     "note": "the orders list"
+    },
+    {
+     "line": 32,
+     "text": "toContainText('$59.00')",
+     "note": "somewhere in the table"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 33,
+   "showLines": 63,
+   "marks": [
+    {
+     "line": 35,
+     "text": "would it fail if nothing was placed?",
+     "note": "the reviewer's question"
+    },
+    {
+     "line": 42,
+     "text": "filter({ hasText: '$59.00' })",
+     "note": "which rows match"
+    },
+    {
+     "line": 53,
+     "text": "/ORD-\\d+/",
+     "note": "our own number"
+    },
+    {
+     "line": 60,
+     "text": "filter({ hasText: number })",
+     "note": "our own row"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "A person decides",
+   "points": [
+    "Green can be green by chance",
+    "Ask: would it fail if broken?",
+    "Check your own data, not the seed's",
+    "The agent drafts, a person decides"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Cost and speed, measured on real sessions"
+  }
+ ]
+}

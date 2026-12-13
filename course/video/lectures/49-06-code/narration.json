@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's a real upgrade, measured. We ran init agents with the Claude loop in two empty folders: once with Playwright 1.58.2, and once with 1.66.0. Both sets of agent cards are in this lesson folder, copied byte for byte. toolsOf reads the tools line of a card."
+  },
+  {
+   "id": "c02",
+   "text": "The first test is the review of the diff. For each agent, it lists the tools that are gone and the tools that were added, then prints any other line that changed."
+  },
+  {
+   "id": "c03",
+   "text": "The second test asks the server the cards really use, run test MCP server from 1.66.0, for its tools. Then it checks each version of the planner card: which browser tools does it ask for that the server doesn't have?"
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass, and here's the diff. The planner lost browser run code, and gained browser network request and browser run code unsafe. The healer gained browser network request. The generator's tools didn't change, but one line of its example was fixed. Then the 1.66.0 server: 92 tools, and the old planner card asks for one it doesn't have, browser run code. The regenerated card asks for none. That's the old handbook that still looks official."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Bump Playwright, then re-run init agents. Review the diff of the agent cards, line by line. An old card can name a tool that's gone, so don't skip it."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the interview corner: test agents. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

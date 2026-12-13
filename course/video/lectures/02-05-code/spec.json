@@ -1,0 +1,112 @@
+{
+ "lecture": "02-05",
+ "title": "What Playwright is: Playwright Test, Playwright Library and the browsers",
+ "file": "sign-in.spec.ts",
+ "code_from": "course/lessons/02-05-what-playwright-is-playwright-test-playwright-library-and-the-browsers/sign-in.spec.ts",
+ "voice": "lectures/02-05-code/voice",
+ "narration": "lectures/02-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/02-05/run/run.mp4",
+   "terminal": "lectures/02-05/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/02-05-what-playwright-is-playwright-test-playwright-library-and-the-browsers/browsers.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/02-05-what-playwright-is-playwright-test-playwright-library-and-the-browsers/browsers.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/02-05-what-playwright-is-playwright-test-playwright-library-and-the-browsers/browsers.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 9,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 1,
+     "text": "'@playwright/test'",
+     "note": "the test package"
+    },
+    {
+     "line": 6,
+     "text": "page,",
+     "note": "handed to us"
+    },
+    {
+     "line": 7,
+     "text": "browserName,",
+     "note": "which engine"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 9,
+   "showLines": 19,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 10,
+     "text": "browser.version()",
+     "note": "print engine and version"
+    },
+    {
+     "line": 15,
+     "text": "name: 'Sign in'",
+     "note": "the same steps"
+    },
+    {
+     "line": 18,
+     "text": "toHaveURL('/dashboard')",
+     "note": "checks until it passes"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 19,
+   "focus": [
+    5,
+    19
+   ],
+   "method": {
+    "signature": "export default defineConfig({",
+    "text": "browsers.config.ts has three projects: chromium, firefox and webkit, using Desktop Chrome, Desktop Firefox and Desktop Safari."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Playwright Test on three engines",
+   "points": [
+    "Import from @playwright/test",
+    "The runner gives the page and cleans up",
+    "Web-first assertions check again",
+    "One test: Chromium, Firefox, WebKit"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "How Playwright differs from Selenium and Cypress"
+  }
+ ]
+}

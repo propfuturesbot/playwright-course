@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "So let's build that boundary for real. The tests themselves call nothing: their titles start with a case ID, C101 and C102, plus a tag and an issue link. The integration lives here, in a reporter. On every test end, it pulls the case ID out of the title and keeps it with the status."
+  },
+  {
+   "id": "c02",
+   "text": "After the run, on end, the guard comes first. No token, or not the main branch? It prints skipped, and it's done. Nothing knocks on the tool."
+  },
+  {
+   "id": "c03",
+   "text": "Then the upload: one post with the case IDs and statuses. A ten second timeout, so a slow tool can't hold the build either. And if anything goes wrong, it's caught and printed as a warning: not updated, and the results are kept in the JUnit file. Nothing is thrown, so the run's result stays the tests' own."
+  },
+  {
+   "id": "c04",
+   "text": "The config wires it up: list for the terminal, junit writing test results slash junit dot xml, the hand-off file, and our reporter at the edge."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it, with the tool down. The URL points at a port where nothing listens, and the token is a dummy value that only opens the guard."
+  },
+  {
+   "id": "c06",
+   "text": "Two passed. Then: test management not updated, fetch failed. Results kept in the JUnit file. And the exit code is zero: green, because the tests passed. And here's the receipt pile: the JUnit file, two tests, both case IDs, ready for the upload when the tool is back."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Tests carry only light metadata. The JUnit file is the hand-off. The upload is guarded by the token and the branch. And a failed upload is a warning, never a red build."
+  },
+  {
+   "id": "c08",
+   "text": "Next, what needs a paid plan. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

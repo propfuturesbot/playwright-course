@@ -1,0 +1,135 @@
+{
+ "lecture": "33-10",
+ "title": "Data builders",
+ "file": "customer-builder.ts",
+ "code_from": "course/lessons/33-10-data-builders/customer-builder.ts",
+ "voice": "lectures/33-10-code/voice",
+ "narration": "lectures/33-10-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/33-10/run/run.mp4",
+   "terminal": "lectures/33-10/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 4,
+     "text": "NewCustomer",
+     "note": "what a customer needs"
+    },
+    {
+     "line": 8,
+     "text": "'standard' | 'gold' | 'platinum'",
+     "note": "only real tiers"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 26,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 14,
+     "text": "overrides: Partial<NewCustomer> = {}",
+     "note": "change only what matters"
+    },
+    {
+     "line": 16,
+     "text": "testId.slice(-6)",
+     "note": "the test's id"
+    },
+    {
+     "line": 16,
+     "text": "Date.now()",
+     "note": "plus the time"
+    },
+    {
+     "line": 22,
+     "text": "...overrides",
+     "note": "the one deliberate change"
+    },
+    {
+     "line": 24,
+     "text": "console.log",
+     "note": "log what we built"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 26,
+   "showLines": 44,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 30,
+     "text": "email: 'not-an-email'",
+     "note": "the one invalid field"
+    },
+    {
+     "line": 37,
+     "text": "customer: NewCustomer = aCustomer()",
+     "note": "valid if not given"
+    },
+    {
+     "line": 39,
+     "text": "'/api/customers'",
+     "note": "setup through the API"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 44,
+   "focus": [
+    13,
+    26
+   ],
+   "method": {
+    "signature": "builders.spec.ts: aCustomer({ tier: 'gold' }) and aCustomerWithInvalidEmail()",
+    "text": "The UI test creates a gold customer by API and finds its row; the API test expects 422 for the invalid email."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Builders, not literals",
+   "points": [
+    "Valid by default",
+    "Override only the field you test",
+    "Unique per test and per run",
+    "Log the values, create by API"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Custom matchers: expect.extend and mergeExpects"
+  }
+ ]
+}

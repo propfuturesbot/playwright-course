@@ -1,0 +1,117 @@
+{
+ "lecture": "53-01",
+ "title": "The brief and your test plan",
+ "file": "plan.spec.ts",
+ "code_from": "course/lessons/53-01-the-brief-and-your-test-plan/plan.spec.ts",
+ "voice": "lectures/53-01-code/voice",
+ "narration": "lectures/53-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/53-01/run/run.mp4",
+   "terminal": "lectures/53-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 7,
+     "text": "const row",
+     "note": "names its plan row"
+    },
+    {
+     "line": 14,
+     "text": "createWorkspace(request)",
+     "note": "fresh data every test"
+    },
+    {
+     "line": 19,
+     "text": "plan.description",
+     "note": "result points at the plan"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 20,
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 24,
+     "text": "...row(1)",
+     "note": "row one: orders"
+    },
+    {
+     "line": 33,
+     "text": "toBe(201)",
+     "note": "order made by API"
+    },
+    {
+     "line": 39,
+     "text": "getByRole('row', { name: number })",
+     "note": "seen in the UI"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 41,
+   "showLines": 68,
+   "marks": [
+    {
+     "line": 45,
+     "text": "...row(2)",
+     "note": "row two: roles"
+    },
+    {
+     "line": 54,
+     "text": "toBe(403)",
+     "note": "a viewer is refused"
+    },
+    {
+     "line": 67,
+     "text": "Add at least one line.",
+     "note": "the contract says why"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "id": "c04"
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "continue": true,
+   "id": "c05"
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "A plan your tests can point at",
+   "points": [
+    "Six rows, each with a priority and a layer",
+    "First checks go to the P1 rows",
+    "Every test names its row",
+    "UI for what users see, API for rules"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Build: your suite against the buggy build"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Let's follow that order through real files. This folder has one file per layer: a test, fixtures, a flow, a page object, an API client and a data builder. Each file opens with its one rule in a comment. The test imports test and expect from the fixtures, and the flow that does the business task. Its rule: it alone asserts the behaviour it's about."
+  },
+  {
+   "id": "c02",
+   "text": "The test asks for page and api by name. It calls the flow to get an order placed for a new customer, with a notebook. Then come the only checks in the whole folder: the order status reads Status: Placed, and the new customer's name links from the order."
+  },
+  {
+   "id": "c03",
+   "text": "Fixtures build the objects and hand them over by name. This one makes a fresh workspace, signs the page in, and gives the test an api object. The test never constructs it."
+  },
+  {
+   "id": "c04",
+   "text": "The flow gets the app into a state, and checks nothing. It creates the customer through the API, places the order through the page object, waits for the order's address, and returns the customer."
+  },
+  {
+   "id": "c05",
+   "text": "The page object holds locators, assigned in the constructor, and single user actions: choose the customer, choose the product, place the order. And no assertions."
+  },
+  {
+   "id": "c06",
+   "text": "At the bottom, the API client talks to the server and returns data, with no assertions. And the data builder makes a fresh customer every time, so the test never types a literal name or email."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "The fixture signs in to a fresh workspace. The flow creates the customer and fills in the new order form, chooses the notebook and places it. Then the test checks the status and the customer's link. One passed."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Only the test asserts. Fixtures build the objects and hand them over by name. Flows get the app into a state and check nothing. Page objects hold locators and actions, and API clients return data."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, dependency direction: who may import whom. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

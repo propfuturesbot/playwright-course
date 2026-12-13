@@ -1,0 +1,122 @@
+{
+ "lecture": "46-03",
+ "title": "What AI is good and bad at in testing, and the risks",
+ "file": "green-but-wrong.spec.ts",
+ "code_from": "course/lessons/46-03-what-ai-is-good-and-bad-at-in-testing-and-the-risks/green-but-wrong.spec.ts",
+ "voice": "lectures/46-03-code/voice",
+ "narration": "lectures/46-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/46-03/run/run.mp4",
+   "terminal": "lectures/46-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 18,
+   "marks": [
+    {
+     "line": 7,
+     "text": "createWorkspace",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 12,
+     "text": "'dashboard loads'",
+     "note": "a vague name"
+    },
+    {
+     "line": 14,
+     "text": "setTimeout(done, 3000)",
+     "note": "a fixed wait"
+    },
+    {
+     "line": 17,
+     "text": "toBeVisible()",
+     "note": "green either way"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 18,
+   "showLines": 32,
+   "marks": [
+    {
+     "line": 21,
+     "text": "'the sales report finishes loading'",
+     "note": "says what it checks"
+    },
+    {
+     "line": 25,
+     "text": "'report-status'",
+     "note": "the app's own signal"
+    },
+    {
+     "line": 26,
+     "text": "Report status: Ready",
+     "note": "the real outcome"
+    },
+    {
+     "line": 27,
+     "text": "timeout: 10_000",
+     "note": "the job takes a while"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 32,
+   "showLines": 43,
+   "marks": [
+    {
+     "line": 36,
+     "text": "new ESLint().lintFiles([__filename])",
+     "note": "lint this file"
+    },
+    {
+     "line": 42,
+     "text": "toBe(0)",
+     "note": "nothing to report"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Green is not proof",
+   "points": [
+    "A draft can pass and break our rules",
+    "Lint can miss a hand-made sleep",
+    "Wait for the app's own signal",
+    "A person reviews every draft"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: AI basics for test engineers"
+  }
+ ]
+}

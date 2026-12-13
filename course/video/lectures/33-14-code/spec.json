@@ -1,0 +1,142 @@
+{
+ "lecture": "33-14",
+ "title": "Path aliases with tsconfig paths, and scripts",
+ "file": "customers-list.spec.ts",
+ "code_from": "course/lessons/33-14-path-aliases-with-tsconfig-paths-and-scripts/tests/customers/customers-list.spec.ts",
+ "voice": "lectures/33-14-code/voice",
+ "narration": "lectures/33-14-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/33-14/run/run.mp4",
+   "terminal": "lectures/33-14/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/33-14-path-aliases-with-tsconfig-paths-and-scripts/aliases.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/33-14-path-aliases-with-tsconfig-paths-and-scripts/aliases.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/33-14-path-aliases-with-tsconfig-paths-and-scripts/aliases.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 2,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 1,
+     "text": "'@framework/fixtures'",
+     "note": "one alias, any folder"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "edit",
+   "edit": [
+    "import { test, expect } from '@framework/fixtures';",
+    "import { test, expect } from '../../framework/fixtures';"
+   ],
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 1,
+     "text": "'../../framework/fixtures'",
+     "note": "the route from here"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "edit",
+   "edit": [
+    "import { test, expect } from '../../framework/fixtures';",
+    "import { test, expect } from '@framework/fixtures';"
+   ],
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 1,
+     "text": "@framework",
+     "note": "the saved place"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "tsconfig.json: \"paths\": { \"@framework/*\": [\"./framework/*\"] }",
+    "text": "Extends the root tsconfig and adds one alias; paths resolve from this file's folder, with no baseUrl."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 2,
+   "showLines": 8,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 3,
+     "text": "@smoke",
+     "note": "a tag the scripts use"
+    },
+    {
+     "line": 4,
+     "text": "customersPage",
+     "note": "from the framework"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    3,
+    3
+   ],
+   "method": {
+    "signature": "package.json: test:smoke, test:api, typecheck, report",
+    "text": "Named runs: --grep @smoke, --grep @api, tsc --noEmit with this tsconfig, and the HTML report."
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Saved places",
+   "points": [
+    "paths maps one alias to the framework",
+    "Playwright reads paths, no extra tool",
+    "Specs import the same way from anywhere",
+    "Scripts name the common runs"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Interview corner: building the framework"
+  }
+ ]
+}

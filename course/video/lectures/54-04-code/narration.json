@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's back those answers with real code, four tests against Orderly's API. Before each test, a fresh workspace, made with the request fixture alone. No page fixture, so no browser. The first test is the negative cases for creating a customer. One small helper posts a body with some headers. Then five calls: no name, a valid customer, the same one again, no token at all, and a viewer. We log the five status codes and expect them in one line."
+  },
+  {
+   "id": "c02",
+   "text": "Second, optimistic locking. Read customer two and keep its ETag. A small save helper always sends that same ETag in If-Match. The first save, gold, gets two hundred. The second save still sends the old version, so it's refused with four twelve. And a final read proves the tier is still gold. Nothing was overwritten."
+  },
+  {
+   "id": "c03",
+   "text": "Third, params. The URL already asks for gold customers, and params add status active. Since one point six five, params are added to the query, not swapped in for it, and we log the URL to see it. The body gets a type, but a type isn't proof, so every customer is still checked for gold and active. And last, the hybrid: log in with the page's request, and the page shares that cookie. The customers table opens, already signed in."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Four passes. The first line is the negative cases: four twenty two, two oh one, four oh nine, four oh one, four oh three. Validation, the happy path, a duplicate, identity and permission. Then the logged URL keeps tier gold and adds status active. Both filters made it into the query."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The request fixture needs no browser. A create endpoint gets four twenty two, four oh nine, four oh one and four oh three cases. A stale If-Match gets four twelve. And you can log in by API, then check in the UI."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the question bank on architecture and framework design. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

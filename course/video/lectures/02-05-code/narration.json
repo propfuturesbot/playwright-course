@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's our sign-in check, written with Playwright Test. The import comes from at playwright slash test, the package with the runner. The test asks for a page, and the runner hands it one in a fresh browser context. There's no launch and no close in this file. It also asks for the browser name and the browser itself."
+  },
+  {
+   "id": "c02",
+   "text": "We print which browser we're in and its version. Then the same steps a customer takes: open the login page, fill in the email and password, and press Sign in. The last line is a web-first assertion. It checks the address again until it's the dashboard, or time runs out."
+  },
+  {
+   "id": "c03",
+   "text": "And the config next to it has three projects: chromium, firefox and webkit, on the Desktop Chrome, Desktop Firefox and Desktop Safari settings. The test doesn't mention a browser at all."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "One command, and the runner starts the same test once per project. Each one prints its browser name, chromium, firefox and webkit, with that build's version. Every line in the list starts with its project. Three passed."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. For tests, import from at playwright slash test. The runner hands you a page and cleans it up. Web-first assertions check again until they pass. And one test runs on Chromium, Firefox and WebKit."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, how Playwright's approach differs from Selenium and Cypress. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

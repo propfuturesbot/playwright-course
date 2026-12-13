@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "So which Allure do we actually have? Let's check, on Orderly's own setup. First, the two parts. Part one lives in the Playwright config: allure playwright, next to the line reporter, with a results dir. It only writes result files."
+  },
+  {
+   "id": "c02",
+   "text": "Part two is the report tool, and its config file, allure r c, sits in this lesson's folder: the report's name, the output folder, and the awesome plugin. A config file with plugins is an Allure 3 thing."
+  },
+  {
+   "id": "c03",
+   "text": "Now the checks. The first test reads our package dot json, in two steps: the reporter package, allure playwright, and the tool package, allure. Both parts have to be there."
+  },
+  {
+   "id": "c04",
+   "text": "The second test asks the tool itself: npx allure dash dash version, and expects a version starting with three. Allure 2 would be the Java tool, with a two point something version. The third test checks Node: twenty-two point eighteen or newer, because the Allure 3 tool needs it."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it, with the Allure config."
+  },
+  {
+   "id": "c06",
+   "text": "Three passed. The reporter part says 3.16.0, the tool says 3.34.1, and Node is 22.23. And look at the results folder: three result files and three attachment files. No report yet. This is one result file: the test's name, and status passed. That's all the reporter makes."
+  },
+  {
+   "id": "c07",
+   "text": "Now part two. From the lesson folder, allure generate reads the results and builds the report. Allure open serves it. Here's the overview, with our report name."
+  },
+  {
+   "id": "c08",
+   "text": "And the test that asked the tool: passed. Its test body has the expect, and the printed output as an attachment: npx allure version, 3.34.1. Same answer in the footer. This is Allure Report 3."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Allure 2 is the Java command-line tool. Allure 3 comes from npm, with a config file and plugins. Every setup has a reporter that writes results and a tool that builds the report. And Allure 3 needs Node 22.18 or newer."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, setting up allure playwright. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

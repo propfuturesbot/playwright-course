@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Let's do the first live task for real, the routine step by step. The task goes at the top as a comment, and then the restatement, in my words: click Name, and the names come back in order. That's the bit I'd say out loud before I type anything. Then the setup: sign in, open the customers page, and find the table by its role and name."
+  },
+  {
+   "id": "c02",
+   "text": "Step one, the smallest pass. Name is already the default sort, so one click on the Name button flips it. Then one assertion: the Name column header says aria sort, descending. That's enough to run, and I'd run it right here, before adding anything."
+  },
+  {
+   "id": "c03",
+   "text": "Step two, improve. Read the names the user sees in the rows, make a sorted copy, highest first, and compare. expect dot poll keeps asking until they match, so there's no fixed wait while the table reloads. And it also needs more than one name, so an empty table can't pass. Then we log the first three rows."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "One test, green. The log shows the first rows: Jonas Lowry, Jonas Jessop, Jonas Holloway. Descending by name, just as the header said. Two small steps, each one run, and nothing guessed."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Restate the task in a comment. Plan aloud, then write the smallest pass. Run it, then improve. And assert what the user sees."
+  },
+  {
+   "id": "c07",
+   "text": "That's the end of the interview section. Go and build your own version of this framework, and practise these tasks against the clock. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

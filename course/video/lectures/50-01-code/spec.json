@@ -1,0 +1,132 @@
+{
+ "lecture": "50-01",
+ "title": "The project handbook: AGENTS.md and CLAUDE.md",
+ "file": "one-handbook.spec.ts",
+ "code_from": "course/lessons/50-01-the-project-handbook-agents-md-and-claude-md/one-handbook.spec.ts",
+ "voice": "lectures/50-01-code/voice",
+ "narration": "lectures/50-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/50-01/run/run.mp4",
+   "terminal": "lectures/50-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 27,
+   "marks": [
+    {
+     "line": 7,
+     "text": "written in 50.2 and 50.6",
+     "note": "the real rule files"
+    },
+    {
+     "line": 15,
+     "text": "/^\\d+\\. /",
+     "note": "a numbered rule"
+    },
+    {
+     "line": 23,
+     "text": "@AGENTS.md",
+     "note": "the pointer"
+    },
+    {
+     "line": 26,
+     "text": "toHaveLength(0)",
+     "note": "no rules in CLAUDE.md"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 27,
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 32,
+     "text": "copilot-instructions.md",
+     "note": "Copilot's file"
+    },
+    {
+     "line": 34,
+     "text": ".cursor/rules/tests.mdc",
+     "note": "Cursor's rule"
+    },
+    {
+     "line": 37,
+     "text": "`AGENTS.md`",
+     "note": "names the handbook"
+    },
+    {
+     "line": 38,
+     "text": "not.toContain(rule)",
+     "note": "repeats no rule"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 41,
+   "showLines": 61,
+   "marks": [
+    {
+     "line": 44,
+     "text": "'a manager adds a customer'",
+     "note": "a real test"
+    },
+    {
+     "line": 45,
+     "text": "createWorkspace",
+     "note": "rule 5"
+    },
+    {
+     "line": 50,
+     "text": "getByRole('textbox'",
+     "note": "rule 3"
+    },
+    {
+     "line": 57,
+     "text": "await expect(",
+     "note": "rule 4"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "One handbook",
+   "points": [
+    "AGENTS.md holds the rules",
+    "CLAUDE.md imports it with one line",
+    "Tool files only point to it",
+    "Change a rule once"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Writing the handbook: what belongs in it and what does not"
+  }
+ ]
+}

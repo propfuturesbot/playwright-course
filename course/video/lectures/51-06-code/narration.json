@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's that total in code. Each test gets a fresh workspace and signs in as admin. placeOrder opens the new order form, picks Dana Birch as the customer, chooses a product, and confirms the order."
+  },
+  {
+   "id": "c02",
+   "text": "The draft places an order for one wireless keyboard, fifty-nine dollars, opens the orders list, and checks the table contains fifty-nine dollars. It's green. But whose fifty-nine dollars is it?"
+  },
+  {
+   "id": "c03",
+   "text": "The second test is the reviewer's question as code: the same check with no order placed at all. If it still passes, the draft proves nothing, so it also prints the rows that matched. The reviewed test reads its own order number from the toast, finds that row, and checks its customer and its total."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass, and that's the problem. With no order placed, the same check is still green. The rows it matched are two seeded orders, ORD 1037 for Glenn Ellery and ORD 1013 for Carmen Abbot. The fifty-nine dollars was the seed's, by chance. The reviewed test placed ORD 1041 and checked that row. Only a person thought to ask."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. A test can be green by chance. Ask whether it would fail if the feature were broken. Check your own data, not whatever the seed happens to hold. The agent drafts, and a person decides."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, cost and speed, measured on real sessions. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

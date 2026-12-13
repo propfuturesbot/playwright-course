@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's that README, in the order we just talked through. It opens with what the app is: Orderly, a small back office app with customers, products, orders, tasks and three roles. Then the layers, drawn as a Mermaid diagram, so GitHub renders it as a picture. Tests at the top, then fixtures, then page objects and API clients, and config at the bottom. And one line under it with the rule: tests never hold locators, and arrows point down only."
+  },
+  {
+   "id": "c02",
+   "text": "Then how to run it: install, install Chromium, run the smoke spec. Three commands a stranger can copy. Then the pipeline badge. It points at your own repository's workflow, so put your GitHub name where it says you. And then what the suite checks, as three plain lines: customers search, the products API, and a viewer who can't delete a customer."
+  },
+  {
+   "id": "c03",
+   "text": "Then the defects table, with an id, what's wrong, the plan row and the evidence. It's empty on purpose. You fill it from your own run of the buggy build, so there are no course numbers to borrow. And last, what you'd do with one more week."
+  },
+  {
+   "id": "c04",
+   "text": "And here's the run the README points to. The smoke spec has three tests, and their titles match the list under What the suite checks, word for word."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Three tests, three passes. Customers, search finds a customer. Products, the API lists all twenty four. Roles, a viewer cannot delete a customer. Hold that next to the README, and every claim in the list has a green line in the terminal. That's what an interviewer can check for themselves."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. The README goes app, layers, run, pipeline, defects, next. Every claim maps to a test. Defects come from your own run only. And the badge comes from the pipeline, not from you."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, the interview corner on your capstone. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

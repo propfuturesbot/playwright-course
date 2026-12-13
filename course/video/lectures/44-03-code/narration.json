@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "So let's turn those house rules into checks, against the real folder saucectl uploaded in lecture 44.1. First, the version lag. The test reads the Playwright version installed here, and the version pinned in the Sauce config. It prints both and the gap, and expects the pin to be older: that's on purpose, because Sauce doesn't offer our version yet."
+  },
+  {
+   "id": "c02",
+   "text": "Second, the uploaded Playwright config. We strip the comments first, because that file's own comment names the rules too, and my first try failed on exactly that. Then three things must be absent: launch options, the HTML reporter, and a web server. And the concurrency in the Sauce config has to fit the trial's three machines."
+  },
+  {
+   "id": "c03",
+   "text": "Third, the names. It finds every test title in the uploaded spec files, and checks each one is plain printable ASCII, because Sauce rejects non-English characters and emoji."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it, here on our own machine. Nothing goes to Sauce. Beside it is the page of 44.1's real Sauce run."
+  },
+  {
+   "id": "c05",
+   "text": "Three passed. Local is 1.66.0, Sauce is 1.63.0: three minor versions behind. Launch options, the HTML reporter and the web server: all absent. Concurrency one of three. And the only title, add a to-do item, is plain ASCII. That's the folder 44.1's real run uploaded, and on GitHub it's green, with the saucectl step that ran this pinned config."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Pin Sauce's newest supported version. Keep launch options, the HTML reporter and the web server out of the uploaded config. Keep test titles plain ASCII. And keep concurrency within what the trial gives you."
+  },
+  {
+   "id": "c07",
+   "text": "Next, BrowserStack, Sauce Labs, Playwright Workspaces or self-hosted. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

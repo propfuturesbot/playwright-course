@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "So what does that look like in code? Here's the test a newcomer writes on day one. It names no host and no raw locator. It imports the customers page from one agreed place. And it makes a workspace of its own and signs in, so it doesn't lean on anybody else's data."
+  },
+  {
+   "id": "c02",
+   "text": "It builds a unique customer name from the worker and the time, and creates that customer through the API. Notice it's just a path; where Orderly lives isn't the test's business. Then it opens the customers page, searches for the name, and expects that row to show."
+  },
+  {
+   "id": "c03",
+   "text": "The customers page object holds the search box, the table and a row finder. When the page is redesigned, this is the one file that changes, and every test that uses it follows."
+  },
+  {
+   "id": "c04",
+   "text": "And env dot ts is the only place that reads where Orderly runs. The config calls it when it loads. We tried it with ORDERLY URL set to nope: the run stopped at once with ORDERLY URL is not a URL, before any test ran or any browser opened."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "The config loads, the address checks out, and the test runs. It signs in to its own workspace, creates its customer, searches the customers page for that name, and finds the row. One passed."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. A newcomer's test shouldn't know hosts or raw locators. Locators live with their page, so a redesign is one edit. The environment is read in one place and checked before anything runs. And each test owns its data."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, the layers, and the one rule of each. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's make a real run show us those boxes. This helper asks the operating system for every running process, with its parent's id. It keeps only the ones this process started itself, and leaves out the ps call we just made to ask. So it answers one question: what did this worker start?"
+  },
+  {
+   "id": "c02",
+   "text": "whoAmI prints the worker's index, its own process id, its parent's process id, and what it started. Every test runs inside a worker, so this line tells us which process we're really in."
+  },
+  {
+   "id": "c03",
+   "text": "Two Orderly tests. The first asks for a page, so it gets a browser. It makes its own workspace, signs in, and checks the customers table. The second asks only for request. It calls the customers API with the admin's token and expects a two hundred. Same data, no page. Both call whoAmI at the end."
+  },
+  {
+   "id": "c04",
+   "text": "The config gives us two workers with fully parallel on, so each test lands in its own worker. And it has a global setup, runner dot ts, which runs once in the runner and prints the runner's process id."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "First line: the runner prints its process id. Then two workers start. Look at the parent on each worker line: it's the runner's id, both times. Each worker has its own process id, so they really are separate processes. The worker that ran the customers page started the browser. The worker that ran the API test started nothing at all, because that test never asked for a page. Two passed."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. The runner starts first, and every worker is its child. Each worker is a separate process with its own id. The browser is started by the worker whose test asked for a page. And a test that asks only for request runs without any browser."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, what happens between npx playwright test and the list of tests. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

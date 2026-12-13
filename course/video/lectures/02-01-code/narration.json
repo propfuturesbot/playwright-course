@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "So let's check both findings with a real test. Before each test we sign in as Orderly's seeded admin. The first test doesn't open the page yet. It asks for slash customers the way the browser's first request does, and reads the HTML text that comes back. We print its body, and we expect the source not to contain Avery Abbot, the first customer in the table."
+  },
+  {
+   "id": "c02",
+   "text": "Now the real page. We start listening for the customers API response before we go, so we can't miss it. Then we open slash customers and print that response's status. And we expect Avery Abbot's row in the Customers table to be visible. That's an assertion that keeps checking the live page, so there's no sleep anywhere."
+  },
+  {
+   "id": "c03",
+   "text": "The second test is the CSS case, in the playground's Hidden duplicates exercise. We find every button with the text Apply coupon, and expect two in the DOM. Filter to the visible ones and we expect just one. The first is hidden, so we ask the browser for its parent's computed display, and print it."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "There's the source body: one empty div called root, and nothing else. The customers request comes back two hundred, and the Avery Abbot row shows up, so the first test passes. Then the playground: two Apply coupon buttons in the DOM, one visible, and the parent's display is none. Both pass."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The HTML the server sends can be almost empty. JavaScript builds the rows once the API answers. CSS can hide an element that's still in the DOM. And a test asserts on the live page, with checks that wait, not sleeps."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the accessibility tree and why Playwright locators lean on it. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "lecture": "54-08",
+ "title": "Live-coding practice and how to talk about your framework",
+ "file": "live.spec.ts",
+ "code_from": "course/lessons/54-08-live-coding-practice-and-how-to-talk-about-your-framework/live.spec.ts",
+ "voice": "lectures/54-08-code/voice",
+ "narration": "lectures/54-08-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/54-08/run/run.mp4",
+   "terminal": "lectures/54-08/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 4,
+     "text": "// Task:",
+     "note": "say the task"
+    },
+    {
+     "line": 5,
+     "text": "// Restated:",
+     "note": "restate it aloud"
+    },
+    {
+     "line": 12,
+     "text": "getByRole('table', { name: 'Customers' })",
+     "note": "start from the user"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 13,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 16,
+     "text": "getByRole('button', { name: 'Name' })",
+     "note": "click the header"
+    },
+    {
+     "line": 19,
+     "text": "'aria-sort', 'descending'",
+     "note": "smallest passing check"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 20,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 24,
+     "text": "allInnerTexts()",
+     "note": "what the user sees"
+    },
+    {
+     "line": 25,
+     "text": "b.localeCompare(a)",
+     "note": "a sorted copy"
+    },
+    {
+     "line": 27,
+     "text": ".toBe(true)",
+     "note": "retried until true"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "id": "c04"
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "continue": true,
+   "id": "c05"
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "The live-coding routine",
+   "points": [
+    "Restate the task in a comment",
+    "Plan aloud, then the smallest pass",
+    "Run it, then improve",
+    "Assert what the user sees"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro"
+  }
+ ]
+}

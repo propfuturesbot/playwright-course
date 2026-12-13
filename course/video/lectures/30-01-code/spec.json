@@ -1,0 +1,141 @@
+{
+ "lecture": "30-01",
+ "title": "The whole picture: who takes part in a test run",
+ "file": "who-runs.spec.ts",
+ "code_from": "course/lessons/30-01-the-whole-picture-who-takes-part-in-a-test-run/who-runs.spec.ts",
+ "voice": "lectures/30-01-code/voice",
+ "narration": "lectures/30-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/30-01/run/run.mp4",
+   "terminal": "lectures/30-01/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/30-01-the-whole-picture-who-takes-part-in-a-test-run/who-runs.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/30-01-the-whole-picture-who-takes-part-in-a-test-run/who-runs.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/30-01-the-whole-picture-who-takes-part-in-a-test-run/who-runs.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 18,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 10,
+     "text": "execFileSync('ps'",
+     "note": "ask the operating system"
+    },
+    {
+     "line": 14,
+     "text": "ppid === String(process.pid)",
+     "note": "children of this process"
+    },
+    {
+     "line": 16,
+     "text": "name !== 'ps'",
+     "note": "minus our own ps"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 18,
+   "showLines": 26,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 21,
+     "text": "workerIndex",
+     "note": "which worker this is"
+    },
+    {
+     "line": 23,
+     "text": "process.pid",
+     "note": "its own process"
+    },
+    {
+     "line": 24,
+     "text": "process.ppid",
+     "note": "who started it"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 26,
+   "showLines": 48,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 29,
+     "text": "page",
+     "note": "asks for a browser page"
+    },
+    {
+     "line": 36,
+     "text": "getByRole('table', { name: 'Customers' })",
+     "note": "the real customers table"
+    },
+    {
+     "line": 41,
+     "text": "async ({ request })",
+     "note": "asks only for request"
+    },
+    {
+     "line": 46,
+     "text": "toBe(200)",
+     "note": "the API answers"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 48,
+   "focus": [
+    41,
+    41
+   ],
+   "method": {
+    "signature": "who-runs.config.ts: workers: 2, globalSetup: './runner.ts'",
+    "text": "Two workers, so each test gets its own process, and a global setup that prints the runner's own process id."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Who takes part",
+   "points": [
+    "The runner starts first and plans the run",
+    "Each worker is its own process",
+    "A worker launches a browser only if asked",
+    "An API test needs no browser at all"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "From npx playwright test to a list of tests"
+  }
+ ]
+}

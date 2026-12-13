@@ -1,0 +1,121 @@
+{
+ "lecture": "44-04",
+ "title": "BrowserStack, Sauce Labs, Playwright Workspaces or self-hosted",
+ "file": "four-routes.spec.ts",
+ "code_from": "course/lessons/44-04-browserstack-sauce-labs-playwright-workspaces-or-self-hosted/four-routes.spec.ts",
+ "voice": "lectures/44-04-code/voice",
+ "narration": "lectures/44-04-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "44-04/"
+  ],
+  "cmd": "npx playwright test course/lessons/44-04-browserstack-sauce-labs-playwright-workspaces-or-self-hosted --project=chromium --workers=1"
+ },
+ "runs": {
+  "run": {
+   "video": "lectures/44-04/run/run.mp4",
+   "terminal": "lectures/44-04/run/run-terminal.txt",
+   "url": "github.com/propfuturesbot/playwright-course/actions"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 9,
+     "text": "43-02-the-sdk",
+     "note": "the BrowserStack run"
+    },
+    {
+     "line": 11,
+     "text": "44-01-the-saucectl-model",
+     "note": "the Sauce run"
+    },
+    {
+     "line": 23,
+     "text": "toBe(onBrowserStack)",
+     "note": "the same code"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 24,
+   "showLines": 38,
+   "marks": [
+    {
+     "line": 30,
+     "text": "@playwright\\/test@",
+     "note": "BrowserStack's pin"
+    },
+    {
+     "line": 32,
+     "text": "version: ([\\d.]+)",
+     "note": "Sauce's pin"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 38,
+   "showLines": 67,
+   "marks": [
+    {
+     "line": 42,
+     "text": "'run-server'",
+     "note": "our own browser server"
+    },
+    {
+     "line": 52,
+     "text": "chromium.connect(ws)",
+     "note": "connect, like a grid"
+    },
+    {
+     "line": 61,
+     "text": "toBe(own.version())",
+     "note": "no version lag"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "run",
+   "beat": "browserstack"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "run",
+   "beat": "sauce",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Same tests, different route",
+   "points": [
+    "The test code stays the same",
+    "Each vendor pins its own version",
+    "Self-hosted: the server is your version",
+    "Pick the route by fit, not by name"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: Sauce Labs and choosing a grid"
+  }
+ ]
+}

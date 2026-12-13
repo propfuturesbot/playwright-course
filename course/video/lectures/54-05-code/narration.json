@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Let's put those layers into one small file you can point at. First, a page object for customers. It takes the page, and its locators, search and names, are assigned inside the constructor. That's the fix for the one point six five class fields change: no field initialisers reading the page. Then two actions as methods, open and find."
+  },
+  {
+   "id": "c02",
+   "text": "Next, the fixtures. users makes a fresh workspace and logs that it ran. customers asks for users, signs in as the admin, and hands over a new customers page object. Each test asks only for what it needs, and only that gets built. Then a custom matcher, toBeRefused. It compares the response's status with the one you expect, so a check that keeps repeating gets one name."
+  },
+  {
+   "id": "c03",
+   "text": "Now the tests. The first one asks for customers, and holds no locators: open, find Abbot, and expect five names. The second asks only for request and users. A viewer tries to delete a customer, and we expect it to be refused with four oh three. And the third logs what the runner hands every test: the project, the worker index and the file."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Three passes, and read the fixture lines. The first test asked for customers, so both fixtures ran: a fresh workspace, then the signed in customers page. The second test asked only for users, so only the workspace ran. That's what lazy means. And the last test shows the project, chromium, worker zero, and its file."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Locators live in page objects, not tests. Assign them in the constructor. Fixtures are lazy, and they compose. And write a matcher when the same check keeps repeating."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the question bank on CI, flaky tests and debugging. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

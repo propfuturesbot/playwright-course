@@ -1,0 +1,93 @@
+{
+ "lecture": "02-02",
+ "title": "The accessibility tree and why Playwright locators lean on it",
+ "file": "role-and-name.spec.ts",
+ "code_from": "course/lessons/02-02-the-accessibility-tree-and-why-playwright-locators-lean-on-it/role-and-name.spec.ts",
+ "voice": "lectures/02-02-code/voice",
+ "narration": "lectures/02-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/02-02/run/run.mp4",
+   "terminal": "lectures/02-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 22,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 9,
+     "text": "page.goto('/customers')",
+     "note": "the customers page"
+    },
+    {
+     "line": 15,
+     "text": "header.ariaSnapshot()",
+     "note": "print the tree"
+    },
+    {
+     "line": 17,
+     "text": "toMatchAriaSnapshot",
+     "note": "assert the tree"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 22,
+   "showLines": 41,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 27,
+     "text": "getByRole('button'",
+     "note": "looks like a button"
+    },
+    {
+     "line": 35,
+     "text": ":nth-child(2)",
+     "note": "a path by position"
+    },
+    {
+     "line": 39,
+     "text": "getByRole('link', { name: 'New customer' })",
+     "note": "role and name"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "remember",
+   "heading": "Role and name first",
+   "points": [
+    "ariaSnapshot prints the accessibility tree",
+    "New customer is a link, not a button",
+    "CSS paths follow the layout",
+    "getByRole follows the user's view"
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "outro",
+   "next": "HTTP basics"
+  }
+ ]
+}

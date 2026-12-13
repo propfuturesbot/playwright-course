@@ -1,0 +1,120 @@
+{
+ "lecture": "45-06",
+ "title": "Keeping test management in sync without depending on it",
+ "file": "sync-reporter.ts",
+ "code_from": "course/lessons/45-06-keeping-test-management-in-sync-without-depending-on-it/sync-reporter.ts",
+ "voice": "lectures/45-06-code/voice",
+ "narration": "lectures/45-06-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "45-06/"
+  ],
+  "cmd": "TM_URL=http://127.0.0.1:9 TM_API_TOKEN=not-a-secret GITHUB_REF_NAME=main npx playwright test -c course/lessons/45-06-keeping-test-management-in-sync-without-depending-on-it/sync.config.ts"
+ },
+ "runs": {
+  "run": {
+   "video": "lectures/45-06/run/run.mp4",
+   "terminal": "lectures/45-06/run/run-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 12,
+     "text": "implements Reporter",
+     "note": "integration at the edge"
+    },
+    {
+     "line": 17,
+     "text": "test.title.match",
+     "note": "case ID from the title"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 19,
+   "showLines": 27,
+   "marks": [
+    {
+     "line": 24,
+     "text": "!env.TM_API_TOKEN",
+     "note": "secret present"
+    },
+    {
+     "line": 24,
+     "text": "!== 'main'",
+     "note": "main branch only"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 27,
+   "showLines": 52,
+   "marks": [
+    {
+     "line": 40,
+     "text": "AbortSignal.timeout(10_000)",
+     "note": "a slow tool can't hang it"
+    },
+    {
+     "line": 46,
+     "text": "Test management not updated",
+     "note": "a warning, never thrown"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 52,
+   "focus": [44, 48],
+   "method": {
+    "signature": "['junit', { outputFile: 'test-results/junit.xml' }],",
+    "text": "sync.config.ts: list for the terminal, junit for the hand-off file, and this reporter last, at the edge."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "run",
+   "beat": "junit"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "run",
+   "beat": "junit",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Tests first, tools at the edge",
+   "points": [
+    "Tests carry only case IDs, tags and links",
+    "JUnit file is the hand-off",
+    "Upload guarded by token and branch",
+    "A failed upload is a warning, not red"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "What needs a paid plan"
+  }
+ ]
+}

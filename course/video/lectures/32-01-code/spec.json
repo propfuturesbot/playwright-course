@@ -1,0 +1,130 @@
+{
+ "lecture": "32-01",
+ "title": "What \"enterprise-grade\" means",
+ "file": "newcomer.spec.ts",
+ "code_from": "course/lessons/32-01-what-enterprise-grade-means/newcomer.spec.ts",
+ "voice": "lectures/32-01-code/voice",
+ "narration": "lectures/32-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/32-01/run/run.mp4",
+   "terminal": "lectures/32-01/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/32-01-what-enterprise-grade-means/orderly.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/32-01-what-enterprise-grade-means/orderly.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/32-01-what-enterprise-grade-means/orderly.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 13,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 4,
+     "text": "CustomersPage",
+     "note": "locators in one place"
+    },
+    {
+     "line": 6,
+     "text": "no host, no raw locators",
+     "note": "day-one test"
+    },
+    {
+     "line": 12,
+     "text": "createWorkspace(request)",
+     "note": "a workspace of its own"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 13,
+   "showLines": 25,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 15,
+     "text": "Date.now()",
+     "note": "a unique name"
+    },
+    {
+     "line": 16,
+     "text": "'/api/customers'",
+     "note": "a path, no host"
+    },
+    {
+     "line": 23,
+     "text": "customers.search.fill(name)",
+     "note": "the page object acts"
+    },
+    {
+     "line": 24,
+     "text": "customers.row(name)",
+     "note": "found through the page"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 25,
+   "focus": [
+    21,
+    24
+   ],
+   "method": {
+    "signature": "customers-page.ts: class CustomersPage { search, table, row(name) }",
+    "text": "Every locator for the customers page lives here, so a redesign is one edit in one file."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 25,
+   "focus": [
+    16,
+    16
+   ],
+   "method": {
+    "signature": "env.ts: orderlyUrl(): string",
+    "text": "Reads ORDERLY_URL once, defaults to localhost 4100, and throws a clear error at start-up if it is not a URL."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Built to last",
+   "points": [
+    "A newcomer's test names no host",
+    "Locators live in one page object",
+    "Env read once, checked at start-up",
+    "Each test owns its data"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "The layers and the one rule of each"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's that green-but-wrong test in code, on Orderly's dashboard. Each test gets a fresh workspace and signs in. The draft opens the dashboard, sleeps three seconds, then checks the Sales by category table is visible. It passes. But that sleep is a fixed wait, and our rules ban fixed waits."
+  },
+  {
+   "id": "c02",
+   "text": "The reviewed version waits for the app's own signal instead. Orderly's report job says Running for about four seconds, so we expect the report status to read Ready, with a longer timeout, then check the table. No sleep, and the assertion is the behaviour we care about."
+  },
+  {
+   "id": "c03",
+   "text": "And the last test asks the tools. It runs ESLint, with the repo's own config, on this very file, prints the errors and warnings, and expects none."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass. The draft is green. The reviewed test is green, once the status says Ready. And ESLint reports zero errors and zero warnings: the sleep slips right past it. So a green tick and a quiet linter prove nothing here. Only a person reading the draft sees the sleep."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. A draft can pass and still break our rules. Lint can miss a sleep written by hand. Wait for the app's own signal, not the clock. And a person reviews every draft."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the interview corner: AI basics for test engineers. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

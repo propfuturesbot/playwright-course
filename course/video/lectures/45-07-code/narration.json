@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's a quick way to find the ink before you buy the printer: read the config. Every upload in this section is a GitHub workflow, and each one names the account it needs in its secrets. This test maps a secret's prefix to who bills for it. Jira: Jira Free, up to ten users. Xray: a paid Marketplace app, billed per Jira user. TestRail: no free plan, from twenty-two dollars per user per month. The comment says it: check the prices again on the day."
+  },
+  {
+   "id": "c02",
+   "text": "The first test reads lecture 45.1's spec. It has an issue annotation and a smoke tag, and it never reads process dot env. No secret, no call, no bill: the links are just text in the report."
+  },
+  {
+   "id": "c03",
+   "text": "The second test reads every lesson 45 workflow, collects its secret names, and takes the vendor from the first part of the name. It prints the secrets and who bills for them, and checks that each workflow uses one vendor's secrets only: one bill to explain."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass. Annotations and tags: no secret, no bill. The Jira bugs workflow needs the Jira base URL, email and API token: Jira only. The Xray import needs an Xray client ID and secret: a paid app. And both TestRail workflows need the TestRail host, username and API key: no free plan. Of these, only the Jira path has run for real so far: that's the reporter that filed KAN-4."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Annotations and tags need no account. The Jira reporter needs only Jira, and Jira Free covers up to ten users. Xray or Zephyr is a paid app billed per Jira user. And TestRail has no free plan, priced per user."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, interview corner: Jira and TestRail. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

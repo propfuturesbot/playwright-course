@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "So let's run that loop by hand, on the same request: add a test for the Orderly customers table. Read, act, check. Before each test we make a fresh workspace, sign in through our helper, and open the customers page."
+  },
+  {
+   "id": "c02",
+   "text": "First, read. ariaSnapshot gives us the table as text, the same kind of text an agent's browser tool reads back, and we print its first three rows. Then a guess from general knowledge: a table called Customer list. It sounds right. We count the tables with that name, and expect zero."
+  },
+  {
+   "id": "c03",
+   "text": "Then act and check. This test only uses names we read: the table called Customers, the Name column, and the row for Avery Abbot, from Orderly's seed data. And running it is the check."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass. The printout is what the page says about itself: the header row, with Name, Company, Email and the rest, then Avery Abbot and Avery Calloway. The plausible Customer list matches zero tables. And the test built from what we read is green. Plausible isn't correct. The real names come from the project."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Read the project before you write a test. A name that sounds right can match nothing. Use the names the page really has. And let the run do the checking."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, context, rule files, tools and MCP in one picture. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

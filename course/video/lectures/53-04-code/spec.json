@@ -1,0 +1,126 @@
+{
+ "lecture": "53-04",
+ "title": "Presenting it on your CV and GitHub",
+ "file": "README.md",
+ "code_from": "course/lessons/53-04-presenting-it-on-your-cv-and-github/README.md",
+ "voice": "lectures/53-04-code/voice",
+ "narration": "lectures/53-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/53-04/run/run.mp4",
+   "terminal": "lectures/53-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 3,
+     "text": "a small back-office app",
+     "note": "what the app is"
+    },
+    {
+     "line": 9,
+     "text": "flowchart TD",
+     "note": "the layers as a diagram"
+    },
+    {
+     "line": 17,
+     "text": "Arrows point down only.",
+     "note": "the rule behind it"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 17,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 24,
+     "text": "npx playwright test smoke.spec.ts",
+     "note": "how to run it"
+    },
+    {
+     "line": 29,
+     "text": "badge.svg",
+     "note": "the pipeline badge"
+    },
+    {
+     "line": 35,
+     "text": "customers: search finds a customer",
+     "note": "claims you can check"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 37,
+   "showLines": 48,
+   "marks": [
+    {
+     "line": 41,
+     "text": "your own run",
+     "note": "your numbers, not ours"
+    },
+    {
+     "line": 48,
+     "text": "one more week",
+     "note": "what comes next"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 48,
+   "focus": [
+    33,
+    37
+   ],
+   "method": {
+    "signature": "smoke.spec.ts: three tests",
+    "text": "Its three test titles match the list under What the suite checks, word for word."
+   }
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "id": "c05"
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "continue": true,
+   "id": "c06"
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "A README an interviewer can check",
+   "points": [
+    "App, layers, run, pipeline, defects, next",
+    "Every claim maps to a test",
+    "Defects from your own run only",
+    "Leave the badge to the pipeline"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Interview corner: your capstone"
+  }
+ ],
+ "language": "markdown"
+}

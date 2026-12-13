@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's that plan in the repo. It's a file called test plan dot md, with six rows: orders, roles and the API contract at priority one, then customers, products and tasks. Next to it sits the spec with the first tests, one for each priority one row. At the top, a small helper called row. It builds a plan annotation with the row number, so every test says which line of the plan it covers. Before each test, a fresh workspace through the API, so nothing leaks between tests. And after each test, we log the row and the title, so every result points back at the plan."
+  },
+  {
+   "id": "c02",
+   "text": "Row one is orders, and the plan says UI and API. So this test carries the p1 tag and row one. It creates an order through the API, as the admin: one customer, one line, two of a product. It expects two oh one and keeps the order number. Then it signs in, opens the orders page, and expects a row with that number in the Orders table. That's the journey the business can't afford to lose, checked where the user sees it."
+  },
+  {
+   "id": "c03",
+   "text": "Row two is roles, and that's a rule, so it goes through the API. The viewer tries to create an order and gets four oh three. Row three is the API contract. An order with no lines is refused with four twenty two, and the field message says, Add at least one line. Two rules, asked directly, no screens in the way."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Three tests, all green, and above each one, its row. Row one, a new order shows in the orders list. Row two, a viewer can't create an order. Row three, an order with no lines is refused. Each title carries the p1 tag. If one of these ever goes red, you know straight away which part of the plan is at risk."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The plan has six rows, each with a priority and a layer. The first checks go to the priority one rows. Every test names its row. And the UI is for what users see, while the API is for rules."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, building your suite against the buggy build. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

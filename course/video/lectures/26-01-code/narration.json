@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Let's walk Orderly's customers resource, one method at a time, straight from a test. We make a fresh workspace and send the admin's token with every call. GET reads page one of the list, sorted by name, and we print the status and the total. Nothing changes. POST creates Noor Haddad. We expect two oh one, Created, and keep the new id."
+  },
+  {
+   "id": "c02",
+   "text": "PUT changes that customer. We send only a new email, and we send it twice. Each time we expect the name to still be Noor Haddad, because Orderly's PUT changes only the fields you send. Then a PATCH to the same address. Orderly's contract has no PATCH route, so we expect four oh four. DELETE removes the customer, and a GET for it afterwards should find nothing."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "GET answers two hundred, with sixty customers in total. POST answers two oh one with the new id. Both PUTs answer two hundred, with the name unchanged and the new email: same result the second time. PATCH gets four oh four. DELETE answers two hundred, and the GET after it gets four oh four. One passed."
+  },
+  {
+   "id": "c05",
+   "text": "So, remember. GET reads and POST creates. Orderly's PUT changes only the fields you send, and repeating it gives the same result. There's no PATCH route, so read the contract. And after DELETE, the record is gone."
+  },
+  {
+   "id": "c06",
+   "text": "Next up, status codes, headers and JSON. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

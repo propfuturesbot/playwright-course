@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Let's read three real exchanges with Orderly's API, from a test, with no page at all. Before each test we create a fresh workspace and keep the admin's bearer token in an Authorization header. The first test sends a GET to slash api slash customers, page one, ten per page. We print the full address, the status code and its text, and the content type header. We expect two hundred. Then we read the JSON body: how many items, the total, and the first customer's name."
+  },
+  {
+   "id": "c02",
+   "text": "The second test is a POST to the same address, with an empty body. That's the client's mistake, so we expect four twenty-two, and we print the error's fields. The third is the same GET as before, but without the Authorization header. We expect four oh one."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "Here's the GET: the full address with page one and page size ten, two hundred OK, and content type application json. Ten items, out of a total of sixty. The POST answers four twenty-two Unprocessable Entity, and the body says name is required and email is required. And without the header, four oh one Unauthorized. Three passed."
+  },
+  {
+   "id": "c05",
+   "text": "So, remember. A request is a method, an address, headers, and sometimes a body. A response is a status, headers and a body. Two hundreds worked, four hundreds point at what the client sent. And the body tells you exactly why."
+  },
+  {
+   "id": "c06",
+   "text": "Next up, UI, API and end-to-end tests, and the test pyramid. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

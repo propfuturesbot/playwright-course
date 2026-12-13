@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's Orderly's customer builder. It starts with the shape of a new customer: a name, an email, a country, and a tier, which can only be standard, gold or platinum."
+  },
+  {
+   "id": "c02",
+   "text": "The function a Customer returns a valid customer by default. The name and email are made from the end of the test's id plus the time, so they're unique per test and per run. The defaults are US and standard. Overrides come last, so a test changes only the field it cares about. And it logs the values it built, so we can see exactly what each run used."
+  },
+  {
+   "id": "c03",
+   "text": "One named variant: everything valid but the email. And create customer sends the same data to the customers API, so a test can start with the customer already there. It returns the status and the body, and leaves the checking to the test."
+  },
+  {
+   "id": "c04",
+   "text": "Two tests use it. The UI test asks for a customer with tier gold, creates it through the API, then searches the customers page and expects that row to say Gold. The API test sends the invalid variant and expects four twenty two, with the message Enter a valid email address."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Each test prints the customer it built. The first one has a unique name and email, and it shows up on the customers page as Gold. The second has the same kind of name, but its email is not an email, and Orderly refuses it with four twenty two. Two passed."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. A builder is valid by default. The test overrides only the field it cares about. Names and emails are unique, so parallel tests never collide. And log the values, and use the API for setup."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, custom matchers, with expect dot extend and merge expects. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -13,5 +13,10 @@
     "tests/**/*.ts",
     "src/**/*.ts",
     "course/lessons/**/*.ts"
+  ],
+  // 33.14 has its own tsconfig.json with a `paths` alias and is
+  // checked with it: npm run typecheck in that lesson folder.
+  "exclude": [
+    "course/lessons/33-14-path-aliases-with-tsconfig-paths-and-scripts"
   ]
 }

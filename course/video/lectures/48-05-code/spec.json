@@ -1,0 +1,132 @@
+{
+ "lecture": "48-05",
+ "title": "CLI or MCP: when to use each",
+ "file": "side-by-side.spec.ts",
+ "code_from": "course/lessons/48-05-cli-or-mcp-when-to-use-each/side-by-side.spec.ts",
+ "voice": "lectures/48-05-code/voice",
+ "narration": "lectures/48-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/48-05/run/run.mp4",
+   "terminal": "lectures/48-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 27,
+   "marks": [
+    {
+     "line": 6,
+     "text": "@playwright/test/cli",
+     "note": "the playwright command"
+    },
+    {
+     "line": 15,
+     "text": "help('mcp', '--help')",
+     "note": "MCP's own help"
+    },
+    {
+     "line": 16,
+     "text": "help('cli', 'open', '--help')",
+     "note": "the CLI's own help"
+    },
+    {
+     "line": 25,
+     "text": "headed by default",
+     "note": "the MCP default"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 27,
+   "showLines": 45,
+   "marks": [
+    {
+     "line": 31,
+     "text": "startMcp([]",
+     "note": "our tiny MCP client"
+    },
+    {
+     "line": 34,
+     "text": "JSON.stringify(tools).length",
+     "note": "schemas in characters"
+    },
+    {
+     "line": 35,
+     "text": "browser_navigate",
+     "note": "the same task"
+    },
+    {
+     "line": 39,
+     "text": "--caps=vision,pdf,devtools",
+     "note": "more on request"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 45,
+   "showLines": 61,
+   "marks": [
+    {
+     "line": 52,
+     "text": "'cli', '-s=lesson'",
+     "note": "the built-in CLI"
+    },
+    {
+     "line": 55,
+     "text": "[a-z][a-z-]*",
+     "note": "every command listed"
+    },
+    {
+     "line": 57,
+     "text": "run('open', login",
+     "note": "the same task"
+    },
+    {
+     "line": 58,
+     "text": "status.length",
+     "note": "a short answer"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Pick by the task",
+   "points": [
+    "MCP: headed, persistent, core tools",
+    "CLI: headless, in memory, every command",
+    "MCP schemas sit in every session",
+    "Write the team rule down"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: Playwright CLI and skills"
+  }
+ ]
+}

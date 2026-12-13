@@ -1,0 +1,117 @@
+{
+ "lecture": "45-07",
+ "title": "What needs a paid plan",
+ "file": "paid-plan.spec.ts",
+ "code_from": "course/lessons/45-07-what-needs-a-paid-plan/paid-plan.spec.ts",
+ "voice": "lectures/45-07-code/voice",
+ "narration": "lectures/45-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/45-07/run/run.mp4",
+   "terminal": "lectures/45-07/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 6,
+     "text": ".github/workflows",
+     "note": "the real upload jobs"
+    },
+    {
+     "line": 11,
+     "text": "Jira Free has up to 10 users",
+     "note": "free, up to a size"
+    },
+    {
+     "line": 12,
+     "text": "billed per Jira user",
+     "note": "the app bills"
+    },
+    {
+     "line": 13,
+     "text": "no free plan",
+     "note": "trial, then per user"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 14,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 18,
+     "text": "45-01-linking-tests",
+     "note": "annotations and tags"
+    },
+    {
+     "line": 23,
+     "text": "not.toContain('process.env')",
+     "note": "no secret at all"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 25,
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 32,
+     "text": "secrets\\.([A-Z_]+)",
+     "note": "every secret it needs"
+    },
+    {
+     "line": 34,
+     "text": "split('_')[0]",
+     "note": "the vendor's name"
+    },
+    {
+     "line": 38,
+     "text": "s.startsWith(vendor)",
+     "note": "one bill per workflow"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Say the price with the feature",
+   "points": [
+    "Annotations and tags: no account",
+    "Jira reporter: Jira Free, up to 10 users",
+    "Xray or Zephyr: paid app, per Jira user",
+    "TestRail: no free plan, per user"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: Jira and TestRail"
+  }
+ ]
+}

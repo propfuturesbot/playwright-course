@@ -1,0 +1,121 @@
+{
+ "lecture": "44-03",
+ "title": "Limits, version lag and cost",
+ "file": "house-rules.spec.ts",
+ "code_from": "course/lessons/44-03-limits-version-lag-and-cost/house-rules.spec.ts",
+ "voice": "lectures/44-03-code/voice",
+ "narration": "lectures/44-03-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "44-03/"
+  ],
+  "cmd": "npx playwright test course/lessons/44-03-limits-version-lag-and-cost --project=chromium --workers=1"
+ },
+ "runs": {
+  "run": {
+   "video": "lectures/44-03/run/run.mp4",
+   "terminal": "lectures/44-03/run/run-terminal.txt",
+   "url": "github.com/propfuturesbot/playwright-course/actions"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 7,
+     "text": "44-01-the-saucectl-model",
+     "note": "44.1's real folder"
+    },
+    {
+     "line": 16,
+     "text": "read('.sauce/config.yml')",
+     "note": "the pinned version"
+    },
+    {
+     "line": 20,
+     "text": "toBeLessThan(minor(local))",
+     "note": "older on purpose"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 21,
+   "showLines": 38,
+   "marks": [
+    {
+     "line": 25,
+     "text": "replace(/\\/\\/.*$/gm, '')",
+     "note": "code, not comments"
+    },
+    {
+     "line": 28,
+     "text": "['launchOptions', \"'html'\", 'webServer']",
+     "note": "the house rules"
+    },
+    {
+     "line": 37,
+     "text": "toBeLessThanOrEqual(3)",
+     "note": "the trial's 3 machines"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 38,
+   "showLines": 51,
+   "marks": [
+    {
+     "line": 44,
+     "text": "matchAll(/test\\('([^']+)'/g)",
+     "note": "every test title"
+    },
+    {
+     "line": 48,
+     "text": "/^[\\x20-\\x7E]+$/",
+     "note": "plain ASCII only"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "run",
+   "beat": "run"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "run",
+   "beat": "job",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Read the house rules first",
+   "points": [
+    "Pin Sauce's newest supported version",
+    "No launchOptions, HTML reporter or webServer",
+    "Plain ASCII test titles",
+    "Concurrency within the trial's machines"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "BrowserStack, Sauce Labs, Playwright Workspaces or self-hosted"
+  }
+ ]
+}

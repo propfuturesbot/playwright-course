@@ -1,0 +1,139 @@
+{
+ "lecture": "41-01",
+ "title": "Allure Report 2 and Allure Report 3",
+ "file": "which-allure.spec.ts",
+ "code_from": "course/lessons/41-01-allure-report-2-and-allure-report-3/which-allure.spec.ts",
+ "voice": "lectures/41-01-code/voice",
+ "narration": "lectures/41-01-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "41-01/"
+  ],
+  "cmd": "npx playwright test -c course/lessons/41-01-allure-report-2-and-allure-report-3/allure.config.ts"
+ },
+ "runs": {
+  "run": {
+   "video": "lectures/41-01/run/run.mp4",
+   "terminal": "lectures/41-01/run/run-terminal.txt"
+  },
+  "report": {
+   "video": "lectures/41-01/run/run.mp4",
+   "terminal": "lectures/41-01/run/report-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "method",
+   "showLines": 0,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "['allure-playwright', { resultsDir }]  // allure.config.ts",
+    "text": "allure.config.ts, part one: the reporter, next to line. It writes result files and nothing else."
+   }
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 0,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "plugins: { awesome: { ... } }  // allurerc.mjs",
+    "text": "allurerc.mjs, part two: the config file of the Allure 3 report tool, with its awesome plugin."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 13,
+     "text": "dev['allure-playwright']",
+     "note": "part one: the reporter"
+    },
+    {
+     "line": 18,
+     "text": "dev.allure",
+     "note": "part two: the tool"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 21,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 24,
+     "text": "npx allure --version",
+     "note": "ask the tool itself"
+    },
+    {
+     "line": 29,
+     "text": "toMatch(/^3\\./)",
+     "note": "generation three"
+    },
+    {
+     "line": 36,
+     "text": "minor >= 18",
+     "note": "Node 22.18 or newer"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "run",
+   "beat": "results"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "run",
+   "beat": "results",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "report",
+   "beat": "report"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "report",
+   "beat": "test",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Which Allure?",
+   "points": [
+    "Allure 2: the Java command-line tool",
+    "Allure 3: from npm, with a config file",
+    "Reporter writes results, tool builds report",
+    "Allure 3 needs Node 22.18 or newer"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Setting up allure-playwright"
+  }
+ ]
+}
