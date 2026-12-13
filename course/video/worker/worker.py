@@ -44,6 +44,8 @@ AUTH = HOME / ".codex" / "auth.json"
 ENVFILE = BUNDLE / ".env.local"
 CLOSING = "Thanks for watching, and I'll see you in the next one."
 CODE_LIKE = re.compile(r"[{}]|;|=>|\$ |\bnpx\b|\bnpm\b|\.sh\b|\bconst\b|\bawait\b|\bimport\b|==|\b[A-Za-z_][A-Za-z0-9_]*\(")
+# CourseSmith mode: the captions are the narration, so plain words (import, await) are fine; flag only code symbols.
+CODE_STRICT = re.compile(r"[{}]|;|=>|\b[A-Za-z_][A-Za-z0-9_]*\.[A-Za-z_][A-Za-z0-9_]*\(")
 LIMIT_RE = re.compile(r"usage limit|rate.?limit|too many requests|\b429\b|quota|try again (at|in|later)", re.I)
 AUTH_RE = re.compile(r"\b401\b|unauthori[sz]ed|refresh.?token|log ?in again|sign ?in again|(token|session|credentials?) (has )?(expired|invalid|revoked)|invalid_grant|not (logged|signed) in|please (log|sign) ?in", re.I)
 
@@ -418,7 +420,7 @@ class Job:
             self.notes.append("no real-captures.json: every frame outside the code segment was scanned")
         self.checks["real_captures"] = real
         skips = ([{"start": code_span[0], "end": code_span[1], "what": "code segment"}] if code_span else []) + real
-        flags, frames = ocr_scan(film, skips, self.out / "check" / "ocr")
+        flags, frames = ocr_scan(film, skips, self.out / "check" / "ocr", CODE_STRICT if self.cs else None)
         self.checks["ocr_frames"] = frames
         self.checks["ocr_flags"] = flags
         self.checks["ocr_ok"] = not flags
@@ -760,7 +762,7 @@ def ocr_frame(png: Path):
     return [" ".join(w) for w in lines.values()]
 
 
-def ocr_scan(film: Path, skip, folder: Path):
+def ocr_scan(film: Path, skip, folder: Path, pattern=None):
     """One frame every 2 s outside the skipped spans (code segment, real captures); flag any code-like text
     (CODE-ON-SCREEN-RULES.md C1)."""
     shutil.rmtree(folder, ignore_errors=True)
@@ -780,7 +782,7 @@ def ocr_scan(film: Path, skip, folder: Path):
         allt.append({"t": t, "lines": lines})
         for l in lines:
             # Two-character reads ("I;") are tesseract noise on edges and icons; real code is longer.
-            if len(l.strip()) >= 3 and CODE_LIKE.search(l):
+            if len(l.strip()) >= 3 and (pattern or CODE_LIKE).search(l):
                 flags.append({"t": t, "text": l})
     for t in sorted({f["t"] for f in flags}):  # keep the flagged frames for a look
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(t), "-i", str(film), "-frames:v", "1", str(folder / f"flag-{t:05d}s.png")])
