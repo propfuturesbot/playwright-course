@@ -40,8 +40,16 @@ BROWSERSTACK_CONFIG_FILE=course/lessons/43-02-the-sdk-and-browserstack-yml-first
 npm ci   # back to Playwright 1.66.0 afterwards
 ```
 
-Real result (SDK output, the build and one session's video and logs in the dashboard): TODO: run once secrets are
-set.
+Real result on 2026-12-13, GitHub run 49123450586 (success, 1 m 6 s). One test, two platforms, two BrowserStack
+sessions, both marked passed by the SDK (`markSessionStatusViaRestApi ... status=passed name=todo.spec.ts - add a
+to-do item`, twice):
+
+```text
+  2 passed (21.5s)
+info: View build on BrowserStack dashboard: https://automate.browserstack.com/dashboard/v2/builds/<build id>
+```
+
+The session video and logs are opened in the dashboard on recording day.
 
 Local without an account on 2026-12-13: `browserstack-node-sdk` 1.81.7 installs and `npx browserstack-node-sdk
 --help` lists the `playwright` command. Nothing was sent to BrowserStack.
@@ -56,7 +64,6 @@ None.
   `tra`) and the SDK's own `browserstack.yml.sample` (1.81.7, Android entry `deviceName` / `browserName` /
   `osVersion`); the run command and `--config=` from the sample's `package.json`.
 - Resolved: the workflow parses as YAML with `workflow_dispatch` only; `tsc`, ESLint, `npm run lint:lessons` pass.
-- Open: macOS `osVersion: Sequoia` with `playwright-webkit` (the research says WebKit was removed on Ventura and
-  Sonoma; the sample still lists Ventura). If the run refuses it, use a macOS version from BrowserStack's list.
-- Open: that a 1.65.2 client is what BrowserStack wants (the docs say the server version follows the client's).
+- Resolved (run 49123450586): macOS Sequoia `playwright-webkit` and Windows 11 Chrome both ran with the 1.65.2
+  client.
 - Open: trial minutes are few: record in one take.

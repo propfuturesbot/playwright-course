@@ -39,7 +39,22 @@ saucectl run
 gh workflow run lesson-44-1-sauce.yml
 ```
 
-Real result (terminal, Sauce result page, `artifacts/`): TODO: run once secrets are set.
+Real results on 2026-12-13:
+
+- First run 49123453174 failed before any test ran: `SyntaxError: Invalid regular expression: /**/*.spec.ts/gi:
+  Nothing to repeat`. Sauce's Playwright runner builds a RegExp from `testMatch`, so the glob from the YAML
+  reference's example does not work. Fixed: `testMatch: ['.*\.spec\.ts']`.
+- Second run 49123867109 (success):
+
+  ```text
+  INF Suite started. browser=chromium platform="Windows 11" suite="todo on Windows 11 chromium"
+  INF Suite passed. passed=true suite="todo on Windows 11 chromium"
+    ✔    todo on Windows 11 chromium            18s    passed    chromium 153    Windows 11           1
+    ✔    All suites have passed                 19s
+  ```
+
+  The uploaded `sauce-artifacts` held `todo-on-Windows-11-chromium/junit.xml` (1 test, 0 failures), downloaded by
+  `artifacts.download`, one folder per suite.
 
 Local without an account on 2026-12-13: `saucectl --version` prints `saucectl version 0.217.0`;
 `saucectl run --dry-run` stops with "no credentials set", so the config itself is not validated by saucectl yet.
@@ -54,7 +69,7 @@ None.
   (`working-directory`, `region`, `tunnel-name`) from `saucelabs/saucectl-run-action` v4.5.0 `action.yml`.
 - Resolved: `todo.spec.ts` carries `@external`, so the repo's default run skips it; YAML parses; `tsc`, ESLint and
   `npm run lint:lessons` pass.
-- Open: that Sauce's runner accepts a TypeScript config and spec with no `package.json` in `rootDir` (the official
-  examples have one); if it refuses, add a minimal `package.json` with `@playwright/test` 1.63.0 here.
+- Resolved (run 49123867109): Sauce's runner accepted the TypeScript config and spec with no `package.json`.
+- Resolved: `testMatch` is a regular expression for saucectl's Playwright runner, not a glob (first run's error).
 - Open: the YAML reference shows `browserName` both under `params` and directly under the suite; `params` is used.
 - Open: trial is 60 minutes: record in one take.

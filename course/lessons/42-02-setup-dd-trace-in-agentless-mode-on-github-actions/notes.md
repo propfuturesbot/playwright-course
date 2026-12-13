@@ -33,7 +33,17 @@ gh workflow run lesson-42-2-datadog.yml
 npx playwright test -c course/lessons/42-02-setup-dd-trace-in-agentless-mode-on-github-actions/datadog.config.ts
 ```
 
-Real result (GitHub run and the Datadog test runs view): TODO: run once secrets are set.
+Real result on 2026-12-13, GitHub run 49123511746 (success, 56 s), test step:
+
+```text
+Running 3 tests using 1 worker
+  ✓  1 [chromium] › .../orderly.spec.ts:7:1 › Orderly answers on /api/health (38ms)
+  ✓  2 [chromium] › .../orderly.spec.ts:12:1 › a user can sign in and see the dashboard (426ms)
+  ✓  3 [chromium] › .../orderly.spec.ts:24:1 › the order list has rows (341ms)
+  3 passed (4.4s)
+```
+
+The Datadog test runs view (service `orderly-e2e`) is checked in the browser on recording day.
 
 Local run without Datadog on 2026-12-13: `3 passed (570ms)`. The same with
 `NODE_OPTIONS="-r <scratch>/node_modules/dd-trace/ci/init.js"` (dd-trace 6.28.0, no key, no agent, so nothing was
@@ -53,6 +63,6 @@ secrets are set (do not commit the failing version).
   (engines `node >=22`; the workflow uses `lts/*`).
 - Resolved: the workflow parses as YAML and its only trigger is `workflow_dispatch`; `tsc`, ESLint and
   `npm run lint:lessons` pass for this folder.
-- Open: the first real run, the run in Datadog (service `orderly-e2e`, session `orderly-e2e`), and that dd-trace 6
-  instruments Playwright 1.66.0 end to end (docs say ">= 1.38.0").
+- Resolved: the first real run passed with dd-trace 6.28.0 loaded under Playwright 1.66.0 (run 49123511746).
+- Open: look at the run in Datadog (service `orderly-e2e`, session `orderly-e2e`) before recording.
 - Open: alternative the docs offer: `datadog/test-visibility-github-action@v3` (v3.6.1) instead of the env block.

@@ -30,7 +30,16 @@ gh workflow run lesson-43-3-browserstack-local.yml
 BROWSERSTACK_CONFIG_FILE=course/lessons/43-03-browserstack-local-reaching-orderly-on-localhost/browserstack.yml npx browserstack-node-sdk playwright test --config=course/lessons/43-03-browserstack-local-reaching-orderly-on-localhost/bs.config.ts
 ```
 
-Real result (run with the tunnel, dashboard video of local Orderly /login): TODO: run once secrets are set.
+Real result on 2026-12-13, GitHub run 49123875386 (success). Orderly ran on the runner and the Windows 11 Chrome
+session at BrowserStack reached it at `localhost:4100` through BrowserStack Local:
+
+```text
+  ✓  1 [chrome-latest:Windows 11-browserstack] › .../orderly-login.spec.ts:6:1 › the sign-in page of Orderly (3.0s)
+  ✓  2 [chrome-latest:Windows 11-browserstack] › .../orderly-login.spec.ts:13:1 › a seeded user signs in (2.5s)
+  2 passed (15.1s)
+```
+
+The dashboard video of Orderly /login is opened on recording day. The deliberate failure (tunnel off) is not run yet.
 
 Local without BrowserStack on 2026-12-13: `npx playwright test -c .../bs.config.ts`: `2 passed (950ms)`.
 

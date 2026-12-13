@@ -35,7 +35,16 @@ gh workflow run lesson-43-4-browserstack-devices.yml
 BROWSERSTACK_CONFIG_FILE=course/lessons/43-04-real-mobile-browsers-and-parallel-sessions/browserstack.yml npx browserstack-node-sdk playwright test --config=course/lessons/43-04-real-mobile-browsers-and-parallel-sessions/bs.config.ts
 ```
 
-Real result (Android session video, sessions running or queued): TODO: run once secrets are set.
+Real result on 2026-12-13, GitHub run 49123877823 (success). Both platforms signed in to Orderly through the tunnel
+at `bs-local.com:4100`, including the real Samsung Galaxy S22 Ultra:
+
+```text
+  ✓  2 [chrome-latest:Windows 11-browserstack] › .../device.spec.ts:6:1 › a seeded user signs in (2.3s)
+  ✓  1 [chrome-Samsung Galaxy S22 Ultra:12.0-browserstack-mobile] › .../device.spec.ts:6:1 › a seeded user signs in (3.9s)
+  2 passed (42.5s)
+```
+
+Whether the two sessions ran at the same time or one waited is read from the dashboard on recording day.
 
 Local without BrowserStack on 2026-12-13: `bs-local.com` resolved to 127.0.0.1 and
 `npx playwright test -c .../bs.config.ts` gave `1 passed (1.4s)`.
@@ -48,8 +57,7 @@ None.
 
 - Resolved: the Android platform keys from `browserstack.yml.sample` in `browserstack-node-sdk` 1.81.7;
   `parallelsPerPlatform` from the official sample ("3 platforms and parallelsPerPlatform 2 = 6 parallel threads").
-- Open: that Playwright on a real Android device accepts the same test unchanged (the docs show Android Chrome rows;
-  mechanics are not described).
+- Resolved (run 49123877823): the same test ran unchanged on the real Android device.
 - Open: iOS Safari is not in the yml: the outline says no iPhone session is promised unless it runs. Try
   `deviceName: iPhone 15`, `osVersion: 17`, `browserName: safari` once and add it only if it works.
 - Open: how many parallels the trial gives.

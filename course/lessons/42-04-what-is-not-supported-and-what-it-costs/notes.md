@@ -30,7 +30,17 @@ gh workflow run lesson-42-4-datadog-junit.yml
 npx playwright test -c course/lessons/42-04-what-is-not-supported-and-what-it-costs/junit.config.ts
 ```
 
-Real result (GitHub upload step and the JUnit run in Datadog): TODO: run once secrets are set.
+Real result on 2026-12-13, GitHub run 49123700242 (success, 46 s). The upload step:
+
+```text
+Uploading jUnit XML test report file in course/lessons/42-04-what-is-not-supported-and-what-it-costs/test-results/junit.xml
+✅ Uploaded 1 files in 0.388 seconds.
+Syncing git metadata...
+✅ Synced git metadata in 0.456 seconds.
+* View detailed reports on Datadog (they can take a few minutes to become available)
+```
+
+The thinner JUnit run in Datadog (service `orderly-e2e-junit`) is checked in the browser on recording day.
 
 Local on 2026-12-13: `3 passed (540ms)` and `test-results/junit.xml` written in this folder (575 bytes).
 `datadog-ci junit upload --help` (5.30.0) lists `--service`, `--tags`, `--xpath-tag`, `--logs`, `--dry-run`;

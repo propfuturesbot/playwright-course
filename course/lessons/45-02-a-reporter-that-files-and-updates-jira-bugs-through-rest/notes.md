@@ -27,7 +27,13 @@ gh workflow run lesson-45-2-jira-bugs.yml            # first run: "Jira: created
 gh workflow run lesson-45-2-jira-bugs.yml            # second run: "Jira: commented on <KEY>"
 ```
 
-Real result on the owner's Jira site: TODO: run once secrets are set.
+Real results on 2026-12-13 (project `KAN`, a team-managed project):
+
+- Run 49123457820: `Jira not updated: Error: Jira /rest/api/3/issue: HTTP 400`. Fixed in `jira.ts`: the issue
+  type now comes from `GET /rest/api/3/issue/createmeta/KAN/issuetypes` (Bug if the project has it, else Task) and is
+  sent as `issuetype: { id }`; a failed call now prints Jira's error body.
+- Run 49123869788: `1 failed`, `1 passed (12.4s)`, then `Jira: created KAN-4`; the job ends red by design.
+- Run 49124256708 (the same again): `Jira: commented on KAN-4`; the dedupe by label works.
 
 ## Commands on camera
 
@@ -96,8 +102,8 @@ with an empty root and an empty project name, so the title read `Test:  > orders
 - Resolved: the reporter logic was run end to end against a local stand-in that implements those three paths and
   logs each request (results above), including the Basic header.
 - Open (blocking for "Real on screen"): a Jira Free site, project `ORD`, an API token, and two real failing CI
-  runs. In particular `issuetype: { name: 'Bug' }` is not in the OpenAPI examples (they use `{ id }`): confirm it
-  on the real site, or read the id from create metadata. Confirm API tokens work on Jira Free.
+  runs. Resolved on 2026-12-13: the create call with `issuetype: { name: 'Bug' }` gave HTTP 400 on `KAN` (Jira's body
+  was not printed then, so the exact field is not known); with the type id from create metadata it succeeded. Confirm API tokens work on Jira Free.
 - Resolved (2026-12-13): the workflow step is written (above): token as a secret, the other three as variables.
 - Open: the `issue` annotation in `orders.spec.ts` links to `orderly-course.atlassian.net/browse/ORD-12`, a
   stand-in; point it at a real story on the owner's site before recording.
