@@ -364,6 +364,14 @@ class Job:
             parts = [self.out / "part-a.mp4"]
         self.parts = parts
         run(["python3", "tools/join.py", "-o", str(self.film), *map(str, parts)], cwd=VIDEO, log=self.out / "logs" / "join.log")
+        # Joined parts can average 29.9x fps (variable timing from the parts): make the film constant 30 fps.
+        info = probe(self.film)
+        if abs(info["fps"] - 30) >= 0.01:
+            cfr = self.film.with_name(self.film.stem + ".cfr.mp4")
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(self.film), "-vf", "fps=30", "-fps_mode", "cfr", "-c:v", "libx264",
+                 "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(cfr)])
+            cfr.replace(self.film)
+            self.notes.append(f"film re-encoded to constant 30 fps (was {info['fps']:.3f})")
 
     def run_checks(self, has_code):
         film = self.film
