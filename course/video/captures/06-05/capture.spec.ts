@@ -59,17 +59,17 @@ test('6.5 the HTML report of a failed run', async ({ page }) => {
 
   const error = page.locator('.test-error-view').first();
   await d.beat('error', 14, async () => {
-    await d.point(error.getByText('toHaveText(expected) failed'), 2.5);
-    await d.point(error.getByText('Locator:'), 2);
-    await d.point(error.getByText('Expected:'), 2);
-    await d.point(error.getByText('Received:'), 2);
-    await d.point(error.getByText('Timeout:'), 2);
+    await d.pointText(error, 'Error:', 2.5);
+    await d.pointText(error, 'Locator:', 2);
+    await d.pointText(error, 'Expected:', 2);
+    await d.pointText(error, 'Received:', 2);
+    await d.pointText(error, 'Timeout:', 2);
   });
 
   await d.beat('where', 12, async () => {
-    await d.point(error.getByText('Call log:'), 2);
-    await d.point(error.getByText('> 15 |'), 2.5);
-    await d.point(error.getByText(/at .*customers-page\.spec\.ts:15:25/), 2.5);
+    await d.pointText(error, 'Call log:', 2);
+    await d.pointText(error, '> 15 |', 2.5);
+    await d.pointText(error, 'at /', 2.5);
   });
 
   await d.beat('steps', 12, async () => {

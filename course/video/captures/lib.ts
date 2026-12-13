@@ -150,6 +150,32 @@ export class Director {
     await this.pause(rest);
   }
 
+  /** Glide the pointer to a piece of text inside one big block (a <pre> error, a log): to the text itself. */
+  async pointText(scope: Locator, text: string, rest = 1.5) {
+    await scope.scrollIntoViewIfNeeded();
+    const r = await scope.evaluate((el, t) => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const i = n.textContent!.indexOf(t);
+        if (i < 0) continue;
+        const range = document.createRange();
+        range.setStart(n, i);
+        range.setEnd(n, i + Math.min(t.length, 12));
+        const b = range.getBoundingClientRect();
+        return { x: b.x + Math.min(b.width / 2, 40), y: b.y + b.height / 2 };
+      }
+      return null;
+    }, text);
+    if (!r) throw new Error(`text ${JSON.stringify(text)} not found`);
+    await this.page.mouse.move(r.x, r.y, { steps: 25 });
+    await this.page.evaluate(([px, py]) => {
+      (window as any).__capture_xy = [px, py];
+      const d = document.getElementById('__capture_pointer');
+      if (d) Object.assign(d.style, { left: px + 'px', top: py + 'px' });
+    }, [r.x, r.y]);
+    await this.pause(rest);
+  }
+
   async click(target: Locator, rest = 2, opts: { double?: boolean } = {}) {
     await this.point(target, 0.8);
     if (opts.double) await target.dblclick();
