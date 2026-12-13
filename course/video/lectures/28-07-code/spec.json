@@ -1,0 +1,154 @@
+{
+ "lecture": "28-07",
+ "title": "GraphQL requests",
+ "file": "graphql.spec.ts",
+ "code_from": "course/lessons/28-07-graphql-requests/graphql.spec.ts",
+ "voice": "lectures/28-07-code/voice",
+ "narration": "lectures/28-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/28-07/run/run.mp4",
+   "terminal": "lectures/28-07/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 3,
+     "text": "import { gql }",
+     "note": "our small helper"
+    },
+    {
+     "line": 9,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 10,
+   "focus": [
+    3,
+    3
+   ],
+   "method": {
+    "signature": "export async function gql(",
+    "text": "graphql.ts posts the query and its variables as JSON to /api/graphql with the bearer token, and returns the status and the parsed body."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 16,
+     "text": "query Customers($q: String)",
+     "note": "a named query"
+    },
+    {
+     "line": 19,
+     "text": "{ q: 'a' }",
+     "note": "the variables"
+    },
+    {
+     "line": 23,
+     "text": "body.errors",
+     "note": "no errors part"
+    },
+    {
+     "line": 24,
+     "text": "body.data.customers.items",
+     "note": "the data part"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 26,
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 33,
+     "text": "updateCustomerStatus",
+     "note": "a mutation"
+    },
+    {
+     "line": 42,
+     "text": "request.get('/api/customers/cus_002'",
+     "note": "read it by REST"
+    },
+    {
+     "line": 45,
+     "text": "toBe('inactive')",
+     "note": "same data"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 46,
+   "showLines": 61,
+   "marks": [
+    {
+     "line": 52,
+     "text": "nickname",
+     "note": "not a real field"
+    },
+    {
+     "line": 56,
+     "text": "expect(status).toBe(200)",
+     "note": "still two hundred"
+    },
+    {
+     "line": 58,
+     "text": "body.errors[0].message",
+     "note": "the real verdict"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "GraphQL requests",
+   "points": [
+    "One address, the query in the body",
+    "A helper takes the query and variables",
+    "Assert the data part and the errors part",
+    "A 200 can still hide a failed query"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Interview corner: serious API testing"
+  }
+ ]
+}

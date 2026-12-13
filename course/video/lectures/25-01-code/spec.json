@@ -1,0 +1,146 @@
+{
+ "lecture": "25-01",
+ "title": "Service workers",
+ "file": "service-worker.spec.ts",
+ "code_from": "course/lessons/25-01-service-workers/service-worker.spec.ts",
+ "voice": "lectures/25-01-code/voice",
+ "narration": "lectures/25-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/25-01/run/run.mp4",
+   "terminal": "lectures/25-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 3,
+     "text": "Chromium-based browsers",
+     "note": "Chromium only"
+    },
+    {
+     "line": 9,
+     "text": "getRegistration()",
+     "note": "the page's worker"
+    },
+    {
+     "line": 14,
+     "text": "'controllerchange'",
+     "note": "now in control"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 20,
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 25,
+     "text": "context.waitForEvent('serviceworker')",
+     "note": "the worker registers"
+    },
+    {
+     "line": 35,
+     "text": "context.setOffline(true)",
+     "note": "network gone"
+    },
+    {
+     "line": 36,
+     "text": "page.reload()",
+     "note": "served from cache"
+    },
+    {
+     "line": 42,
+     "text": "toHaveCount(9)",
+     "note": "header plus eight"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 44,
+   "showLines": 66,
+   "marks": [
+    {
+     "line": 53,
+     "text": "context.on('request'",
+     "note": "every request"
+    },
+    {
+     "line": 55,
+     "text": "request.serviceWorker()",
+     "note": "who made it"
+    },
+    {
+     "line": 60,
+     "text": "fromServiceWorker()",
+     "note": "answered by the worker"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 66,
+   "showLines": 87,
+   "marks": [
+    {
+     "line": 71,
+     "text": "context.route(",
+     "note": "context, not page"
+    },
+    {
+     "line": 72,
+     "text": "route.request().serviceWorker()",
+     "note": "only the worker's"
+    },
+    {
+     "line": 85,
+     "text": "toHaveCount(2)",
+     "note": "one fake product"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Service workers",
+   "points": [
+    "Chromium-based browsers only",
+    "The serviceworker event comes before control",
+    "Worker requests show up on the context",
+    "serviceWorkers: 'block' when you don't need one"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Testing a Chrome extension"
+  }
+ ]
+}

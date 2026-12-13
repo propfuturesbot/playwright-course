@@ -1,0 +1,146 @@
+{
+ "lecture": "21-08",
+ "title": "WebSocket mocking with routeWebSocket",
+ "file": "live-feed.spec.ts",
+ "code_from": "course/lessons/21-08-websocket-mocking-with-routewebsocket/live-feed.spec.ts",
+ "voice": "lectures/21-08-code/voice",
+ "narration": "lectures/21-08-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/21-08/run/run.mp4",
+   "terminal": "lectures/21-08/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 4,
+     "text": "'**/api/live/orders'",
+     "note": "the feed's address"
+    },
+    {
+     "line": 7,
+     "text": "const testOrders",
+     "note": "orders we control"
+    },
+    {
+     "line": 14,
+     "text": "signIn(page",
+     "note": "signed in first"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 19,
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 22,
+     "text": "page.routeWebSocket(FEED",
+     "note": "before goto"
+    },
+    {
+     "line": 23,
+     "text": "ws.onMessage(",
+     "note": "the page's messages"
+    },
+    {
+     "line": 28,
+     "text": "ws.send(",
+     "note": "our test orders"
+    },
+    {
+     "line": 38,
+     "text": "toHaveCount(3)",
+     "note": "exactly three"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 44,
+   "showLines": 64,
+   "marks": [
+    {
+     "line": 48,
+     "text": "ws.connectToServer()",
+     "note": "the real server"
+    },
+    {
+     "line": 50,
+     "text": "server.onMessage(",
+     "note": "server to page"
+    },
+    {
+     "line": 52,
+     "text": "'Changed'",
+     "note": "change one field"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 64,
+   "showLines": 77,
+   "marks": [
+    {
+     "line": 67,
+     "text": "page.on('websocket'",
+     "note": "just watching"
+    },
+    {
+     "line": 68,
+     "text": "'framereceived'",
+     "note": "each incoming frame"
+    },
+    {
+     "line": 74,
+     "text": "expect.poll(",
+     "note": "until frames arrive"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "WebSocket mocking",
+   "points": [
+    "Route the socket before you navigate",
+    "onMessage hears the page, send answers it",
+    "connectToServer passes the real feed through",
+    "page.on('websocket') only watches"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "When to mock and when not to"
+  }
+ ]
+}

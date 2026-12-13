@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's offline catalog has a service worker. It saves the page and the catalog, so a reload still works without a network. Service workers are supported on Chromium-based browsers only. This helper waits until the worker is active and in control of the page: it reads the registration, and if the worker isn't there yet, it waits for the controller change event."
+  },
+  {
+   "id": "c02",
+   "text": "First test. We start waiting for the service worker event, open the offline page, and get the worker. That event fires before the worker controls the page, so we also wait for control. The catalog came from the network. Now context dot set offline, and reload. The worker answers from its cache: the page says we're offline and shows the saved catalog, a header row plus eight products."
+  },
+  {
+   "id": "c03",
+   "text": "Second test. Context dot on request sees every request, the page's and the worker's. For the catalog call we note who made it: request dot service worker is set only for the worker's own fetch. After a reload, the page's response says from service worker is true, and the list holds one page request and one worker request."
+  },
+  {
+   "id": "c04",
+   "text": "Third test. A route on the context, because the worker's requests don't belong to the page. When the request comes from the service worker, we fulfill it with one fake product; anything else continues. The page fetches its catalog once the worker controls it, so the table shows the header and one row: Test desk."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "All three pass. The catalog loads offline, the page and the worker each made a request, and only the worker's request was mocked."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Service workers are Chromium-based browsers only. The service worker event comes before the worker controls the page, so wait for that. The worker's requests show up on the context. And when you don't need a worker at all, block service workers in the config."
+  },
+  {
+   "id": "c08",
+   "text": "Next, testing a Chrome extension. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

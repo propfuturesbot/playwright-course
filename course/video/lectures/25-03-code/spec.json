@@ -1,0 +1,146 @@
+{
+ "lecture": "25-03",
+ "title": "Passkeys and storage state extras",
+ "file": "passkey.setup.ts",
+ "code_from": "course/lessons/25-03-passkeys-and-storage-state-extras/passkey.setup.ts",
+ "voice": "lectures/25-03-code/voice",
+ "narration": "lectures/25-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/25-03/run/run.mp4",
+   "terminal": "lectures/25-03/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/25-03-passkeys-and-storage-state-extras/passkeys.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/25-03-passkeys-and-storage-state-extras/passkeys.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/25-03-passkeys-and-storage-state-extras/passkeys.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 3,
+     "text": "import { stateFile }",
+     "note": "where state goes"
+    },
+    {
+     "line": 11,
+     "text": "context.credentials.install()",
+     "note": "a virtual authenticator"
+    },
+    {
+     "line": 13,
+     "text": "createWorkspace(request)",
+     "note": "a fresh admin"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 13,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 16,
+     "text": "admin.password",
+     "note": "password first"
+    },
+    {
+     "line": 21,
+     "text": "'Add a passkey'",
+     "note": "register a passkey"
+    },
+    {
+     "line": 23,
+     "text": "/Passkey 1/",
+     "note": "the new row"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 25,
+   "showLines": 38,
+   "marks": [
+    {
+     "line": 27,
+     "text": "context.clearCookies()",
+     "note": "signed out"
+    },
+    {
+     "line": 29,
+     "text": "'Use a passkey'",
+     "note": "no password"
+    },
+    {
+     "line": 32,
+     "text": "context.credentials.get()",
+     "note": "one passkey held"
+    },
+    {
+     "line": 35,
+     "text": "indexedDB: true",
+     "note": "not saved by default"
+    },
+    {
+     "line": 36,
+     "text": "credentials: true",
+     "note": "the passkey too"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 38,
+   "focus": [
+    33,
+    37
+   ],
+   "method": {
+    "signature": "test.use({ storageState: stateFile });",
+    "text": "passkey.test.ts: the first test starts from the saved file, signed in and holding the passkey; the second loads it with context.setStorageState(), clears the cookies, sees the IndexedDB hint and signs in with the restored passkey."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Passkeys and storage state",
+   "points": [
+    "credentials.install() before the page asks",
+    "The authenticator is virtual, not hardware",
+    "indexedDB and credentials only when asked",
+    "setStorageState swaps a context's state"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Component testing with the stories model"
+  }
+ ]
+}

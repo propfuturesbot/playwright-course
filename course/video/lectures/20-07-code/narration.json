@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's demo account totp at orderly dot test has a second factor. After the password it asks for a six-digit code. At the top we import totp, our code generator, and set the file for the saved state. The secret comes from an environment variable, and falls back to Orderly's test secret, which is public test data in its readme. A real project keeps its own in a secret store."
+  },
+  {
+   "id": "c02",
+   "text": "Here's the generator. It uses only node crypto: an HMAC over the current thirty-second step, cut down to six digits. That's exactly what an authenticator app computes from the same secret."
+  },
+  {
+   "id": "c03",
+   "text": "The setup test signs in with the email and password. Now the second step: the authentication code field. We fill it with the current code from our secret, click Verify, wait for the dashboard, and save the storage state. The real login path is tested, with the second factor switched on."
+  },
+  {
+   "id": "c04",
+   "text": "The config runs this setup project first. The chromium project depends on it and loads the saved state, so the dashboard test starts signed in and never sees the code prompt. Passkeys are different: there's nothing to type, so Playwright gives you browser context dot credentials. That's coming up in section twenty-five."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Both pass. The setup signed in with the password and a generated code, and the dashboard test started signed in as the second-factor user."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Don't switch the second factor off in test. Generate the code from the test secret. Sign in once in setup and save the state. And for passkeys, use browser context dot credentials."
+  },
+  {
+   "id": "c08",
+   "text": "Next, the interview corner on authentication. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

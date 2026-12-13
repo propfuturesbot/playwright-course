@@ -1,0 +1,135 @@
+{
+ "lecture": "20-07",
+ "title": "A second factor: TOTP on Orderly, and passkeys in brief",
+ "file": "totp.setup.ts",
+ "code_from": "course/lessons/20-07-a-second-factor-totp-on-orderly-and-passkeys-in-brief/totp.setup.ts",
+ "voice": "lectures/20-07-code/voice",
+ "narration": "lectures/20-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/20-07/run/run.mp4",
+   "terminal": "lectures/20-07/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/20-07-a-second-factor-totp-on-orderly-and-passkeys-in-brief/totp.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/20-07-a-second-factor-totp-on-orderly-and-passkeys-in-brief/totp.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/20-07-a-second-factor-totp-on-orderly-and-passkeys-in-brief/totp.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 3,
+     "text": "import { totp }",
+     "note": "our code generator"
+    },
+    {
+     "line": 7,
+     "text": "playwright/.auth/totp.json",
+     "note": "the saved state"
+    },
+    {
+     "line": 12,
+     "text": "ORDERLY_TOTP_SECRET",
+     "note": "from the environment"
+    },
+    {
+     "line": 13,
+     "text": "'ORDERLYTOTPDEMOSECRETFORTESTS234'",
+     "note": "Orderly's public test secret"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 14,
+   "focus": [
+    3,
+    3
+   ],
+   "method": {
+    "signature": "export function totp(secret: string, now = Date.now()): string {",
+    "text": "totp.ts uses node:crypto only: HMAC-SHA-1 over the current 30-second step, cut to 6 digits, the same code an authenticator app shows."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 14,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 17,
+     "text": "'totp@orderly.test'",
+     "note": "the 2FA account"
+    },
+    {
+     "line": 22,
+     "text": "getByLabel('Authentication code')",
+     "note": "the second step"
+    },
+    {
+     "line": 24,
+     "text": "totp(secret)",
+     "note": "the current code"
+    },
+    {
+     "line": 28,
+     "text": "storageState({ path: authFile })",
+     "note": "save the session"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 29,
+   "focus": [
+    28,
+    28
+   ],
+   "method": {
+    "signature": "dependencies: ['setup'],",
+    "text": "totp.config.ts runs this setup project first and gives the chromium project the saved state, so dashboard.test.ts starts signed in and never sees the code prompt."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "A second factor in tests",
+   "points": [
+    "Don't switch 2FA off in test",
+    "Generate the code from the test secret",
+    "Sign in once in setup, save the state",
+    "Passkeys: browserContext.credentials"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Interview corner: Authentication"
+  }
+ ]
+}

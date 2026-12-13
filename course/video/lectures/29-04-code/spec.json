@@ -1,0 +1,149 @@
+{
+ "lecture": "29-04",
+ "title": "Mocking by GraphQL operation",
+ "file": "graphql-mock.spec.ts",
+ "code_from": "course/lessons/29-04-mocking-by-graphql-operation/graphql-mock.spec.ts",
+ "voice": "lectures/29-04-code/voice",
+ "narration": "lectures/29-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/29-04/run/run.mp4",
+   "terminal": "lectures/29-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 8,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 9,
+     "text": "users.viewer",
+     "note": "signed in as viewer"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 14,
+     "text": "page.route('**/api/graphql'",
+     "note": "one address"
+    },
+    {
+     "line": 15,
+     "text": "postDataJSON()",
+     "note": "read the body"
+    },
+    {
+     "line": 17,
+     "text": "'Customers'",
+     "note": "the one we mock"
+    },
+    {
+     "line": 22,
+     "text": "route.fallback()",
+     "note": "the rest goes on"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 24,
+   "showLines": 40,
+   "marks": [
+    {
+     "line": 26,
+     "text": "'No customers found.'",
+     "note": "the empty state"
+    },
+    {
+     "line": 30,
+     "text": "'60 customers'",
+     "note": "real stats"
+    },
+    {
+     "line": 35,
+     "text": "seen.sort()",
+     "note": "three operations"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 40,
+   "focus": [
+    4,
+    4
+   ],
+   "method": {
+    "signature": "export async function mockOperation(",
+    "text": "mock-operation.ts routes /api/graphql, fulfils the request when its operationName matches and falls back for every other operation."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 40,
+   "showLines": 52,
+   "marks": [
+    {
+     "line": 43,
+     "text": "mockOperation(page, 'Customers'",
+     "note": "one line now"
+    },
+    {
+     "line": 50,
+     "text": "'24 products'",
+     "note": "still real"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Mocking by operation",
+   "points": [
+    "A URL can't pick a GraphQL operation",
+    "Read the operation name from the body",
+    "Fulfill the match, fall back for the rest",
+    "Keep the rule in a small helper"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Choosing the level for a check, with a real speed comparison"
+  }
+ ]
+}

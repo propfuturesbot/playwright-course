@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's GraphQL directory page reads everything through one address, with three named operations. Before each test we make a fresh workspace and sign in as its viewer, so the real numbers are always the seed."
+  },
+  {
+   "id": "c02",
+   "text": "Every operation hits the same URL, so the route matches slash api slash graphql and then reads the body with post data JSON. We note each operation name. If it's Customers, we fulfill it with an empty list. Anything else calls route dot fallback and goes on to the server."
+  },
+  {
+   "id": "c03",
+   "text": "Now the page. The customers table shows its empty state, no customers found, and zero customers found. But the stats are real: sixty customers. And the signed-in user is the real viewer. Exactly three operations went through the route: Customers, Directory Stats and Viewer."
+  },
+  {
+   "id": "c04",
+   "text": "That logic moves into a helper, mock operation. It routes the GraphQL address, fulfils the request when the operation name matches, and falls back for every other operation."
+  },
+  {
+   "id": "c05",
+   "text": "So the second test is one call: mock the Customers operation with an empty list. The empty state shows, and the stats still come from the server: twenty-four products."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "Both pass. The customers query was faked, and every other operation reached the real server."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. A URL pattern can't pick one GraphQL operation. Read the operation name from the request body. Fulfill the one you want, and fall back for the rest. And keep that rule in a small helper."
+  },
+  {
+   "id": "c09",
+   "text": "Next, choosing the level for a check, with a real speed comparison. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

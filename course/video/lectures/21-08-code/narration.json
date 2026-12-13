@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's live orders page opens a WebSocket and shows every incoming order. The server makes them up, so you can't assert on them. Here's the feed's address, three orders we control in the feed's own format, and before each test we sign in as the admin."
+  },
+  {
+   "id": "c02",
+   "text": "The first test calls page dot route WebSocket before going to the page, because only sockets opened after the call are routed. There's no server at all. On message hears what the page sends. When it's the subscribe message, we send back subscribed, and then our three orders. Now the asserts are plain web-first checks: the status says Feed Live, the list has exactly three items, the newest one is order three, and the page says three orders received."
+  },
+  {
+   "id": "c03",
+   "text": "The second test keeps the real feed. Connect to server opens the real connection. Server dot on message gets every message from the server, and we change the customer of each order to Changed before sending it on to the page. Messages from the page still go to the server on their own. Then the first row must say Changed."
+  },
+  {
+   "id": "c04",
+   "text": "The third test doesn't mock anything. Page dot on websocket gives us the socket, and frame received fires for each message from the server. Expect dot poll waits until two frames are in: first subscribed, then a real order."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "All three pass. Three test orders in the list, the real feed with one field changed, and the frames watched without touching them."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Route the socket before you navigate. On message hears the page, and send answers it. Connect to server passes the real feed through, so you can change one message. And page dot on websocket only watches."
+  },
+  {
+   "id": "c08",
+   "text": "Next, when to mock and when not to. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

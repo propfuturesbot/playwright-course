@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly lets a signed-in user add a passkey, and then sign in with it, no email, no password. A test can't touch a fingerprint reader, so the setup starts with context dot credentials dot install. From now on, a virtual authenticator answers the page's passkey requests. It's emulated, not real hardware. Then a fresh workspace, for a fresh admin."
+  },
+  {
+   "id": "c02",
+   "text": "We sign in once with the password and wait for the dashboard. On the passkeys page we click Add a passkey. The virtual authenticator creates it, Orderly's server checks it, and the table shows Passkey one."
+  },
+  {
+   "id": "c03",
+   "text": "Now clear the cookies, so we're signed out. On the passkey sign-in page, click Use a passkey, and we're back on the dashboard with no password at all. Credentials dot get shows the authenticator holds one passkey. Then we save the storage state. IndexedDB isn't saved unless you ask, and Orderly keeps the last passkey account there. Credentials true saves the passkey itself, private key included."
+  },
+  {
+   "id": "c04",
+   "text": "The dependent tests. The first one uses the saved file and starts signed in, holding the passkey. The second loads the same file with set storage state, clears the cookies, sees the last passkey sign-in from IndexedDB, and signs in again with the restored passkey."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "All three pass. The setup added a passkey and signed in with it, and both tests started from the saved state, one signed in, one signing in with the restored passkey."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Install the credentials before the page asks for a passkey. The authenticator is virtual, not real hardware. IndexedDB and passkeys are saved only when you ask. And set storage state swaps a context's state in one call."
+  },
+  {
+   "id": "c08",
+   "text": "Next, component testing with the stories model. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

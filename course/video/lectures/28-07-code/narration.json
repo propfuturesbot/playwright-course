@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly has one GraphQL address next to its REST API, over the same customers. We import a small helper, gql. Before each test we make a fresh workspace and keep its admin token, so the mutation changes nobody else's data."
+  },
+  {
+   "id": "c02",
+   "text": "Here's the helper. It posts to slash api slash graphql with the bearer token, and the data option sends the query and its variables as JSON. It gives back the status and the parsed body."
+  },
+  {
+   "id": "c03",
+   "text": "The first test sends a named query, Customers, with one variable, q, set to a. The status is two hundred, and the errors part is undefined. Then the data part: five items on this page, and more than five in total."
+  },
+  {
+   "id": "c04",
+   "text": "The second test runs a mutation, update customer status, on customer two, and the answer says inactive. Then the REST API reads the same customer, and it's inactive there too. One set of data, two ways in."
+  },
+  {
+   "id": "c05",
+   "text": "The third test asks for nickname, a field that doesn't exist. The status is still two hundred, so a status check alone would pass. The body tells the truth: no data, and the first error says it cannot query field nickname."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "All three pass. The query, the mutation read back through REST, and the invalid query caught by its errors part, not its status."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. GraphQL has one address, and the query travels in the body. A small helper takes the query and the variables. Assert the data part and the errors part. And a two hundred can still hide a failed query."
+  },
+  {
+   "id": "c09",
+   "text": "Next, the interview corner on serious API testing. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
