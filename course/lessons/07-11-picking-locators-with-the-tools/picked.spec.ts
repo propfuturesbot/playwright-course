@@ -19,8 +19,8 @@ test('a picked locator that is good as it is', async ({
 });
 
 test('a picked locator, edited by hand', async ({ page }) => {
-  // Picked: getByRole('cell', { name: 'Copperline Works' })
-  //   .first()
+  // Picked (UI mode and codegen):
+  //   getByText('Copperline Works').first()
   // Two rows have this company; first() hides that. We say
   // which row we mean instead.
   const row = page
