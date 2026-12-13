@@ -1,0 +1,83 @@
+{
+ "lecture": "38-03",
+ "title": "Run less, learn sooner: --last-failed and --only-changed",
+ "file": "last-failed.config.ts",
+ "code_from": "course/lessons/38-03-run-less-learn-sooner-last-failed-and-only-changed/last-failed.config.ts",
+ "voice": "lectures/38-03-code/voice",
+ "narration": "lectures/38-03-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "38-03/"
+  ],
+  "cmd": "npx playwright test --last-failed"
+ },
+ "runs": {
+  "red": {
+   "video": "lectures/38-03/run/run.mp4",
+   "terminal": "lectures/38-03/run/red-terminal.txt",
+   "url": "playwright.dev/docs/test-cli"
+  },
+  "last-failed": {
+   "video": "lectures/38-03/run/run.mp4",
+   "terminal": "lectures/38-03/run/last-failed-terminal.txt",
+   "url": "playwright.dev/docs/test-cli"
+  },
+  "only-changed": {
+   "video": "lectures/38-03/run/run.mp4",
+   "terminal": "lectures/38-03/run/only-changed-terminal.txt",
+   "url": "playwright.dev/docs/test-cli"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 4,
+     "text": "<outputDir>/.last-run.json",
+     "note": "the last-run file"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "red",
+   "beat": "docs-cli"
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "last-failed",
+   "beat": "last-failed"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "only-changed",
+   "beat": "only-changed"
+  },
+  {
+   "id": "c05",
+   "kind": "remember",
+   "heading": "Run less",
+   "points": [
+    "--last-failed reads .last-run.json",
+    "Prove a fix in seconds",
+    "--only-changed: files changed in Git",
+    "On a PR: changed tests first, then all"
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "outro",
+   "next": "A flaky-test policy"
+  }
+ ]
+}

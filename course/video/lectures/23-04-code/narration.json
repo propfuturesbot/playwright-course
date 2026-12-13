@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The lesson config stores unnamed screenshots as WebP. The other test names its snapshot sign-in dot webp, so it's WebP either way."
+  },
+  {
+   "id": "c02",
+   "text": "On this machine there are no baselines yet. Run with no flag, the default mode: both tests fail, a snapshot doesn't exist, writing actual. Run again and both pass. The folder now has two dot webp files."
+  },
+  {
+   "id": "c03",
+   "text": "This is the demo accounts baseline it wrote: a real WebP file."
+  },
+  {
+   "id": "c04",
+   "text": "Delete one baseline and run with update-snapshots equals missing. The missing file is written, and since 1.65 the run passes."
+  },
+  {
+   "id": "c05",
+   "text": "Now an intended design change: the demo accounts in the dark theme, just for this run. With no flag that test fails: pixels are different. Dash u, which means changed, re-generates only that file, and the run passes. This is the new baseline. All passes too."
+  },
+  {
+   "id": "c06",
+   "text": "Undo the change and use none: the test fails, and nothing is written. One more dash u, and the light baseline is back."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. With no flag, a missing snapshot is written and the test fails. Missing writes it and passes. Dash u updates only what changed. All rewrites everything, and none writes nothing."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, aria snapshots. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

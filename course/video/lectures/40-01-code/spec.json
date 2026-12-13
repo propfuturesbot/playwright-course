@@ -1,0 +1,124 @@
+{
+ "lecture": "40-01",
+ "title": "The built-in reporters and when to use each",
+ "file": "reporters.config.ts",
+ "code_from": "course/lessons/40-01-the-built-in-reporters-and-when-to-use-each/reporters.config.ts",
+ "voice": "lectures/40-01-code/voice",
+ "narration": "lectures/40-01-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "40-01/"
+  ],
+  "cmd": "npx playwright test --reporter=list"
+ },
+ "runs": {
+  "list": {
+   "video": "lectures/40-01/run/run.mp4",
+   "terminal": "lectures/40-01/run/list-terminal.txt",
+   "url": "playwright.dev/docs/test-reporters"
+  },
+  "line": {
+   "video": "lectures/40-01/run/run.mp4",
+   "terminal": "lectures/40-01/run/line-terminal.txt",
+   "url": "playwright.dev/docs/test-reporters"
+  },
+  "dot": {
+   "video": "lectures/40-01/run/run.mp4",
+   "terminal": "lectures/40-01/run/dot-terminal.txt",
+   "url": "playwright.dev/docs/test-reporters"
+  },
+  "failures": {
+   "video": "lectures/40-01/run/run.mp4",
+   "terminal": "lectures/40-01/run/failures-terminal.txt",
+   "url": "playwright.dev/docs/test-reporters"
+  },
+  "html": {
+   "video": "lectures/40-01/run/run.mp4",
+   "terminal": "lectures/40-01/run/html-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 5,
+     "text": "retries: 1",
+     "note": "one retry"
+    },
+    {
+     "line": 7,
+     "text": "process.env.CI ? 'dot' : 'list'",
+     "note": "dot on CI, list locally"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "list",
+   "beat": "docs-list"
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "line",
+   "beat": "docs-line"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "dot",
+   "beat": "docs-dot"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "failures",
+   "beat": "docs-failures"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "html",
+   "beat": "docs-html"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "html",
+   "beat": "report",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "html",
+   "beat": "report-test",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Five built-in reporters",
+   "points": [
+    "list: a line per attempt, the local default",
+    "line: one counter, failures as they happen",
+    "dot: a character per attempt, the CI default",
+    "failures: only what failed",
+    "html: a report for people"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Several reporters at once, add-reporter, and onlyFailures"
+  }
+ ]
+}

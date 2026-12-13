@@ -72,6 +72,45 @@ export async function serve(cmd: string, urlRe = /(http:\/\/(?:localhost|127\.0\
   };
 }
 
+/** Start a command that keeps running (a paused test), wait until its output matches `until`, then stop it. */
+export async function shUntil(cmd: string, until: RegExp, timeoutMs = 120_000) {
+  const p = spawn('bash', ['-c', `exec ${cmd}`], { cwd: REPO, env: plainEnv(), detached: true });
+  let out = '';
+  p.stdout.on('data', (d) => (out += d));
+  p.stderr.on('data', (d) => (out += d));
+  const deadline = Date.now() + timeoutMs;
+  while (!until.test(out) && p.exitCode === null && Date.now() < deadline) await new Promise((r) => setTimeout(r, 200));
+  await new Promise((r) => setTimeout(r, 500));
+  try {
+    process.kill(-p.pid!, 'SIGINT');
+  } catch {}
+  await new Promise((r) => setTimeout(r, 1500));
+  try {
+    process.kill(-p.pid!, 'SIGKILL');
+  } catch {}
+  if (!until.test(out)) throw new Error(`${cmd} never printed ${until}:\n${out}`);
+  return `${cmd}\n${out.replace(/\s+$/, '')}\n^C\n`;
+}
+
+/** Edit a lesson file for one run only (the lesson's "Deliberate failure"), always putting it back. */
+export function withEdit<T>(file: string, old: string, neu: string, fn: () => T): T {
+  const abs = path.join(REPO, file);
+  const original = fs.readFileSync(abs, 'utf8');
+  if (original.split(old).length !== 2) throw new Error(`${file} no longer has ${JSON.stringify(old)} exactly once`);
+  const restore = () => fs.writeFileSync(abs, original);
+  fs.writeFileSync(abs, original.replace(old, neu));
+  let r: T;
+  try {
+    r = fn();
+  } catch (e) {
+    restore();
+    throw e;
+  }
+  if (r instanceof Promise) return r.finally(restore) as T;
+  restore();
+  return r;
+}
+
 /** Write one terminal pane's text: the first line is the command typed; later commands start with "$ ". */
 export function terminal(id: string, name: string, ...parts: string[]) {
   const text = parts.map((t, i) => (i === 0 ? t : `\n$ ${t}`)).join('');
@@ -158,6 +197,9 @@ export class Director {
       for (let n = walker.nextNode(); n; n = walker.nextNode()) {
         const i = n.textContent!.indexOf(t);
         if (i < 0) continue;
+        const host = n.parentElement!;
+        const hb = host.getBoundingClientRect();
+        if (hb.top < 60 || hb.bottom > window.innerHeight - 40) host.scrollIntoView({ block: 'center' });
         const range = document.createRange();
         range.setStart(n, i);
         range.setEnd(n, i + Math.min(t.length, 12));
@@ -176,11 +218,30 @@ export class Director {
     await this.pause(rest);
   }
 
+  /** Click where the pointer is after gliding there (for pickers and overlays that take the click themselves). */
+  async tap(target: Locator, rest = 2) {
+    await this.point(target, 0.8);
+    await this.page.mouse.click(this.x, this.y);
+    await this.pause(rest);
+  }
+
   async click(target: Locator, rest = 2, opts: { double?: boolean } = {}) {
     await this.point(target, 0.8);
     if (opts.double) await target.dblclick();
     else await target.click();
     await this.pause(rest);
+  }
+
+  /** A documentation page (real, from the outline's Docs), with one heading brought to the top and pointed at. */
+  async docs(url: string, heading: string | RegExp, rest = 2) {
+    if (this.page.url().split('#')[0] !== url) {
+      await this.page.goto(url);
+      await this.page.waitForLoadState('networkidle').catch(() => {});
+    }
+    const h = this.page.locator('article').getByRole('heading', { name: heading }).first();
+    await h.evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+    await this.pause(1.2);
+    await this.point(h, rest);
   }
 
   /** Scroll the page under the pointer, slowly. */

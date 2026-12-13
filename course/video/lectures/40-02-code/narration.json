@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "This config has two reporters in an array: failures for the terminal, and html, written to playwright-report next to the config, for people."
+  },
+  {
+   "id": "c02",
+   "text": "Run it as configured. The terminal gets the failures reporter's output, and the lesson folder now has a playwright-report folder. The docs call this multiple reporters."
+  },
+  {
+   "id": "c03",
+   "text": "Now add reporter equals dot on the command line. The dots print, and the folder listing has no playwright-report any more. The reporter flag replaced the whole configured list."
+  },
+  {
+   "id": "c04",
+   "text": "Add-reporter is different: it adds json on top. The failures output is back, playwright-report is written again, and results dot json is there too. The full report lists all five tests."
+  },
+  {
+   "id": "c05",
+   "text": "Now onlyFailures. The second config is the same run, with onlyFailures true on the html reporter, written to failures-report. The docs: only tests with unexpected outcomes, and flaky ones. du shows the two folder sizes; on five tests, they're about the same."
+  },
+  {
+   "id": "c06",
+   "text": "And the failures-only report: two tests, the failed one and the flaky one. The three passes are not in it."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Put several reporters in an array, one per audience. The reporter flag replaces that whole list; add-reporter keeps it and adds one. And onlyFailures keeps only the failed and flaky tests."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, JUnit and JSON. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

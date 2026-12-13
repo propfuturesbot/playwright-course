@@ -1,0 +1,103 @@
+{
+ "lecture": "38-02",
+ "title": "Downloading and reading a CI trace",
+ "file": "dashboard.red.ts",
+ "code_from": "course/lessons/38-02-downloading-and-reading-a-ci-trace/dashboard.red.ts",
+ "voice": "lectures/38-02-code/voice",
+ "narration": "lectures/38-02-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "38-02/"
+  ],
+  "cmd": "npx playwright show-report"
+ },
+ "runs": {
+  "report": {
+   "video": "lectures/38-02/run/run.mp4",
+   "terminal": "lectures/38-02/run/report-terminal.txt"
+  },
+  "trace": {
+   "video": "lectures/38-02/run/run.mp4",
+   "terminal": "lectures/38-02/run/trace-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 13,
+     "text": "page.getByTestId('report-status')",
+     "note": "the status badge"
+    },
+    {
+     "line": 14,
+     "text": "await status.textContent()",
+     "note": "read once, not retried"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "report",
+   "beat": "report"
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "report",
+   "beat": "report-trace",
+   "continue": true
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "report",
+   "beat": "snapshots",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "report",
+   "beat": "network",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "trace",
+   "beat": "show-trace"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "trace",
+   "beat": "tpd",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Reading a CI trace",
+   "points": [
+    "Get the report artifact from the run",
+    "Open the trace of the retry",
+    "Snapshots: what the page showed",
+    "Network: what hadn't arrived yet"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Run less, learn sooner: --last-failed and --only-changed"
+  }
+ ]
+}

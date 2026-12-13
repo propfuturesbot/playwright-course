@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The lesson's config. One retry, and the reporter line is the docs' own idiom: dot on CI, list everywhere else. To try each reporter we don't edit this line every time: the reporter flag on the command line replaces it. With REPORTER_DEMO set, the spec adds one test that fails and one that fails only on its first try."
+  },
+  {
+   "id": "c02",
+   "text": "First, list. One line per test attempt: a tick for a pass, a cross for a failure, and the retries get their own lines. Then the errors at the end. The docs call list the default, except on CI."
+  },
+  {
+   "id": "c03",
+   "text": "Line. A counter, one of five, two of five, with the test it's on, and each failure printed as soon as it happens."
+  },
+  {
+   "id": "c04",
+   "text": "Dot. One character per attempt: three dots for the passes, a cross for an attempt that will be retried, F for the final failure, and plus-minus for the test that passed on retry. The docs' table lists every character."
+  },
+  {
+   "id": "c05",
+   "text": "Failures. No progress lines at all: only the failures, and the passes on retry, as they happen, then the summary."
+  },
+  {
+   "id": "c06",
+   "text": "And html. With a failure it would open the report by itself, so this run sets PLAYWRIGHT_HTML_OPEN to never, then show-report serves it."
+  },
+  {
+   "id": "c07",
+   "text": "The same run in the report: five tests, three passed, one failed, one flaky."
+  },
+  {
+   "id": "c08",
+   "text": "Open the failure: open orders count, a Run and a Retry tab, and the error. Expected the substring seventeen, received sixteen."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. List prints a line per attempt and is the local default. Line is one counter. Dot is a character per attempt and the CI default. Failures prints only what failed. And html writes a report for people."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, several reporters at once. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

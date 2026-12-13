@@ -1,0 +1,108 @@
+{
+ "lecture": "07-11",
+ "title": "Picking locators with the tools",
+ "file": "picked.spec.ts",
+ "code_from": "course/lessons/07-11-picking-locators-with-the-tools/picked.spec.ts",
+ "voice": "lectures/07-11-code/voice",
+ "narration": "lectures/07-11-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "07-11/"
+  ],
+  "cmd": "npx playwright test --ui"
+ },
+ "runs": {
+  "ui": {
+   "video": "lectures/07-11/run/run.mp4",
+   "terminal": "lectures/07-11/run/ui-terminal.txt",
+   "url": "localhost:9325"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 15,
+     "text": "getByRole('button', { name: 'Export CSV' })",
+     "note": "as the tool picked it"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 19,
+   "showLines": 32,
+   "marks": [
+    {
+     "line": 23,
+     "text": ".first()",
+     "note": "hides two matches"
+    },
+    {
+     "line": 28,
+     "text": "filter({ hasText: 'Blake Birch' })",
+     "note": "says which row"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "ui",
+   "beat": "ui"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "ui",
+   "beat": "pick-button",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "ui",
+   "beat": "pick-cell",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "ui",
+   "beat": "playground",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "ui",
+   "beat": "filtered",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Picking locators",
+   "points": [
+    "Pick locator gives role-based locators",
+    "The playground shows matches live",
+    "Two matches? Narrow it, don't use first()",
+    "Pick, then edit"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Interview corner: Locators"
+  }
+ ]
+}

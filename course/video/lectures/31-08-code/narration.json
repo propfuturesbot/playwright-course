@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "This is the lab three test after its fix: pin today with the clock, then expect ORD-1033 to say Due in three days. For this lecture we take the clock line out again, and read the failure the way a coding agent would: with text only."
+  },
+  {
+   "id": "c02",
+   "text": "Dash dash debug equals cli. The test pauses at the start, and prints the command an agent runs to attach to it. Release 1.59 added these agent tools."
+  },
+  {
+   "id": "c03",
+   "text": "Now run it with trace on. It fails. npx playwright trace open extracts the trace and prints its summary, and trace actions lists every step, with the failed expect marked."
+  },
+  {
+   "id": "c04",
+   "text": "Trace errors prints the error. Trace snapshot, with that action's number and phase after, prints the page as text, and the ORD-1033 row says overdue, not due in three days: today wasn't pinned. Then close cleans up."
+  },
+  {
+   "id": "c05",
+   "text": "Put the clock line back, and it passes."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Debug equals cli pauses the test and prints how to attach. Trace open, actions and errors read a trace in the terminal. Trace snapshot prints the page as text. And close when you're done."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, more on debugging. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

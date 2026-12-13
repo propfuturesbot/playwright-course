@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Two tests on the customers page. The first keeps a picked locator as it is: the Export CSV button by its role and name."
+  },
+  {
+   "id": "c02",
+   "text": "The second shows why you still edit. The company cell Copperline Works appears in two rows, and a picked locator adds dot first to hide that. We name the row instead, with filter has-text Blake Birch."
+  },
+  {
+   "id": "c03",
+   "text": "Open them in UI mode with ui-port, and run both. They pass."
+  },
+  {
+   "id": "c04",
+   "text": "Turn on Pick locator, and hover the page's snapshot. Click the Export CSV button, and the Locator box shows getByRole button, name Export CSV. The same locator as in our test."
+  },
+  {
+   "id": "c05",
+   "text": "Pick again, this time Copperline Works in Blake Birch's row. The Locator box shows what the tool chose for that cell."
+  },
+  {
+   "id": "c06",
+   "text": "The Locator box is also a playground. Type getByRole cell, name Copperline Works, and the snapshot highlights the match and says one of two: two rows have that company."
+  },
+  {
+   "id": "c07",
+   "text": "Now the edited version: the row filtered by Blake Birch, then the cell. One match, the cell we meant."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Pick locator gives you a role-based locator to start from. The playground shows its matches live. If it matches two, narrow it with filter instead of first. Pick, then edit."
+  },
+  {
+   "id": "c09",
+   "text": "Next up, the locators interview corner. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A plain config. The comment says the part that matters: after every run, the failures are listed in the last-run file, in the output folder, and last-failed reads that file."
+  },
+  {
+   "id": "c02",
+   "text": "Three tests in orders dot spec are broken, just for this run. Five tests: two pass, three fail. The last-run file says status failed, and lists the three failed tests by id."
+  },
+  {
+   "id": "c03",
+   "text": "After the fix, run with last-failed. Only those three run, and they pass. Run it again: nothing failed last time, so there's nothing to run: No tests found."
+  },
+  {
+   "id": "c04",
+   "text": "Only-changed runs the test files that changed in Git. Git status shows customers dot spec modified and not committed, and only its two tests run. On a pull request you'd pass a base, like origin slash main."
+  },
+  {
+   "id": "c05",
+   "text": "So, remember. Last-failed reruns what failed, from the last-run file, so you prove a fix in seconds. Only-changed runs what changed in Git. On a pull request, run the changed tests first, then the full suite."
+  },
+  {
+   "id": "c06",
+   "text": "Next up, a flaky-test policy. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

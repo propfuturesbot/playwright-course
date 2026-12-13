@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The trace option lives in use. The short form is just a mode. This is the object form: the mode, retain-on-failure, and what to record, snapshots and screenshots. The test is flaky on purpose: its first attempt meets Orderly's fault switch, and it has two retries."
+  },
+  {
+   "id": "c02",
+   "text": "The docs' table assumes two retries. Run with trace on: the first attempt fails, the retry passes, one flaky. Find counts the trace files: two, the first run and the retry. That's the table's row for on."
+  },
+  {
+   "id": "c03",
+   "text": "Retain-on-failure: one trace, the failed first attempt. The passing retry's trace was thrown away."
+  },
+  {
+   "id": "c04",
+   "text": "On-first-retry: one trace again, but this time it's the retry's. The first attempt recorded nothing."
+  },
+  {
+   "id": "c05",
+   "text": "Now the trap. Set retries to zero, just for this run, and use on-first-retry. The test fails, and find counts zero traces. With no retries there's no first retry, so nothing is recorded. If you have no retries, off and on-first-retry behave the same."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. On records every run and is performance heavy. Retain-on-failure keeps only the failed runs. On-first-retry records only the first retry, so with no retries you get no trace at all."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the anatomy of a trace. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

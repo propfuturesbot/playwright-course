@@ -1,0 +1,109 @@
+{
+ "lecture": "40-02",
+ "title": "Several reporters at once, --add-reporter, and onlyFailures",
+ "file": "reporters.config.ts",
+ "code_from": "course/lessons/40-02-several-reporters-at-once-add-reporter-and-onlyfailures/reporters.config.ts",
+ "voice": "lectures/40-02-code/voice",
+ "narration": "lectures/40-02-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "40-02/"
+  ],
+  "cmd": "npx playwright test -c reporters.config.ts"
+ },
+ "runs": {
+  "configured": {
+   "video": "lectures/40-02/run/run.mp4",
+   "terminal": "lectures/40-02/run/configured-terminal.txt",
+   "url": "playwright.dev/docs/test-reporters"
+  },
+  "dot": {
+   "video": "lectures/40-02/run/run.mp4",
+   "terminal": "lectures/40-02/run/dot-terminal.txt",
+   "url": "playwright.dev/docs/test-cli"
+  },
+  "add": {
+   "video": "lectures/40-02/run/run.mp4",
+   "terminal": "lectures/40-02/run/add-terminal.txt"
+  },
+  "only": {
+   "video": "lectures/40-02/run/run.mp4",
+   "terminal": "lectures/40-02/run/only-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 7,
+     "text": "reporter: [",
+     "note": "a list of reporters"
+    },
+    {
+     "line": 8,
+     "text": "['failures']",
+     "note": "for the terminal"
+    },
+    {
+     "line": 9,
+     "text": "outputFolder: 'playwright-report'",
+     "note": "html, for people"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "configured",
+   "beat": "docs-multiple"
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "dot",
+   "beat": "docs-replace"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "add",
+   "beat": "full-report"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "only",
+   "beat": "docs-only"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "only",
+   "beat": "only-report",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Several reporters",
+   "points": [
+    "An array in the config: one per audience",
+    "--reporter replaces the whole list",
+    "--add-reporter keeps it and adds one",
+    "onlyFailures: failed and flaky only"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "JUnit and JSON: output for other tools"
+  }
+ ]
+}

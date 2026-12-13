@@ -1,0 +1,99 @@
+{
+ "lecture": "40-03",
+ "title": "JUnit and JSON: output for other tools",
+ "file": "tools.config.ts",
+ "code_from": "course/lessons/40-03-junit-and-json-output-for-other-tools/tools.config.ts",
+ "voice": "lectures/40-03-code/voice",
+ "narration": "lectures/40-03-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "40-03/"
+  ],
+  "cmd": "npx playwright test -c tools.config.ts"
+ },
+ "runs": {
+  "run": {
+   "video": "lectures/40-03/run/run.mp4",
+   "terminal": "lectures/40-03/run/run-terminal.txt"
+  },
+  "slowest": {
+   "video": "lectures/40-03/run/run.mp4",
+   "terminal": "lectures/40-03/run/slowest-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 35,
+   "marks": [
+    {
+     "line": 9,
+     "text": "['junit', {",
+     "note": "for CI systems"
+    },
+    {
+     "line": 12,
+     "text": "includeProjectInTestName: true",
+     "note": "project in each name"
+    },
+    {
+     "line": 15,
+     "text": "outputFile: 'test-results/results.json'",
+     "note": "everything, as JSON"
+    },
+    {
+     "line": 21,
+     "text": "chromium-hidpi",
+     "note": "a second project"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "run",
+   "beat": "docs-junit"
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "run",
+   "beat": "xml",
+   "continue": true
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "run",
+   "beat": "xml-hidpi",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "slowest",
+   "beat": "json"
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Output for other tools",
+   "points": [
+    "junit: outputFile, one testsuite per project",
+    "includeProjectInTestName tells projects apart",
+    "A retried test is one testcase",
+    "json: everything, for your own scripts"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Writing a custom reporter with the Reporter API"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Three reporters: list for us, JUnit written to test-results slash junit dot xml, with the project put into every test name, and JSON written next to it. Two projects, chromium and chromium-hidpi, and one retry."
+  },
+  {
+   "id": "c02",
+   "text": "Run it. Ten tests, five per project, with the demo failure and the flaky test on both. The test-results folder now holds junit dot xml and results dot json. The docs' JUnit reporter section lists its options."
+  },
+  {
+   "id": "c03",
+   "text": "Here's the real junit dot xml. One testsuite per project. Each testcase name starts with its project in brackets: chromium, dashboard shows sixty customers. The failing test is one testcase, and its failure text includes Retry number one."
+  },
+  {
+   "id": "c04",
+   "text": "The second suite is the same tests for chromium-hidpi, so the two can be told apart."
+  },
+  {
+   "id": "c05",
+   "text": "The JSON file has everything, including each result's duration. The ten-line script reads it with the JSONReport types and prints the five slowest attempts: the failing test's attempts, about five seconds each, the expect timeout."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. JUnit writes one testsuite per project; includeProjectInTestName tells them apart, and a retried test is still one testcase. JSON has everything, ready for your own scripts."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, a custom reporter. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

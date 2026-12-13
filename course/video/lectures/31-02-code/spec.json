@@ -1,0 +1,104 @@
+{
+ "lecture": "31-02",
+ "title": "Trace modes: all seven and where to use each",
+ "file": "trace-modes.config.ts",
+ "code_from": "course/lessons/31-02-trace-modes-all-seven-and-where-to-use-each/trace-modes.config.ts",
+ "voice": "lectures/31-02-code/voice",
+ "narration": "lectures/31-02-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "31-02/"
+  ],
+  "cmd": "npx playwright test --trace on"
+ },
+ "runs": {
+  "on": {
+   "video": "lectures/31-02/run/run.mp4",
+   "terminal": "lectures/31-02/run/on-terminal.txt",
+   "url": "playwright.dev/docs/test-use-options"
+  },
+  "retain": {
+   "video": "lectures/31-02/run/run.mp4",
+   "terminal": "lectures/31-02/run/retain-terminal.txt",
+   "url": "playwright.dev/docs/test-use-options"
+  },
+  "first-retry": {
+   "video": "lectures/31-02/run/run.mp4",
+   "terminal": "lectures/31-02/run/first-retry-terminal.txt",
+   "url": "playwright.dev/docs/test-use-options"
+  },
+  "trap": {
+   "video": "lectures/31-02/run/run.mp4",
+   "terminal": "lectures/31-02/run/trap-terminal.txt",
+   "url": "playwright.dev/docs/test-use-options"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 11,
+     "text": "trace: {",
+     "note": "the object form"
+    },
+    {
+     "line": 12,
+     "text": "mode: 'retain-on-failure'",
+     "note": "which runs keep one"
+    },
+    {
+     "line": 13,
+     "text": "snapshots: true",
+     "note": "what to record"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "on",
+   "beat": "table"
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "retain",
+   "beat": "retain"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "first-retry",
+   "beat": "first-retry"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "trap",
+   "beat": "trap"
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Trace modes",
+   "points": [
+    "on: every run, performance heavy",
+    "retain-on-failure: only failed runs",
+    "on-first-retry: only the first retry",
+    "No retries + on-first-retry = no trace"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Anatomy of a trace"
+  }
+ ]
+}

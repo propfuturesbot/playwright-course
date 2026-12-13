@@ -1,0 +1,97 @@
+{
+ "lecture": "23-04",
+ "title": "WebP and the --update-snapshots modes",
+ "file": "webp.config.ts",
+ "code_from": "course/lessons/23-04-webp-and-the-update-snapshots-modes/webp.config.ts",
+ "voice": "lectures/23-04-code/voice",
+ "narration": "lectures/23-04-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "23-04/"
+  ],
+  "cmd": "npx playwright test --update-snapshots"
+ },
+ "runs": {
+  "default": {
+   "video": "lectures/23-04/run/run.mp4",
+   "terminal": "lectures/23-04/run/default-terminal.txt"
+  },
+  "missing": {
+   "video": "lectures/23-04/run/run.mp4",
+   "terminal": "lectures/23-04/run/missing-terminal.txt"
+  },
+  "changed": {
+   "video": "lectures/23-04/run/run.mp4",
+   "terminal": "lectures/23-04/run/changed-terminal.txt"
+  },
+  "none": {
+   "video": "lectures/23-04/run/run.mp4",
+   "terminal": "lectures/23-04/run/none-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 7,
+     "text": "type: 'webp'",
+     "note": "unnamed ones as WebP"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "default",
+   "beat": "docs"
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "default",
+   "beat": "light",
+   "continue": true
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "missing",
+   "beat": "docs-missing"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "changed",
+   "beat": "dark"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "none",
+   "beat": "light-again"
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Updating snapshots",
+   "points": [
+    "default: missing written, test fails",
+    "missing: written, test passes",
+    "-u (changed): only what changed",
+    "all / none: everything / nothing"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Aria snapshots: asserting the accessibility tree"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "lecture": "31-08",
+ "title": "Traces and debugging for agents: --debug=cli and npx playwright trace",
+ "file": "due-label.spec.ts",
+ "code_from": "course/lessons/31-08-traces-and-debugging-for-agents-debug-cli-and-npx-playwright-trace/due-label.spec.ts",
+ "voice": "lectures/31-08-code/voice",
+ "narration": "lectures/31-08-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "31-08/"
+  ],
+  "cmd": "npx playwright test --debug=cli"
+ },
+ "runs": {
+  "debug": {
+   "video": "lectures/31-08/run/run.mp4",
+   "terminal": "lectures/31-08/run/debug-terminal.txt",
+   "url": "playwright.dev/docs/release-notes"
+  },
+  "trace": {
+   "video": "lectures/31-08/run/run.mp4",
+   "terminal": "lectures/31-08/run/trace-terminal.txt",
+   "url": "playwright.dev/docs/test-cli"
+  },
+  "errors": {
+   "video": "lectures/31-08/run/run.mp4",
+   "terminal": "lectures/31-08/run/errors-terminal.txt",
+   "url": "playwright.dev/docs/test-cli"
+  },
+  "fixed": {
+   "video": "lectures/31-08/run/run.mp4",
+   "terminal": "lectures/31-08/run/fixed-terminal.txt",
+   "url": "playwright.dev/docs/release-notes"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 18,
+   "marks": [
+    {
+     "line": 11,
+     "text": "page.clock.setFixedTime",
+     "note": "pin today"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "debug",
+   "beat": "notes-159"
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "trace",
+   "beat": "cli"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "errors",
+   "beat": "trace-cli"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "fixed",
+   "beat": "fixed"
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Debugging with text tools",
+   "points": [
+    "--debug=cli: paused, with an attach command",
+    "trace open, actions, errors",
+    "trace snapshot: the page as text",
+    "trace close when done"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: debugging and traces"
+  }
+ ]
+}

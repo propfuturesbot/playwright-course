@@ -13,9 +13,12 @@ the HTML report.
 ## Commands on camera
 
 ```sh
-npx playwright test customers-page.spec.ts
+npx playwright test course/lessons/06-05-the-html-report-and-reading-a-failure-message
 npx playwright show-report
 ```
+
+The lesson folder, not the bare file name: `npx playwright test customers-page.spec.ts` now also runs
+`course/lessons/33-06-…/customers-page.spec.ts` (3 tests instead of 1). Checked on 2026-12-13.
 
 Real result of the committed file on 2026-12-10: `1 passed`. `npm run report` is the same as the second command.
 

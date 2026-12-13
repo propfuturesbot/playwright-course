@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The red test signs in, opens the dashboard, reads the report status badge once with textContent, and expects Report status Ready. The config uses the course's CI settings: one retry, a trace on the first retry, and an HTML report. The GitHub run page and the artifact download aren't shown here; this is the same run, locally."
+  },
+  {
+   "id": "c02",
+   "text": "Run it. Both attempts fail: expected Ready, received Running. Only the retry kept a trace. In the report, open the test and its Retry tab."
+  },
+  {
+   "id": "c03",
+   "text": "Its trace opens from the report. The actions: the sign-in POST, Navigate to the dashboard, and the failed expect toBe."
+  },
+  {
+   "id": "c04",
+   "text": "Before and After show the dashboard while the sales report is still loading, with the badge on Running. Errors says it: expected Ready, received Running."
+  },
+  {
+   "id": "c05",
+   "text": "And Network shows why. The request for the sales report has no response: its status is canceled, because it was still loading when the test ended."
+  },
+  {
+   "id": "c06",
+   "text": "The same zip with npx playwright show-trace: the same viewer."
+  },
+  {
+   "id": "c07",
+   "text": "Or trace dot playwright dot dev, which opens it in your browser and sends it nowhere: Select file, the zip, and the same failed expect."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Download the report from the CI run and open the retry's trace. The snapshots show what the page looked like, and Network shows what hadn't arrived yet. Here the fix is a web-first assertion that waits for Ready."
+  },
+  {
+   "id": "c09",
+   "text": "Next up, running less with last-failed and only-changed. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
