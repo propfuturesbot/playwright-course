@@ -1,0 +1,134 @@
+{
+ "lecture": "37-01",
+ "title": "Workers versus shards",
+ "file": "workers.config.ts",
+ "code_from": "course/lessons/37-01-workers-versus-shards/workers.config.ts",
+ "voice": "lectures/37-01-code/voice",
+ "narration": "lectures/37-01-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "37-01/"
+  ],
+  "cmd": "WORKERS=2 npx playwright test -c course/lessons/37-01-workers-versus-shards/workers.config.ts"
+ },
+ "runs": {
+  "local": {
+   "video": "lectures/37-01/run/run.mp4",
+   "terminal": "lectures/37-01/run/local-terminal.txt"
+  },
+  "ci": {
+   "video": "lectures/37-01/run/run.mp4",
+   "terminal": "lectures/37-01/run/ci-terminal.txt",
+   "url": "github.com/propfuturesbot/playwright-course/actions/runs/49131710368"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 8,
+     "text": "fullyParallel: true",
+     "note": "single tests, not files"
+    },
+    {
+     "line": 11,
+     "text": "process.env.WORKERS ?",
+     "note": "override to compare"
+    },
+    {
+     "line": 11,
+     "text": "process.env.CI ? 1",
+     "note": "one worker on CI"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 11,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 14,
+     "text": "webServer: {",
+     "note": "starts Orderly"
+    },
+    {
+     "line": 22,
+     "text": "reuseExistingServer: !process.env.CI",
+     "note": "reuse it locally"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "local",
+   "beat": "workers"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "local",
+   "beat": "ci-advice",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "local",
+   "beat": "shards",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "method",
+   "showLines": 24,
+   "focus": [
+    9,
+    11
+   ],
+   "method": {
+    "signature": "workers-vs-shards.yml",
+    "text": "The lesson workflow runs the suite twice: one job on one runner with two workers, and a matrix of two shard jobs, shard index one and two out of two, each on its own runner with one worker."
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "ci",
+   "beat": "jobs",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Workers versus shards",
+   "points": [
+    "A worker is a process on one machine",
+    "Workers share that machine's processor and memory",
+    "A shard is a slice of the suite, on its own machine",
+    "Docs: one worker on CI, shards for wider parallelism"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Shard and how balancing works"
+  }
+ ]
+}

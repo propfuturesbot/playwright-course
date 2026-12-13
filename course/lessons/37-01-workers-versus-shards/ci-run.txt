@@ -1,0 +1,22 @@
+gh run view 49131710368
+
+✓ main Lesson 37.1: workers versus shards · 49131710368
+Triggered via workflow_dispatch about 1 minute ago
+
+JOBS
+✓ shards (2, 2) in 51s (ID 151136090571)
+✓ shards (1, 2) in 42s (ID 151136090855)
+✓ one-runner in 35s (ID 151136091012)
+
+For more information about a job, try: gh run view --job=<job-id>
+View this run on GitHub: https://github.com/propfuturesbot/playwright-course/actions/runs/49131710368
+
+$ gh run view 49131710368 --log | grep -E 'Running [0-9]+ tests|passed \(|skipped$' | awk -F'	' '{sub(/^[^ ]+ /, "", $3); print $1 ": " $3}'
+shards (2, 2): Running 6 tests using 1 worker, shard 2 of 2
+shards (2, 2):   1 skipped
+shards (2, 2):   5 passed (6.7s)
+shards (1, 2): Running 5 tests using 1 worker, shard 1 of 2
+shards (1, 2):   5 passed (3.3s)
+one-runner: Running 11 tests using 2 workers
+one-runner:   1 skipped
+one-runner:   10 passed (6.1s)

@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's the config for this lesson. It runs the section's Orderly suite from lecture thirty-seven point two. Fully parallel is on, so single tests, not whole files, go out to the workers. And here's the workers line. Workers are processes on this one machine. On CI it's one, as the docs advise. The WORKERS variable overrides it, so we can compare."
+  },
+  {
+   "id": "c02",
+   "text": "The rest is the usual setup. The list reporter, the base URL, and a web server block that starts Orderly, or reuses the one that's already running when we're not on CI."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it with two workers. Eleven tests, using two workers, on one machine. That's the docs' first point: Playwright runs several worker processes at the same time, and they all share this machine."
+  },
+  {
+   "id": "c04",
+   "text": "And here's the CI page. The docs recommend one worker on CI, for stability and reproducibility. For wider parallelism, they point to sharding: spreading the tests across several CI jobs."
+  },
+  {
+   "id": "c05",
+   "text": "So now we cut the same suite into two shards. Shard one of two runs five tests. Shard two of two runs the other six, and one of them is skipped. Each shard is its own run, and on CI each one gets its own machine."
+  },
+  {
+   "id": "c06",
+   "text": "The lesson's workflow puts the two ideas side by side. One job runs the whole suite on one runner with two workers. Next to it, a matrix makes two shard jobs from one definition. Shard index one and two, shard total two. Each gets its own runner, and our config gives it one worker."
+  },
+  {
+   "id": "c07",
+   "text": "We started it by hand on GitHub. Here's the real run. One runner on its own, and a matrix of shards with two jobs completed. All green."
+  },
+  {
+   "id": "c08",
+   "text": "Two shard jobs, shard one of two and shard two of two. In the log, the one runner ran eleven tests using two workers. Each shard ran its own slice, five and six tests, using one worker. Same suite, split two different ways."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. A worker is a separate process on one machine, and workers share its processor and memory. A shard is a slice of the suite that runs on its own machine. And the docs' advice: one worker on CI, and shards when you need more."
+  },
+  {
+   "id": "c10",
+   "text": "Next, how Playwright decides which tests land in each shard. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
