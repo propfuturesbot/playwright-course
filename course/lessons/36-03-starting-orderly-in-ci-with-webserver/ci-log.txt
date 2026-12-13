@@ -1,0 +1,31 @@
+gh run view 49126788377 --log | grep 'Run Playwright tests' | grep -v -e dist/ -e '\[plugin' -e '(!)' -e '\] - ' | cut -f3- | cut -d' ' -f2- | sed 's/\^\[\[[0-9;]*m//g'
+##[group]Run npx playwright test -c course/lessons/36-03-starting-orderly-in-ci-with-webserver/webserver.config.ts
+npx playwright test -c course/lessons/36-03-starting-orderly-in-ci-with-webserver/webserver.config.ts
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+[WebServer] 
+[WebServer] > orderly@0.1.0 start
+[WebServer] > node scripts/start.mjs
+[WebServer] 
+[WebServer] [orderly] web/dist is missing: building the web app first
+[WebServer] 
+[WebServer] > web@0.1.0 build
+[WebServer] > vite build
+[WebServer] 
+[WebServer] vite v8.4.2 building client environment for production...
+[WebServer] transforming...
+[WebServer] ✓ 142 modules transformed.
+[WebServer] rendering chunks...
+[WebServer] computing gzip size...
+[WebServer] 
+[WebServer] ✓ built in 204ms
+[WebServer] Orderly is running at http://localhost:4100
+[WebServer] API docs: http://localhost:4100/api/docs
+[WebServer] Test API and switches: on
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/36-03-starting-orderly-in-ci-with-webserver/app-is-up.spec.ts:5:1 › the health check answers (24ms)
+  ✓  2 [chromium] › course/lessons/36-03-starting-orderly-in-ci-with-webserver/app-is-up.spec.ts:11:1 › the sign-in page is served (226ms)
+
+  2 passed (2.6s)

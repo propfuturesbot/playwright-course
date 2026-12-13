@@ -53,3 +53,7 @@ None.
 - Resolved: `lts/*` resolves to an even Node release; Playwright 1.65+ supports Node 22, 24 and 26 (research/01).
 - Open: the push that turns a real run green and the Actions tab with each step's log, recorded on the course repo.
   Not run here. TODO(recording).
+
+## Real run on GitHub Actions
+
+- Real run: https://github.com/propfuturesbot/playwright-course/actions/runs/49126786103 (2026-12-13, `.github/workflows/lesson-36-2-workflow-anatomy.yml`, started by hand, runs this folder): success, `2 passed (2.7s)`, artifact `playwright-report`. Output saved by `gh` in `ci-run.txt` and `ci-log.txt`. The web page shows the steps signed out; step logs need a sign-in, so the log comes from `gh`. Recorded by `course/video/captures/36-02`.

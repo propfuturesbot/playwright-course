@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "This is the workflow the docs give you, copied line for line, with one step added because Orderly lives in the app folder. Read it top to bottom. On says when it runs: a push or a pull request to main or master. Then one job called test, on a fresh Ubuntu runner."
+  },
+  {
+   "id": "c02",
+   "text": "The steps run in order. Checkout gets the code. Setup node installs the current long-term support release. N P M C I installs exactly what the lockfile says, then the same for Orderly. Install with deps downloads the browsers and the Linux libraries they need. Then the tests."
+  },
+  {
+   "id": "c03",
+   "text": "Last, upload the HTML report as an artifact called playwright report, kept for thirty days. The if line means it uploads even when the tests failed. It's skipped only when the run was cancelled."
+  },
+  {
+   "id": "c04",
+   "text": "Here's the docs page it comes from: the same file, and the same six steps."
+  },
+  {
+   "id": "c05",
+   "text": "I put a copy in the repository's workflows folder that I start by hand, and it runs just this lesson's folder. Here's the real run on GitHub: success, started by workflow dispatch, one job called test."
+  },
+  {
+   "id": "c06",
+   "text": "Open the job and the steps are the file, in order: checkout, setup node, install dependencies, install Orderly, install the browsers, run the tests, and the upload. In the terminal, gh shows the same run: two tests passed, the health check and the admin sign-in."
+  },
+  {
+   "id": "c07",
+   "text": "And back on the summary, the uploaded playwright report artifact."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. On says when it runs. A job runs on a fresh runner. N P M C I and install with deps make the machine ready. And the report is uploaded even when tests fail."
+  },
+  {
+   "id": "c09",
+   "text": "Next, starting Orderly in CI with web server. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "lecture": "36-07",
+ "title": "Secrets and environments",
+ "file": "playwright.yml",
+ "code_from": "course/lessons/36-07-secrets-and-environments/playwright.yml",
+ "voice": "lectures/36-07-code/voice",
+ "narration": "lectures/36-07-code/narration.json",
+ "shots": [],
+ "language": "yaml",
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "36-07/"
+  ],
+  "cmd": "gh run view 49126799916 --log"
+ },
+ "runs": {
+  "run": {
+   "video": "lectures/36-07/run/run.mp4",
+   "terminal": "lectures/36-07/run/run-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 1,
+     "text": "Secrets live in the repository settings",
+     "note": "never in the file"
+    },
+    {
+     "line": 20,
+     "text": "npm ci",
+     "note": "a local fallback"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 22,
+   "showLines": 32,
+   "marks": [
+    {
+     "line": 26,
+     "text": "env:",
+     "note": "only this step"
+    },
+    {
+     "line": 27,
+     "text": "${{ vars.ORDERLY_URL }}",
+     "note": "a repository variable"
+    },
+    {
+     "line": 28,
+     "text": "${{ secrets.ADMIN_EMAIL }}",
+     "note": "a repository secret"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 32,
+   "focus": [
+    26,
+    29
+   ],
+   "method": {
+    "signature": "hosted-admin.spec.ts: test.skip(!email || !password, 'No admin secret in this run')",
+    "text": "With no secret, the test skips itself instead of failing."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "run",
+   "beat": "workflow"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "run",
+   "beat": "steps",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "run",
+   "beat": "docs",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Secrets",
+   "points": [
+    "Values live in the repository settings",
+    "Hand them to one step as env",
+    "A fork gets empty strings: skip",
+    "Reports can leak them"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Time limits and schedules"
+  }
+ ]
+}

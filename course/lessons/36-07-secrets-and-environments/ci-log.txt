@@ -1,0 +1,15 @@
+gh run view 49126799916 --log | grep 'Run the hosted tests' | grep -v WebServer | cut -f3- | cut -d' ' -f2- | sed 's/\^\[\[[0-9;]*m//g'
+##[group]Run npx playwright test -c course/lessons/36-07-*/secrets.config.ts
+npx playwright test -c course/lessons/36-07-*/secrets.config.ts
+shell: /usr/bin/bash -e {0}
+env:
+  ORDERLY_URL: 
+  ORDERLY_ADMIN_EMAIL: 
+  ORDERLY_ADMIN_PASSWORD: 
+##[endgroup]
+
+Running 1 test using 1 worker
+
+  -  1 [chromium] › course/lessons/36-07-secrets-and-environments/hosted-admin.spec.ts:8:1 › the admin signs in on the hosted copy
+
+  1 skipped

@@ -1,0 +1,8 @@
+gh run view 49126790601 --log | grep -e '  ✘' -e 'retry1/trace.zip' -e 'Artifact playwright-report' | cut -f3- | cut -d' ' -f2-
+  ✘  1 [chromium] › course/lessons/36-04-artifacts-getting-the-report-and-traces-out-of-the-runner/customers-table.spec.ts:4:1 › the customers table shows its first page (5.3s)
+  ✘  2 [chromium] › course/lessons/36-04-artifacts-getting-the-report-and-traces-out-of-the-runner/customers-table.spec.ts:4:1 › the customers table shows its first page (retry #1) (5.3s)
+  ✘  3 [chromium] › course/lessons/36-04-artifacts-getting-the-report-and-traces-out-of-the-runner/customers-table.spec.ts:4:1 › the customers table shows its first page (retry #2) (5.2s)
+    test-results/customers-table-the-customers-table-shows-its-first-page-chromium-retry1/trace.zip
+        npx playwright show-trace test-results/customers-table-the-customers-table-shows-its-first-page-chromium-retry1/trace.zip
+Artifact playwright-report.zip successfully finalized. Artifact ID 16681476301
+Artifact playwright-report has been successfully uploaded! Final size is 835888 bytes. Artifact ID is 16681476301

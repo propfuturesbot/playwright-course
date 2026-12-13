@@ -1,0 +1,3 @@
+gh run list --workflow lesson-36-8-pr-smoke.yml; gh run list --workflow lesson-36-8-nightly.yml
+completed	success	Lesson 36.8: PR smoke	Lesson 36.8: PR smoke	main	workflow_dispatch	49126802737	1m25s	2026-12-13T15:18:03Z
+completed	success	Lesson 36.8: nightly regression	Lesson 36.8: nightly regression	main	workflow_dispatch	49126805538	1m21s	2026-12-13T15:18:04Z

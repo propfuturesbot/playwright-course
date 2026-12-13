@@ -77,3 +77,7 @@ Error: Timed out waiting 10000ms from config.webServer.
   with both `url` and `wait`, "the server is considered started when at least one of the conditions is met".
 - Resolved: `GET /api/health` answers `{ status: "ok", version }` with no sign-in (app/README.md, and the green runs).
 - Open: the real Actions log showing the server start and then the tests. Not run here. TODO(recording).
+
+## Real run on GitHub Actions
+
+- Real run: https://github.com/propfuturesbot/playwright-course/actions/runs/49126788377 (2026-12-13, `.github/workflows/lesson-36-3-webserver.yml`, started by hand, runs `webserver.config.ts`): success. The log (`ci-log.txt`, from `gh`) shows `[WebServer]` lines first (Orderly builds its web app, then "Orderly is running at http://localhost:4100"), then `2 passed (2.6s)`. Recorded by `course/video/captures/36-03`.

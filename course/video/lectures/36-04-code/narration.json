@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The runner is deleted when the job ends. Whatever isn't uploaded is gone, including the report you need from a red run. The job is the usual one: install, browsers, tests."
+  },
+  {
+   "id": "c02",
+   "text": "So the last step uploads the report folder as the playwright report artifact. A plain step is skipped once an earlier step has failed. The if not cancelled condition makes it run anyway."
+  },
+  {
+   "id": "c03",
+   "text": "The config adds two lines. On CI, a failed test is retried twice, and the first retry records a trace, so the trace lands in the report."
+  },
+  {
+   "id": "c04",
+   "text": "I ran a copy of this workflow by hand on GitHub, with the lesson's deliberate failure switched on: the test expects sixty-one customers, and there are sixty. The run failed."
+  },
+  {
+   "id": "c05",
+   "text": "In the job, the tests step failed, but the upload step after it still ran. In the terminal, gh shows the test failing three times, and the trace from retry number one in the report."
+  },
+  {
+   "id": "c06",
+   "text": "And on the summary, the playwright report artifact, about eight hundred kilobytes, from a red run."
+  },
+  {
+   "id": "c07",
+   "text": "The docs show the rest: download the artifact, open it with show report, and click the trace."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. The runner is deleted after the job. Upload the report with if not cancelled. Retry on CI and trace the first retry. Then download it and open it with show report."
+  },
+  {
+   "id": "c09",
+   "text": "Next, the GitHub reporter and its matrix caveat. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

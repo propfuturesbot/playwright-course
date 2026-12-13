@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The workflow for this lesson has no start the app step and no sleep. The config does it. Base URL is Orderly on port forty-one hundred, so the tests just write slash login and slash API slash health."
+  },
+  {
+   "id": "c02",
+   "text": "The web server block. The command is N P M start, run in the app folder, with a fresh in-memory database seeded for January fifteenth, twenty twenty-six."
+  },
+  {
+   "id": "c03",
+   "text": "Playwright polls this URL, Orderly's health check, until it answers. Then it runs the tests and stops the server. On a laptop it reuses an Orderly that's already running; on CI it refuses one and starts its own. It gets sixty seconds. And pipe puts the server's own lines in the log."
+  },
+  {
+   "id": "c04",
+   "text": "The docs' web server page has every one of these properties."
+  },
+  {
+   "id": "c05",
+   "text": "Here's the real run on GitHub, a copy of the workflow I started by hand that runs this config. It passed."
+  },
+  {
+   "id": "c06",
+   "text": "The job only installs: dependencies, Orderly, and Chromium, then runs the tests. In the log, the web server lines come first: Orderly builds its web app, prints that it's running on port forty-one hundred, and only then do the two tests run and pass."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. The config starts the app, not the workflow. It's ready when the URL answers. CI never reuses a running server. And piping standard out shows the start-up in the log."
+  },
+  {
+   "id": "c08",
+   "text": "Next, artifacts: getting the report and traces out of the runner. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

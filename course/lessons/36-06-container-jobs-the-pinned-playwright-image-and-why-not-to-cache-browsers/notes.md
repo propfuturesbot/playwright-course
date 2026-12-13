@@ -103,3 +103,7 @@ way (down to 1.65.0); the error is the same mismatch and names both tags.
 - Open: `--user 1001` was not used in the local run (it ran as root); check on the real runner that `npm ci` works
   as user 1001 in the checked-out workspace.
 - Open: action majors (`checkout@v6`, `setup-node@v6`) follow the docs; newer majors exist (research/04 section 8).
+
+## Real run on GitHub Actions
+
+- Real run: https://github.com/propfuturesbot/playwright-course/actions/runs/49126797689 (2026-12-13, `.github/workflows/lesson-36-6-container.yml`, started by hand, runs this folder): success in `mcr.microsoft.com/playwright:v1.66.0-noble` with `--user 1001` (so `npm ci` works as user 1001; resolves the Open item above); steps include "Initialize containers" and no browser install; `2 passed (2.7s)`. Output in `ci-log.txt`. The red mismatch run on a branch is still not done. Recorded by `course/video/captures/36-06`.

@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "This job runs inside the Playwright image, as the docs show it, pinned to version one sixty-six, the same version as Playwright Test in package dot json. It runs as user one thousand and one."
+  },
+  {
+   "id": "c02",
+   "text": "The steps: checkout, setup node, install dependencies, install Orderly, run the tests. There's no playwright install step. The image already holds the browsers and their Linux libraries."
+  },
+  {
+   "id": "c03",
+   "text": "Here's the real run on GitHub, from a copy I started by hand that runs this lesson's folder. Its workflow file: the image, pinned, and user one thousand and one."
+  },
+  {
+   "id": "c04",
+   "text": "It passed. The job starts with initialize containers, where the runner pulls the image, then install dependencies and Orderly, and runs the tests. No browser download anywhere. In the log: the pull of the one sixty-six image, and both tests passed."
+  },
+  {
+   "id": "c05",
+   "text": "And why not cache browsers instead? The docs say restoring the cache takes about as long as downloading them, and the Linux libraries can't be cached."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The image already has the browsers and their libraries. Pin its tag to your Playwright version, because a mismatch means it can't find its browsers. No install step. And don't cache browsers."
+  },
+  {
+   "id": "c07",
+   "text": "Next, secrets and environments. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

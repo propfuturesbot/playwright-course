@@ -1,0 +1,8 @@
+gh run view 49126802737 --log | grep -e '  ✓' -e ' passed' | cut -f3- | cut -d' ' -f2-; gh run view 49126805538 --log | grep -e '  ✓' -e ' passed' | cut -f3- | cut -d' ' -f2-
+  ✓  1 [chromium] › course/lessons/36-08-time-limits-and-schedules-globaltimeout-pr-smoke-nightly-regression/suite.spec.ts:12:1 › the dashboard opens @smoke (325ms)
+  ✓  2 [chromium] › course/lessons/36-08-time-limits-and-schedules-globaltimeout-pr-smoke-nightly-regression/suite.spec.ts:19:1 › customers can be searched @smoke (965ms)
+  2 passed (3.6s)
+  ✓  1 [chromium] › course/lessons/36-08-time-limits-and-schedules-globaltimeout-pr-smoke-nightly-regression/suite.spec.ts:12:1 › the dashboard opens @smoke (334ms)
+  ✓  2 [chromium] › course/lessons/36-08-time-limits-and-schedules-globaltimeout-pr-smoke-nightly-regression/suite.spec.ts:19:1 › customers can be searched @smoke (1.0s)
+  ✓  3 [chromium] › course/lessons/36-08-time-limits-and-schedules-globaltimeout-pr-smoke-nightly-regression/suite.spec.ts:29:1 › the sales report loads (3.6s)
+  3 passed (7.4s)

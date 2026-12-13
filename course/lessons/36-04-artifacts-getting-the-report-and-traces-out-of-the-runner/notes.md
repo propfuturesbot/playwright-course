@@ -93,3 +93,7 @@ which is what the artifact carries.
   attempt and none for the first attempt.
 - Open: the real Actions run page, the artifact download and the served report with the trace opened, recorded on
   the course repo. Not run here. TODO(recording).
+
+## Real run on GitHub Actions
+
+- Real run: https://github.com/propfuturesbot/playwright-course/actions/runs/49126790601 (2026-12-13, `.github/workflows/lesson-36-4-artifacts.yml`, started by hand with the deliberate failure applied by `sed` in the job): failure as intended; the test fails three times (`CI` retries), the retry #1 attempt has `trace.zip`, the tests step is red and the upload step still ran; artifact `playwright-report` (816 KB on the page). Output in `ci-run.txt` / `ci-log.txt`. Downloading the artifact needs a sign-in and is not recorded. Recorded by `course/video/captures/36-04`.

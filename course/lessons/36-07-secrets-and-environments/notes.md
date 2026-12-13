@@ -65,3 +65,7 @@ None.
   that skips. Not run here. TODO(recording).
 - Open: `eslint-plugin-playwright` warns `playwright/no-skipped-test` on the conditional `test.skip` (a warning, not
   an error); the skip is the point of the lecture.
+
+## Real run on GitHub Actions
+
+- Real run: https://github.com/propfuturesbot/playwright-course/actions/runs/49126799916 (2026-12-13, `.github/workflows/lesson-36-7-secrets.yml`, started by hand): success; the repository has no `ADMIN_EMAIL` / `ADMIN_PASSWORD` secret and no `ORDERLY_URL` variable, so the step's `env:` shows all three empty, the config starts a local Orderly and the test is skipped (`1 skipped`), the same as a fork's pull request. No secret was created; the Secrets settings page and a masked value are not recorded. Output in `ci-log.txt`. Recorded by `course/video/captures/36-07`.

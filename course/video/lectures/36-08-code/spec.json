@@ -1,0 +1,130 @@
+{
+ "lecture": "36-08",
+ "title": "Time limits and schedules: globalTimeout, PR smoke, nightly regression",
+ "file": "nightly.yml",
+ "code_from": "course/lessons/36-08-time-limits-and-schedules-globaltimeout-pr-smoke-nightly-regression/nightly.yml",
+ "voice": "lectures/36-08-code/voice",
+ "narration": "lectures/36-08-code/narration.json",
+ "shots": [],
+ "language": "yaml",
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "36-08/"
+  ],
+  "cmd": "gh run list --workflow lesson-36-8-pr-smoke.yml"
+ },
+ "runs": {
+  "run": {
+   "video": "lectures/36-08/run/run.mp4",
+   "terminal": "lectures/36-08/run/run-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 9,
+   "marks": [
+    {
+     "line": 5,
+     "text": "cron: '0 2 * * *'",
+     "note": "every night, 02:00 UTC"
+    },
+    {
+     "line": 6,
+     "text": "workflow_dispatch:",
+     "note": "and by hand"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 9,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 22,
+     "text": "timeouts.config.ts",
+     "note": "everything, no grep"
+    },
+    {
+     "line": 23,
+     "text": "actions/upload-artifact@v5",
+     "note": "keep the report"
+    },
+    {
+     "line": 24,
+     "text": "!cancelled()",
+     "note": "even after a failure"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 28,
+   "focus": [
+    20,
+    22
+   ],
+   "method": {
+    "signature": "timeouts.config.ts: globalTimeout: 60 * 60 * 1000",
+    "text": "After an hour Playwright stops the run itself, and the report is still written."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 28,
+   "focus": [
+    18,
+    21
+   ],
+   "method": {
+    "signature": "pr-smoke.yml: on: pull_request · npx playwright test --grep @smoke",
+    "text": "Every pull request runs only the tests tagged smoke."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "run",
+   "beat": "docs"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "run",
+   "beat": "smoke",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "run",
+   "beat": "nightly",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Time limits and schedules",
+   "points": [
+    "globalTimeout, not timeout-minutes",
+    "Pull requests: only @smoke",
+    "Nightly: everything, on a cron",
+    "Upload the report every time"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Workers versus shards"
+  }
+ ]
+}

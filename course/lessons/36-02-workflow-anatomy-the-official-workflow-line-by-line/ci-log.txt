@@ -1,0 +1,12 @@
+gh run view 49126786103 --log | grep 'Run Playwright tests' | grep -v WebServer | cut -f3- | cut -d' ' -f2- | sed 's/\^\[\[[0-9;]*m//g'
+##[group]Run npx playwright test course/lessons/36-02-workflow-anatomy-the-official-workflow-line-by-line --project=chromium
+npx playwright test course/lessons/36-02-workflow-anatomy-the-official-workflow-line-by-line --project=chromium
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › course/lessons/36-02-workflow-anatomy-the-official-workflow-line-by-line/first-ci-run.spec.ts:5:1 › Orderly answers its health check (21ms)
+  ✓  2 [chromium] › course/lessons/36-02-workflow-anatomy-the-official-workflow-line-by-line/first-ci-run.spec.ts:11:1 › the demo admin signs in (361ms)
+
+  2 passed (2.7s)

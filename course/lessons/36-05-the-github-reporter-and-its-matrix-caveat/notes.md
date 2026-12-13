@@ -89,3 +89,7 @@ output with `Expected: "Wrong password."` / `Received: "Wrong email or password.
   with a bare `firefox.launch()`), so the second browser is WebKit.
 - Open: the real pull request file view with one annotation, and the matrix run with the doubled annotations
   (that needs a matrix branch that still uses the `github` reporter). Not run here. TODO(recording).
+
+## Real run on GitHub Actions
+
+- Real runs (2026-12-13, both started by hand with the deliberate failure applied by `sed` in the job): https://github.com/propfuturesbot/playwright-course/actions/runs/49126793180 (`lesson-36-5-github-reporter.yml`, one job, github reporter): failure; annotations: one error per browser (webkit, chromium) pointing at `login.spec.ts#L22`, plus the "Playwright Run Summary" notice. https://github.com/propfuturesbot/playwright-course/actions/runs/49126795188 (`lesson-36-5-matrix.yml`, two jobs with `--reporter=list`): both jobs red, annotations only "Process completed with exit code 1."; each job's list output has Expected "Wrong password." / Received "Wrong email or password." Output in `ci-log.txt` / `ci-matrix.txt`. Recorded by `course/video/captures/36-05`. The pull request file view is not recorded (no pull request was opened).

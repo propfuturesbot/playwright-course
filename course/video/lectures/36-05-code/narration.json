@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "On a GitHub runner, C I is set, so this config picks the GitHub reporter: each failure becomes an annotation next to the failing line. On a laptop, the list reporter prints as usual. There are two projects, Chromium and WebKit."
+  },
+  {
+   "id": "c02",
+   "text": "The matrix workflow runs the same suite as two jobs, one per browser. The docs warn that the GitHub reporter in a matrix multiplies the annotations, so these jobs override it with reporter list."
+  },
+  {
+   "id": "c03",
+   "text": "The docs' GitHub Actions annotations section, and that warning."
+  },
+  {
+   "id": "c04",
+   "text": "I ran both workflows by hand with the lesson's deliberate failure: the test expects Wrong password, and Orderly says Wrong email or password. One job with the GitHub reporter gives an annotation per failing browser, WebKit and Chromium, each pointing at line twenty-two, plus a run summary notice."
+  },
+  {
+   "id": "c05",
+   "text": "The matrix run: two jobs, both red, but the annotations only say the process exited with code one. The failure itself is in each job's list output, expected Wrong password, received Wrong email or password."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. On CI the config picks the GitHub reporter. Each failure becomes an annotation on its line. A matrix would repeat them, so matrix jobs use list."
+  },
+  {
+   "id": "c07",
+   "text": "Next, container jobs and the pinned Playwright image. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

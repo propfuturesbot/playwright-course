@@ -1,0 +1,127 @@
+{
+ "lecture": "36-03",
+ "title": "Starting Orderly in CI with webServer",
+ "file": "webserver.config.ts",
+ "code_from": "course/lessons/36-03-starting-orderly-in-ci-with-webserver/webserver.config.ts",
+ "voice": "lectures/36-03-code/voice",
+ "narration": "lectures/36-03-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "36-03/"
+  ],
+  "cmd": "gh run view 49126788377 --log"
+ },
+ "runs": {
+  "run": {
+   "video": "lectures/36-03/run/run.mp4",
+   "terminal": "lectures/36-03/run/run-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 9,
+     "text": "baseURL: 'http://localhost:4100'",
+     "note": "relative paths resolve here"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 13,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 15,
+     "text": "command: 'npm start'",
+     "note": "how to start Orderly"
+    },
+    {
+     "line": 16,
+     "text": "cwd: '../../../app'",
+     "note": "in the app folder"
+    },
+    {
+     "line": 18,
+     "text": "ORDERLY_DB: ':memory:'",
+     "note": "a fresh database"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 20,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 22,
+     "text": "url: 'http://localhost:4100/api/health'",
+     "note": "ready when this answers"
+    },
+    {
+     "line": 25,
+     "text": "reuseExistingServer: !process.env.CI",
+     "note": "never reuse on CI"
+    },
+    {
+     "line": 26,
+     "text": "timeout: 60_000",
+     "note": "sixty seconds to start"
+    },
+    {
+     "line": 27,
+     "text": "stdout: 'pipe'",
+     "note": "show the server's output"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "run",
+   "beat": "docs"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "run",
+   "beat": "summary",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "run",
+   "beat": "steps",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "webServer in CI",
+   "points": [
+    "The config starts the app, not the workflow",
+    "Ready when the URL answers",
+    "Never reuse a running server on CI",
+    "Pipe stdout to see the start-up"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Artifacts: getting the report and traces out"
+  }
+ ]
+}

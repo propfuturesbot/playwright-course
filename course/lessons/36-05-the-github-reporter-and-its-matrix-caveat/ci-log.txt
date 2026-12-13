@@ -1,0 +1,22 @@
+gh run view 49126793180 --log-failed | grep -e 'Running 4' -e '  [12]) \[' -e 'Expected:' -e 'Received:' -e ' failed' -e ' passed' | cut -f3- | cut -d' ' -f2-
+Running 4 tests using 2 workers
+##[error]  1) [chromium] › course/lessons/36-05-the-github-reporter-and-its-matrix-caveat/login.spec.ts:14:1 › a wrong password shows the inline error 
+   Error: expect(locator).toHaveText(expected) failed
+   Expected: "Wrong password."
+   Received: "Wrong email or password."
+##[error]  2) [webkit] › course/lessons/36-05-the-github-reporter-and-its-matrix-caveat/login.spec.ts:14:1 › a wrong password shows the inline error 
+   Error: expect(locator).toHaveText(expected) failed
+   Expected: "Wrong password."
+   Received: "Wrong email or password."
+  1) [chromium] › course/lessons/36-05-the-github-reporter-and-its-matrix-caveat/login.spec.ts:14:1 › a wrong password shows the inline error 
+    Error: expect(locator).toHaveText(expected) failed
+    Expected: "Wrong password."
+    Received: "Wrong email or password."
+  2) [webkit] › course/lessons/36-05-the-github-reporter-and-its-matrix-caveat/login.spec.ts:14:1 › a wrong password shows the inline error 
+    Error: expect(locator).toHaveText(expected) failed
+    Expected: "Wrong password."
+    Received: "Wrong email or password."
+  2 failed
+  2 passed (15.0s)
+##[notice]  2 failed
+ 2 passed (15.0s)

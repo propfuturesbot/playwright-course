@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The hosted Orderly's admin email and password are repository secrets, set in the settings, never written in this file. The job installs as usual, including a local Orderly to fall back on."
+  },
+  {
+   "id": "c02",
+   "text": "Only the hosted tests step sees the values, as environment variables. The address comes from a repository variable, the email and password from secrets. GitHub masks them in the log, and a pull request from a fork gets empty strings."
+  },
+  {
+   "id": "c03",
+   "text": "The test reads those two variables and skips itself when they're empty."
+  },
+  {
+   "id": "c04",
+   "text": "Here's a real run of a copy I started by hand. This repository has no admin secrets and no variable set."
+  },
+  {
+   "id": "c05",
+   "text": "It's green, and the log shows why. The three values reached the step empty, so the config started a local Orderly, and the test was skipped. That's exactly what a fork's pull request gets."
+  },
+  {
+   "id": "c06",
+   "text": "And the docs' warning: traces, HTML reports and console logs can contain credentials, so upload them only to a trusted place."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Secrets live in the repository settings. Hand them to one step only. A fork gets empty strings, so skip, don't fail. And reports and traces can contain them."
+  },
+  {
+   "id": "c08",
+   "text": "Next, time limits and schedules. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

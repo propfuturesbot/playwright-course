@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The nightly regression workflow has two triggers. Schedule, with a cron line for two in the morning, U T C, every day. And workflow dispatch, to start it by hand."
+  },
+  {
+   "id": "c02",
+   "text": "It runs the whole suite and uploads the regression report, even after a failure. There's no timeout minutes on the job."
+  },
+  {
+   "id": "c03",
+   "text": "Instead, the config sets a global timeout of one hour. Playwright stops a stuck run itself, and the reporters still write. A runner killed by timeout minutes leaves no report at all."
+  },
+  {
+   "id": "c04",
+   "text": "And the pull request workflow runs only the tests tagged smoke: a fast answer on every pull request."
+  },
+  {
+   "id": "c05",
+   "text": "The docs say it plainly: always set a global timeout on CI."
+  },
+  {
+   "id": "c06",
+   "text": "I started copies of both workflows by hand on GitHub. The smoke run: two tests tagged smoke, passed, and its smoke report artifact."
+  },
+  {
+   "id": "c07",
+   "text": "The nightly copy has the same schedule line, two in the morning, and workflow dispatch. It ran all three tests, the slow sales report too, and uploaded the regression report."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Set a global timeout, not timeout minutes. Pull requests run only the smoke tests. The nightly runs everything on a schedule. And always upload the report."
+  },
+  {
+   "id": "c09",
+   "text": "Next, workers versus shards. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

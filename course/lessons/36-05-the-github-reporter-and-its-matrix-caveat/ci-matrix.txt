@@ -1,0 +1,13 @@
+gh run view 49126795188 --log-failed | grep -e 'Running' -e 'Expected:' -e 'Received:' -e ' failed' -e ' passed' | cut -f3- | cut -d' ' -f2-
+Running 2 tests using 1 worker
+    Error: expect(locator).toHaveText(expected) failed
+    Expected: "Wrong password."
+    Received: "Wrong email or password."
+  1 failed
+  1 passed (13.6s)
+Running 2 tests using 1 worker
+    Error: expect(locator).toHaveText(expected) failed
+    Expected: "Wrong password."
+    Received: "Wrong email or password."
+  1 failed
+  1 passed (8.2s)

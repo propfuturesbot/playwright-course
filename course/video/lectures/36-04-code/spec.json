@@ -1,0 +1,124 @@
+{
+ "lecture": "36-04",
+ "title": "Artifacts: getting the report and traces out of the runner",
+ "file": "playwright.yml",
+ "code_from": "course/lessons/36-04-artifacts-getting-the-report-and-traces-out-of-the-runner/playwright.yml",
+ "voice": "lectures/36-04-code/voice",
+ "narration": "lectures/36-04-code/narration.json",
+ "shots": [],
+ "language": "yaml",
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "36-04/"
+  ],
+  "cmd": "gh run view 49126790601"
+ },
+ "runs": {
+  "run": {
+   "video": "lectures/36-04/run/run.mp4",
+   "terminal": "lectures/36-04/run/run-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 2,
+     "text": "The runner is deleted",
+     "note": "gone after the job"
+    },
+    {
+     "line": 26,
+     "text": "npx playwright test",
+     "note": "may fail"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 26,
+   "showLines": 34,
+   "marks": [
+    {
+     "line": 30,
+     "text": "!cancelled()",
+     "note": "run after a failure"
+    },
+    {
+     "line": 32,
+     "text": "name: playwright-report",
+     "note": "the artifact name"
+    },
+    {
+     "line": 33,
+     "text": "path: playwright-report/",
+     "note": "the report folder"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 34,
+   "focus": [
+    29,
+    34
+   ],
+   "method": {
+    "signature": "artifacts.config.ts: retries: process.env.CI ? 2 : 0 · trace: 'on-first-retry'",
+    "text": "On CI a failed test runs twice more, and the first retry records a trace."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "run",
+   "beat": "summary"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "run",
+   "beat": "steps",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "run",
+   "beat": "artifact",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "run",
+   "beat": "docs",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Artifacts",
+   "points": [
+    "The runner is deleted after the job",
+    "Upload with if not cancelled",
+    "Retries on CI, trace on first retry",
+    "Download and open with show-report"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "The github reporter and its matrix caveat"
+  }
+ ]
+}

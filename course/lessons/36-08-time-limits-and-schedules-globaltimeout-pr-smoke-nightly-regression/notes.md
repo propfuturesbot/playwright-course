@@ -78,3 +78,7 @@ run". A runner killed by `timeout-minutes` would leave no report at all.
   every 5 minutes. `workflow_dispatch` is the same page's manual trigger. Wildcard paths in `upload-artifact`'s
   `path` are in its README ("Upload using a Wildcard Pattern").
 - Open: the two workflows in the real Actions tab, and one real scheduled run. Not run here. TODO(recording).
+
+## Real run on GitHub Actions
+
+- Real runs (2026-12-13, started by hand): https://github.com/propfuturesbot/playwright-course/actions/runs/49126802737 (`lesson-36-8-pr-smoke.yml`: `workflow_dispatch` plus `pull_request` limited to this folder's paths): `2 passed (3.6s)`, artifact `smoke-report`; https://github.com/propfuturesbot/playwright-course/actions/runs/49126805538 (`lesson-36-8-nightly.yml`, the same `schedule` cron `0 2 * * *` and `workflow_dispatch`): `3 passed (7.4s)`, artifact `regression-report`. The first scheduled run is due 2026-12-14 02:00 UTC (not recorded). Output in `ci-run.txt` / `ci-log.txt`. Recorded by `course/video/captures/36-08`.

@@ -1,0 +1,7 @@
+gh run view 49126797689 --log | grep -e 'docker pull' -e 'Status: Downloaded' -e 'Running 2' -e '  ✓' -e 'passed' | cut -f3- | cut -d' ' -f2-
+##[command]/usr/bin/docker pull mcr.microsoft.com/playwright:v1.66.0-noble
+Status: Downloaded newer image for mcr.microsoft.com/playwright:v1.66.0-noble
+Running 2 tests using 1 worker
+  ✓  1 [chromium] › course/lessons/36-06-container-jobs-the-pinned-playwright-image-and-why-not-to-cache-browsers/in-container.spec.ts:5:1 › Orderly answers inside the container (22ms)
+  ✓  2 [chromium] › course/lessons/36-06-container-jobs-the-pinned-playwright-image-and-why-not-to-cache-browsers/in-container.spec.ts:12:1 › the demo admin signs in (342ms)
+  2 passed (2.7s)

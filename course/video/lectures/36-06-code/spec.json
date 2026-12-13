@@ -1,0 +1,104 @@
+{
+ "lecture": "36-06",
+ "title": "Container jobs: the pinned Playwright image, and why not to cache browsers",
+ "file": "playwright.yml",
+ "code_from": "course/lessons/36-06-container-jobs-the-pinned-playwright-image-and-why-not-to-cache-browsers/playwright.yml",
+ "voice": "lectures/36-06-code/voice",
+ "narration": "lectures/36-06-code/narration.json",
+ "shots": [],
+ "language": "yaml",
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "36-06/"
+  ],
+  "cmd": "gh run view 49126797689 --log"
+ },
+ "runs": {
+  "run": {
+   "video": "lectures/36-06/run/run.mp4",
+   "terminal": "lectures/36-06/run/run-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 4,
+     "text": "1.66.0",
+     "note": "must match the package"
+    },
+    {
+     "line": 16,
+     "text": "mcr.microsoft.com/playwright:v1.66.0-noble",
+     "note": "the pinned image"
+    },
+    {
+     "line": 17,
+     "text": "options: --user 1001",
+     "note": "a non-root user"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 17,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 24,
+     "text": "npm ci",
+     "note": "install the packages"
+    },
+    {
+     "line": 29,
+     "text": "npx playwright test",
+     "note": "no install step before"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "run",
+   "beat": "workflow"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "run",
+   "beat": "steps",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "run",
+   "beat": "docs",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "The Playwright image",
+   "points": [
+    "Browsers and libraries are inside",
+    "Pin the tag to your Playwright version",
+    "No install step in the job",
+    "Don't cache browsers"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Secrets and environments"
+  }
+ ]
+}

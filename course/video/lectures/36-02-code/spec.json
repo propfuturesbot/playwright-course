@@ -1,0 +1,150 @@
+{
+ "lecture": "36-02",
+ "title": "Workflow anatomy: the official workflow line by line",
+ "file": "playwright.yml",
+ "code_from": "course/lessons/36-02-workflow-anatomy-the-official-workflow-line-by-line/playwright.yml",
+ "voice": "lectures/36-02-code/voice",
+ "narration": "lectures/36-02-code/narration.json",
+ "shots": [],
+ "language": "yaml",
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "36-02/"
+  ],
+  "cmd": "gh run view 49126786103"
+ },
+ "runs": {
+  "run": {
+   "video": "lectures/36-02/run/run.mp4",
+   "terminal": "lectures/36-02/run/run-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 1,
+     "text": "playwright.dev/docs/ci-intro",
+     "note": "copied from the docs"
+    },
+    {
+     "line": 4,
+     "text": "on:",
+     "note": "when it runs"
+    },
+    {
+     "line": 11,
+     "text": "ubuntu-latest",
+     "note": "a fresh Linux runner"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 13,
+     "text": "actions/checkout@v6",
+     "note": "get the code"
+    },
+    {
+     "line": 16,
+     "text": "lts/*",
+     "note": "current LTS Node"
+    },
+    {
+     "line": 18,
+     "text": "npm ci",
+     "note": "exact lockfile install"
+    },
+    {
+     "line": 23,
+     "text": "--with-deps",
+     "note": "browsers plus Linux libraries"
+    },
+    {
+     "line": 25,
+     "text": "npx playwright test",
+     "note": "run the tests"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 25,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 27,
+     "text": "!cancelled()",
+     "note": "even after a failure"
+    },
+    {
+     "line": 29,
+     "text": "playwright-report",
+     "note": "the artifact name"
+    },
+    {
+     "line": 31,
+     "text": "retention-days: 30",
+     "note": "kept thirty days"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "run",
+   "beat": "docs"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "run",
+   "beat": "summary",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "run",
+   "beat": "steps",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "run",
+   "beat": "artifact",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "The official workflow",
+   "points": [
+    "On: push and pull request to main",
+    "One job on a fresh Ubuntu runner",
+    "npm ci, browsers with their Linux libraries",
+    "Upload the report even when tests fail"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Starting Orderly in CI with webServer"
+  }
+ ]
+}

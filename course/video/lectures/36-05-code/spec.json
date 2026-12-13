@@ -1,0 +1,101 @@
+{
+ "lecture": "36-05",
+ "title": "The github reporter and its matrix caveat",
+ "file": "github.config.ts",
+ "code_from": "course/lessons/36-05-the-github-reporter-and-its-matrix-caveat/github.config.ts",
+ "voice": "lectures/36-05-code/voice",
+ "narration": "lectures/36-05-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "36-05/"
+  ],
+  "cmd": "gh run view 49126793180 --log-failed"
+ },
+ "runs": {
+  "single": {
+   "video": "lectures/36-05/run/run.mp4",
+   "terminal": "lectures/36-05/run/single-terminal.txt"
+  },
+  "matrix": {
+   "video": "lectures/36-05/run/run.mp4",
+   "terminal": "lectures/36-05/run/matrix-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 7,
+     "text": "reporter: process.env.CI ? 'github' : 'list'",
+     "note": "annotations on CI"
+    },
+    {
+     "line": 10,
+     "text": "name: 'chromium'",
+     "note": "two browsers"
+    },
+    {
+     "line": 11,
+     "text": "name: 'webkit'",
+     "note": "same failure twice"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 23,
+   "focus": [
+    7,
+    7
+   ],
+   "method": {
+    "signature": "matrix.yml: matrix: project: [ chromium, webkit ] · --reporter=list",
+    "text": "Two jobs, one per browser, each with the list reporter."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "single",
+   "beat": "docs"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "single",
+   "beat": "single",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "matrix",
+   "beat": "matrix",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "The github reporter",
+   "points": [
+    "CI picks github, a laptop picks list",
+    "Each failure is an annotation on its line",
+    "A matrix would repeat them",
+    "Matrix jobs: use list instead"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Container jobs and the pinned Playwright image"
+  }
+ ]
+}
