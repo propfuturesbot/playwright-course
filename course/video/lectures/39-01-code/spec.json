@@ -1,12 +1,11 @@
 {
  "lecture": "39-01",
  "title": "The Playwright image: what is inside, the recommended flags, a local run",
- "file": "run-in-docker.sh",
- "code_from": "course/lessons/39-01-the-playwright-image-what-is-inside-the-recommended-flags-a-local-run/run-in-docker.sh",
+ "file": "smoke.spec.ts",
+ "code_from": "course/lessons/39-01-the-playwright-image-what-is-inside-the-recommended-flags-a-local-run/smoke.spec.ts",
  "voice": "lectures/39-01-code/voice",
  "narration": "lectures/39-01-code/narration.json",
  "shots": [],
- "language": "bash",
  "record": {
   "config": "course/video/captures/capture.config.ts",
   "args": [
@@ -22,107 +21,95 @@
  },
  "steps": [
   {
-   "id": "c01",
    "kind": "type",
+   "cps": 30,
    "typeFrom": 0,
-   "showLines": 12,
+   "showLines": 11,
    "marks": [
     {
-     "line": 3,
-     "text": "The image tag must match",
-     "note": "same version as package"
-    },
-    {
-     "line": 6,
-     "text": "--init",
-     "note": "no zombie processes"
-    },
-    {
-     "line": 7,
-     "text": "--ipc=host",
-     "note": "Chromium won't crash"
+     "line": 5,
+     "text": "The same two tests run on the laptop and in the container.",
+     "note": "laptop and container"
     }
    ],
-   "cps": 30
+   "id": "c01"
   },
   {
-   "id": "c02",
    "kind": "type",
-   "typeFrom": 12,
-   "showLines": 23,
+   "cps": 30,
+   "typeFrom": 11,
+   "showLines": 32,
    "marks": [
-    {
-     "line": 13,
-     "text": "docker run --rm --init --ipc=host",
-     "note": "the recommended flags"
-    },
-    {
-     "line": 15,
-     "text": "-v /work/node_modules",
-     "note": "the laptop's stay out"
-    },
-    {
-     "line": 20,
-     "text": "mcr.microsoft.com/playwright:v1.66.0-noble",
-     "note": "the pinned image"
-    },
     {
      "line": 21,
-     "text": "npm ci && npm ci --prefix app",
-     "note": "install Playwright inside"
+     "text": "`${process.platform}, ${browser.version()}`",
+     "note": "where it ran"
     }
    ],
-   "cps": 30
+   "id": "c02"
   },
   {
-   "id": "c03",
    "kind": "method",
-   "showLines": 23,
+   "showLines": 32,
    "focus": [
-    22,
-    22
+    21,
+    21
    ],
    "method": {
-    "signature": "description: `${process.platform}, ${browser.version()}`,",
-    "text": "smoke.spec.ts: two tests; the second writes where it ran, the platform and the browser version, into the report."
-   }
+    "signature": "# Run it from the repository root. The image tag must match\n# @playwright/test in package.json: 1.66.0.\n#\n# --init     : a real init process, so no zombie processes\n# --ipc=host : enough shared memory, so Chromium does not crash",
+    "text": "run-in-docker.sh: the image tag must match the installed Playwright, and the two recommended flags."
+   },
+   "id": "c03"
   },
   {
-   "id": "c04",
+   "kind": "method",
+   "showLines": 32,
+   "focus": [
+    21,
+    21
+   ],
+   "method": {
+    "signature": "docker run --rm --init --ipc=host \\\n  -v \"$PWD\":/work \\\n  -v /work/node_modules \\\n  -v /work/app/node_modules \\\n  -v /work/app/web/node_modules \\\n  -w /work \\\n  -e PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/docker \\\n  mcr.microsoft.com/playwright:v1.66.0-noble \\\n  /bin/bash -c \"npm ci && npm ci --prefix app && \\\n    npx playwright test $LESSON --project=chromium \\\n    --output=test-results/docker\"",
+    "text": "run-in-docker.sh: the repository mounted, the laptop's node_modules kept out, npm ci inside, then the tests."
+   },
+   "id": "c04"
+  },
+  {
+   "id": "c05",
    "kind": "run",
    "run": "ci",
    "beat": "docs"
   },
   {
-   "id": "c05",
+   "id": "c06",
    "kind": "run",
    "run": "ci",
    "beat": "docs-alpine",
    "continue": true
   },
   {
-   "id": "c06",
+   "id": "c07",
    "kind": "run",
    "run": "ci",
    "beat": "run",
    "continue": true
   },
   {
-   "id": "c07",
+   "id": "c08",
    "kind": "run",
    "run": "ci",
    "beat": "job",
    "continue": true
   },
   {
-   "id": "c08",
+   "id": "c09",
    "kind": "run",
    "run": "ci",
    "beat": "artifact",
    "continue": true
   },
   {
-   "id": "c09",
+   "id": "c10",
    "kind": "remember",
    "heading": "The Playwright image",
    "points": [
@@ -133,7 +120,7 @@
    ]
   },
   {
-   "id": "c10",
+   "id": "c11",
    "kind": "outro",
    "next": "Jenkins and GitLab CI, as the docs show them"
   }
