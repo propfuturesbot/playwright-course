@@ -1,0 +1,132 @@
+{
+ "lecture": "21-02",
+ "title": "waitForResponse without races",
+ "file": "slow-dashboard.spec.ts",
+ "code_from": "course/lessons/21-02-waitforresponse-without-races/slow-dashboard.spec.ts",
+ "voice": "lectures/21-02-code/voice",
+ "narration": "lectures/21-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/21-02/run/run.mp4",
+   "terminal": "lectures/21-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 14,
+     "text": "page.waitForResponse(",
+     "note": "start waiting first"
+    },
+    {
+     "line": 17,
+     "text": ".click()",
+     "note": "then trigger it"
+    },
+    {
+     "line": 22,
+     "text": "toHaveLength(4)",
+     "note": "four category rows"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 26,
+   "showLines": 38,
+   "marks": [
+    {
+     "line": 32,
+     "text": "/\\/api\\/reports\\/sales$/",
+     "note": "a regular expression"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 38,
+   "showLines": 55,
+   "marks": [
+    {
+     "line": 45,
+     "text": "async (response) =>",
+     "note": "a predicate"
+    },
+    {
+     "line": 47,
+     "text": "status === 'ready'",
+     "note": "the body says ready"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "  const reportPromise = page.waitForResponse(\n    '**/api/reports/sales',\n  );\n  await page.getByRole('link', { name: 'Dashboard' }).click();\n  const response = await reportPromise;",
+    "  await page.getByRole('link', { name: 'Dashboard' }).click();\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible();\n  const response = await page.waitForResponse(\n    '**/api/reports/sales',\n  );"
+   ],
+   "showLines": 55,
+   "marks": [
+    {
+     "line": 14,
+     "text": ".click()",
+     "note": "click first"
+    },
+    {
+     "line": 18,
+     "text": "page.waitForResponse(",
+     "note": "waiting too late"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "  await page.getByRole('link', { name: 'Dashboard' }).click();\n  await expect(\n    page.getByRole('table', { name: 'Sales by category' }),\n  ).toBeVisible();\n  const response = await page.waitForResponse(\n    '**/api/reports/sales',\n  );",
+    "  const reportPromise = page.waitForResponse(\n    '**/api/reports/sales',\n  );\n  await page.getByRole('link', { name: 'Dashboard' }).click();\n  const response = await reportPromise;"
+   ],
+   "showLines": 55
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "waitForResponse",
+   "points": [
+    "Start waiting before the action",
+    "Then act, then await the promise",
+    "Match with a glob, a regex or a predicate",
+    "No fixed sleeps"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Your first mock: page.route, context.route and route.fulfill"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "lecture": "21-04",
+ "title": "route.continue, route.abort and route.fallback",
+ "file": "continue-abort-fallback.spec.ts",
+ "code_from": "course/lessons/21-04-route-continue-route-abort-and-route-fallback/continue-abort-fallback.spec.ts",
+ "voice": "lectures/21-04-code/voice",
+ "narration": "lectures/21-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/21-04/run/run.mp4",
+   "terminal": "lectures/21-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 6,
+     "text": "page.on('requestfailed'",
+     "note": "count the blocked"
+    },
+    {
+     "line": 11,
+     "text": "resourceType() === 'image'",
+     "note": "images only"
+    },
+    {
+     "line": 12,
+     "text": "route.abort()",
+     "note": "turned away"
+    },
+    {
+     "line": 14,
+     "text": "route.continue()",
+     "note": "waved through"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 25,
+   "showLines": 45,
+   "marks": [
+    {
+     "line": 33,
+     "text": "route.continue({",
+     "note": "through, with changes"
+    },
+    {
+     "line": 36,
+     "text": "'x-orderly-delay': '2000'",
+     "note": "two seconds late"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 45,
+   "showLines": 80,
+   "marks": [
+    {
+     "line": 56,
+     "text": "page.route('**/api/**'",
+     "note": "registered first"
+    },
+    {
+     "line": 67,
+     "text": "route.abort()",
+     "note": "only weather fails"
+    },
+    {
+     "line": 69,
+     "text": "route.fallback()",
+     "note": "pass it on"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "continue, abort, fallback",
+   "points": [
+    "abort turns a request away",
+    "continue lets it through, maybe changed",
+    "The last registered route runs first",
+    "fallback hands it to the earlier handler"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Changing a real response with route.fetch"
+  }
+ ]
+}

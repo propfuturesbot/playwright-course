@@ -1,0 +1,134 @@
+{
+ "lecture": "19-04",
+ "title": "Environment-driven data and a first look at test data builders",
+ "file": "customer-builder.ts",
+ "code_from": "course/lessons/19-04-environment-driven-data-and-a-first-look-at-test-data-builders/customer-builder.ts",
+ "voice": "lectures/19-04-code/voice",
+ "narration": "lectures/19-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/19-04/run/run.mp4",
+   "terminal": "lectures/19-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 3,
+     "text": "export type NewCustomer",
+     "note": "a valid customer"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 8,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 16,
+     "text": "test.info().testId",
+     "note": "apart between tests"
+    },
+    {
+     "line": 16,
+     "text": "Date.now().toString(36)",
+     "note": "apart between runs"
+    },
+    {
+     "line": 22,
+     "text": "...overrides",
+     "note": "only what changes"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 24,
+   "focus": [
+    13,
+    15
+   ],
+   "method": {
+    "signature": "const customer = buildCustomer({ tier: 'Gold' });",
+    "text": "customers.spec.ts creates a standard and a gold customer through the form in the shared demo workspace."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 24,
+   "focus": [
+    13,
+    15
+   ],
+   "method": {
+    "signature": "const email = process.env.ORDERLY_EMAIL;",
+    "text": "env-login.spec.ts reads the email and password from the environment, and skips when they aren't set."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "  const id = `${test.info().testId}-${Date.now().toString(36)}`;",
+    "  const id = 'fixed';"
+   ],
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 16,
+     "text": "'fixed'",
+     "note": "one name for all"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "  const id = 'fixed';",
+    "  const id = `${test.info().testId}-${Date.now().toString(36)}`;"
+   ],
+   "showLines": 24
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Data that isn't a fixed file",
+   "points": [
+    "Secrets come from the environment",
+    "Skip with a reason when they're missing",
+    "A builder gives fresh, valid defaults",
+    "Change only the field you care about"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Interview corner: Data-driven tests"
+  }
+ ]
+}

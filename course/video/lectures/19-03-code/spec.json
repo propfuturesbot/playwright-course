@@ -1,0 +1,96 @@
+{
+ "lecture": "19-03",
+ "title": "Tests from a CSV file",
+ "file": "products.spec.ts",
+ "code_from": "course/lessons/19-03-tests-from-a-csv-file/products.spec.ts",
+ "voice": "lectures/19-03-code/voice",
+ "narration": "lectures/19-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/19-03/run/run.mp4",
+   "terminal": "lectures/19-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 6,
+   "marks": [
+    {
+     "line": 6,
+     "text": "readCsv(path.join(__dirname, 'products.csv'))",
+     "note": "read at the top"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    6,
+    6
+   ],
+   "method": {
+    "signature": "export function readCsv(file: string): Row[]",
+    "text": "read-csv.ts is a small stand-in for parse from csv-parse/sync with columns and skip_empty_lines."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 6,
+   "showLines": 18,
+   "marks": [
+    {
+     "line": 8,
+     "text": "for (const record of records)",
+     "note": "one test per row"
+    },
+    {
+     "line": 9,
+     "text": "record.test_case",
+     "note": "named from the row"
+    },
+    {
+     "line": 10,
+     "text": "`/shop/${record.sku}`",
+     "note": "the product page"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Tests from a CSV file",
+   "points": [
+    "Keep the data in the file, not the code",
+    "Read it synchronously at the top",
+    "One test per record",
+    "Name each test from a column"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Environment-driven data and a first look at test data builders"
+  }
+ ]
+}

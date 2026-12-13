@@ -1,0 +1,117 @@
+{
+ "lecture": "21-05",
+ "title": "Changing a real response with route.fetch",
+ "file": "patch-weather.spec.ts",
+ "code_from": "course/lessons/21-05-changing-a-real-response-with-route-fetch/patch-weather.spec.ts",
+ "voice": "lectures/21-05-code/voice",
+ "narration": "lectures/21-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/21-05/run/run.mp4",
+   "terminal": "lectures/21-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 16,
+     "text": "route.fetch()",
+     "note": "the real answer"
+    },
+    {
+     "line": 19,
+     "text": "json.temperatureC = 41",
+     "note": "change one value"
+    },
+    {
+     "line": 20,
+     "text": "route.fulfill({ response, json })",
+     "note": "hand it over"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 22,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 26,
+     "text": "'41 °C'",
+     "note": "the patched value"
+    },
+    {
+     "line": 27,
+     "text": "'Cloudy in Northbridge'",
+     "note": "the real rest"
+    },
+    {
+     "line": 28,
+     "text": "toBe(18)",
+     "note": "the original"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 30,
+   "showLines": 53,
+   "marks": [
+    {
+     "line": 38,
+     "text": "body: JSON.stringify(json)",
+     "note": "the body form"
+    },
+    {
+     "line": 39,
+     "text": "'x-patched': 'yes'",
+     "note": "an extra header"
+    },
+    {
+     "line": 43,
+     "text": "page.waitForResponse(",
+     "note": "read what arrived"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "route.fetch",
+   "points": [
+    "Fetch the real response first",
+    "Change only the field you need",
+    "Pass response to fulfill to keep the rest",
+    "Extend the real headers the same way"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Why did my route not fire?"
+  }
+ ]
+}

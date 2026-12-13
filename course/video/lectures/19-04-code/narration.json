@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Static data files grow stale, and fixed names collide when tests run in parallel. So we build data in code. This is a first, small test data builder. A new customer has a name, an email, a company, and a tier: Standard, Gold or Platinum."
+  },
+  {
+   "id": "c02",
+   "text": "Build customer returns fresh, valid data every time. The id joins test info dot test id with the time. Test id keeps names apart between tests, but it's the same in a second run started at the same time, so the time keeps runs apart. The defaults are sensible, and the overrides come last, so a test changes only what it cares about."
+  },
+  {
+   "id": "c03",
+   "text": "Customers dot spec uses it in the shared demo workspace, where a collision would show at once. One test builds a standard customer. The other asks for tier Gold, and nothing else. Each fills the new customer form, saves, and expects a heading with the built name."
+  },
+  {
+   "id": "c04",
+   "text": "And secrets come from the environment, never from the source. Env login reads ORDERLY EMAIL and ORDERLY PASSWORD from process dot env, and skips with a clear reason when they're not set. You set them on the command line, in Bash or in PowerShell."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "No variables are set in this run, so the environment test is skipped, with its reason. The two customer tests pass, each with its own built name."
+  },
+  {
+   "id": "c07",
+   "text": "Now use a fixed id instead. Run the standard test twice, and the second time can't save, because that email already exists in the workspace. The heading Customer fixed never shows, and the test fails after five seconds."
+  },
+  {
+   "id": "c08",
+   "text": "Put the built id back."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Secrets come from the environment, never the source. Skip with a clear reason when they're missing. A builder gives fresh, valid data with sensible defaults. And a test changes only the field it cares about."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, the interview corner on data-driven tests. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "When a route seems to do nothing, count. This helper registers a route for a pattern, counts how often it fires, and lets each request continue. Then it opens customers and waits for Showing 1 to 10 of 60 customers, so the data call has finished, and returns the count. The real call ends with a query string: page one, page size ten, sort by name."
+  },
+  {
+   "id": "c02",
+   "text": "Star star slash api slash customers fires zero times. A glob must match the whole URL, query string included. Add a question mark and star star, and it fires once. In a glob the question mark is just a literal question mark, and star star matches the rest. Start with a single star instead, and it fires zero times, because a single star stops at a slash. And for anything harder, a regular expression."
+  },
+  {
+   "id": "c03",
+   "text": "Some headers belong to the network stack, and cookie is one of them. This test tries to sign out by overwriting the session cookie in route dot continue. It's ignored in favour of the cookie store, so the user stays on the dashboard, signed in."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All five pass: zero hits, one, zero, one, and still signed in."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. A glob must match the whole URL. The question mark is literal, and star star matches the rest. A single star stops at a slash. And the cookie store beats a cookie header."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, recording real traffic and replaying it. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Writing big mocks by hand is slow. So we record the widget calls once, and replay them on every run. The recordings live in the hars folder. And there's one switch: with UPDATE HAR set to one, we record against the real server. Otherwise we replay."
+  },
+  {
+   "id": "c02",
+   "text": "Page dot route from HAR serves the widget calls from widgets dot har. With update on, it writes the real answers into it instead, and the docs recommend that update option for recording. After the recording, the weather payload file was edited by hand: eighteen became twenty-five. So twenty-five degrees on replay proves the answer came from the file."
+  },
+  {
+   "id": "c03",
+   "text": "The second test replays a recording that holds the rates call only, for every widget URL. The weather call isn't in it, so it's aborted, and the widget says Weather is unavailable."
+  },
+  {
+   "id": "c04",
+   "text": "There's also a newer recording API, in tracing HAR dot spec. Context dot tracing dot start HAR, with a URL filter, then stop HAR writes the file. The test checks it holds exactly the rates and weather calls."
+  },
+  {
+   "id": "c05",
+   "text": "Let's replay."
+  },
+  {
+   "id": "c06",
+   "text": "All three pass, with no UPDATE HAR set. Twenty-five degrees from the edited file, Weather is unavailable for the call that wasn't recorded, and a fresh HAR from the tracing API."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Record once, with the update option. Replay matches the URL and the method. A request that isn't in the HAR is aborted. And a HAR can carry session cookies, so check it before you commit it."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, mocking WebSockets. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

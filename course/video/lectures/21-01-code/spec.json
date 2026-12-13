@@ -1,0 +1,107 @@
+{
+ "lecture": "21-01",
+ "title": "Watching the network: request and response events",
+ "file": "network-events.spec.ts",
+ "code_from": "course/lessons/21-01-watching-the-network-request-and-response-events/network-events.spec.ts",
+ "voice": "lectures/21-01-code/voice",
+ "narration": "lectures/21-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/21-01/run/run.mp4",
+   "terminal": "lectures/21-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 15,
+     "text": "page.on('request'",
+     "note": "every request"
+    },
+    {
+     "line": 18,
+     "text": "page.on('response'",
+     "note": "every answer"
+    },
+    {
+     "line": 28,
+     "text": "expect.poll(() => log).toContain(sorted)",
+     "note": "the sorted call"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 30,
+   "showLines": 58,
+   "marks": [
+    {
+     "line": 38,
+     "text": "response.status() >= 400",
+     "note": "errors are answers"
+    },
+    {
+     "line": 42,
+     "text": "page.on('requestfailed'",
+     "note": "no answer at all"
+    },
+    {
+     "line": 47,
+     "text": "toHaveLength(2)",
+     "note": "a 404 and a 500"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 58,
+   "showLines": 73,
+   "marks": [
+    {
+     "line": 68,
+     "text": "page.requests()",
+     "note": "ask afterwards"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Watching the network",
+   "points": [
+    "Add listeners before page.goto",
+    "request and response events show the traffic",
+    "A 404 or a 500 is still a response",
+    "requestfailed means no answer at all"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "waitForResponse without races"
+  }
+ ]
+}

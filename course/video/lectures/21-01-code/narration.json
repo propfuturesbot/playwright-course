@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Many UI bugs are network bugs, and reading the traffic beats guessing from the screen. After signing in, the first test adds two listeners before page dot goto. Page on request logs the method and the URL. Page on response logs the status and the URL. Then it opens customers and sorts by Company. Expect dot poll waits until the log has a 200 answer for the customers call, sorted by company, ascending."
+  },
+  {
+   "id": "c02",
+   "text": "The second test opens Orderly's broken page. It collects responses with a status of four hundred or more, and requests that fail. The 404 image and the 500 API call show up as responses, not as failed requests. They're still answers. Failed stays empty until the Call a closed port button. That request gets no answer at all, and it's the one request failed event."
+  },
+  {
+   "id": "c03",
+   "text": "The third test asks the page afterwards. It opens customers, waits for the table, then calls page dot requests, and checks that the API paths include slash api slash customers."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass. The log shows the GET for customers sorted by company, and its 200. The broken page gave a 404 for the missing chart image and a 500 from the health call, and one failed request: connection refused."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Add your listeners before page dot goto. The request and response events show you the traffic. A 404 or a 500 is still a response. And request failed means there was no answer at all."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, wait for response, without races. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

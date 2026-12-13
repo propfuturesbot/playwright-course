@@ -1,0 +1,120 @@
+{
+ "lecture": "21-07",
+ "title": "HAR: record real traffic and replay it",
+ "file": "widgets-har.spec.ts",
+ "code_from": "course/lessons/21-07-har-record-real-traffic-and-replay-it/widgets-har.spec.ts",
+ "voice": "lectures/21-07-code/voice",
+ "narration": "lectures/21-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/21-07/run/run.mp4",
+   "terminal": "lectures/21-07/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 5,
+     "text": "path.join(__dirname, 'hars')",
+     "note": "the recordings"
+    },
+    {
+     "line": 7,
+     "text": "process.env.UPDATE_HAR === '1'",
+     "note": "record or replay"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 14,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 17,
+     "text": "page.routeFromHAR(",
+     "note": "serve from the file"
+    },
+    {
+     "line": 18,
+     "text": "url: '**/api/widgets/**'",
+     "note": "widget calls only"
+    },
+    {
+     "line": 30,
+     "text": "update ? '18 °C' : '25 °C'",
+     "note": "edited by hand"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 31,
+   "showLines": 51,
+   "marks": [
+    {
+     "line": 37,
+     "text": "'rates-only.har'",
+     "note": "rates call only"
+    },
+    {
+     "line": 49,
+     "text": "'Weather is unavailable.'",
+     "note": "aborted on replay"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 51,
+   "focus": [
+    17,
+    20
+   ],
+   "method": {
+    "signature": "await context.tracing.startHar(harFile, { urlFilter: '**/api/widgets/**' });",
+    "text": "tracing-har.spec.ts records with the newer API: startHar, then stopHar writes the file."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "HAR record and replay",
+   "points": [
+    "Record once with update",
+    "Replay matches URL and method",
+    "A request not in the HAR is aborted",
+    "Check a HAR for cookies before committing"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "WebSocket mocking with routeWebSocket"
+  }
+ ]
+}

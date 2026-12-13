@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Looping over the same roles in every file repeats the loop everywhere. A project option moves the variation into the config instead. First the types: a role is admin, manager or viewer, and TestOptions holds one role. Then base dot extend declares role as an option: the default is viewer, with option true. A project can set another value."
+  },
+  {
+   "id": "c02",
+   "text": "And the page fixture is overridden to use it. It signs in with that role's email, role at orderly dot test, then hands the page over. So every page arrives signed in as the role."
+  },
+  {
+   "id": "c03",
+   "text": "The lesson's config, roles dot config, is typed: define config of TestOptions. It has three projects, admin, manager and viewer, and each sets role in its use. So the whole suite runs once per role, and the report groups the results by project."
+  },
+  {
+   "id": "c04",
+   "text": "And the test has no loop at all. It opens the dashboard, clicks Account, and expects the text Role, followed by whatever role it was given."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Our run has a single project that sets no role, so the option keeps its default, viewer. One test, and it passes: the Account menu says Role: viewer. Run it with roles dot config, and you get three passing tests, one each in admin, manager and viewer."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Declare the option with option true and a default. Type the config with define config of TestOptions. Each project sets the option in its use. And a fixture consumes it, so the tests need no loops."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, tests from a CSV file. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "lecture": "21-06",
+ "title": "Why did my route not fire? Globs and hidden headers",
+ "file": "route-not-firing.spec.ts",
+ "code_from": "course/lessons/21-06-why-did-my-route-not-fire-globs-hidden-headers-and-service-workers/route-not-firing.spec.ts",
+ "voice": "lectures/21-06-code/voice",
+ "narration": "lectures/21-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/21-06/run/run.mp4",
+   "terminal": "lectures/21-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 13,
+     "text": "pattern: string | RegExp",
+     "note": "count the hits"
+    },
+    {
+     "line": 16,
+     "text": "hits += 1",
+     "note": "it fired"
+    },
+    {
+     "line": 22,
+     "text": "Showing 1 to 10 of 60 customers",
+     "note": "the data call finished"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 25,
+   "showLines": 47,
+   "marks": [
+    {
+     "line": 29,
+     "text": "toBe(0)",
+     "note": "whole URL needed"
+    },
+    {
+     "line": 36,
+     "text": "'**/api/customers?**'",
+     "note": "question mark, then the rest"
+    },
+    {
+     "line": 40,
+     "text": "'*/api/customers?**'",
+     "note": "star stops at slash"
+    },
+    {
+     "line": 46,
+     "text": "/\\/api\\/customers\\?.*sort=/",
+     "note": "anything harder"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 47,
+   "showLines": 69,
+   "marks": [
+    {
+     "line": 57,
+     "text": "cookie: 'orderly_session=not-a-session'",
+     "note": "try to sign out"
+    },
+    {
+     "line": 65,
+     "text": "toHaveURL(/\\/dashboard$/)",
+     "note": "still signed in"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Why a route stays silent",
+   "points": [
+    "A glob must match the whole URL",
+    "? is literal, ** matches the rest",
+    "* stops at a slash",
+    "The cookie store beats a cookie header"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "HAR: record real traffic and replay it"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A test that depends on someone else's server fails for reasons you can't fix. So we answer the request ourselves. After signing in, page dot route catches the rates call, and route dot fulfill answers with JSON: base USD, a date, and one rate, EUR at one point two three four five. The handler is registered before page dot goto. Otherwise the first request slips past."
+  },
+  {
+   "id": "c02",
+   "text": "The dashboard's Exchange rates widget now lists exactly one item: USD to EUR, one point two three four five."
+  },
+  {
+   "id": "c03",
+   "text": "Fulfill can set a status and a body too. The second test answers with 503 and Service unavailable, and the widget shows Rates are unavailable."
+  },
+  {
+   "id": "c04",
+   "text": "The other file, invoice tab, clicks Open invoice, which opens a new tab. A page dot route on the first page doesn't reach that tab, so the real invoice loads. Context dot route covers every page of the context, popups included, and the tab shows our HTML: Invoice held for review."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run both files."
+  },
+  {
+   "id": "c06",
+   "text": "All four pass. Our one rate, the unavailable message, the real invoice in the tab that page dot route couldn't reach, and our fake invoice through context dot route."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Register the route before page dot goto. Fulfill can set JSON, a status, a body and headers. Page dot route covers one page. And context dot route covers every page, popups too."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, route dot continue, abort and fallback. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

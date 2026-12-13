@@ -1,0 +1,130 @@
+{
+ "lecture": "20-03",
+ "title": "One account per worker",
+ "file": "fixtures.ts",
+ "code_from": "course/lessons/20-03-one-account-per-worker/fixtures.ts",
+ "voice": "lectures/20-03-code/voice",
+ "narration": "lectures/20-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/20-03/run/run.mp4",
+   "terminal": "lectures/20-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 10,
+     "text": "{ workerStorageState: string }",
+     "note": "a worker fixture"
+    },
+    {
+     "line": 14,
+     "text": "use(workerStorageState)",
+     "note": "every test, this state"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 15,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 19,
+     "text": "test.info().parallelIndex",
+     "note": "same after a restart"
+    },
+    {
+     "line": 21,
+     "text": "test.info().project.outputDir",
+     "note": "cleaned every run"
+    },
+    {
+     "line": 24,
+     "text": "fs.existsSync(fileName)",
+     "note": "reused inside a worker"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 28,
+   "showLines": 48,
+   "marks": [
+    {
+     "line": 31,
+     "text": "storageState: undefined",
+     "note": "a clean page"
+    },
+    {
+     "line": 35,
+     "text": "createWorkspace(page.request)",
+     "note": "this worker's account"
+    },
+    {
+     "line": 42,
+     "text": "storageState({ path: fileName })",
+     "note": "save the login"
+    },
+    {
+     "line": 46,
+     "text": "{ scope: 'worker' }",
+     "note": "once per worker"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 48,
+   "focus": [
+    8,
+    11
+   ],
+   "method": {
+    "signature": "for (const url of pages) test(`signed in on ${url}`, ...)",
+    "text": "accounts.spec.ts opens four pages and logs which user each worker is."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "One account per worker",
+   "points": [
+    "Name the file by parallelIndex",
+    "Log in on a page with storageState undefined",
+    "Save it under the project's outputDir",
+    "Override storageState with the worker's file"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Log in through the API"
+  }
+ ]
+}

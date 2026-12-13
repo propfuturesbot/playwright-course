@@ -1,0 +1,109 @@
+{
+ "lecture": "19-02",
+ "title": "Project-level parameters",
+ "file": "role-test.ts",
+ "code_from": "course/lessons/19-02-project-level-parameters/role-test.ts",
+ "voice": "lectures/19-02-code/voice",
+ "narration": "lectures/19-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/19-02/run/run.mp4",
+   "terminal": "lectures/19-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 6,
+     "text": "export type TestOptions",
+     "note": "the option's type"
+    },
+    {
+     "line": 12,
+     "text": "['viewer', { option: true }]",
+     "note": "default: viewer"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 12,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 15,
+     "text": "page: async ({ page, role }, use)",
+     "note": "consumes the option"
+    },
+    {
+     "line": 20,
+     "text": "await use(page)",
+     "note": "signed in already"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 24,
+   "focus": [
+    10,
+    12
+   ],
+   "method": {
+    "signature": "export default defineConfig<TestOptions>({ projects: [{ name: 'admin', use: { role: 'admin' } }, ...] })",
+    "text": "roles.config.ts is typed with TestOptions and has three projects, each setting role in use."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 24,
+   "focus": [
+    15,
+    15
+   ],
+   "method": {
+    "signature": "test('the account menu names my role', async ({ page, role }) => ...)",
+    "text": "account.spec.ts has no loop: it opens the Account menu and expects Role: and its role."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Project-level parameters",
+   "points": [
+    "Declare the option with option: true",
+    "Type the config with defineConfig<TestOptions>",
+    "Each project sets it in use",
+    "A fixture consumes it, so no loops"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Tests from a CSV file"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Retries are off by default. This file turns them on for itself: test dot describe dot configure, retries one. That's one more attempt after a failure. The before each hook reads test info dot retry. It's zero on the first attempt, and that's where we plant something on purpose: Orderly's delay switch, so every API call of the page answers six seconds late. It stands in for a slow moment on a real server. On a retry, the hook just logs which attempt it is."
+  },
+  {
+   "id": "c02",
+   "text": "The test makes a fresh workspace, signs in, and places an order: customer Avery Abbot, one Notebook A5, Place order, and confirm in the dialog. Then it expects the Notifications status to say Order ORD 1041 placed."
+  },
+  {
+   "id": "c03",
+   "text": "There are two more levels. Retries in the config, here two on CI and none locally. And dash dash retries on the command line, which overrides the config's number. There's also a second file, orders page, whose test simply opens the orders page."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "The orders page opens on its first attempt: passed. The order toast fails its first attempt. The five-second assertion gives up, because the answer is six seconds late. The worker is replaced, the retry logs Attempt 2, no delay, and it passes. So the summary says one flaky and one passed, and the run still exits green. A flaky test doesn't fail the run, but it failed first, and that's worth reading."
+  },
+  {
+   "id": "c06",
+   "text": "Now plant the delay on every attempt. Both attempts fail, the first one and retry number one, and the summary says one failed. That's the third category."
+  },
+  {
+   "id": "c07",
+   "text": "Put it back."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Passed means green on the first attempt. Flaky means it failed first and passed on a retry. Failed means red on every attempt. And test info dot retry tells a test which attempt it's on."
+  },
+  {
+   "id": "c09",
+   "text": "Next up, retry strategy, and retrying only the failures that deserve it. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

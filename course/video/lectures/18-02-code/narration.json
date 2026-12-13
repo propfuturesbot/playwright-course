@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's dashboard sales report says Running, then Ready about four and a half seconds later. That's uncomfortably close to the default five-second assertion timeout. So this file gives time exactly where it's needed. First, READY: a ten-second timeout for one assertion. Nothing else changes. And a small helper, open dashboard, goes to the dashboard and returns the report status badge."
+  },
+  {
+   "id": "c02",
+   "text": "The demo workspace group has a before each hook. Test info dot set timeout, with test info dot timeout plus thirty thousand: every test in this group gets thirty seconds more. The test timeout covers before each hooks and fixture setup too. Then the first test opens the dashboard and expects the badge to read Report status: Ready, with READY as its options. The full text matters. Ready alone wouldn't match."
+  },
+  {
+   "id": "c03",
+   "text": "The next test calls test dot slow, which triples its timeout. The one after calls test dot set timeout with sixty thousand: sixty seconds, for this test only. Each one says which test is slow, instead of slowing down the whole suite."
+  },
+  {
+   "id": "c04",
+   "text": "Hooks are different. Before all and after all have their own timeout, so you change it inside the hook: test dot set timeout, sixty thousand, right there. This hook opens a page, creates a fresh workspace and signs in as its admin. The test waits for Ready, and checks the Sales by category table."
+  },
+  {
+   "id": "c05",
+   "text": "And there's the run-wide form, in slow dashboard dot config. Timeout sets every test's limit, and expect timeout sets every assertion's. They widen everything at once, so they're the last resort."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "All four pass. In each test the badge turns to Ready after about four and a half seconds, inside the ten seconds its assertion gets."
+  },
+  {
+   "id": "c08",
+   "text": "Now give the test with its own limit just two seconds. It fails with: test timeout of two thousand milliseconds exceeded. The badge still said Running. The assertion was allowed ten seconds, but the test's two seconds ran out first."
+  },
+  {
+   "id": "c09",
+   "text": "Put sixty seconds back."
+  },
+  {
+   "id": "c10",
+   "text": "So, remember. One slow assertion gets its own timeout option. One slow test gets test dot slow or test dot set timeout. A whole group gets more from test info dot set timeout in before each. And a hook sets its own timeout from inside the hook."
+  },
+  {
+   "id": "c11",
+   "text": "Next up, retries, and what happens to the worker when a test fails. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

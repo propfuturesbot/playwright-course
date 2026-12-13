@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Copy and paste with one value changed is the tempting way. Instead, here's one list: five invalid quantities for Orderly's order form. Zero, more than nine ninety-nine, a fraction, negative and empty. Each row has a name, and the name makes each test's title unique. Then the one message every row should show."
+  },
+  {
+   "id": "c02",
+   "text": "The hooks sit outside the loop. Before each adds one to a counter, hook runs, signs in as admin and opens a new order. After each resets the counter to zero. Registered once, so it should run once per test."
+  },
+  {
+   "id": "c03",
+   "text": "Then the loop. For each row, one test, titled quantity, the row's name, is refused. It first expects hook runs to be one. It fills the Quantity field, clicks Place order, and expects aria invalid true on the field, with the error as its accessible description. That's how the page links the error to the field."
+  },
+  {
+   "id": "c04",
+   "text": "Sometimes a hook really should differ per row. Then it goes inside a describe within the loop, like in per user dot spec: as admin, then as manager, each signing in as that user, and checking that a whole quantity is accepted."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run both files."
+  },
+  {
+   "id": "c06",
+   "text": "Seven tests, all passing. Five quantity tests, one named after each row. And a whole quantity is accepted, once as admin and once as manager."
+  },
+  {
+   "id": "c07",
+   "text": "Now put the hooks in the wrong place, inside the for each. Run the zero test, and it fails: expected one, received five. Five rows register five before each hooks at file level, and every one of them runs before every test."
+  },
+  {
+   "id": "c08",
+   "text": "Move them back out."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. One test body gives one test per row. Every title must be unique. Hooks outside the for each run once per test. And hooks that differ per row go in a describe inside the loop."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, project-level parameters. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

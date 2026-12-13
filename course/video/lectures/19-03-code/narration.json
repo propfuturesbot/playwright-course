@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's product team keeps test cases in a spreadsheet, and we don't want to retype them. The test runner runs in Node, so it can read files straight from disk. Here we read products dot csv at the top of the file, synchronously. Tests are declared when the file is loaded, before anything is awaited, so the rows have to be there already."
+  },
+  {
+   "id": "c02",
+   "text": "Read CSV is a small stand-in for parse from csv parse sync, with columns true and skip empty lines true. The first line names the columns, and empty lines are skipped. The file has five products, each with a test case name, a SKU, a name and a price."
+  },
+  {
+   "id": "c03",
+   "text": "Then a for of loop: one test per record, named product page, and the row's test case. Each test opens the store page for the SKU, finds the region named after the product, and checks its heading and its price."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Five tests, one per row: chair, desk, keyboard, notebook and licence. All five pass, and every title came from the spreadsheet."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Keep the data in the file, not in the code. Read it synchronously, at the top of the spec. Create one test per record. And name each test from a column, so every title is unique."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, data from the environment, and a first test data builder. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "lecture": "18-02",
+ "title": "test.setTimeout, test.slow and timeouts for hooks and fixtures",
+ "file": "slow-dashboard.spec.ts",
+ "code_from": "course/lessons/18-02-test-settimeout-test-slow-and-timeouts-for-hooks-and-fixtures/slow-dashboard.spec.ts",
+ "voice": "lectures/18-02-code/voice",
+ "narration": "lectures/18-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/18-02/run/run.mp4",
+   "terminal": "lectures/18-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 9,
+     "text": "const READY = { timeout: 10_000 }",
+     "note": "one assertion's extra time"
+    },
+    {
+     "line": 12,
+     "text": "page.goto('/dashboard')",
+     "note": "the slow report"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 14,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 19,
+     "text": "testInfo.setTimeout(testInfo.timeout + 30_000)",
+     "note": "thirty seconds more"
+    },
+    {
+     "line": 28,
+     "text": "'Report status: Ready', READY",
+     "note": "ten seconds, here only"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 29,
+   "showLines": 43,
+   "marks": [
+    {
+     "line": 33,
+     "text": "test.slow()",
+     "note": "triples the timeout"
+    },
+    {
+     "line": 39,
+     "text": "test.setTimeout(60_000)",
+     "note": "sixty seconds, this test"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 43,
+   "showLines": 67,
+   "marks": [
+    {
+     "line": 50,
+     "text": "test.setTimeout(60_000)",
+     "note": "the hook's own timeout"
+    },
+    {
+     "line": 52,
+     "text": "createWorkspace(page.request)",
+     "note": "a fresh workspace"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 67,
+   "focus": [
+    9,
+    9
+   ],
+   "method": {
+    "signature": "export default defineConfig({ timeout: 60_000, expect: { timeout: 10_000 } })",
+    "text": "slow-dashboard.config.ts widens every test and every assertion of a run at once."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "    test.setTimeout(60_000);\n    const status",
+    "    test.setTimeout(2_000);\n    const status"
+   ],
+   "showLines": 67,
+   "marks": [
+    {
+     "line": 39,
+     "text": "test.setTimeout(2_000)",
+     "note": "far too short"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "edit",
+   "edit": [
+    "    test.setTimeout(2_000);\n    const status",
+    "    test.setTimeout(60_000);\n    const status"
+   ],
+   "showLines": 67
+  },
+  {
+   "id": "c10",
+   "kind": "remember",
+   "heading": "Give time where it's needed",
+   "points": [
+    "One assertion: its own timeout option",
+    "One test: test.slow or test.setTimeout",
+    "A group: testInfo.setTimeout in beforeEach",
+    "A hook: test.setTimeout inside it"
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "outro",
+   "next": "Retries and the worker-restart model"
+  }
+ ]
+}

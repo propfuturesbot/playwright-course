@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Not every route needs a fake answer. The first test blocks every image on the store's shop page. The handler matches everything. If the resource type is image, route dot abort. Everything else goes through with route dot continue. The products still render, the Task chair heading is there, and the aborted requests show up as request failed: all of them webp images."
+  },
+  {
+   "id": "c02",
+   "text": "Continue can change the request on the way. Here it keeps the original headers and adds Orderly's delay header, two thousand milliseconds, to the rates call only. So the dashboard's Loading rates text is visible before the rates arrive."
+  },
+  {
+   "id": "c03",
+   "text": "The third test has two handlers on every API call. They run in the order opposite to their registration, so the last one runs first. It aborts only the weather call, and passes every other request on with route dot fallback. Fallback lets the other matching handlers run before the request is sent, so the earlier one slows it down. Weather is unavailable, the rates are loading, and then they arrive."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass. Images blocked on the shop, one rates call slowed by a header, and two handlers working together through fallback."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Abort turns a request away. Continue lets it through, with changes if you like. The last registered route runs first. And fallback hands the request to the earlier handler."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, changing a real response with route dot fetch. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "lecture": "19-01",
+ "title": "Parameterise with forEach, and where the hooks go",
+ "file": "quantity.spec.ts",
+ "code_from": "course/lessons/19-01-parameterise-with-foreach-and-where-the-hooks-go/quantity.spec.ts",
+ "voice": "lectures/19-01-code/voice",
+ "narration": "lectures/19-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/19-01/run/run.mp4",
+   "terminal": "lectures/19-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 5,
+     "text": "const invalidQuantities",
+     "note": "one row per input"
+    },
+    {
+     "line": 13,
+     "text": "const message",
+     "note": "the expected error"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 13,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 16,
+     "text": "let hookRuns = 0",
+     "note": "a counter"
+    },
+    {
+     "line": 18,
+     "text": "test.beforeEach",
+     "note": "outside the loop"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 29,
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 31,
+     "text": "invalidQuantities.forEach",
+     "note": "one test per row"
+    },
+    {
+     "line": 32,
+     "text": "`quantity ${name} is refused`",
+     "note": "a unique title"
+    },
+    {
+     "line": 42,
+     "text": "toHaveAccessibleDescription(message)",
+     "note": "the linked error"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 44,
+   "focus": [
+    31,
+    31
+   ],
+   "method": {
+    "signature": "users.forEach((user) => { test.describe(`as ${user}`, () => { test.beforeEach(...) }) })",
+    "text": "per-user.spec.ts puts a describe inside the loop, with its own beforeEach, for hooks that differ per row."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "// Outside the loop: registered once, runs once per test.\nlet hookRuns = 0;\n\ntest.beforeEach(async ({ page }) => {\n  hookRuns += 1;\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('/orders/new');\n});\n\ntest.afterEach(() => {\n  hookRuns = 0;\n});\n\ninvalidQuantities.forEach(({ name, quantity }) => {",
+    "// Outside the loop: registered once, runs once per test.\nlet hookRuns = 0;\n\ninvalidQuantities.forEach(({ name, quantity }) => {\n  test.beforeEach(async ({ page }) => {\n    hookRuns += 1;\n    await signIn(page, {\n      email: 'admin@orderly.test',\n      password: 'orderly123',\n    });\n    await page.goto('/orders/new');\n  });\n\n  test.afterEach(() => {\n    hookRuns = 0;\n  });\n"
+   ],
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 18,
+     "text": "invalidQuantities.forEach",
+     "note": "the loop first"
+    },
+    {
+     "line": 19,
+     "text": "test.beforeEach",
+     "note": "hooks inside it"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "// Outside the loop: registered once, runs once per test.\nlet hookRuns = 0;\n\ninvalidQuantities.forEach(({ name, quantity }) => {\n  test.beforeEach(async ({ page }) => {\n    hookRuns += 1;\n    await signIn(page, {\n      email: 'admin@orderly.test',\n      password: 'orderly123',\n    });\n    await page.goto('/orders/new');\n  });\n\n  test.afterEach(() => {\n    hookRuns = 0;\n  });\n",
+    "// Outside the loop: registered once, runs once per test.\nlet hookRuns = 0;\n\ntest.beforeEach(async ({ page }) => {\n  hookRuns += 1;\n  await signIn(page, {\n    email: 'admin@orderly.test',\n    password: 'orderly123',\n  });\n  await page.goto('/orders/new');\n});\n\ntest.afterEach(() => {\n  hookRuns = 0;\n});\n\ninvalidQuantities.forEach(({ name, quantity }) => {"
+   ],
+   "showLines": 44
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "forEach and hooks",
+   "points": [
+    "One body, one test per row",
+    "Every title must be unique",
+    "Hooks outside the forEach run once per test",
+    "Per-row hooks: a describe inside the loop"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Project-level parameters"
+  }
+ ]
+}

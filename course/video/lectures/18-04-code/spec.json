@@ -1,0 +1,126 @@
+{
+ "lecture": "18-04",
+ "title": "Passed, flaky, failed: reading retry results",
+ "file": "order-toast.spec.ts",
+ "code_from": "course/lessons/18-04-passed-flaky-failed-reading-retry-results/order-toast.spec.ts",
+ "voice": "lectures/18-04-code/voice",
+ "narration": "lectures/18-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/18-04/run/run.mp4",
+   "terminal": "lectures/18-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 6,
+     "text": "test.describe.configure({ retries: 1 })",
+     "note": "this file only"
+    },
+    {
+     "line": 9,
+     "text": "testInfo.retry === 0",
+     "note": "the first attempt"
+    },
+    {
+     "line": 14,
+     "text": "'orderly.delay', '6000'",
+     "note": "a planted delay"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 20,
+   "showLines": 43,
+   "marks": [
+    {
+     "line": 23,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 42,
+     "text": "'Order ORD-1041 placed'",
+     "note": "the toast"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 43,
+   "focus": [
+    6,
+    6
+   ],
+   "method": {
+    "signature": "retries: process.env.CI ? 2 : 0,",
+    "text": "retries.config.ts sets retries for the whole run, here only on CI; --retries on the command line overrides it."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "  if (testInfo.retry === 0) {",
+    "  if (testInfo.retry >= 0) {"
+   ],
+   "showLines": 43,
+   "marks": [
+    {
+     "line": 9,
+     "text": "testInfo.retry >= 0",
+     "note": "delay on every attempt"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "  if (testInfo.retry >= 0) {",
+    "  if (testInfo.retry === 0) {"
+   ],
+   "showLines": 43
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Passed, flaky, failed",
+   "points": [
+    "Passed: green on the first attempt",
+    "Flaky: failed first, passed on retry",
+    "Failed: red on every attempt",
+    "testInfo.retry says which attempt it is"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "retryStrategy and conditional retry rules"
+  }
+ ]
+}

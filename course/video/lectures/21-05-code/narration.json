@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A full fake drifts away from the real API over time. Patching the real answer keeps its shape true. The handler for the weather call fetches Orderly's real response with route dot fetch, reads its JSON, keeps a copy, and changes one field: temperature C becomes forty-one. Then route dot fulfill, with the response and the new JSON."
+  },
+  {
+   "id": "c02",
+   "text": "The Weather widget shows forty-one degrees, while the rest of the real payload, Cloudy in Northbridge, stays. And the original value was eighteen."
+  },
+  {
+   "id": "c03",
+   "text": "The second test is the body and headers variant. The condition becomes Heatwave. The body is the JSON as a string, and the headers are the real ones plus x patched, yes. Waiting for the response, started before page dot goto, lets us read that header back from what the page received. And the widget says Heatwave in Northbridge."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass. Forty-one degrees on top of the real weather, and Heatwave, with the extra header delivered."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Fetch the real response first. Change only the field you need. Pass the response to fulfill, so the rest stays real. And extend the real headers the same way."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, why your route didn't fire. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "lecture": "21-03",
+ "title": "Your first mock: page.route, context.route and route.fulfill",
+ "file": "rates-mock.spec.ts",
+ "code_from": "course/lessons/21-03-your-first-mock-page-route-context-route-and-route-fulfill/rates-mock.spec.ts",
+ "voice": "lectures/21-03-code/voice",
+ "narration": "lectures/21-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/21-03/run/run.mp4",
+   "terminal": "lectures/21-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 13,
+     "text": "page.route('**/api/widgets/rates'",
+     "note": "before page.goto"
+    },
+    {
+     "line": 18,
+     "text": "rates: { EUR: 1.2345 }",
+     "note": "our one rate"
+    },
+    {
+     "line": 23,
+     "text": "page.goto('/dashboard')",
+     "note": "only now"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 23,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 29,
+     "text": "'USD to EUR1.2345'",
+     "note": "exactly our rate"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 31,
+   "showLines": 48,
+   "marks": [
+    {
+     "line": 38,
+     "text": "status: 503",
+     "note": "a failing service"
+    },
+    {
+     "line": 46,
+     "text": "'Rates are unavailable.'",
+     "note": "the widget copes"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 48,
+   "focus": [
+    13,
+    13
+   ],
+   "method": {
+    "signature": "await context.route('**/api/orders/*/invoice', async (route) => { ... })",
+    "text": "invoice-tab.spec.ts shows page.route missing a new tab, and context.route covering it."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "route.fulfill",
+   "points": [
+    "Register the route before page.goto",
+    "fulfill sets json, status, body, headers",
+    "page.route covers one page",
+    "context.route covers every page, popups too"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "route.continue, route.abort and route.fallback"
+  }
+ ]
+}

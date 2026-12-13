@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's dashboard asks for a slow sales report, about three seconds. A fixed sleep is slow and still flaky. Page dot wait for response waits for the real event, but only if you start waiting before you click. So: the promise first, with a glob for the sales report. Then click the Dashboard link. Then await the promise. The test checks status 200, four rows in the JSON body, and the Sales by category table."
+  },
+  {
+   "id": "c02",
+   "text": "The same wait works with a regular expression. Same order: wait, click, await. And it checks that the response is OK."
+  },
+  {
+   "id": "c03",
+   "text": "The third kind of matcher is a predicate. The dashboard polls the report status once a second, and this waits for the first status response whose JSON body says ready. Then the badge reads Report status: Ready."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass. The two report tests wait for the three-second report, and the status test waits a little longer, until the polled status says ready."
+  },
+  {
+   "id": "c06",
+   "text": "Now do it the wrong way round: click, wait for the table, and only then start waiting for the response. After thirty seconds: test timeout exceeded, still waiting for response, reports sales. The response came and went before anyone listened."
+  },
+  {
+   "id": "c07",
+   "text": "Put the wait first again."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Start waiting before the action. Then act, then await the promise. Match with a glob, a regular expression or a predicate. And no fixed sleeps."
+  },
+  {
+   "id": "c09",
+   "text": "Next up, your first mock. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

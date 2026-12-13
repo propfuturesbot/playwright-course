@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "One shared account is fine until parallel tests change server-side data. Then they overwrite each other. So each worker gets its own account. The types: no new test fixtures, and one worker fixture, worker storage state, which is a file name. And the built-in storage state fixture is overridden to use that file, so every test of the worker starts signed in as the worker's own user."
+  },
+  {
+   "id": "c02",
+   "text": "The worker fixture picks a file name from the parallel index. A worker that restarts after a failure keeps its parallel index and gets a new worker index, so the name stays the same. The file lives under the project's output dir, which is cleaned before every run, so a file from an old run is never reused. If the file's already there, it's used as is."
+  },
+  {
+   "id": "c03",
+   "text": "Otherwise it opens a clean page, with storage state undefined, so no saved state comes along. The docs sign up or log in an account per index. Orderly's test API makes a whole fresh workspace instead, and its admin becomes this worker's account. Sign in on the login page, wait for the dashboard, and save the context's storage state to the file. Scope worker: all of this happens once per worker."
+  },
+  {
+   "id": "c04",
+   "text": "The spec opens four pages: dashboard, customers, orders and tasks. Each test opens the Account menu, expects an orderly dot test address that isn't the shared admin, and logs the worker's index with that address."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "All four pass. This run has one worker, so all four tests log worker zero and the same address: the saved file is reused inside the worker. With more workers, each one logs its own address."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Name the state file by the parallel index. Log in on a page with storage state undefined. Save it under the project's output dir. And override storage state with the worker's own file."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, logging in through the API. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
