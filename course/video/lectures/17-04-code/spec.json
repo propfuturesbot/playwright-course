@@ -1,0 +1,140 @@
+{
+ "lecture": "17-04",
+ "title": "test.describe.configure modes, and why serial is not recommended",
+ "file": "serial-chain.spec.ts",
+ "code_from": "course/lessons/17-04-test-describe-configure-modes-and-why-serial-is-not-recommended/serial-chain.spec.ts",
+ "voice": "lectures/17-04-code/voice",
+ "narration": "lectures/17-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/17-04/run/run.mp4",
+   "terminal": "lectures/17-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 8,
+     "text": "mode: 'serial'",
+     "note": "one chain"
+    },
+    {
+     "line": 10,
+     "text": "let page: Page",
+     "note": "shared by all three"
+    },
+    {
+     "line": 13,
+     "text": "browser.newPage()",
+     "note": "made once"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 20,
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 22,
+     "text": "test('create a customer'",
+     "note": "link one"
+    },
+    {
+     "line": 35,
+     "text": "Needs the customer from the test above",
+     "note": "depends on order"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 46,
+   "showLines": 63,
+   "marks": [
+    {
+     "line": 48,
+     "text": "test('delete the customer'",
+     "note": "link three"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 63,
+   "focus": [
+    8,
+    8
+   ],
+   "method": {
+    "signature": "test.describe.configure({ mode: 'parallel' }); async function seedCustomer(page: Page)",
+    "text": "independent.spec.ts runs the same three checks, each with its own workspace and customer."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "  await expect(page.getByText('Cedar Row Ltd')).toBeVisible();",
+    "  await expect(page.getByText('Cedar Row Limited')).toBeVisible();"
+   ],
+   "showLines": 63,
+   "marks": [
+    {
+     "line": 45,
+     "text": "'Cedar Row Limited'",
+     "note": "wrong on purpose"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "  await expect(page.getByText('Cedar Row Limited')).toBeVisible();",
+    "  await expect(page.getByText('Cedar Row Ltd')).toBeVisible();"
+   ],
+   "showLines": 63
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "describe.configure modes",
+   "points": [
+    "serial: one failure skips the rest",
+    "Serial is not recommended",
+    "Make each test seed its own data",
+    "default opts a file out of fullyParallel"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Test locks and exclusive"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly ships to another time zone, and changing your laptop's settings isn't repeatable. These are context options, so every test gets its own. First, a small helper, ask for position. It asks the browser for its position inside the page, and resolves with the latitude, or with the error message."
+  },
+  {
+   "id": "c02",
+   "text": "A German user at night. Test dot use sets locale to de-DE and the time zone to Europe Berlin for this group. The test signs in, opens the dashboard, and checks what the browser reports: its language is de-DE, and its time zone is Europe Berlin. Then it logs the zone the test code runs in. That's the machine's own zone, because time zone ID affects the browser only. And Orderly formats dates in en-US and UTC on purpose, so the text As of January fifteenth, twenty twenty-six, doesn't change."
+  },
+  {
+   "id": "c03",
+   "text": "Near a warehouse: a geolocation in Berlin, plus the geolocation permission. The page asks for its position and gets latitude fifty-two point five two. The next group sets the same position, without the permission, and the browser refuses: user denied geolocation."
+  },
+  {
+   "id": "c04",
+   "text": "Dark and calm: color scheme dark, and reduced motion reduce. The store's theme switch is on System theme by default, so the body turns dark, and the page's reduced motion media query matches."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "All four pass in Chromium. The German test also prints a line starting with Node, and that's the recording machine's own time zone, not Berlin. The position arrives only with the permission, and the store follows the dark system theme."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. These are context options, isolated per test. Set them with test dot use, or in a project's use. Time zone ID changes the browser, not the runner. And geolocation needs the permission too."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, project dependencies and teardown. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

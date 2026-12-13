@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "You've written curly braces page since your very first test. That page is a fixture, and Playwright has five built in. The first test asks for page: it opens the login page and expects the Sign in button to be disabled, because both fields are still empty. The second asks only for request. It gets the health endpoint, expects an OK response with status ok, and never opens a browser page at all."
+  },
+  {
+   "id": "c02",
+   "text": "The third asks for browser name, a plain string. It logs which engine it's running on, and checks it's one of chromium, firefox or webkit. So a test can branch on the browser when it really has to."
+  },
+  {
+   "id": "c03",
+   "text": "Then a group of two tests about isolation. The first asks for context and page. It opens the login page, adds a cookie called mark to its context, and expects exactly one cookie. The second asks for browser and context. It logs the browser's version, then expects its context to have no cookies at all. It's a brand-new context, even though the browser behind both tests is the same."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All five pass. The browser name test prints running on chromium, and the last test prints the browser's version. The second test's context starts empty, so the cookie the first test set never leaked across. A test gets only the fixtures it asks for, and the request test didn't need a page."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The five built-ins are page, context, browser, browser name and request. A test gets only what it asks for. Context, page and request are new for every test. And the browser is shared by the tests in a worker."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, your first custom fixture, and what the use callback really does. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

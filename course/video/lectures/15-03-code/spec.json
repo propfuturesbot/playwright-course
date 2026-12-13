@@ -1,0 +1,125 @@
+{
+ "lecture": "15-03",
+ "title": "Your first custom fixture and the use callback",
+ "file": "fixtures.ts",
+ "code_from": "course/lessons/15-03-your-first-custom-fixture-and-the-use-callback/fixtures.ts",
+ "voice": "lectures/15-03-code/voice",
+ "narration": "lectures/15-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/15-03/run/run.mp4",
+   "terminal": "lectures/15-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 1,
+     "text": "test as base",
+     "note": "the package's test"
+    },
+    {
+     "line": 8,
+     "text": "created: string[]",
+     "note": "for the teardown"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 11,
+     "text": "base.extend",
+     "note": "a new test"
+    },
+    {
+     "line": 14,
+     "text": "fixture: setup",
+     "note": "before use"
+    },
+    {
+     "line": 23,
+     "text": "await use(customersPage)",
+     "note": "the test runs here"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 24,
+   "showLines": 40,
+   "marks": [
+    {
+     "line": 26,
+     "text": "fixture: teardown",
+     "note": "after use"
+    },
+    {
+     "line": 33,
+     "text": "page.request.delete(url)",
+     "note": "clean up"
+    },
+    {
+     "line": 40,
+     "text": "export { expect }",
+     "note": "one import"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 40,
+   "focus": [
+    11,
+    12
+   ],
+   "method": {
+    "signature": "test('add a customer', async ({ customersPage }) => { ... })",
+    "text": "customers.spec.ts imports test and expect from ./fixtures, and each test just asks for customersPage."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "The use callback",
+   "points": [
+    "Before await use is setup",
+    "The test runs while the fixture waits at use",
+    "After use is teardown",
+    "Import test from your own fixtures file"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Setup and teardown order"
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "lecture": "15-08",
+ "title": "Fixture timeout, box and title",
+ "file": "fixtures.ts",
+ "code_from": "course/lessons/15-08-fixture-timeout-box-and-title/fixtures.ts",
+ "voice": "lectures/15-08-code/voice",
+ "narration": "lectures/15-08-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/15-08/run/run.mp4",
+   "terminal": "lectures/15-08/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 8,
+     "text": "{ account: Account }",
+     "note": "a worker fixture"
+    },
+    {
+     "line": 17,
+     "text": "'/api/auth/signup'",
+     "note": "the slow part"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 17,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 30,
+     "text": "timeout: 60_000",
+     "note": "its own budget"
+    },
+    {
+     "line": 31,
+     "text": "title: 'sign up a workspace'",
+     "note": "a readable name"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 33,
+   "showLines": 53,
+   "marks": [
+    {
+     "line": 37,
+     "text": "{ box: true }",
+     "note": "hidden entirely"
+    },
+    {
+     "line": 41,
+     "text": "test.step('sign in'",
+     "note": "an inner step"
+    },
+    {
+     "line": 50,
+     "text": "{ box: 'self' }",
+     "note": "inner steps stay"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 53,
+   "focus": [
+    40,
+    40
+   ],
+   "method": {
+    "signature": "test('my workspace starts with the seed', async ({ customersPage, headers, request }) => { ... })",
+    "text": "report-tidy.spec.ts uses all three fixtures in one test."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "timeout, box and title",
+   "points": [
+    "A fixture shares the test timeout by default",
+    "timeout gives only the slow fixture more time",
+    "box true hides it, box self keeps its steps",
+    "title names the work, not the variable"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "mergeTests and page objects as fixtures"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Signing up a new workspace before every test is slow, and sharing one account between all workers makes them collide. One per worker is the middle path. The types go in the second generic of base dot extend, the slot for fixtures that live as long as the worker. The fixture asks for playwright, which is worker-scoped too, and makes its own API context. Then it names the workspace after the worker's index: Worker zero shop, Worker one shop, and so on."
+  },
+  {
+   "id": "c02",
+   "text": "It creates that workspace through the API and hands the name and the admin to every test the worker runs. After use, once, when the worker shuts down, it deletes the workspace and disposes the API context. The tuple syntax carries the option: scope worker. With two workers, two tests would share Worker zero shop, two would share Worker one shop, and no workspace crosses workers."
+  },
+  {
+   "id": "c03",
+   "text": "The spec loops over four pages: dashboard, customers, orders and tasks. Each test asks for page and workspace, logs the workspace name, signs in as that worker's admin, opens its page, and expects the header to show the workspace name."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All four pass. This run uses one worker, so every test logs the same name, Worker zero shop. The workspace was made once and shared by all four tests that worker ran."
+  },
+  {
+   "id": "c06",
+   "text": "Now try asking for page in the worker fixture. Playwright refuses before any test runs: worker fixture workspace cannot depend on a test fixture page. That's why we made our own API context from playwright, instead of asking for request."
+  },
+  {
+   "id": "c07",
+   "text": "Put it back."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Scope worker means once per worker. The types go in the second generic. Name per-worker data with the worker index. And a worker fixture can't use test fixtures like page."
+  },
+  {
+   "id": "c09",
+   "text": "Next up, automatic fixtures. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's create, edit and delete chain feels natural to write as three tests in a row. Here it is, in serial mode. Test dot describe dot configure sets the mode. There's one page variable shared by all three tests. Before all makes it once from the browser, creates a fresh workspace and signs in. After all closes it."
+  },
+  {
+   "id": "c02",
+   "text": "The first test creates a customer: Noor Haddad, at Cedar Row Studio, and expects her heading. The second edits her. It searches for Noor, opens her actions menu, chooses Edit, changes the company to Cedar Row Ltd, saves, and expects that text. Notice the comment: it needs the customer from the test above."
+  },
+  {
+   "id": "c03",
+   "text": "And the third deletes her: search, actions, Delete, confirm in the dialog, and expect the empty text, no customers match your filters. Three tests that only work in this order."
+  },
+  {
+   "id": "c04",
+   "text": "Now the same checks, as independent tests, in a second file. It uses mode parallel, and a helper, seed customer, gives each test a fresh workspace with Noor already created through the API. So create, edit and delete each stand on their own, in any order and any worker. A third file uses mode default, the way to opt one file out of fully parallel: its two tests run in order, in one worker."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run the whole folder."
+  },
+  {
+   "id": "c06",
+   "text": "All eight pass: the serial chain, the three independent tests, and the two in-order tests. When everything's green, serial looks fine. The trouble starts when one link breaks."
+  },
+  {
+   "id": "c07",
+   "text": "So break the middle test: expect Cedar Row Limited. Create passes, edit fails, the locator isn't found. And delete the customer never runs. The list reporter says one did not run; the docs call it skipped. The same edit in the independent file fails only edit a customer, and create and delete still pass."
+  },
+  {
+   "id": "c08",
+   "text": "Put it back."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. In serial mode one failure skips the rest, and the docs say using serial is not recommended. Make each test seed its own data instead. And mode default opts a file out of fully parallel."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, test locks and exclusive. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

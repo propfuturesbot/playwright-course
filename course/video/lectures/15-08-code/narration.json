@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Workspace sign-up slows Orderly's tests, and the report is noisy. Three tuple options fix both. Here, account is a worker fixture, typed in the second generic. It makes its own API context and signs up a brand-new workspace for Rae Owner. That sign-up call is the slow part."
+  },
+  {
+   "id": "c02",
+   "text": "By default a fixture shares the test's timeout, so a slow one eats the test's time. Raising the whole test timeout would hide slow tests. Instead, timeout sixty thousand gives only this fixture a bigger budget. And title, sign up a workspace, makes the report name the work instead of the variable."
+  },
+  {
+   "id": "c03",
+   "text": "Headers is a small helper that turns the token into an authorization header. Box true hides it from the report entirely. Customers page has two steps of its own: sign in, and open the customers table. Box self hides the fixture's own line, but keeps those two inner steps. Without these options, the report lists account, customers page and headers by their variable names."
+  },
+  {
+   "id": "c04",
+   "text": "The test asks for customers page, headers and request. It expects the table to say showing one to ten of sixty customers, since a new workspace gets the full seed. Then it calls the me endpoint with those headers, and expects the user's name to be Rae Owner."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "It passes. Behind it, the step tree is tidier. The account fixture is listed as sign up a workspace. Headers doesn't appear at all. And customers page has no line of its own, just its two steps, sign in and open the customers table."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. A fixture shares the test timeout by default. A fixture timeout gives only the slow one more time. Box true hides a fixture, and box self keeps its inner steps. And title names the work, not the variable."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, merge tests, and page objects as fixtures. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

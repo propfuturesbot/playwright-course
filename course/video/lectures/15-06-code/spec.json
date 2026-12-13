@@ -1,0 +1,106 @@
+{
+ "lecture": "15-06",
+ "title": "Automatic fixtures",
+ "file": "fixtures.ts",
+ "code_from": "course/lessons/15-06-automatic-fixtures/fixtures.ts",
+ "voice": "lectures/15-06-code/voice",
+ "narration": "lectures/15-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/15-06/run/run.mp4",
+   "terminal": "lectures/15-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 4,
+     "text": "consoleWatch: void",
+     "note": "no value to hand"
+    },
+    {
+     "line": 8,
+     "text": "page.on('console'",
+     "note": "collect messages"
+    },
+    {
+     "line": 11,
+     "text": "page.on('pageerror'",
+     "note": "and uncaught errors"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 15,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 18,
+     "text": "testInfo.status !== testInfo.expectedStatus",
+     "note": "only on failure"
+    },
+    {
+     "line": 21,
+     "text": "testInfo.attach('console'",
+     "note": "into the report"
+    },
+    {
+     "line": 23,
+     "text": "{ auto: true }",
+     "note": "every test"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 26,
+   "focus": [
+    6,
+    6
+   ],
+   "method": {
+    "signature": "test('the broken page shows its image result', async ({ page }) => { ... })",
+    "text": "console-watch.spec.ts never mentions consoleWatch; its two tests only ask for page."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Automatic fixtures",
+   "points": [
+    "auto true runs for every test",
+    "Like a global beforeEach and afterEach, written once",
+    "scope worker plus auto is a global beforeAll",
+    "Attach logs only when a test fails"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Option fixtures and overriding built-ins"
+  }
+ ]
+}

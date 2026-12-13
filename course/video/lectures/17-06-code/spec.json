@@ -1,0 +1,144 @@
+{
+ "lecture": "17-06",
+ "title": "Worker index, per-worker data, --shuffle and maxFailures",
+ "file": "per-worker.spec.ts",
+ "code_from": "course/lessons/17-06-worker-index-per-worker-data-shuffle-and-maxfailures/per-worker.spec.ts",
+ "voice": "lectures/17-06-code/voice",
+ "narration": "lectures/17-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/17-06/run/run.mp4",
+   "terminal": "lectures/17-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 6,
+   "marks": [
+    {
+     "line": 1,
+     "text": "from './worker-workspace'",
+     "note": "our own test"
+    },
+    {
+     "line": 5,
+     "text": "workerUsers.admin",
+     "note": "this worker's admin"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    4,
+    4
+   ],
+   "method": {
+    "signature": "workerUsers: [async ({ playwright }, use, workerInfo) => { ... }, { scope: 'worker' }]",
+    "text": "worker-workspace.ts gives every worker slot its own workspace, named Worker and its parallelIndex."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 6,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 13,
+     "text": "testInfo.parallelIndex",
+     "note": "the worker slot"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 15,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 21,
+     "text": "testInfo.testId",
+     "note": "unique per test"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 28,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 33,
+     "text": "name: 'Customers'",
+     "note": "a plain check"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "    page.getByRole('heading', { name: 'Customers' }),",
+    "    page.getByRole('heading', { name: 'Clients' }),"
+   ],
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 33,
+     "text": "name: 'Clients'",
+     "note": "wrong on purpose"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "edit",
+   "edit": [
+    "    page.getByRole('heading', { name: 'Clients' }),",
+    "    page.getByRole('heading', { name: 'Customers' }),"
+   ],
+   "showLines": 42
+  },
+  {
+   "id": "c10",
+   "kind": "remember",
+   "heading": "Per-worker data",
+   "points": [
+    "parallelIndex names the worker slot",
+    "A restarted worker keeps it, with a new workerIndex",
+    "testId makes data unique per test",
+    "Shuffle with a seed; stop early with -x"
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "outro",
+   "next": "Interview corner: Isolation, parallelism and locks"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Every Orderly test used to sign in and open the customers table by hand. Today that becomes a fixture. We import the package's test under the name base. Then a small type, customers page: the page, plus a list of emails for customers the test creates, so the teardown knows what to delete."
+  },
+  {
+   "id": "c02",
+   "text": "Base dot extend makes a new test that knows one more fixture, customers page. It asks for the built-in page. Everything before the use line is setup: it logs fixture setup, signs in as the admin, and opens the customers page. Then await use. That's the moment the value is handed to the test, and the fixture waits right there while the test runs. Like a waiter who brings the plate and stands back while you eat."
+  },
+  {
+   "id": "c03",
+   "text": "Everything after use is teardown, so it runs once the test is done. It logs fixture teardown, then for each email the test created, it searches the customers API, and deletes each match with page dot request. That shares the page's cookies, so it calls the API as the signed-in admin. So the customer a test adds is removed again, and the shared demo workspace stays at its seed. And at the bottom, we re-export expect."
+  },
+  {
+   "id": "c04",
+   "text": "Here's the spec. It imports test and expect from our own fixtures file, not from the package. So every test in the file can just ask for customers page. The first adds a customer called Kim Ode with a fresh email, and pushes that email onto created. The second checks that the customers table is visible."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Both pass, and read the log. For each test: fixture setup, then test body, then fixture teardown, in that order."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Everything before await use is setup. The test runs while the fixture waits at use. Everything after use is teardown. And import test from your own fixtures file, so every test can ask for the fixture."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, setup and teardown order. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

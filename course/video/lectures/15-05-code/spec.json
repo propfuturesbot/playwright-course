@@ -1,0 +1,126 @@
+{
+ "lecture": "15-05",
+ "title": "Worker-scoped fixtures",
+ "file": "fixtures.ts",
+ "code_from": "course/lessons/15-05-worker-scoped-fixtures/fixtures.ts",
+ "voice": "lectures/15-05-code/voice",
+ "narration": "lectures/15-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/15-05/run/run.mp4",
+   "terminal": "lectures/15-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 7,
+     "text": "base.extend<{}, { workspace: Workspace }>",
+     "note": "the second generic"
+    },
+    {
+     "line": 8,
+     "text": "{ playwright }",
+     "note": "worker-scoped too"
+    },
+    {
+     "line": 12,
+     "text": "workerInfo.workerIndex",
+     "note": "the worker's number"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 18,
+     "text": "await use({ name, admin: users.admin })",
+     "note": "shared by its tests"
+    },
+    {
+     "line": 25,
+     "text": "{ scope: 'worker' }",
+     "note": "once per worker"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 28,
+   "focus": [
+    7,
+    8
+   ],
+   "method": {
+    "signature": "for (const path of pages) test(`${path} shows my worker's workspace`, ...)",
+    "text": "workspaces.spec.ts makes four tests, one per page, and each checks the workspace name in the header."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "  workspace: [async ({ playwright }, use, workerInfo) => {",
+    "  workspace: [async ({ playwright, page }, use, workerInfo) => {"
+   ],
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 8,
+     "text": "page }",
+     "note": "a test fixture"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "  workspace: [async ({ playwright, page }, use, workerInfo) => {",
+    "  workspace: [async ({ playwright }, use, workerInfo) => {"
+   ],
+   "showLines": 28
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Worker-scoped fixtures",
+   "points": [
+    "scope worker: once per worker",
+    "Types go in the second generic",
+    "Name per-worker data with workerIndex",
+    "A worker fixture can't use test fixtures"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Automatic fixtures"
+  }
+ ]
+}

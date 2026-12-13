@@ -1,0 +1,115 @@
+{
+ "lecture": "15-04",
+ "title": "Setup and teardown order",
+ "file": "fixtures.ts",
+ "code_from": "course/lessons/15-04-setup-and-teardown-order/fixtures.ts",
+ "voice": "lectures/15-04-code/voice",
+ "narration": "lectures/15-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/15-04/run/run.mp4",
+   "terminal": "lectures/15-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 14,
+     "text": "workspace: async ({ request }, use)",
+     "note": "the first link"
+    },
+    {
+     "line": 17,
+     "text": "await use(users)",
+     "note": "then wait"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 23,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 25,
+     "text": "{ request, workspace }",
+     "note": "needs workspace"
+    },
+    {
+     "line": 30,
+     "text": "'Noa Quill'",
+     "note": "the new customer"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 39,
+   "showLines": 50,
+   "marks": [
+    {
+     "line": 41,
+     "text": "{ page, workspace, customer }",
+     "note": "needs customer"
+    },
+    {
+     "line": 44,
+     "text": "/customers?q=",
+     "note": "search for her"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 50,
+   "focus": [
+    41,
+    41
+   ],
+   "method": {
+    "signature": "test('the customer exists in the API', async ({ customer }) => { ... })",
+    "text": "order.spec.ts has a logging beforeEach and two tests; this second one asks only for customer."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Fixture order",
+   "points": [
+    "Dependencies are set up first",
+    "And torn down last",
+    "A fixture nobody asks for never runs",
+    "Socks before shoes, shoes off first"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Worker-scoped fixtures"
+  }
+ ]
+}

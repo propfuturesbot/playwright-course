@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Console errors on Orderly pages go unnoticed, so we'll add a fixture that watches every test. It's called console watch, and its type is void: it hands nothing to the test. It asks for page and test info. Before use, it starts collecting: every console message with its type, and every uncaught page error."
+  },
+  {
+   "id": "c02",
+   "text": "Then use, with no value. After the test, it compares test info dot status with the expected status. Only when the test didn't end the way it should, it writes the lines to a console file in the test's output folder, and attaches it to the report. And the option at the end is auto true. That's what makes it run for every test, even though no test asks for it. Like a smoke detector: you never switch it on for a particular meal."
+  },
+  {
+   "id": "c03",
+   "text": "Now the spec. It never mentions console watch. A before each signs in as the admin. The first test opens Orderly's broken page, which logs errors on purpose, and expects the Broken page heading and the text image failed to load. The second opens the dashboard and expects its heading. When the broken page test was made to fail on purpose, its report carried the console log: the intentional console error, the warning, and the uncaught error. The passing dashboard test had nothing attached."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass, and neither test has an attachment, even though the broken page logged errors."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Auto true runs a fixture for every test. It's like a global before each and after each, written once. With scope worker and auto, it's a global before all. And attach logs only when a test fails, so the report stays clean."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, option fixtures and overriding built-ins. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

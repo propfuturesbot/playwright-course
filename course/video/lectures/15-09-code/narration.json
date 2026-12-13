@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's fixtures file is turning into a giant, so we'll split it, and hand out page objects through fixtures. Here's the customers page object. It declares the page, a search box and the customer names. In the constructor, page is stored first, and only then are the locators built from it: the Search customers search box, and the row headers of the Customers table."
+  },
+  {
+   "id": "c02",
+   "text": "Then two actions. Go to opens the customers page, and search for fills the search box."
+  },
+  {
+   "id": "c03",
+   "text": "Many tutorials write it shorter, with the locators set right on the fields, reading this dot page from the constructor's parameter. Since Playwright 1.65, those field initializers run before the constructor body, while page is still undefined. So the test throws: cannot read properties of undefined, reading get by role. TypeScript warns too: page is used before its initialization."
+  },
+  {
+   "id": "c04",
+   "text": "So keep the longer form, and assign the locators in the constructor."
+  },
+  {
+   "id": "c05",
+   "text": "Now the first fixture module, UI fixtures. Instead of new customers page at the top of every test, a fixture builds it from page and hands it over with use. Same for the orders page. They're built once per test, and only when a test asks for them."
+  },
+  {
+   "id": "c06",
+   "text": "The second module, data fixtures, gives a test a fresh workspace and deletes it afterwards. Then fixtures dot ts joins them: merge tests of the UI test and the data test. One test object with the fixtures of both modules. Like Lego from two boxes, clicked together."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "It passes. The test asks for one fixture from each module: the workspace, plus both page objects. It signs in as the workspace admin, searches the customers for Avery and expects six names, then opens orders and sees the Orders heading and the New order link."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. A fixture builds the page object, on demand. Split fixtures into small modules. Merge tests joins them into one test. And assign locators in the constructor."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, the interview corner on fixtures. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

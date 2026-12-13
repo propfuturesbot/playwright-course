@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's staff roles differ, and reading an environment variable inside tests works, but it's untyped and invisible. So we make the role a typed setting. A role is admin, manager or viewer, and role options holds one key, default role."
+  },
+  {
+   "id": "c02",
+   "text": "Default role is a tuple: the default value, admin, and option true. That flag means the config can set it, per project. Then we override the built-in page. It asks for the original page and default role, signs in as that role's demo user, opens the dashboard, and only then hands the page over. So every test starts signed in and already on the dashboard."
+  },
+  {
+   "id": "c03",
+   "text": "The test itself has no sign-in and no go to. It opens the Account menu and expects the text Role, followed by its default role. The lesson also has a roles config. Define config with role options as its generic makes default role a known, autocompleted option, and two projects set it: as admin, and as viewer. Run with that config, the same test runs twice, once per role."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "It passes. Our run sets no default role, so the default, admin, applies. The page fixture signed in and opened the dashboard on its own, and the Account menu shows Role admin."
+  },
+  {
+   "id": "c06",
+   "text": "Now turn default role into a plain fixture, with no option flag. Run with the roles config, and both projects fail before the test starts: fixture default role cannot be overridden in the configuration use section. Only fixtures registered with option true can be set in the config."
+  },
+  {
+   "id": "c07",
+   "text": "Put the option back."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. A tuple with option true makes a fixture a setting. Define config with your type gives you autocomplete. Override page so every test starts ready. And the config may set only options."
+  },
+  {
+   "id": "c09",
+   "text": "Next up, fixture timeout, box and title. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "lecture": "15-09",
+ "title": "mergeTests and page objects as fixtures",
+ "file": "customers-page.ts",
+ "code_from": "course/lessons/15-09-mergetests-and-page-objects-as-fixtures/customers-page.ts",
+ "voice": "lectures/15-09-code/voice",
+ "narration": "lectures/15-09-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/15-09/run/run.mp4",
+   "terminal": "lectures/15-09/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 3,
+     "text": "export class CustomersPage",
+     "note": "a page object"
+    },
+    {
+     "line": 10,
+     "text": "this.page = page",
+     "note": "page first"
+    },
+    {
+     "line": 11,
+     "text": "this.search = page.getByRole",
+     "note": "then the locators"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 17,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 23,
+     "text": "async searchFor",
+     "note": "one action"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "edit",
+   "edit": [
+    "  readonly page: Page;\n  readonly search: Locator;\n  readonly names: Locator;\n\n  constructor(page: Page) {\n    // Locators are assigned here, after page is set.\n    this.page = page;\n    this.search = page.getByRole('searchbox', {\n      name: 'Search customers',\n    });\n    this.names = page\n      .getByRole('table', { name: 'Customers' })\n      .getByRole('rowheader');\n  }",
+    "  readonly search: Locator = this.page.getByRole('searchbox', {\n    name: 'Search customers',\n  });\n  readonly names: Locator = this.page\n    .getByRole('table', { name: 'Customers' })\n    .getByRole('rowheader');\n\n  constructor(readonly page: Page) {}"
+   ],
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 4,
+     "text": "this.page.getByRole",
+     "note": "the older style"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "edit",
+   "edit": [
+    "  readonly search: Locator = this.page.getByRole('searchbox', {\n    name: 'Search customers',\n  });\n  readonly names: Locator = this.page\n    .getByRole('table', { name: 'Customers' })\n    .getByRole('rowheader');\n\n  constructor(readonly page: Page) {}",
+    "  readonly page: Page;\n  readonly search: Locator;\n  readonly names: Locator;\n\n  constructor(page: Page) {\n    // Locators are assigned here, after page is set.\n    this.page = page;\n    this.search = page.getByRole('searchbox', {\n      name: 'Search customers',\n    });\n    this.names = page\n      .getByRole('table', { name: 'Customers' })\n      .getByRole('rowheader');\n  }"
+   ],
+   "showLines": 26
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 26,
+   "focus": [
+    8,
+    8
+   ],
+   "method": {
+    "signature": "customersPage: async ({ page }, use) => { await use(new CustomersPage(page)); }",
+    "text": "ui-fixtures.ts hands out CustomersPage and OrdersPage, built per test and only when asked for."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "method",
+   "showLines": 26,
+   "focus": [
+    3,
+    3
+   ],
+   "method": {
+    "signature": "export const test = mergeTests(uiTest, dataTest);",
+    "text": "fixtures.ts joins the page-object module with data-fixtures.ts, which makes a fresh workspace."
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "mergeTests and page objects",
+   "points": [
+    "A fixture builds the page object, on demand",
+    "Split fixtures into small modules",
+    "mergeTests joins them into one test",
+    "Assign locators in the constructor"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Interview corner: Fixtures"
+  }
+ ]
+}

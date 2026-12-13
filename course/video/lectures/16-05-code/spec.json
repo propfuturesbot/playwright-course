@@ -1,0 +1,131 @@
+{
+ "lecture": "16-05",
+ "title": "Locale, time zone, geolocation, permissions and colour scheme",
+ "file": "where-the-user-sits.spec.ts",
+ "code_from": "course/lessons/16-05-locale-time-zone-geolocation-permissions-and-colour-scheme/where-the-user-sits.spec.ts",
+ "voice": "lectures/16-05-code/voice",
+ "narration": "lectures/16-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/16-05/run/run.mp4",
+   "terminal": "lectures/16-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 16,
+   "marks": [
+    {
+     "line": 10,
+     "text": "navigator.geolocation.getCurrentPosition",
+     "note": "ask the browser"
+    },
+    {
+     "line": 12,
+     "text": "`error: ${error.message}`",
+     "note": "or the error"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 16,
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 19,
+     "text": "locale: 'de-DE', timezoneId: 'Europe/Berlin'",
+     "note": "a German user"
+    },
+    {
+     "line": 34,
+     "text": "toBe('Europe/Berlin')",
+     "note": "the browser's zone"
+    },
+    {
+     "line": 37,
+     "text": "'Node:'",
+     "note": "the runner's zone"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 46,
+   "showLines": 69,
+   "marks": [
+    {
+     "line": 51,
+     "text": "permissions: ['geolocation']",
+     "note": "permission granted"
+    },
+    {
+     "line": 61,
+     "text": "test.use({ geolocation",
+     "note": "no permission"
+    },
+    {
+     "line": 66,
+     "text": "User denied Geolocation",
+     "note": "the browser refuses"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 69,
+   "showLines": 89,
+   "marks": [
+    {
+     "line": 72,
+     "text": "colorScheme: 'dark', reducedMotion: 'reduce'",
+     "note": "dark and calm"
+    },
+    {
+     "line": 82,
+     "text": "'rgb(9, 9, 11)'",
+     "note": "a dark body"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Where the user sits",
+   "points": [
+    "These are context options, isolated per test",
+    "Set them with test.use, or in a project",
+    "timezoneId changes the browser, not the runner",
+    "geolocation needs the permission too"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Project dependencies and teardown"
+  }
+ ]
+}

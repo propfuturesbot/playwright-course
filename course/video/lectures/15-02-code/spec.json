@@ -1,0 +1,97 @@
+{
+ "lecture": "15-02",
+ "title": "The built-in fixtures",
+ "file": "built-in-fixtures.spec.ts",
+ "code_from": "course/lessons/15-02-the-built-in-fixtures/built-in-fixtures.spec.ts",
+ "voice": "lectures/15-02-code/voice",
+ "narration": "lectures/15-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/15-02/run/run.mp4",
+   "terminal": "lectures/15-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 14,
+   "marks": [
+    {
+     "line": 3,
+     "text": "async ({ page })",
+     "note": "asks for page"
+    },
+    {
+     "line": 10,
+     "text": "async ({ request })",
+     "note": "no browser page"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 14,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 17,
+     "text": "browserName",
+     "note": "which engine"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 21,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 26,
+     "text": "context.addCookies",
+     "note": "leaves a mark"
+    },
+    {
+     "line": 37,
+     "text": "toEqual([])",
+     "note": "a clean context"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "The built-in fixtures",
+   "points": [
+    "page, context, browser, browserName, request",
+    "A test gets only what it asks for",
+    "context, page and request are new per test",
+    "browser is shared by the worker's tests"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Your first custom fixture"
+  }
+ ]
+}

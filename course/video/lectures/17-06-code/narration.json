@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's tests pass only in one order, and that hides shared state. So first, every worker gets its own data. The spec imports test from our own worker workspace file, and before each test it signs in as this worker's admin."
+  },
+  {
+   "id": "c02",
+   "text": "That file has one worker fixture, worker users. It runs once per worker, logs its slot and its worker index, then creates a workspace named Worker, followed by the parallel index. Like numbered lockers at a pool. When the worker shuts down, it deletes that workspace."
+  },
+  {
+   "id": "c03",
+   "text": "The first test opens the dashboard and expects the header to say Worker, followed by test info dot parallel index."
+  },
+  {
+   "id": "c04",
+   "text": "The second makes a customer that no other test can collide with. Test info dot test ID is unique per test, so the email built from it is unique too. It fills in the form, saves, and expects that email on the page."
+  },
+  {
+   "id": "c05",
+   "text": "And two plain checks: the customers page shows its heading, and the orders page shows its heading."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "All four pass in one worker. The fixture printed Worker zero, worker index zero, once, and the header named that workspace."
+  },
+  {
+   "id": "c08",
+   "text": "Now break the customers check, and expect a heading called Clients. That test fails, and the worker restarts. Look at the log: Worker zero, worker index one. Same slot, same parallel index, but a new worker index. The orders test still passes. With dash x, the short form of max failures one, the run stops at that first failure, and the orders test doesn't run."
+  },
+  {
+   "id": "c09",
+   "text": "Put it back. One more switch: run with dash dash shuffle, and the summary prints a seed. Run again with that same seed, and you get exactly the same order, so an order bug can be reproduced."
+  },
+  {
+   "id": "c10",
+   "text": "So, remember. Parallel index names the worker slot. A restarted worker keeps it, but gets a new worker index. Test ID makes data unique per test. And shuffle with a seed to find order bugs, and stop early with dash x."
+  },
+  {
+   "id": "c11",
+   "text": "Next up, the interview corner on isolation, parallelism and locks. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

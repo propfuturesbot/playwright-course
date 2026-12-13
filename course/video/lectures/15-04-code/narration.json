@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Three Orderly fixtures in a chain, and each one logs its setup and its teardown. The first is workspace. It asks for request, creates a fresh seeded workspace, and hands the users to the test with use. After use, it deletes that workspace again."
+  },
+  {
+   "id": "c02",
+   "text": "The second is customer. It names workspace in its first argument, and that's how a fixture depends on another one. So workspace is set up first. It creates a customer called Noa Quill through the API with the workspace admin's token, hands it over, and deletes it afterwards."
+  },
+  {
+   "id": "c03",
+   "text": "And the third, customers page, needs page, workspace and customer. So it comes last, and it goes first. It signs in as the workspace admin, and opens the customers page searched for Noa Quill."
+  },
+  {
+   "id": "c04",
+   "text": "In the spec there's a before each hook that just logs a line. The first test asks for customers page and expects the table to show exactly one row, Noa Quill. The second test asks only for customer, and expects its id to be cus zero six one, the next id in a fresh workspace."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Both pass, so read the log top to bottom. First test: before each, then workspace, customer and customers page set up, the test body, then teardown in reverse: customers page, customer, workspace. Socks before shoes, and shoes come off first. The second test never asked for customers page, so it's never created at all. Only workspace and customer set up and tear down."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Dependencies are set up first, and torn down last. A fixture nobody asks for never runs. Socks before shoes, and shoes off first."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, worker-scoped fixtures. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
