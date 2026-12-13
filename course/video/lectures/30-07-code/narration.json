@@ -1,12 +1,36 @@
 {
  "lines": [
-  {"id": "c01", "text": "The test makes a fresh workspace, signs in, opens a new customer form, and fills in the name and the email. Then the one action we'll follow: the click on Save. Finally it expects the new customer's heading."},
-  {"id": "c02", "text": "Run it with DEBUG equals pw colon api. Now every Playwright API call is logged as it happens: each one starts with an arrow in, and ends with an arrow out, succeeded. Among them, locator dot click started, the waiting, and click succeeded."},
-  {"id": "c03", "text": "Reading it in a terminal is hard, so run it once more with trace on, and open that trace with show-trace."},
-  {"id": "c04", "text": "In the actions list, select the click on Save. The Action snapshot shows the form at the moment of the click."},
-  {"id": "c05", "text": "Open the Log tab. These are the same lines the debug log printed for this click. Waiting for the Save button. The locator resolved to the submit button. Waiting for it to be visible, enabled and stable, and it was. Scrolling into view, then performing the click action."},
-  {"id": "c06", "text": "And Call holds the action itself: when it started, how long it took, and its locator."},
-  {"id": "c07", "text": "So, remember. DEBUG pw colon api logs every API call. For one click, it waits for the locator, resolves it, checks it's visible, enabled and stable, scrolls, clicks, and waits for navigations. The trace's Log tab shows the same lines, one action at a time."},
-  {"id": "c08", "text": "Next up, an API test, with no browser at all. Thanks for watching, and I'll see you in the next one."}
+  {
+   "id": "c01",
+   "text": "The test makes a fresh workspace, signs in, opens a new customer form, and fills in the name and the email. Then the one action we'll follow: the click on Save. Finally it expects the new customer's heading."
+  },
+  {
+   "id": "c02",
+   "text": "Run it with DEBUG equals pw colon api. Now every Playwright API call is logged as it happens: each call has a line that says started, then what it did, then a line that says succeeded. Among them: locator dot click started, the waiting, and click succeeded."
+  },
+  {
+   "id": "c03",
+   "text": "Reading it in a terminal is hard, so run it once more with trace on, and open that trace with show-trace."
+  },
+  {
+   "id": "c04",
+   "text": "In the actions list, select the click on Save. The Action snapshot shows the form at the moment of the click."
+  },
+  {
+   "id": "c05",
+   "text": "Open the Log tab. These are the same lines the debug log printed for this click. Waiting for the Save button. The locator resolved to the submit button. Waiting for it to be visible, enabled and stable, and it was. Scrolling into view, then performing the click action."
+  },
+  {
+   "id": "c06",
+   "text": "And Call holds the action itself: when it started, how long it took, and its locator."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. DEBUG pw colon api logs every API call. For one click, it waits for the locator, resolves it, checks it's visible, enabled and stable, scrolls, clicks, and waits for navigations. The trace's Log tab shows the same lines, one action at a time."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, an API test, with no browser at all. Thanks for watching, and I'll see you in the next one."
+  }
  ]
 }

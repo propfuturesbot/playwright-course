@@ -102,7 +102,11 @@ def parse_terminal(text: str) -> list:
     out = []
     for raw in re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", text).rstrip("\n").split("\n"):
         tone = "plain"
-        if re.search(r"✘|✗|\bfailed\b|\bError\b", raw):
+        if raw.startswith("$ "):
+            pass  # a later command typed in the same pane (captures write these)
+        elif "✓" in raw:  # a passing test whose title has "failed" in it is still a pass
+            tone = "ok"
+        elif re.search(r"✘|✗|\bfailed\b|\bError\b", raw):
             tone = "bad"
         elif re.search(r"✓|\bpassed\b", raw):
             tone = "ok"
