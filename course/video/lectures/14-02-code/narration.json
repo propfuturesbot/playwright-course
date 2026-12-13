@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's the tasks board, in one describe. The first annotation is the group form: test dot skip with a callback. If the browser is WebKit, every test in this block is skipped, with the reason right there."
+  },
+  {
+   "id": "c02",
+   "text": "Inside before each, test dot fixme with is mobile. On a mobile device it stops before the hook does any work, because the board has no mobile layout yet. None of our projects is mobile, so it won't fire today."
+  },
+  {
+   "id": "c03",
+   "text": "The drag test has its own conditional skip: on Firefox, a keyboard test covers this instead. Everywhere else it drags the Call new leads card from To do into Done, and checks it arrived."
+  },
+  {
+   "id": "c04",
+   "text": "Next, a known gap. The Priorities list says on the page that it isn't saved. So test dot fail: we drag Archive closed orders to the top, reload, and expect it to still be first. It won't be, and that failure is exactly what test dot fail expects."
+  },
+  {
+   "id": "c05",
+   "text": "Then the short form from 1.65: test dot skip with just a description, not implemented yet. And outside the group, the sales report takes about three seconds, so test dot slow triples the timeout. Nothing is commented out. Every test stays in the report."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "On Chromium, the PDF export is skipped and the other three pass. The priorities test shows a cross in the list, but it counts as passed, because it failed as expected."
+  },
+  {
+   "id": "c08",
+   "text": "Now pretend the bug got fixed: comment out the reload. Run just that test, and it fails with: expected to fail, but passed. That's your signal to remove test dot fail."
+  },
+  {
+   "id": "c09",
+   "text": "Put the reload back."
+  },
+  {
+   "id": "c10",
+   "text": "So, remember. Skip means not run, with a reason. Fixme means not run until it's fixed. Fail runs the test, and it must fail. And slow triples the timeout."
+  },
+  {
+   "id": "c11",
+   "text": "Next up, tags and grep. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

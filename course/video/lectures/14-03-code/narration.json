@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Tags go in the details object, right after the title. The sign-in test carries one: at smoke. The test itself signs in as the demo admin and expects the Dashboard."
+  },
+  {
+   "id": "c02",
+   "text": "The order form describe gets an array: at orders and at regression. Every test inside inherits both. And the form opens test adds one more, at smoke, so it carries three."
+  },
+  {
+   "id": "c03",
+   "text": "The last test picks a task chair, increases it to two, and checks the total: three hundred seventy-eight dollars."
+  },
+  {
+   "id": "c04",
+   "text": "From the command line you slice by tag. Dash dash grep at smoke runs the two smoke tests. Dash dash grep invert, or capital G, runs the rest. A pipe in the pattern means or, and lookaheads mean and. Tags config moves this into the config: a smoke project with grep, and a quick project that leaves out regression."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run the whole file."
+  },
+  {
+   "id": "c06",
+   "text": "All three pass, and the list prints each test's tags after its title. The two order form tests carry the describe's tags as well."
+  },
+  {
+   "id": "c07",
+   "text": "One rule: a tag must start with an at sign. Drop it, and the run stops before any test: tag must start with at. And then, no tests found."
+  },
+  {
+   "id": "c08",
+   "text": "Put the at sign back."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Tag a test or a whole describe in its details object. A tag starts with an at sign. Grep picks tests, grep invert leaves them out. And projects can do the same in the config."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, custom annotations for ticket and test-case ids. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

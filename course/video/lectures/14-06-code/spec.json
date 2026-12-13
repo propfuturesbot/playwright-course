@@ -1,0 +1,151 @@
+{
+ "lecture": "14-06",
+ "title": "testInfo, attachments, test.only and forbidOnly",
+ "file": "export-evidence.spec.ts",
+ "code_from": "course/lessons/14-06-testinfo-attachments-test-only-and-forbidonly/export-evidence.spec.ts",
+ "voice": "lectures/14-06-code/voice",
+ "narration": "lectures/14-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/14-06/run/run.mp4",
+   "terminal": "lectures/14-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 5,
+     "text": "async ({ page }, testInfo)",
+     "note": "the second argument"
+    },
+    {
+     "line": 7,
+     "text": "testInfo.project.name",
+     "note": "which project"
+    },
+    {
+     "line": 8,
+     "text": "testInfo.retry + 1",
+     "note": "which attempt"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 15,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 16,
+     "text": "page.waitForEvent('download')",
+     "note": "wait for the file"
+    },
+    {
+     "line": 22,
+     "text": "testInfo.attach('customers.csv'",
+     "note": "evidence in the report"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 26,
+   "showLines": 34,
+   "marks": [
+    {
+     "line": 28,
+     "text": "testInfo.outputPath('summary.txt')",
+     "note": "this test's own folder"
+    },
+    {
+     "line": 31,
+     "text": "testInfo.attach('summary', { path: summary })",
+     "note": "attach by path"
+    },
+    {
+     "line": 33,
+     "text": "toBe(60)",
+     "note": "sixty customers"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 34,
+   "showLines": 45,
+   "marks": [
+    {
+     "line": 36,
+     "text": "test('customers page opens'",
+     "note": "a second test"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "test('customers page opens', async ({ page }) => {",
+    "test.only('customers page opens', async ({ page }) => {"
+   ],
+   "showLines": 45,
+   "marks": [
+    {
+     "line": 36,
+     "text": "test.only",
+     "note": "left in by mistake"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "test.only('customers page opens', async ({ page }) => {",
+    "test('customers page opens', async ({ page }) => {"
+   ],
+   "showLines": 45
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "testInfo and forbidOnly",
+   "points": [
+    "testInfo knows the title, project and attempt",
+    "attach keeps evidence with the test",
+    "outputPath gives each test its own folder",
+    "forbidOnly stops a stray test.only on CI"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Interview corner: Organising tests"
+  }
+ ]
+}

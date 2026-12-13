@@ -1,0 +1,121 @@
+{
+ "lecture": "14-04",
+ "title": "Custom annotations: ticket and test-case ids",
+ "file": "order-annotations.spec.ts",
+ "code_from": "course/lessons/14-04-custom-annotations-ticket-and-test-case-ids/order-annotations.spec.ts",
+ "voice": "lectures/14-04-code/voice",
+ "narration": "lectures/14-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/14-04/run/run.mp4",
+   "terminal": "lectures/14-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 9,
+     "text": "'/orders/new'",
+     "note": "the order form"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 11,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 13,
+     "text": "annotation: {",
+     "note": "data, not the title"
+    },
+    {
+     "line": 15,
+     "text": "ORD-482",
+     "note": "the ticket"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 26,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 28,
+     "text": "annotation: [",
+     "note": "several at once"
+    },
+    {
+     "line": 32,
+     "text": "type: '_owner'",
+     "note": "hidden in the report"
+    },
+    {
+     "line": 38,
+     "text": "test.info().annotations.push",
+     "note": "added while running"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 42,
+   "showLines": 50,
+   "marks": [
+    {
+     "line": 46,
+     "text": "getByRole('slider', { name: 'Discount %' })",
+     "note": "ten percent off"
+    },
+    {
+     "line": 48,
+     "text": "'$170.10'",
+     "note": "the discounted total"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Custom annotations",
+   "points": [
+    "Put ids in annotations, not titles",
+    "One annotation, or an array",
+    "test.info().annotations.push adds one at runtime",
+    "A type starting with _ is hidden in the HTML report"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "test.step"
+  }
+ ]
+}

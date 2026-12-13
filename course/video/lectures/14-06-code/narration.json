@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Test info is the second argument of a test. Here it prints the test's title and project name, and which attempt this is: retry plus one. Then it signs in and opens the customers page."
+  },
+  {
+   "id": "c02",
+   "text": "We start waiting for the download, click Export CSV, and read the file. Then test info dot attach puts the CSV into the report, as text slash csv. A console log gets lost in a CI log; an attachment stays with the test."
+  },
+  {
+   "id": "c03",
+   "text": "Test info dot output path gives a path that belongs to this test only. We write a summary there, the number of customer rows, and attach that file by its path. Then we expect sixty rows."
+  },
+  {
+   "id": "c04",
+   "text": "The second test just checks that the Customers page opens."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Both pass. The terminal shows the title, export customers as CSV, with the project, chromium, and attempt one. And the export test now carries two attachments in the report: the CSV and the summary."
+  },
+  {
+   "id": "c07",
+   "text": "Now the classic slip: a test dot only left in. Run the file, and only that one test runs. One passed, and nothing says the other was dropped. Add dash dash forbid only, and the run fails instead: an item focused with dot only is not allowed. Our config turns that on whenever CI is set."
+  },
+  {
+   "id": "c08",
+   "text": "Take the only back out."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Test info knows the title, the project and the attempt. Attach keeps evidence with the test. Output path gives each test its own folder. And forbid only stops a stray test dot only on CI."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, the interview corner on organising tests. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "lecture": "14-05",
+ "title": "test.step: make the report read like the scenario",
+ "file": "order-steps.spec.ts",
+ "code_from": "course/lessons/14-05-test-step-make-the-report-read-like-the-scenario/order-steps.spec.ts",
+ "voice": "lectures/14-05-code/voice",
+ "narration": "lectures/14-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/14-05/run/run.mp4",
+   "terminal": "lectures/14-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 15,
+   "marks": [
+    {
+     "line": 8,
+     "text": "test.step('open a new order'",
+     "note": "a helper step"
+    },
+    {
+     "line": 13,
+     "text": "{ box: true }",
+     "note": "one line in the report"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 15,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 20,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 24,
+     "text": "test.step('pick the customer'",
+     "note": "step one"
+    },
+    {
+     "line": 29,
+     "text": "subtitle: 'Avery Abbot'",
+     "note": "the step's target"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 30,
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 31,
+     "text": "test.step('add products'",
+     "note": "step two"
+    },
+    {
+     "line": 39,
+     "text": "params: { product: 'Standing desk', quantity: 2 }",
+     "note": "what the step used"
+    },
+    {
+     "line": 41,
+     "text": "test.step.skip",
+     "note": "turned off"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 44,
+   "showLines": 59,
+   "marks": [
+    {
+     "line": 46,
+     "text": "const number = await test.step('submit'",
+     "note": "returns a value"
+    },
+    {
+     "line": 58,
+     "text": "'ORD-1041'",
+     "note": "the new order"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "      '$858.00',",
+    "      '$859.00',"
+   ],
+   "showLines": 59,
+   "marks": [
+    {
+     "line": 37,
+     "text": "'$859.00'",
+     "note": "wrong on purpose"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "      '$859.00',",
+    "      '$858.00',"
+   ],
+   "showLines": 59
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "test.step",
+   "points": [
+    "Name each part of the scenario",
+    "subtitle and params add detail",
+    "test.step.skip turns a step off",
+    "box hides a helper's insides"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "testInfo, attachments and forbidOnly"
+  }
+ ]
+}

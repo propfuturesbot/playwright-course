@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Three customers table tests, grouped in one test dot describe. Up top there's one variable, users, that the hooks fill in and the tests share."
+  },
+  {
+   "id": "c02",
+   "text": "Before all runs once per worker. It creates a fresh, seeded Orderly workspace through the API. Notice it builds its own request context from the playwright fixture: a before all hook only gets worker fixtures, so page and request aren't available here. And it prints which worker it's in."
+  },
+  {
+   "id": "c03",
+   "text": "Before each runs before every test: sign in as the workspace's admin and open the customers page. After each just prints the test's title, so we can see the order."
+  },
+  {
+   "id": "c04",
+   "text": "After all runs once, after the worker's last test in this group. It prints a line and deletes the workspace again."
+  },
+  {
+   "id": "c05",
+   "text": "So the tests themselves are tiny. The first page says showing one to ten of sixty customers. Searching for Avery leaves six row headers. And sorted A to Z, the first one is Avery Abbot."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "All three pass, and every hook printed its line. Before each and after each wrap every single test. Before all and after all run once per worker, so when the tests spread over several workers, each worker sets up its own workspace."
+  },
+  {
+   "id": "c08",
+   "text": "Now the trap. Change sixty to sixty-one, so the first test fails. In a run with one worker, the log tells the story: worker zero runs after all and is thrown away. Then before all runs again in worker one, and the other two tests pass there. So before all isn't once per file."
+  },
+  {
+   "id": "c09",
+   "text": "Put sixty back."
+  },
+  {
+   "id": "c10",
+   "text": "So, remember. Test dot describe groups related tests. Before each runs before every test. Before all runs once per worker. And after a failure, the new worker runs before all again."
+  },
+  {
+   "id": "c11",
+   "text": "Next up, test dot skip, fixme, fail and slow. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

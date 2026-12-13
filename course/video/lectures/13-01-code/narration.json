@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's a basic Orderly config, top to bottom. The top level holds runner options: they decide how the run behaves. Test dir says where the tests live. Then fully parallel, forbid only on CI, and two retries on CI but none locally. Workers is one on CI and half the CPU cores on a laptop, a stuck run stops after an hour, and we get a list and an HTML report."
+  },
+  {
+   "id": "c02",
+   "text": "Then the use block. That's what every test gets: a base URL, and a trace on the first retry. The docs say it plainly: runner options are top-level, so don't put them into use."
+  },
+  {
+   "id": "c03",
+   "text": "At the bottom, web server starts Orderly for the run. We'll take that block apart in lecture thirteen point five."
+  },
+  {
+   "id": "c04",
+   "text": "The spec only gives page dot goto a path, slash login. Base URL turns it into localhost 4100 slash login, and the test checks exactly that address."
+  },
+  {
+   "id": "c05",
+   "text": "Now the most common config mistake: move base URL out of use, up to the top level. TypeScript's check complains: no overload matches this call. But the runner doesn't reject it. Run it, and both tests fail: page dot goto cannot navigate to invalid URL. The option was silently in the wrong place."
+  },
+  {
+   "id": "c06",
+   "text": "So put it back inside use."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "Both pass. The sign-in page opens through base URL, at the full localhost address, and the Demo accounts region lists the admin account."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Runner options sit at the top level. Use holds what every test gets. Base URL turns a path into a full address. And an option at the wrong level isn't rejected, it just quietly does nothing."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, which files count as tests. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

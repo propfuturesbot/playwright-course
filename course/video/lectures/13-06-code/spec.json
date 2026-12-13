@@ -1,0 +1,96 @@
+{
+ "lecture": "13-06",
+ "title": "Environment variables, .env and the CLI flags that override config",
+ "file": "env.config.ts",
+ "code_from": "course/lessons/13-06-environment-variables-env-and-the-cli-flags-that-override-config/env.config.ts",
+ "voice": "lectures/13-06-code/voice",
+ "narration": "lectures/13-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/13-06/run/run.mp4",
+   "terminal": "lectures/13-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 7,
+     "text": "process.loadEnvFile(envFile)",
+     "note": "load .env if present"
+    },
+    {
+     "line": 10,
+     "text": "process.env.ORDERLY_URL ?? 'http://localhost:4100'",
+     "note": "environment first, then default"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 11,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 15,
+     "text": "use: { baseURL }",
+     "note": "the chosen address"
+    },
+    {
+     "line": 23,
+     "text": "`${baseURL}/api/health`",
+     "note": "same address for readiness"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 26,
+   "focus": [
+    10,
+    10
+   ],
+   "method": {
+    "signature": "const email = process.env.ORDERLY_EMAIL ?? 'admin@orderly.test';",
+    "text": "sign-in.spec.ts reads the account from ORDERLY_EMAIL and ORDERLY_PASSWORD."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Config from the environment",
+   "points": [
+    "The config holds the default",
+    "An environment variable changes the target",
+    "Keep .env out of git, commit .env.example",
+    "--reporter replaces, --add-reporter adds"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: Configuration"
+  }
+ ]
+}

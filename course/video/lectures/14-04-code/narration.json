@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Two order form tests. Before each one, we sign in and open a new order."
+  },
+  {
+   "id": "c02",
+   "text": "The first carries an annotation in its details object: type issue, with the ticket's address as the description. The ticket isn't stuffed into the title, so renaming the test won't break its history. The test itself: two standing desks, eight hundred fifty-eight dollars."
+  },
+  {
+   "id": "c03",
+   "text": "The second takes an array: an issue, a test case id, TC 1093, and an underscore owner. A type that starts with an underscore isn't shown in the HTML report. Then, while the test runs, it asks Orderly's health endpoint for the version and adds it with test dot info dot annotations dot push."
+  },
+  {
+   "id": "c04",
+   "text": "Then a task chair at ten percent off: one hundred seventy dollars and ten cents."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Both pass. The annotations don't print in the terminal; they travel with the results. The JSON reporter lists all four on the second test, including the Orderly version, zero point one point zero, ready for a reporter to read."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Put ticket and test case ids in annotations, not in titles. Give one annotation, or an array. Test dot info dot annotations dot push adds one while the test runs. And a type that starts with an underscore is hidden in the HTML report."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, test dot step. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

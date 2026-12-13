@@ -307,13 +307,23 @@ class Job:
                 raise Stop("failed", f"no {src}/{name}", 1)
         meta = json.loads((cs / "cs.json").read_text())
         cut, start = meta.get("cut"), float(meta.get("start") or 0)  # start: skip CourseSmith's own intro card
-        trim = ["-t", f"{float(cut) - start:.3f}"] if cut else []
-        fade = f",afade=t=out:st={max(0, float(cut) - start - 0.25):.3f}:d=0.25" if cut else ""
-        fade = (",afade=t=in:d=0.2" if start else "") + fade
-        run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.3f}", "-i", str(cs / "explain.mp4"), *trim,
-             "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30"
-             + (",fade=t=in:st=0:d=0.8" if start else ""),
-             "-af", "aresample=48000,aformat=channel_layouts=stereo" + fade,
+        # video_from: where the intro card's picture is gone (cs-card-end.py); the speech can start a little earlier,
+        # so the first clean frame is held until then. Audio always starts at `start`.
+        vfrom = max(start, float(meta.get("video_from") or start))
+        hold = vfrom - start
+        length = (float(cut) - start) if cut else None
+        vf = "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30"
+        if hold > 0:
+            vf += f",tpad=start_duration={hold:.3f}:start_mode=clone"
+        if start:
+            vf += ",fade=t=in:st=0:d=0.8"
+        af = "aresample=48000,aformat=channel_layouts=stereo" + (",afade=t=in:d=0.2" if start else "")
+        if length:
+            af += f",afade=t=out:st={max(0, length - 0.25):.3f}:d=0.25"
+        dur = ["-t", f"{length:.3f}"] if length else []
+        src = str(cs / "explain.mp4")
+        run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{vfrom:.3f}", "-i", src, "-ss", f"{start:.3f}", "-i", src,
+             "-map", "0:v:0", "-map", "1:a:0", "-vf", vf, "-af", af, *dur,
              "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
              "-movflags", "+faststart", str(self.out / "part-a.mp4")])
         said = [meta.get("transcript", "").strip()]

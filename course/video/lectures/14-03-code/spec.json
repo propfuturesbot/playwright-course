@@ -1,0 +1,135 @@
+{
+ "lecture": "14-03",
+ "title": "Tags and --grep",
+ "file": "tagged.spec.ts",
+ "code_from": "course/lessons/14-03-tags-and-grep/tagged.spec.ts",
+ "voice": "lectures/14-03-code/voice",
+ "narration": "lectures/14-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/14-03/run/run.mp4",
+   "terminal": "lectures/14-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 5,
+     "text": "tag: '@smoke'",
+     "note": "one tag"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 19,
+   "showLines": 36,
+   "marks": [
+    {
+     "line": 21,
+     "text": "tag: ['@orders', '@regression']",
+     "note": "inherited by both tests"
+    },
+    {
+     "line": 31,
+     "text": "{ tag: '@smoke' }",
+     "note": "one more tag"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 36,
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 40,
+     "text": "selectOption('Task chair ($189.00)')",
+     "note": "a task chair"
+    },
+    {
+     "line": 43,
+     "text": "'$378.00'",
+     "note": "two of them"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 46,
+   "focus": [
+    21,
+    21
+   ],
+   "method": {
+    "signature": "projects: [{ name: 'smoke', grep: /@smoke/ }, { name: 'quick', grepInvert: /@regression/ }]",
+    "text": "tags.config.ts moves the filters into the config, one per project."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "edit",
+   "edit": [
+    "  tag: '@smoke',",
+    "  tag: 'smoke',"
+   ],
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 5,
+     "text": "tag: 'smoke'",
+     "note": "no at sign"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "  tag: 'smoke',",
+    "  tag: '@smoke',"
+   ],
+   "showLines": 46
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Tags and grep",
+   "points": [
+    "Tag a test or a describe in its details",
+    "A tag starts with @",
+    "--grep picks, --grep-invert leaves out",
+    "Projects can grep in the config"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Custom annotations"
+  }
+ ]
+}

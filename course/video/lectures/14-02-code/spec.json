@@ -1,0 +1,160 @@
+{
+ "lecture": "14-02",
+ "title": "test.skip, test.fixme, test.fail, test.slow",
+ "file": "annotations.spec.ts",
+ "code_from": "course/lessons/14-02-test-skip-test-fixme-test-fail-test-slow/annotations.spec.ts",
+ "voice": "lectures/14-02-code/voice",
+ "narration": "lectures/14-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/14-02/run/run.mp4",
+   "terminal": "lectures/14-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 7,
+     "text": "test.skip(",
+     "note": "skips the whole group"
+    },
+    {
+     "line": 8,
+     "text": "browserName === 'webkit'",
+     "note": "only on WebKit"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 11,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 14,
+     "text": "test.fixme(isMobile",
+     "note": "stop before any work"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 19,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 21,
+     "text": "test.skip(",
+     "note": "one test, one browser"
+    },
+    {
+     "line": 30,
+     "text": ".dragTo(done)",
+     "note": "drag to Done"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 33,
+   "showLines": 50,
+   "marks": [
+    {
+     "line": 36,
+     "text": "test.fail()",
+     "note": "a known gap"
+    },
+    {
+     "line": 47,
+     "text": "page.reload()",
+     "note": "the order is lost"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 50,
+   "showLines": 67,
+   "marks": [
+    {
+     "line": 52,
+     "text": "test.skip('Not implemented yet')",
+     "note": "description only"
+    },
+    {
+     "line": 58,
+     "text": "test.slow()",
+     "note": "triple the timeout"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "    await page.reload();",
+    "    // await page.reload();"
+   ],
+   "showLines": 67,
+   "marks": [
+    {
+     "line": 47,
+     "text": "// await page.reload();",
+     "note": "pretend it's fixed"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "edit",
+   "edit": [
+    "    // await page.reload();",
+    "    await page.reload();"
+   ],
+   "showLines": 67
+  },
+  {
+   "id": "c10",
+   "kind": "remember",
+   "heading": "Built-in annotations",
+   "points": [
+    "skip: not run, with a reason",
+    "fixme: not run until it's fixed",
+    "fail: runs, and must fail",
+    "slow: triples the timeout"
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "outro",
+   "next": "Tags and --grep"
+  }
+ ]
+}

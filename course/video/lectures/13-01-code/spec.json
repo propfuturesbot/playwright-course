@@ -1,0 +1,140 @@
+{
+ "lecture": "13-01",
+ "title": "defineConfig: runner options and use options",
+ "file": "lesson.config.ts",
+ "code_from": "course/lessons/13-01-defineconfig-runner-options-and-use-options/lesson.config.ts",
+ "voice": "lectures/13-01-code/voice",
+ "narration": "lectures/13-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/13-01/run/run.mp4",
+   "terminal": "lectures/13-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 5,
+     "text": "testDir: '.'",
+     "note": "where tests live"
+    },
+    {
+     "line": 7,
+     "text": "forbidOnly: !!process.env.CI",
+     "note": "no test.only on CI"
+    },
+    {
+     "line": 9,
+     "text": "'50%'",
+     "note": "half the cores locally"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 13,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 15,
+     "text": "use: {",
+     "note": "what every test gets"
+    },
+    {
+     "line": 16,
+     "text": "baseURL",
+     "note": "joined to every goto"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 19,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 21,
+     "text": "webServer: {",
+     "note": "explained in 13.5"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 31,
+   "focus": [
+    16,
+    16
+   ],
+   "method": {
+    "signature": "await page.goto('/login');",
+    "text": "login.spec.ts gives goto a path only; baseURL from use supplies the rest."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "edit": [
+    "  testDir: '.',\n  fullyParallel: true,\n  forbidOnly: !!process.env.CI,\n  retries: process.env.CI ? 2 : 0,\n  workers: process.env.CI ? 1 : '50%',\n  // A stuck run is stopped after one hour.\n  globalTimeout: 60 * 60 * 1000,\n  reporter: [['list'], ['html', { open: 'never' }]],\n\n  // use options: what every test gets.\n  use: {\n    baseURL: 'http://localhost:4100',\n",
+    "  testDir: '.',\n  baseURL: 'http://localhost:4100',\n  fullyParallel: true,\n  forbidOnly: !!process.env.CI,\n  retries: process.env.CI ? 2 : 0,\n  workers: process.env.CI ? 1 : '50%',\n  // A stuck run is stopped after one hour.\n  globalTimeout: 60 * 60 * 1000,\n  reporter: [['list'], ['html', { open: 'never' }]],\n\n  // use options: what every test gets.\n  use: {\n"
+   ],
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 6,
+     "text": "baseURL: 'http://localhost:4100'",
+     "note": "the wrong level"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "  testDir: '.',\n  baseURL: 'http://localhost:4100',\n  fullyParallel: true,\n  forbidOnly: !!process.env.CI,\n  retries: process.env.CI ? 2 : 0,\n  workers: process.env.CI ? 1 : '50%',\n  // A stuck run is stopped after one hour.\n  globalTimeout: 60 * 60 * 1000,\n  reporter: [['list'], ['html', { open: 'never' }]],\n\n  // use options: what every test gets.\n  use: {\n",
+    "  testDir: '.',\n  fullyParallel: true,\n  forbidOnly: !!process.env.CI,\n  retries: process.env.CI ? 2 : 0,\n  workers: process.env.CI ? 1 : '50%',\n  // A stuck run is stopped after one hour.\n  globalTimeout: 60 * 60 * 1000,\n  reporter: [['list'], ['html', { open: 'never' }]],\n\n  // use options: what every test gets.\n  use: {\n    baseURL: 'http://localhost:4100',\n"
+   ],
+   "showLines": 31
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Two kinds of options",
+   "points": [
+    "Runner options sit at the top level",
+    "use holds what every test gets",
+    "baseURL turns a path into a full address",
+    "An option at the wrong level fails silently"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Which files are tests"
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "lecture": "14-01",
+ "title": "Groups and hooks: test.describe, beforeEach, beforeAll",
+ "file": "customers-hooks.spec.ts",
+ "code_from": "course/lessons/14-01-groups-and-hooks-test-describe-beforeeach-beforeall/customers-hooks.spec.ts",
+ "voice": "lectures/14-01-code/voice",
+ "narration": "lectures/14-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/14-01/run/run.mp4",
+   "terminal": "lectures/14-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 6,
+     "text": "test.describe('customers table'",
+     "note": "one group"
+    },
+    {
+     "line": 7,
+     "text": "let users: WorkspaceUsers",
+     "note": "shared by the hooks"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 8,
+   "showLines": 18,
+   "marks": [
+    {
+     "line": 10,
+     "text": "test.beforeAll(async ({ playwright }, workerInfo)",
+     "note": "worker fixtures only"
+    },
+    {
+     "line": 15,
+     "text": "createWorkspace(api)",
+     "note": "a fresh seeded workspace"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 18,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 20,
+     "text": "test.beforeEach",
+     "note": "before every test"
+    },
+    {
+     "line": 22,
+     "text": "signIn(page, users.admin)",
+     "note": "signed in"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 29,
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 31,
+     "text": "test.afterAll",
+     "note": "once, at the end"
+    },
+    {
+     "line": 36,
+     "text": "api.delete('/api/test/workspace'",
+     "note": "clean up"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 41,
+   "showLines": 62,
+   "marks": [
+    {
+     "line": 44,
+     "text": "Showing 1 to 10 of 60 customers",
+     "note": "the first page"
+    },
+    {
+     "line": 53,
+     "text": "toHaveCount(6)",
+     "note": "six matches"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "      page.getByText('Showing 1 to 10 of 60 customers'),",
+    "      page.getByText('Showing 1 to 10 of 61 customers'),"
+   ],
+   "showLines": 62,
+   "marks": [
+    {
+     "line": 44,
+     "text": "61 customers",
+     "note": "wrong on purpose"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "edit",
+   "edit": [
+    "      page.getByText('Showing 1 to 10 of 61 customers'),",
+    "      page.getByText('Showing 1 to 10 of 60 customers'),"
+   ],
+   "showLines": 62
+  },
+  {
+   "id": "c10",
+   "kind": "remember",
+   "heading": "Groups and hooks",
+   "points": [
+    "test.describe groups related tests",
+    "beforeEach runs before every test",
+    "beforeAll runs once per worker",
+    "After a failure, a new worker runs beforeAll again"
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "outro",
+   "next": "test.skip, test.fixme, test.fail, test.slow"
+  }
+ ]
+}

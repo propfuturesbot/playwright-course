@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "This config lets the environment decide. First, if there's a dot env file next to it, Node's built-in process dot load env file reads it. The docs use the dotenv package for this; it's the same idea, without the extra dependency. Then base URL comes from ORDERLY URL, and localhost 4100 is only the default."
+  },
+  {
+   "id": "c02",
+   "text": "Use gets that base URL, and the web server checks health on the same address. So pointing the suite at another copy of Orderly means setting a variable, not editing the config."
+  },
+  {
+   "id": "c03",
+   "text": "The spec does the same for the account. Email and password come from ORDERLY EMAIL and ORDERLY PASSWORD, with the demo admin as the fallback. Secrets live in the environment, not in the code. The real dot env is ignored by git, and dot env example shows what to put in it."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass. With no dot env and no variables set, the first test prints base URL localhost 4100 and the admin user, signs in, and lands on the Dashboard. The second opens the Customers page."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The config holds the default. An environment variable changes where the suite points. Keep dot env out of git, and commit dot env example. And a flag like dash dash workers or dash dash retries overrides the config for one run. Dash dash reporter replaces the configured reporter, while dash dash add reporter keeps it and adds one."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the interview corner on configuration. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

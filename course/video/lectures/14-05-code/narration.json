@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "At the top, a small helper, open new order. It wraps its work in a test dot step with box set to true. The report shows one line for it, and an error inside points at the place the helper was called, not at its insides."
+  },
+  {
+   "id": "c02",
+   "text": "The test gets its own workspace, signs in, and opens a new order. Then the first step: pick the customer. Type Avery, choose Avery Abbot. Its subtitle names the target, Avery Abbot."
+  },
+  {
+   "id": "c03",
+   "text": "Next, add products. Two standing desks, and the total must be eight hundred fifty-eight dollars. Its params record the product and the quantity. Then a gift wrap step, turned off with test dot step dot skip. It isn't run, but it stays visible as skipped."
+  },
+  {
+   "id": "c04",
+   "text": "And submit. Place the order, confirm in the dialog, and read the order number from the heading. A step returns whatever its callback returns, so the test gets the number, and expects ORD 1041."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "It passes. The order goes through, and it's ORD 1041, the first new order in a fresh workspace. The test's step tree now reads like the scenario: open a new order, pick the customer, add products, add gift wrap marked as skipped, and submit."
+  },
+  {
+   "id": "c07",
+   "text": "Now break step two: expect eight hundred fifty-nine. The failure's title ends with add products, so you know which part of the scenario broke without hunting for a line number. Expected eight fifty-nine, received eight fifty-eight. And submit never ran."
+  },
+  {
+   "id": "c08",
+   "text": "Put the right total back."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Name each part of the scenario with test dot step. Subtitle and params add detail. Test dot step dot skip turns a step off without hiding it. And box hides a helper's insides."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, test info, attachments, test dot only and forbid only. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
