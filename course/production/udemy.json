@@ -584,7 +584,8 @@
    "sha256": "49e0fafedab2c37a8d972edc99c3c937bc272e10f71fb447a71fe75fe1b53247",
    "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/13-03-code, EC2 worker --cs (s3://course-video-830749667050/lectures/13-03/); concept lecture: whole film from CourseSmith",
    "owner_review": "pending",
-   "uploaded": "udemy 2026-12-13 (processing)"
+   "uploaded": "udemy 2026-12-13 (processing)",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "13.4": {
    "id": 60061371
@@ -660,7 +661,8 @@
    "sha256": "2d33ceed2e02b501532f34a217bd10d60560a8a562edc41ff1b5dab4701b8e05",
    "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/15-01-code, EC2 worker --cs (s3://course-video-830749667050/lectures/15-01/); concept: whole film; OCR flags were sketch art",
    "owner_review": "pending",
-   "uploaded": "udemy 2026-12-13 (processing)"
+   "uploaded": "udemy 2026-12-13 (processing)",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "15.2": {
    "id": 60061395,
@@ -722,7 +724,8 @@
    "sha256": "8c9d2336c69e419f047d28a9a079689ca11a6116b117ed57e983c6375ab6d4a7",
    "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/16-01-code, EC2 worker --cs (s3://course-video-830749667050/lectures/16-01/); concept/interview: whole film from CourseSmith",
    "owner_review": "pending",
-   "uploaded": "udemy 2026-12-13 (processing)"
+   "uploaded": "udemy 2026-12-13 (processing)",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "16.2": {
    "id": 60061415,
@@ -736,7 +739,8 @@
    "sha256": "22192c8bb1fc34251be0a85961027fa2f6ec354ff8171866d66fb487f79b2810",
    "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/16-03-code, EC2 worker --cs (s3://course-video-830749667050/lectures/16-03/); concept: whole film from CourseSmith; OCR flag at 188 s was sketch art",
    "owner_review": "pending",
-   "uploaded": "udemy 2026-12-13 (processing)"
+   "uploaded": "udemy 2026-12-13 (processing)",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "16.4": {
    "id": 60061419,
@@ -774,14 +778,16 @@
    "sha256": "44d069681bc64c400411daf1bb24b6323ea21568d73e0e37f904b8a8b190aada",
    "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/17-01-code, EC2 worker --cs (s3://course-video-830749667050/lectures/17-01/); concept: whole film from CourseSmith",
    "owner_review": "pending",
-   "uploaded": "udemy 2026-12-13 (processing)"
+   "uploaded": "udemy 2026-12-13 (processing)",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "17.2": {
    "id": 60061431,
    "sha256": "3e56d125f3f1270763888d4995544f21e129734d3b2c452c88f90ca988cd4e4b",
    "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/17-02-code, EC2 worker --cs (s3://course-video-830749667050/lectures/17-02/); concept: whole film from CourseSmith; TODO redo the sketch at about 10 s (gibberish labels)",
    "owner_review": "pending",
-   "uploaded": "udemy 2026-12-13 (processing)"
+   "uploaded": "udemy 2026-12-13 (processing)",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "17.3": {
    "id": 60061433,
@@ -823,7 +829,8 @@
    "sha256": "f2d17efa43ced6b6e2b951fd7ae57473b573ca02343cfda8fe99fa34073e0f2e",
    "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/18-01-code, EC2 worker --cs (s3://course-video-830749667050/lectures/18-01/); concept: whole film; OCR flags were sketch art",
    "owner_review": "pending",
-   "uploaded": "udemy 2026-12-13 (processing)"
+   "uploaded": "udemy 2026-12-13 (processing)",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "18.2": {
    "id": 60061447,
@@ -837,7 +844,8 @@
    "sha256": "559b6ba433b973062c083aaa97a92e060d109a7c2a4ca0100a385d201bf66ccc",
    "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/18-03-code, EC2 worker --cs (s3://course-video-830749667050/lectures/18-03/); concept: whole film; OCR flags were sketch art",
    "owner_review": "pending",
-   "uploaded": "udemy 2026-12-13 (processing)"
+   "uploaded": "udemy 2026-12-13 (processing)",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "18.4": {
    "id": 60061451,
@@ -851,7 +859,8 @@
    "sha256": "e4848ecef903c265ad66f4bc0c6791bf433ad3e0b68fbd6ed4f9aab646ab0331",
    "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/18-05-code, EC2 worker --cs (s3://course-video-830749667050/lectures/18-05/); concept: whole film",
    "owner_review": "pending",
-   "uploaded": "udemy 2026-12-13 (processing)"
+   "uploaded": "udemy 2026-12-13 (processing)",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "18.6": {
    "id": 60061455
@@ -910,7 +919,8 @@
    "sha256": "8877dc5b7b5ad99458d5e321bdaee891682e13976088d4f08fd8740906a1d23a",
    "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/20-01-code, EC2 worker --cs (s3://course-video-830749667050/lectures/20-01/); concept: whole film; OCR flags were sketch lettering",
    "owner_review": "pending",
-   "uploaded": "udemy 2026-12-13 (processing)"
+   "uploaded": "udemy 2026-12-13 (processing)",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "20.2": {
    "id": 60061473
@@ -1006,7 +1016,8 @@
    "sha256": "a23f143c040ffe65defd1241c4ac8fa6b10d856cf004bcdb8ce87f05ecac96f9",
    "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/21-09-code, EC2 worker --cs (s3://course-video-830749667050/lectures/21-09/); concept: whole film",
    "owner_review": "pending",
-   "uploaded": "udemy 2026-12-13 (processing)"
+   "uploaded": "udemy 2026-12-13 (processing)",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "21.10": {
    "id": 60061505,
@@ -1098,7 +1109,8 @@
    "sha256": "661ae8f8b11eb1b41a826498bac6440dba537be1ff0f283cb232b1b61eca749f",
    "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/24-01-code, EC2 worker --cs (s3://course-video-830749667050/lectures/24-01/); concept/interview: whole film from CourseSmith",
    "owner_review": "pending",
-   "uploaded": "udemy 2026-12-13 (processing)"
+   "uploaded": "udemy 2026-12-13 (processing)",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "24.2": {
    "id": 60061539
@@ -1144,7 +1156,8 @@
    "sha256": "1b5c786ff2e95e027a4922b25e4be4643111df644e65405839b66ce0c4fcced8",
    "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/25-07-code, EC2 worker --cs (s3://course-video-830749667050/lectures/25-07/); concept/interview: whole film from CourseSmith",
    "owner_review": "pending",
-   "uploaded": "udemy 2026-12-13 (processing)"
+   "uploaded": "udemy 2026-12-13 (processing)",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "25.8": {
    "id": 60061559,
@@ -1161,7 +1174,8 @@
    "sha256": "2917bef9bc49a2ee51b0637d1e57f07433060419e2c8b92f06e3b6da8da8ddd5",
    "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + EC2 worker --cs (s3://course-video-830749667050/lectures/26-02/); bulk upload 2026-12-13",
    "owner_review": "pending",
-   "uploaded": "udemy 2026-12-13 (processing)"
+   "uploaded": "udemy 2026-12-13 (processing)",
+   "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "26.3": {
    "id": 60061565,
