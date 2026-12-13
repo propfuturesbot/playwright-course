@@ -1,0 +1,94 @@
+
+Running 1 test using 1 worker
+
+  pw:api => browserType.launch started +0ms
+  pw:api <= browserType.launch succeeded +20ms
+  pw:api => browser.newContext started +1ms
+  pw:api <= browser.newContext succeeded +3ms
+  pw:api => browserContext.newPage started +1ms
+  pw:api <= browserContext.newPage succeeded +10ms
+  pw:api => apiRequest.newContext started +1ms
+  pw:api <= apiRequest.newContext succeeded +0ms
+  pw:api => apiRequestContext.post started +1ms
+  pw:api → POST http://localhost:4100/api/test/workspaces +2ms
+  pw:api   user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36 +0ms
+  pw:api   accept: */* +0ms
+  pw:api   accept-encoding: gzip,deflate,br +0ms
+  pw:api ← 201 Created +32ms
+  pw:api   cache-control: no-store +0ms
+  pw:api   content-type: application/json +0ms
+  pw:api   referrer-policy: same-origin +0ms
+  pw:api   x-content-type-options: nosniff +0ms
+  pw:api   x-frame-options: SAMEORIGIN +0ms
+  pw:api   content-length: 621 +0ms
+  pw:api   date: Sat, 12 Dec 2026 23:40:25 GMT +0ms
+  pw:api   connection: keep-alive +1ms
+  pw:api   keep-alive: timeout=5 +0ms
+  pw:api <= apiRequestContext.post succeeded +0ms
+  pw:api => apiRequestContext.post started +1ms
+  pw:api → POST http://localhost:4100/api/auth/login +1ms
+  pw:api   user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36 +0ms
+  pw:api   accept: */* +0ms
+  pw:api   accept-encoding: gzip,deflate,br +0ms
+  pw:api   content-type: application/json +0ms
+  pw:api   content-length: 63 +0ms
+  pw:api ← 200 OK +25ms
+  pw:api   cache-control: no-store +0ms
+  pw:api   content-type: application/json +0ms
+  pw:api   referrer-policy: same-origin +0ms
+  pw:api   x-content-type-options: nosniff +0ms
+  pw:api   x-frame-options: SAMEORIGIN +0ms
+  pw:api   set-cookie: orderly_session=<redacted>; Max-Age=2592000; Path=/; HttpOnly; SameSite=Lax +0ms
+  pw:api   content-length: 235 +0ms
+  pw:api   date: Sat, 12 Dec 2026 23:40:25 GMT +0ms
+  pw:api   connection: keep-alive +0ms
+  pw:api   keep-alive: timeout=5 +0ms
+  pw:api <= apiRequestContext.post succeeded +1ms
+  pw:api => page.goto started +0ms
+  pw:api navigating to "http://localhost:4100/customers/new", waiting until "load" +1ms
+  pw:api   "commit" event fired +3ms
+  pw:api   navigated to "http://localhost:4100/customers/new" +1ms
+  pw:api   navigated to "http://localhost:4100/customers/new" +24ms
+  pw:api   "domcontentloaded" event fired +0ms
+  pw:api   "load" event fired +0ms
+  pw:api <= page.goto succeeded +0ms
+  pw:api => locator.fill started +1ms
+  pw:api waiting for getByLabel('Name') +0ms
+  pw:api   locator resolved to <input value="" type="text" name="name" id="customer-name" aria-required="true"/> +21ms
+  pw:api   fill("Ines Moreau") +1ms
+  pw:api attempting fill action +0ms
+  pw:api   waiting for element to be visible, enabled and editable +0ms
+  pw:api <= locator.fill succeeded +2ms
+  pw:api => locator.fill started +0ms
+  pw:api waiting for getByLabel('Email') +1ms
+  pw:api   locator resolved to <input value="" type="email" name="email" id="customer-email" aria-required="true"/> +0ms
+  pw:api   fill("ines.moreau@example.test") +1ms
+  pw:api attempting fill action +0ms
+  pw:api   waiting for element to be visible, enabled and editable +0ms
+  pw:api <= locator.fill succeeded +1ms
+  pw:api => locator.click started +1ms
+  pw:api waiting for getByRole('button', { name: 'Save' }) +0ms
+  pw:api   locator resolved to <button type="submit" class="button button-primary">Save</button> +2ms
+  pw:api attempting click action +0ms
+  pw:api   waiting for element to be visible, enabled and stable +0ms
+  pw:api   element is visible, enabled and stable +25ms
+  pw:api   scrolling into view if needed +0ms
+  pw:api   done scrolling +1ms
+  pw:api   performing click action +1ms
+  pw:api   click action done +3ms
+  pw:api   waiting for scheduled navigations to finish +0ms
+  pw:api   navigations have finished +1ms
+  pw:api <= locator.click succeeded +0ms
+  pw:api => Expect "toBeVisible" started +1ms
+  pw:api Expect "toBeVisible" getByRole('heading', { name: 'Ines Moreau' }) with timeout 5000ms +0ms
+  pw:api waiting for getByRole('heading', { name: 'Ines Moreau' }) +1ms
+  pw:api   navigated to "http://localhost:4100/customers/cus_061" +8ms
+  pw:api   locator resolved to <h1>Ines Moreau</h1> +20ms
+  pw:api <= Expect "toBeVisible" succeeded +0ms
+  pw:api => browserContext.close started +3ms
+  pw:api <= browserContext.close succeeded +2ms
+  ✓  1 [chromium] › create-customer.spec.ts:5:1 › create a customer: one click, logged (206ms)
+  pw:api => browser.close started +2ms
+  pw:api <= browser.close succeeded +11ms
+
+  1 passed (838ms)
