@@ -1,0 +1,150 @@
+{
+  "section": 23,
+  "title": "Section 23 quiz: Visual testing and aria snapshots",
+  "questions": [
+    {
+      "lecture": "23.1",
+      "question": "You add `await expect(page).toHaveScreenshot()` to a new test and run it for the first time. No reference image exists yet. What happens?",
+      "answers": [
+        "The test passes and silently saves the image",
+        "The test is skipped until you run with `-u`",
+        "The test fails with \"A snapshot doesn't exist at ..., writing actual.\" and the reference is written; the next run compares against it",
+        "The test compares against an image stored inside Playwright"
+      ],
+      "correct": 2,
+      "explanations": [
+        "It does not pass on the first run; in the lesson the first run reported 3 failed. (Lecture 23.1)",
+        "Nothing is skipped; the missing reference is written and the test fails. (Lecture 23.1)",
+        "Correct. The first run failed with that message and wrote the files into the `-snapshots` folder; the second run passed. (Lecture 23.1)",
+        "There is no built-in image; the reference is the screenshot of your own page. (Lecture 23.1)"
+      ],
+      "source": "course/lessons/23-01-how-tohavescreenshot-works/notes.md"
+    },
+    {
+      "lecture": "23.2",
+      "question": "Baselines were written on a Mac (`sign-in-chromium-darwin.png`). The same tests run in CI on Linux. What does the lesson recommend?",
+      "answers": [
+        "Generate the Linux baselines in the Playwright Docker image whose tag matches the installed version, for example `mcr.microsoft.com/playwright:v1.66.0-noble`",
+        "Copy the Mac image over the Linux file name",
+        "Raise `maxDiffPixels` until CI passes",
+        "Remove `{platform}` from `snapshotPathTemplate`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Baselines are made in the same environment that checks them. In Docker the first run wrote `sign-in-chromium-linux.png` and the next run passed. (Lecture 23.2)",
+        "That is the lesson's deliberate failure: 56761 pixels (7 %) differed for the same page. (Lecture 23.2)",
+        "A 7 % allowance would hide real layout bugs too. (Lectures 23.2, 23.3)",
+        "Then the Mac and Linux images would fight over one file; the platform is in the name for a reason. (Lecture 23.2)"
+      ],
+      "source": "course/lessons/23-02-baselines-per-platform-why-ci-and-docker-must-match/notes.md"
+    },
+    {
+      "lecture": "23.3",
+      "question": "The `/orders` screenshot changes every day because the relative due labels (class `.due`) change. Everything else must stay strict. What does the lesson do?",
+      "answers": [
+        "Set `threshold: 1` for the whole project",
+        "Hide the due labels: `mask` with a locator for the due cells, or a `stylePath` stylesheet that hides `.due`",
+        "Take the screenshot with `fullPage: true`",
+        "Allow `maxDiffPixels: 20` and leave the labels visible"
+      ],
+      "correct": 1,
+      "explanations": [
+        "`threshold` runs from 0 (strict) to 1 (lax); 1 would make the whole page lax. (Lecture 23.3)",
+        "Correct. With `mask` or with `stylePath` hiding `.due`, the 2026-01-16 screenshot matched the 2026-01-15 reference while the rest stayed strict. (Lecture 23.3)",
+        "A full-page screenshot still contains the changing labels. (Lecture 23.3)",
+        "The deliberate failure shows this: with the labels visible on another day, 1008 pixels differed and the test failed. (Lecture 23.3)"
+      ],
+      "source": "course/lessons/23-03-tuning-the-comparison-maxdiffpixels-threshold-stylepath-masking/notes.md"
+    },
+    {
+      "lecture": "23.4",
+      "question": "You made an intended design change to one component. Only the screenshots that now differ should be rewritten. Which run fits?",
+      "answers": [
+        "`npx playwright test --update-snapshots=none`",
+        "`npx playwright test` with no flag",
+        "`npx playwright test --update-snapshots=missing`",
+        "`npx playwright test -u`, which means `--update-snapshots=changed`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "`none` writes nothing; the changed test fails. (Lecture 23.4)",
+        "No flag is the `default` mode: the changed screenshot fails. (Lecture 23.4)",
+        "`missing` writes only baselines that do not exist yet. (Lecture 23.4)",
+        "Correct. A bare `-u` is `changed`: in the real run only the demo accounts file was re-generated and the other file kept its time. (Lecture 23.4)"
+      ],
+      "source": "course/lessons/23-04-webp-and-the-update-snapshots-modes/notes.md"
+    },
+    {
+      "lecture": "23.5",
+      "question": "An inline aria snapshot in a JavaScript template literal contains `- paragraph: /Showing 1 to 10 of \\d+ customers/` written with a single backslash. The page shows \"Showing 1 to 10 of 60 customers\". What happens?",
+      "answers": [
+        "It fails: the template literal drops the backslash, so the matcher reads `d+`, a run of letter d's",
+        "It passes, because aria snapshots ignore regex escapes",
+        "It passes, because `\\d` is valid in a template literal",
+        "TypeScript refuses to compile the file"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Inside a template literal the regex is written `\\\\d+`, so the template the matcher reads is `\\d+`. With one backslash the matcher gets `d+`. (Lecture 23.5)",
+        "Regex names are real regular expressions in the template. (Lecture 23.5)",
+        "In a template literal `\\d` is not an escape for a digit; the backslash is dropped. (Lecture 23.5)",
+        "The file compiles; the problem shows up only when the assertion runs. (Lecture 23.5)"
+      ],
+      "source": "course/lessons/23-05-aria-snapshots-asserting-the-accessibility-tree/notes.md"
+    },
+    {
+      "lecture": "23.6",
+      "question": "The main navigation must contain exactly five links, in order, and a new stray link should fail the test. What do you add to the list in the aria snapshot template?",
+      "answers": [
+        "Nothing: the default matching already fails on extra children",
+        "`/children: contain`",
+        "`/children: equal` as the first entry under the list",
+        "A `toHaveScreenshot` call next to it"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The default is `contain`: the same template with a missing item passed. (Lecture 23.6)",
+        "`contain` is the default and allows extra children. (Lecture 23.6)",
+        "Correct. With `/children: equal` the deliberate failure (one link left out of the template) failed with `+ link \"Playground\"` in the diff. (Lecture 23.6)",
+        "A screenshot compares pixels; the question is about the exact list of links. (Lecture 23.6)"
+      ],
+      "source": "course/lessons/23-06-aria-snapshots-strict-matching-files-and-updates/notes.md"
+    },
+    {
+      "lecture": "23.6",
+      "question": "A test stores its aria snapshot in a file with `toMatchAriaSnapshot({ name: 'main-navigation.aria.yml' })` and runs in three browsers. How many snapshot files are saved?",
+      "answers": [
+        "Three, one per browser",
+        "One, with no browser or platform in its name",
+        "Six, one per browser and platform",
+        "None until you run with `--update-source-method=3way`"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Screenshots carry the browser in their name; aria snapshot files do not. (Lecture 23.6)",
+        "Correct. Only one snapshot is saved even when testing with several browsers: `main-navigation.aria.yml`. (Lecture 23.6)",
+        "There is no platform in the name either. (Lecture 23.6)",
+        "The first normal run wrote the file (\"writing actual\"). `--update-source-method` concerns inline templates. (Lecture 23.6)"
+      ],
+      "source": "course/lessons/23-06-aria-snapshots-strict-matching-files-and-updates/notes.md"
+    },
+    {
+      "lecture": "23.7",
+      "question": "A teammate snapshots the dashboard's text with `toMatchSnapshot('dashboard.txt')` right after `page.goto('/dashboard')`. It passes every time. What is wrong?",
+      "answers": [
+        "Nothing; a green snapshot proves the dashboard is right",
+        "Text snapshots cannot be stored; only images can",
+        "It fails on other days because the dates change",
+        "It recorded the loading state (\"Loading sales report...\"), so it is green and proves nothing; explicit assertions on the loaded values are better"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The stored file held only the loading screen, so it checked nothing useful. (Lecture 23.7)",
+        "`toMatchSnapshot` stores text or binary data; the customer CSV export is a text snapshot in the same lesson. (Lecture 23.7)",
+        "In the real runs it passed four times: the loading screen has no dates. (Lecture 23.7)",
+        "Correct. This is the \"photocopy\" from the lesson. The lesson asserts 60 customers and the sales total $13,234.19 instead. (Lecture 23.7)"
+      ],
+      "source": "course/lessons/23-07-tomatchsnapshot-and-when-snapshot-tests-help-or-hurt/notes.md"
+    }
+  ]
+}

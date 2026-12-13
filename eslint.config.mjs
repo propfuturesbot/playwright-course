@@ -7,6 +7,9 @@ export default defineConfig([
     'app/',
     // The video tooling is its own package with its own checks.
     'course/video/',
+    // Debugging sessions: broken.spec.ts files are wrong on purpose
+    // (a missing await, a bad locator). Run with -c course/production/activities.
+    'course/production/activities/',
     '.claude/',
     'node_modules/',
     'playwright-report/',

@@ -1,0 +1,150 @@
+{
+  "section": 27,
+  "title": "Section 27 quiz: APIRequestContext in depth",
+  "questions": [
+    {
+      "lecture": "27.1",
+      "question": "A file sets `test.use({ extraHTTPHeaders: { Authorization: 'Bearer A' } })`. One test calls `request.get('/api/me', { headers: { Authorization: 'Bearer B' } })`. Which header is sent?",
+      "answers": [
+        "`Bearer A`, because the file's setting always wins",
+        "Both headers, joined with a comma",
+        "`Bearer B`, because the per-call `headers` option wins over the file's header",
+        "Neither; the call throws because of the conflict"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The lesson's second test shows the opposite: the per-call header wins. (Lecture 27.1)",
+        "Only one `Authorization` header is sent. (Lecture 27.1)",
+        "Correct. `extraHTTPHeaders` sets the default for every request in the file; a per-call `headers` option overrides it. (Lecture 27.1)",
+        "There is no error; the per-call value is used. (Lecture 27.1)"
+      ],
+      "source": "course/lessons/27-01-the-request-fixture-baseurl-and-extrahttpheaders/notes.md"
+    },
+    {
+      "lecture": "27.2",
+      "question": "A test sends `request.post('/api/customers', { form: { name, email } })` to Orderly. What happens, and why?",
+      "answers": [
+        "415 `unsupported_media_type`: `form` sends `application/x-www-form-urlencoded`, and Orderly's contract takes JSON",
+        "201: Orderly accepts any body format",
+        "422: the fields are missing",
+        "400: Playwright cannot send forms to an API"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. This is the \"wrong packaging\" mistake. `data` sends JSON and creates the customer with 201. (Lecture 27.2)",
+        "Orderly refuses the form body. (Lecture 27.2)",
+        "The server refuses the body type before it validates fields. (Lecture 27.2)",
+        "Playwright sends the form fine; the server refuses it. (Lecture 27.2)"
+      ],
+      "source": "course/lessons/27-02-every-verb-and-body-data-form-multipart-params/notes.md"
+    },
+    {
+      "lecture": "27.3",
+      "question": "A test uses `request.get<CustomerList>('/api/customers')`. What does the type argument give you?",
+      "answers": [
+        "A run-time check that the body matches `CustomerList`",
+        "Automatic retries until the body matches the type",
+        "A faster JSON parser",
+        "Types on `json()`, so the editor knows the fields and a misspelt field fails the type check; the values still need assertions"
+      ],
+      "correct": 3,
+      "explanations": [
+        "A type is not proof of the shape at run time; that is why the values are still asserted. (Lecture 27.3)",
+        "Types do nothing at run time. (Lecture 27.3)",
+        "Parsing is the same; only the types change. (Lecture 27.3)",
+        "Correct. `get<T>()` types `json()`; the lesson still asserts `total` is 12 and every status is `lead`. (Lecture 27.3)"
+      ],
+      "source": "course/lessons/27-03-response-assertions-tobeok-and-typed-request-get-t/notes.md"
+    },
+    {
+      "lecture": "27.4",
+      "question": "The browser is signed in as the viewer through `page.request`. Which request then gets 200 from `GET /api/me`?",
+      "answers": [
+        "The `request` fixture, because it belongs to the same test",
+        "`page.request`, because it shares the browser context's cookie jar",
+        "`request.newContext({ baseURL })`, because it copies the browser's cookies",
+        "All three, because they use the same `baseURL`"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The `request` fixture is isolated: it got 401. (Lecture 27.4)",
+        "Correct. `page.request` sends the context's cookies and applies `Set-Cookie`, so it is the viewer. (Lecture 27.4)",
+        "A new context has its own empty jar: 401. (Lecture 27.4)",
+        "`baseURL` is the address, not the identity. Two of the three got 401. (Lecture 27.4)"
+      ],
+      "source": "course/lessons/27-04-isolated-or-shared-two-kinds-of-request-context/notes.md"
+    },
+    {
+      "lecture": "27.5",
+      "question": "After `request.clearCookies({ name: 'orderly_session' })`, `GET /api/me` answers 401. You put the same cookie back with `addCookies`. What must each cookie include?",
+      "answers": [
+        "Only `name` and `value`",
+        "A `token` field",
+        "An `expires` date in the future",
+        "Either a `url`, or both `domain` and `path`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The cookie must also say where it applies. (Lecture 27.5)",
+        "Cookies have no `token` field. (Lecture 27.5)",
+        "Not required; the lesson restores it with `name`, `value` and `url`. (Lecture 27.5)",
+        "Correct. The lesson passes `url: baseURL`, and the next call is 200 again: 200, 401, 200. (Lecture 27.5)"
+      ],
+      "source": "course/lessons/27-05-cookies-on-a-request-context/notes.md"
+    },
+    {
+      "lecture": "27.6",
+      "question": "`GET /api/health` is sent with Orderly's `x-orderly-delay: 1500` header. Which field of `response.timing()` shows where the time went?",
+      "answers": [
+        "`responseStart`, at about 1500 ms after the start",
+        "`domainLookupEnd`, at about 1500 ms",
+        "`secureConnectionStart`, at about 1500 ms",
+        "`connectEnd`, at about 1500 ms"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The real run had `requestStart: 5.05` and `responseStart: 1508.25`: the server took the time. (Lecture 27.6)",
+        "The name lookup took about 5 ms. (Lecture 27.6)",
+        "It was -1: plain http has no TLS handshake. (Lecture 27.6)",
+        "The connection was ready after about 5 ms. (Lecture 27.6)"
+      ],
+      "source": "course/lessons/27-06-timing-and-connection-details-apiresponse-timing/notes.md"
+    },
+    {
+      "lecture": "27.7",
+      "question": "A config has an `api` project whose tests ask only for the `request` fixture. You run `--project=api`. Is a browser launched?",
+      "answers": [
+        "Yes, every project launches a browser at start",
+        "Yes, but it stays headless",
+        "No. Fixtures are created only when a test asks for them; the run logged no browser launch",
+        "Only if `use.browserName` is set"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The run with `DEBUG=pw:browser` showed no launch line for `--project=api`. (Lecture 27.7)",
+        "No browser at all was launched. (Lecture 27.7)",
+        "Correct. With `DEBUG=pw:browser`, the api project ran `2 passed` with no browser line; a launch line appeared only for the chromium project's test. (Lecture 27.7)",
+        "What matters is which fixtures the tests ask for. (Lecture 27.7)"
+      ],
+      "source": "course/lessons/27-07-a-separate-api-project-with-no-browser/notes.md"
+    },
+    {
+      "lecture": "27.8",
+      "question": "The GitHub API tests carry the `@external` tag. Why does a plain `npx playwright test` report \"No tests found\" for that folder?",
+      "answers": [
+        "GitHub blocks requests from Playwright",
+        "The default `chromium` project has a `grepInvert` that leaves `@external` tests out; `--project=external` runs them",
+        "Tagged tests always need `--grep`",
+        "The tests need a personal token to be discovered"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The tests pass against GitHub when run in the right project. (Lecture 27.8)",
+        "Correct. The `grepInvert` in `playwright.config.ts` leaves `@external` tests out of the default `chromium` project; `--project=external` runs them against the real API. (Lecture 27.8)",
+        "Tags do not need `--grep` unless a project filters them. (Lecture 27.8)",
+        "These read-only calls work without a token. (Lecture 27.8)"
+      ],
+      "source": "course/lessons/27-08-a-real-public-api-github-rest/notes.md"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "section": 14,
+  "title": "Section 14 quiz: Organising tests: hooks, annotations, tags, steps",
+  "questions": [
+    {
+      "lecture": "14.1",
+      "question": "A `test.beforeAll` hook must create a fresh Orderly workspace through the API. Which fixtures can the hook use?",
+      "answers": [
+        "`page` and `request`, like a test.",
+        "Only worker fixtures, so the lesson builds an API context from the worker-scoped `playwright` fixture with `playwright.request.newContext()`.",
+        "No fixtures at all; it must import `request` from `@playwright/test`.",
+        "Only `page`, because it runs in the browser."
+      ],
+      "correct": 1,
+      "explanations": [
+        "`page` and `request` are per-test fixtures; a `beforeAll` hook gets \"an object with worker fixtures\". (Lecture 14.1)",
+        "Correct. That is exactly how the lesson's `beforeAll` creates the workspace. (Lecture 14.1)",
+        "The hook does get fixtures, the worker-scoped ones. (Lecture 14.1)",
+        "`page` is not available in `beforeAll`. (Lecture 14.1)"
+      ],
+      "source": "course/lessons/14-01-groups-and-hooks-test-describe-beforeeach-beforeall/notes.md"
+    },
+    {
+      "lecture": "14.1",
+      "question": "Three tests share a `beforeAll` and run with `--workers=1`. The first test fails. What does the log show next?",
+      "answers": [
+        "`afterAll`, then the worker is replaced and the next test's worker runs `beforeAll` again.",
+        "The other two tests are skipped.",
+        "The other two tests run without `beforeAll`, because it already ran once for the file.",
+        "The whole file is retried from the start."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. On any test failure Playwright discards the worker; the real log shows `afterAll`, then `beforeAll in worker 1`. `beforeAll` is not \"once per file\". (Lecture 14.1)",
+        "Both other tests ran and passed in the real run. (Lecture 14.1)",
+        "The new worker ran `beforeAll` again. (Lecture 14.1)",
+        "No retry happened; the run had `1 failed`, `2 passed`. (Lecture 14.1)"
+      ],
+      "source": "course/lessons/14-01-groups-and-hooks-test-describe-beforeeach-beforeall/notes.md"
+    },
+    {
+      "lecture": "14.2",
+      "question": "A test is marked `test.fail()` because the Priorities list is not saved after a reload. A developer fixes the app, so the test now passes. What does the run report?",
+      "answers": [
+        "`1 passed`, and the annotation is ignored.",
+        "`1 skipped`.",
+        "\"Expected to fail, but passed.\" and the test counts as failed: remove the annotation.",
+        "A warning only, and the test counts as flaky."
+      ],
+      "correct": 2,
+      "explanations": [
+        "`test.fail()` means the test runs and must fail. (Lecture 14.2)",
+        "`test.fail()` runs the test; `test.skip()` and `test.fixme()` do not. (Lecture 14.2)",
+        "Correct. That is the real output of the lesson's deliberate failure, and the signal to remove `test.fail`. (Lecture 14.2)",
+        "The real run printed `1 failed`. (Lecture 14.2)"
+      ],
+      "source": "course/lessons/14-02-test-skip-test-fixme-test-fail-test-slow/notes.md"
+    },
+    {
+      "lecture": "14.2",
+      "question": "The dashboard's sales report takes about 3 seconds. What does `test.slow()` do for that test?",
+      "answers": [
+        "It runs the test with `slowMo` so each action is slower.",
+        "It triples the test's timeout.",
+        "It skips the test on slow machines.",
+        "It moves the test to the end of the run."
+      ],
+      "correct": 1,
+      "explanations": [
+        "`test.slow()` changes the timeout, not the speed of actions. (Lecture 14.2)",
+        "Correct. \"Triples the timeout.\" (Lecture 14.2)",
+        "Skipping is `test.skip()`. (Lecture 14.2)",
+        "It does not change the order. (Lecture 14.2)"
+      ],
+      "source": "course/lessons/14-02-test-skip-test-fixme-test-fail-test-slow/notes.md"
+    },
+    {
+      "lecture": "14.3",
+      "question": "Which command runs only the tests tagged both `@orders` and `@smoke`?",
+      "answers": [
+        "`npx playwright test --grep \"@orders|@smoke\"`",
+        "`npx playwright test --grep @orders --grep-invert @smoke`",
+        "`npx playwright test -G \"@orders @smoke\"`",
+        "`npx playwright test --grep \"(?=.*@orders)(?=.*@smoke)\"`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "`|` is OR: it ran 3 tests in the lesson. (Lecture 14.3)",
+        "That keeps `@orders` tests that are NOT `@smoke`. (Lecture 14.3)",
+        "`-G` is the short form of `--grep-invert`. (Lecture 14.3)",
+        "Correct. AND is written with lookaheads; it ran only \"the form opens @orders @regression @smoke\". (Lecture 14.3)"
+      ],
+      "source": "course/lessons/14-03-tags-and-grep/notes.md"
+    },
+    {
+      "lecture": "14.4",
+      "question": "A test has the annotation `{ type: '_owner', description: 'checkout team' }`. Where does it show?",
+      "answers": [
+        "Nowhere; annotations starting with `_` are dropped.",
+        "In the JSON reporter output, but not in the HTML report, which hides annotations whose type starts with `_`.",
+        "Only in the test title.",
+        "In the HTML report only, as a tag."
+      ],
+      "correct": 1,
+      "explanations": [
+        "The real JSON output listed `{\"type\": \"_owner\", \"description\": \"checkout team\"}`. (Lecture 14.4)",
+        "Correct. \"HTML reporter shows all annotations except those whose `type` starts with `_`.\" (Lecture 14.4)",
+        "Annotations are metadata, not part of the title. (Lecture 14.4)",
+        "The HTML report hides it, and annotations are not tags. (Lecture 14.4)"
+      ],
+      "source": "course/lessons/14-04-custom-annotations-ticket-and-test-case-ids/notes.md"
+    },
+    {
+      "lecture": "14.5",
+      "question": "The helper `openNewOrder` wraps its work in `test.step('open a new order', ..., { box: true })`. What does `box: true` change?",
+      "answers": [
+        "The step runs in its own browser context.",
+        "The step is skipped unless `--trace on` is set.",
+        "The report shows one line for the step, and an error inside it points at the step's call site instead of inside the helper.",
+        "The step's return value is discarded."
+      ],
+      "correct": 2,
+      "explanations": [
+        "Steps share the test's page and context. (Lecture 14.5)",
+        "Skipping a step is `test.step.skip`. (Lecture 14.5)",
+        "Correct. \"An error inside a boxed step points to the step call site\". (Lecture 14.5)",
+        "A step returns the value of its callback; the lesson's \"submit\" step returns the order number. (Lecture 14.5)"
+      ],
+      "source": "course/lessons/14-05-test-step-make-the-report-read-like-the-scenario/notes.md"
+    },
+    {
+      "lecture": "14.6",
+      "question": "A forgotten `test.only` is pushed. What protects CI from silently running just that one test?",
+      "answers": [
+        "`forbidOnly: !!process.env.CI` in the config (or `--forbid-only`), which turns a `.only` into an error.",
+        "Nothing; Playwright always ignores `.only` on CI.",
+        "`retries: 2`, which re-runs the skipped tests.",
+        "`test.fixme()` at the top of the file."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The real error: \"item focused with '.only' is not allowed due to the '--forbid-only' CLI flag\". Without it, only one test ran and nothing said the other was dropped. (Lecture 14.6)",
+        "Without `forbidOnly`, `.only` is obeyed and the run silently shrinks. (Lecture 14.6)",
+        "Retries re-run failed tests, not tests that were never selected. (Lectures 13.1 and 14.6)",
+        "`test.fixme()` marks a test as not run; it does not guard against `.only`. (Lectures 14.2 and 14.6)"
+      ],
+      "source": "course/lessons/14-06-testinfo-attachments-test-only-and-forbidonly/notes.md"
+    }
+  ]
+}

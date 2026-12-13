@@ -1,0 +1,150 @@
+{
+  "section": 36,
+  "title": "Section 36 quiz: GitHub Actions from zero",
+  "questions": [
+    {
+      "lecture": "36.1",
+      "question": "The course workflow asks for `runs-on: ubuntu-latest`. Why do its steps run checkout, setup-node, `npm ci` and `npx playwright install --with-deps chromium` before any test?",
+      "answers": [
+        "GitHub keeps the last run's files on the runner, and the steps only refresh what changed.",
+        "The runner machine starts empty, so the job has to bring everything it needs itself.",
+        "The steps are optional; they only make the log easier to read.",
+        "They are needed only on pull requests; a push reuses the browsers of the last run."
+      ],
+      "correct": 1,
+      "explanations": [
+        "Each real run got its own runner with a different name; nothing is kept from the last run. (Lecture 36.1)",
+        "Correct. `ubuntu-latest` is a fresh machine for every job, so the steps install the code, Node, the packages, Orderly and the browser themselves. (Lecture 36.1)",
+        "Without them there is no code, no packages and no browser on the machine. (Lecture 36.1)",
+        "Every run, push or pull request, starts on a fresh runner. (Lecture 36.1)"
+      ],
+      "source": "course/lessons/36-01-what-ci-is-and-what-a-runner-is/notes.md"
+    },
+    {
+      "lecture": "36.3",
+      "question": "The config has `webServer` with `reuseExistingServer: !process.env.CI`. A CI job runs with `CI` set, and another process is already listening on Orderly's port. What happens?",
+      "answers": [
+        "Playwright reuses the running process, exactly as it does on a laptop.",
+        "Playwright waits for the other process to stop and then starts Orderly.",
+        "Playwright starts Orderly on the next free port and changes `baseURL` to match.",
+        "Playwright refuses to reuse it and throws, because `reuseExistingServer` is false on CI."
+      ],
+      "correct": 3,
+      "explanations": [
+        "Reuse happens only on a laptop, where `CI` is not set. (Lecture 36.3)",
+        "There is no waiting for another process; with reuse off it throws. (Lecture 36.3)",
+        "`webServer` does not pick another port or rewrite `baseURL`. (Lecture 36.3)",
+        "Correct. With `CI` set, `reuseExistingServer` is false, and the docs say it will throw if an existing process is listening. (Lecture 36.3)"
+      ],
+      "source": "course/lessons/36-03-starting-orderly-in-ci-with-webserver/notes.md"
+    },
+    {
+      "lecture": "36.3",
+      "question": "Someone changes `webServer.url` to `http://localhost:4100/api/healthz` (not an Orderly route) and `timeout` to `10_000`. Orderly itself starts fine. What does the run print?",
+      "answers": [
+        "Orderly's start-up lines, then `Error: Timed out waiting 10000ms from config.webServer.`, and no test runs.",
+        "The tests run and each one fails with a 404 from `/api/healthz`.",
+        "The tests run normally, because Orderly started and printed its address.",
+        "A warning that `url` is deprecated in favour of `port`."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Playwright keeps asking the wrong URL until the timeout and runs no test. (Lecture 36.3)",
+        "No test runs at all; the run stops while waiting for the server. (Lecture 36.3)",
+        "Starting is not enough: `webServer` waits until `url` answers with a ready status. (Lecture 36.3)",
+        "It is the other way round: `port` is the deprecated option, `url` replaces it. (Lecture 36.3)"
+      ],
+      "source": "course/lessons/36-03-starting-orderly-in-ci-with-webserver/notes.md"
+    },
+    {
+      "lecture": "36.4",
+      "question": "Why does the report upload step in `playwright.yml` carry `if: ${{ !cancelled() }}`?",
+      "answers": [
+        "It makes the upload run only when every test passed.",
+        "It cancels the upload when the report is larger than the retention limit.",
+        "A plain step is skipped when an earlier step failed, and a failed run is exactly the one you need the report from.",
+        "It is needed for `retention-days: 30` to take effect."
+      ],
+      "correct": 2,
+      "explanations": [
+        "It does the opposite: it lets the upload run after a failed test step. (Lecture 36.4)",
+        "The condition has nothing to do with the report's size. (Lecture 36.4)",
+        "Correct. Without it the upload would be skipped after the red test step, and the runner is deleted when the job ends. (Lecture 36.4)",
+        "`retention-days` works on its own; the condition decides whether the step runs. (Lecture 36.4)"
+      ],
+      "source": "course/lessons/36-04-artifacts-getting-the-report-and-traces-out-of-the-runner/notes.md"
+    },
+    {
+      "lecture": "36.4",
+      "question": "The config has `retries: process.env.CI ? 2 : 0` and `trace: 'on-first-retry'`. With `CI=1`, a test fails on all three attempts. Which attempts have a `trace.zip`?",
+      "answers": [
+        "All three attempts.",
+        "Only the retry #1 attempt.",
+        "Only the first attempt.",
+        "None, because the test never passed."
+      ],
+      "correct": 1,
+      "explanations": [
+        "`on-first-retry` does not record every attempt. (Lecture 36.4)",
+        "Correct. The real run shows a trace for retry #1 and none for the first attempt or retry #2. (Lecture 36.4)",
+        "The first attempt runs without a trace; recording starts on the first retry. (Lecture 36.4)",
+        "The trace is recorded whether the retry passes or fails. (Lecture 36.4)"
+      ],
+      "source": "course/lessons/36-04-artifacts-getting-the-report-and-traces-out-of-the-runner/notes.md"
+    },
+    {
+      "lecture": "36.5",
+      "question": "The suite uses `reporter: process.env.CI ? 'github' : 'list'`. The team now runs it as a matrix of two browser jobs. What does the lecture's `matrix.yml` do, and why?",
+      "answers": [
+        "It adds a second `github` reporter so each job gets its own annotations.",
+        "It removes `CI` from the environment so the list reporter is picked.",
+        "It turns off retries, because retries double the annotations.",
+        "It passes `--reporter=list`, because with a matrix the annotations multiply and obscure the file view."
+      ],
+      "correct": 3,
+      "explanations": [
+        "More `github` reporters would make the problem worse. (Lecture 36.5)",
+        "The workflow does not touch `CI`; it overrides the reporter on the command line. (Lecture 36.5)",
+        "Retries are not the cause; one failure per matrix job gives one annotation each. (Lecture 36.5)",
+        "Correct. The same failure in two jobs is annotated twice; the docs warn it will multiply and obscure the file view, so the matrix jobs use `--reporter=list`. (Lecture 36.5)"
+      ],
+      "source": "course/lessons/36-05-the-github-reporter-and-its-matrix-caveat/notes.md"
+    },
+    {
+      "lecture": "36.6",
+      "question": "A job runs in `mcr.microsoft.com/playwright:v1.66.0-noble`, but the project's `@playwright/test` moves to another version without changing the tag. What happens, and what is the fix?",
+      "answers": [
+        "Browser tests fail with `Executable doesn't exist` and a box asking to update the Docker image; keep the image tag equal to the package version.",
+        "Nothing; the image downloads the matching browsers on the first run.",
+        "The API tests fail; add a browser cache step so the job can find the browsers.",
+        "The job fails at `npm ci`; delete the lock file."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The real run failed at `browserType.launch` and the message named both the current and the required image tag. The image tag is pinned to the package version. (Lecture 36.6)",
+        "The image has no install step; it only holds the browsers of its own version. (Lecture 36.6)",
+        "The API test passed; only browser tests failed. The docs advise against caching browsers. (Lecture 36.6)",
+        "`npm ci` worked; the failure came when the browser was launched. (Lecture 36.6)"
+      ],
+      "source": "course/lessons/36-06-container-jobs-the-pinned-playwright-image-and-why-not-to-cache-browsers/notes.md"
+    },
+    {
+      "lecture": "36.8",
+      "question": "Why does the lecture set `globalTimeout: 60 * 60 * 1000` in the config instead of `timeout-minutes` on the job?",
+      "answers": [
+        "`timeout-minutes` only works on scheduled runs.",
+        "`globalTimeout` makes every test faster.",
+        "Playwright stops a stuck run itself and the reporters still write, while a job killed by `timeout-minutes` leaves no report.",
+        "`globalTimeout` is required for `--grep @smoke` to work."
+      ],
+      "correct": 2,
+      "explanations": [
+        "`timeout-minutes` is a job setting on any trigger; the point is what it does to the report. (Lecture 36.8)",
+        "It changes no test's speed; it limits the whole run. (Lecture 36.8)",
+        "Correct. The `--global-timeout 2000` run stopped, said why, and still wrote the HTML report. (Lecture 36.8)",
+        "Tags and grep work without any global timeout. (Lecture 36.8)"
+      ],
+      "source": "course/lessons/36-08-time-limits-and-schedules-globaltimeout-pr-smoke-nightly-regression/notes.md"
+    }
+  ]
+}

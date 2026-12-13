@@ -1,0 +1,150 @@
+{
+  "section": 30,
+  "title": "Section 30 quiz: How Playwright really works",
+  "questions": [
+    {
+      "lecture": "30.1",
+      "question": "In lecture 30.1 two tests run in two workers. The UI test asks for `page`; the API test asks only for `request`. What did each worker report about the programs it had started?",
+      "answers": [
+        "Both workers started a browser, because every worker launches one at start-up",
+        "The UI test's worker started `chrome-headless-shell`; the API test's worker started nothing",
+        "The runner process started one browser and both workers shared it",
+        "The API test's worker started a browser too, but kept it hidden"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The API test's worker printed \"started nothing\": no test there asked for a browser. (Lecture 30.1)",
+        "Correct. The browser is a child process of the worker that asked for `page`. A test that asks only for `request` launches no browser. Both workers' parent is the runner. (Lecture 30.1)",
+        "The browser was the child of the UI test's worker, not of the runner. (Lecture 30.1)",
+        "The `ps` listing of the API worker showed no child program at all. (Lecture 30.1)"
+      ],
+      "source": "course/lessons/30-01-the-whole-picture-who-takes-part-in-a-test-run/notes.md"
+    },
+    {
+      "lecture": "30.2",
+      "question": "`collect.config.ts` has three projects (`setup`, `chromium`, `firefox`), one setup file and two test files with three tests between them. What does `npx playwright test -c ... --list` do?",
+      "answers": [
+        "Starts Orderly and `globalSetup`, then prints 3 tests",
+        "Prints 7 tests and opens one browser per project to check them",
+        "Prints \"Total: 7 tests in 3 files\" without starting the web server, `globalSetup` or a browser",
+        "Prints 4 tests, because a test belongs to one project only"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Listing starts nothing: the log has no `[WebServer]` line and no `globalSetup` line. (Lecture 30.2)",
+        "`--list` collects and prints tests; it does not open any browser. (Lecture 30.2)",
+        "Correct. The two test files are multiplied by two projects (6 tests) and the setup test is listed first, 7 in total, and listing starts nothing. (Lecture 30.2)",
+        "Tests are multiplied by the projects whose `testMatch` matches them, so chromium and firefox each get the three tests. (Lecture 30.2)"
+      ],
+      "source": "course/lessons/30-02-from-npx-playwright-test-to-a-list-of-tests/notes.md"
+    },
+    {
+      "lecture": "30.3",
+      "question": "Two files with three tests each run with `workers: 2` and `fullyParallel: false`. Each test prints a module-level counter. What does lecture 30.3's run show?",
+      "answers": [
+        "Each file goes to one worker and its tests run there in order: one worker prints test 1, 2, 3 for customers, the other for orders",
+        "All six tests share one counter that goes from 1 to 6",
+        "The six tests are spread one by one over both workers and the counter is always 1",
+        "One worker runs all six tests while the other waits"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Without `fullyParallel` a file goes to one worker and its tests run in order. Each worker has its own copy of the \"global\" counter. (Lecture 30.3)",
+        "Workers are separate processes, so each one has its own copy of a module-level variable. (Lecture 30.3)",
+        "That is what `--fully-parallel` does: the tests spread one by one and every counter starts at 1 again. (Lecture 30.3)",
+        "With two workers and two files, both workers run at the same time, one file each. (Lecture 30.3)"
+      ],
+      "source": "course/lessons/30-03-the-scheduler-and-worker-processes/notes.md"
+    },
+    {
+      "lecture": "30.4",
+      "question": "In lecture 30.4, `fixtures.ts` defines a test-scoped `salesReport` fixture that no test asks for, and the test asks for `adminPage` and `ordersPage` (which depends on `adminPage`). What does the logged run show?",
+      "answers": [
+        "`salesReport: start` runs first, because every fixture starts before the body",
+        "Teardown runs in the order of setup: `adminPage: end`, then `ordersPage: end`",
+        "`workspace: end` prints after every test",
+        "`salesReport: start` never appears, and teardown runs in reverse: `ordersPage: end` before `adminPage: end`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Non-auto fixtures are lazy: a fixture no one asks for never starts. (Lecture 30.4)",
+        "Teardown runs in reverse order of setup, so `ordersPage` ends first. (Lecture 30.4)",
+        "`workspace` is worker-scoped; `workspace: end` prints only when the worker shuts down. (Lecture 30.4)",
+        "Correct. The run printed `ordersPage: end`, `adminPage: end`, then `afterAll`, and `workspace: end` only at worker shutdown. `salesReport` never started. (Lecture 30.4)"
+      ],
+      "source": "course/lessons/30-04-one-test-s-life-fixtures-hooks-body-teardown/notes.md"
+    },
+    {
+      "lecture": "30.6",
+      "question": "On `/playground/waiting`, a \"Loading...\" overlay covers the \"Send report\" button for two seconds. What does a plain `click()` with the default timeout do?",
+      "answers": [
+        "Fails at once with \"intercepts pointer events\"",
+        "Clicks the overlay instead of the button",
+        "Keeps retrying (with waits such as 20, 100 and 500 ms) until the overlay is gone, then clicks, and \"Report sent\" appears",
+        "Waits exactly two seconds, because Playwright reads the app's timer"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Only the test's deliberate 500 ms click fails; its call log shows the retries before the timeout. (Lecture 30.6)",
+        "Playwright notices that the overlay intercepts pointer events and retries the click on the button. (Lecture 30.6)",
+        "Correct. The call log shows the element checks, \"intercepts pointer events\", then \"retrying click action\" with waits of 20, 100 and 500 ms. No sleep is needed. (Lecture 30.6)",
+        "Playwright knows nothing about the app's timer; it retries the click until the button receives it or the timeout ends. (Lecture 30.6)"
+      ],
+      "source": "course/lessons/30-06-what-happens-on-page-click/notes.md"
+    },
+    {
+      "lecture": "30.9",
+      "question": "In lecture 30.9 the test prints its process id and a tiny custom reporter prints its own. The first attempt fails. What does the run show?",
+      "answers": [
+        "The reporter and the test print the same process id",
+        "The failed attempt's worker writes `trace.zip`, `video.webm` and `test-failed-1.png`; the reporter prints a different process id, the runner's",
+        "The reporter writes the trace and the video at the end of the run",
+        "The retry that passed also keeps its trace and video"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Three different ids appeared: two workers (the failed one was replaced) and the reporter in the runner. (Lecture 30.9)",
+        "Correct. The worker's run writes the trace, video and screenshot into the output folder; reporters run outside the worker, and the HTML report is written at the end. (Lecture 30.9)",
+        "The reporter only lists the attachment paths; the files come from the worker's run. (Lecture 30.9)",
+        "With `retain-on-failure` and `only-on-failure` the passing retry kept nothing. (Lecture 30.9)"
+      ],
+      "source": "course/lessons/30-09-where-traces-videos-screenshots-and-reports-come-from/notes.md"
+    },
+    {
+      "lecture": "30.10",
+      "question": "A file with a logging `beforeAll` runs three tests in order in one worker, with `retries: 1`. The second test fails on its first attempt. What happens next?",
+      "answers": [
+        "The same worker retries the test at once, and `beforeAll` does not run again",
+        "The run stops, because a failure ends the worker",
+        "The third test runs in worker 0, then the failed test is retried at the end",
+        "Worker 0 is thrown away, a new worker 1 starts, `beforeAll` runs again there, the retry runs first in worker 1, and the third test continues in worker 1"
+      ],
+      "correct": 3,
+      "explanations": [
+        "On any test failure Playwright discards the whole worker process with its browser; the retry runs in a new worker. (Lecture 30.10)",
+        "A new worker starts and the run goes on; the result was `1 flaky`, `2 passed`. (Lecture 30.10)",
+        "Worker 0 is gone after the failure; the new worker starts with the retry. (Lecture 30.10)",
+        "Correct. The log shows `beforeAll in worker 1`, then `orders: worker 1, retry 1`, then `tasks: worker 1`. (Lecture 30.10)"
+      ],
+      "source": "course/lessons/30-10-what-a-failure-does-to-a-worker/notes.md"
+    },
+    {
+      "lecture": "30.11",
+      "question": "The browser runs in the Playwright Docker container (`run-server`), and Orderly runs on the laptop's `localhost:4100`. Run with only `PW_TEST_CONNECT_WS_ENDPOINT`, the sign-in fails with `connect ECONNREFUSED 127.0.0.1:4100`. What is the fix in lecture 30.11?",
+      "answers": [
+        "Add `exposeNetwork: '<loopback>'` to `connectOptions`, as `remote.config.ts` does",
+        "Start Orderly a second time inside the container",
+        "Use `connectOverCDP()` instead",
+        "Raise the test timeout so the container has time to find the laptop"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Inside the container `localhost` is the container itself. `exposeNetwork: '<loopback>'` lets the remote browser reach the laptop's loopback addresses. (Lecture 30.11)",
+        "The point is to keep the runner, the workers and Orderly on the laptop and move only the browser. (Lecture 30.11)",
+        "The docs call a CDP connection significantly lower fidelity than `browserType.connect()`, and it does not change what `localhost` means. (Lecture 30.11)",
+        "The error is a refused connection, not a slow one; more time does not help. (Lecture 30.11)"
+      ],
+      "source": "course/lessons/30-11-the-same-picture-stretched-remote-browsers-and-sharded-ci/notes.md"
+    }
+  ]
+}

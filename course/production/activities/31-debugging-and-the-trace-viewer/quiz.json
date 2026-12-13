@@ -1,0 +1,150 @@
+{
+  "section": 31,
+  "title": "Section 31 quiz: Debugging and the trace viewer",
+  "questions": [
+    {
+      "lecture": "31.1",
+      "question": "In lecture 31.1 the order test fails with `Expected: true, Received: false` at `expect(await status.isVisible()).toBe(true)`, read right after the click while the order is still being saved. Which fix and which proof does the lecture use?",
+      "answers": [
+        "Add `await page.waitForTimeout(2000)` before the check, then run the test once",
+        "Replace the line with `await expect(status).toHaveText('Status: Placed')`, then run it with `--repeat-each 3` and see three passes",
+        "Turn off the delay switch so the API answers fast, then run the test once",
+        "Add `retries: 2` so the test passes on a later attempt"
+      ],
+      "correct": 1,
+      "explanations": [
+        "A sleep only guesses the time. The lecture uses an assertion that retries, and proves it with repeated runs. (Lecture 31.1)",
+        "Correct. The web-first assertion retries until the order page shows the status. The same `--repeat-each 3` run that reproduced the failure is then green three times out of three. (Lecture 31.1)",
+        "The delay switch (`orderly.delay` = 1000) is how the lecture reproduces a slow CI server; turning it off hides the bug instead of fixing it. (Lecture 31.1)",
+        "Retries would hide a failure the method is meant to remove; the proof run uses no retries. (Lecture 31.1)"
+      ],
+      "source": "course/lessons/31-01-a-debugging-method-reproduce-isolate-observe-fix-prove/notes.md"
+    },
+    {
+      "lecture": "31.2",
+      "question": "A test fails on its first attempt and passes on the first retry. The run uses `--trace retain-on-failure`. Which `trace.zip` files are left?",
+      "answers": [
+        "One: the failed first attempt's trace",
+        "Two: the first attempt and the retry",
+        "One: the retry's trace",
+        "None, because the test ended as flaky"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `retain-on-failure` keeps the trace of the failed attempt only; the passing retry's trace is removed. The real run left one trace, in the folder without `-retry1`. (Lecture 31.2)",
+        "Two traces is what `on` (and `retain-on-failure-and-retries`) left in the same situation. (Lecture 31.2)",
+        "Keeping only the retry is what `on-first-retry` and `on-all-retries` do. (Lecture 31.2)",
+        "A flaky test still has a failed attempt, and `retain-on-failure` keeps that one. (Lecture 31.2)"
+      ],
+      "source": "course/lessons/31-02-trace-modes-all-seven-and-where-to-use-each/notes.md"
+    },
+    {
+      "lecture": "31.2",
+      "question": "Your config has `trace: 'on-first-retry'` and the test file sets `retries: 0`. A test fails. What does lecture 31.2's deliberate failure show?",
+      "answers": [
+        "One trace from the failed attempt",
+        "Two traces, because a failure counts as a retry",
+        "A trace with screenshots only",
+        "No trace at all, because there is no retry to record"
+      ],
+      "correct": 3,
+      "explanations": [
+        "`on-first-retry` records only the first retry, and with no retries there is none. (Lecture 31.2)",
+        "A failed first attempt is not a retry. The run printed `traces: 0`. (Lecture 31.2)",
+        "Nothing is recorded in this mode without a retry. (Lecture 31.2)",
+        "Correct. The real run ended `1 failed` with `traces: 0`. That is the trap of `on-first-retry` without retries. (Lecture 31.2)"
+      ],
+      "source": "course/lessons/31-02-trace-modes-all-seven-and-where-to-use-each/notes.md"
+    },
+    {
+      "lecture": "31.4",
+      "question": "A colleague wants to post a `trace.zip` from a failed sign-in test in a public chat. What did lecture 31.4 find inside such a zip?",
+      "answers": [
+        "Only screenshots, so it is safe to share",
+        "Only the test's source code",
+        "The sign-in request and its body, including the password, so traces should be shared only where the account may be seen",
+        "Nothing readable without the HTML report"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The zip also holds the network log and request bodies. (Lecture 31.4)",
+        "The zip lists the network requests and keeps request bodies in `resources/`. (Lecture 31.4)",
+        "Correct. `0-trace.network` listed `POST /api/auth/login 200` and a file in `resources/` held the body with the email and password. With real credentials the trace would carry a real password. (Lecture 31.4)",
+        "Unzipping the file was enough to read the request body; the viewer, `show-trace` and trace.playwright.dev also open it. (Lecture 31.4)"
+      ],
+      "source": "course/lessons/31-04-opening-a-trace-the-report-show-trace-trace-playwright-dev/notes.md"
+    },
+    {
+      "lecture": "31.5",
+      "question": "`page.getByRole('button', { name: /Actions for/ }).click()` on `/customers` fails at once with \"strict mode violation ... resolved to 10 elements\". What is the right fix from lecture 31.5?",
+      "answers": [
+        "Add `.first()` so the click picks one button",
+        "Raise the test timeout so the page can settle",
+        "Use a CSS selector instead of a role",
+        "Scope the button to one row: `table.getByRole('row').filter({ hasText: name }).getByRole('button', { name: /^Actions for/ })`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The docs advise against `first()`, `last()` and `nth()` to opt out of strictness: they hide which element you meant. (Lecture 31.5)",
+        "A strictness violation fails in about 164 ms, before any waiting; more time changes nothing. (Lecture 31.5)",
+        "The problem is that the locator matches every row's button, not the kind of locator. (Lecture 31.5)",
+        "Correct. Each row has its own \"Actions for <name>\" button; filtering the row by its text leaves exactly one. (Lecture 31.5)"
+      ],
+      "source": "course/lessons/31-05-lab-1-a-bad-locator-and-a-strictness-violation/notes.md"
+    },
+    {
+      "lecture": "31.6",
+      "question": "The toast \"Order ORD-1041 placed\" lives for 4 seconds. A test checks it at the end, after a slow \"Mark paid\" step. The call log shows `unexpected value \"Order ORD-1041 is now paid\"`, then `unexpected value \"\"`. What does that tell you, and what is the fix?",
+      "answers": [
+        "The check came too late and the toast had gone; put `await expect(toasts).toContainText('Order ORD-1041 placed')` right after the click that shows it",
+        "The toast text is wrong in the app; change the expected text to \"is now paid\"",
+        "The assertion timed out too early; give it a 30 second timeout at the end of the test",
+        "The locator is wrong; use `getByText` instead of the status region"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The region held only the later \"is now paid\" toast, then nothing. A web-first assertion placed right after the click that shows the toast passes every time. (Lecture 31.6)",
+        "The \"placed\" toast did appear earlier; the check simply ran after it had disappeared. (Lecture 31.6)",
+        "The \"placed\" toast never comes back, so waiting longer at the end cannot help. (Lecture 31.6)",
+        "The locator found the region every time; the call log shows its changing content. (Lecture 31.6)"
+      ],
+      "source": "course/lessons/31-06-lab-2-a-race-with-a-toast-and-the-wrong-kind-of-assertion/notes.md"
+    },
+    {
+      "lecture": "31.7",
+      "question": "Two tests edit the same customer in the shared demo workspace and run in parallel. Some fail, and the failed test's snapshot shows the edit form with the alert \"Someone else changed this customer\". What is the cause and the fix from lecture 31.7?",
+      "answers": [
+        "The network is slow; add retries",
+        "A data collision: Orderly refuses the second save with 412; give each test its own workspace",
+        "The form's locator is wrong; switch to `getByTestId`",
+        "The date changed during the run; fix the clock with `page.clock.setFixedTime()`"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Retries would only rerun the same race. The trace shows a refused save, not a slow one. (Lecture 31.7)",
+        "Correct. Orderly's customer update answers 412 when the `If-Match` version is stale. A fresh workspace per test (`createWorkspace` in `beforeEach`) removes the shared data. (Lecture 31.7)",
+        "The form was found; the server refused the save. (Lecture 31.7)",
+        "The fixed clock is the fix for the time-dependent test in the same lab, not for shared data. (Lecture 31.7)"
+      ],
+      "source": "course/lessons/31-07-lab-3-a-network-failure-a-time-dependent-test-and-a-data-collision/notes.md"
+    },
+    {
+      "lecture": "31.8",
+      "question": "A coding agent can only use the terminal. Which command from lecture 31.8 shows it the page's accessibility tree at the failed action 13, after the action ran?",
+      "answers": [
+        "`npx playwright show-trace <trace.zip>`",
+        "`npx playwright test --debug=cli`",
+        "`npx playwright trace snapshot 13 --phase after`, after `npx playwright trace open <trace.zip>`",
+        "`npx playwright show-report`"
+      ],
+      "correct": 2,
+      "explanations": [
+        "`show-trace` opens the graphical viewer, which a terminal-only agent cannot read. (Lecture 31.8)",
+        "`--debug=cli` pauses a running test at the start and prints the command to attach; it does not read a trace file. (Lecture 31.8)",
+        "Correct. `trace open` extracts the trace; `trace snapshot 13 --phase after` printed the tree where the ORD-1033 row reads \"Overdue by 328 days\". The default phase showed the page before the table loaded. (Lecture 31.8)",
+        "`show-report` serves the HTML report for a person in a browser. (Lecture 31.8)"
+      ],
+      "source": "course/lessons/31-08-traces-and-debugging-for-agents-debug-cli-and-npx-playwright-trace/notes.md"
+    }
+  ]
+}

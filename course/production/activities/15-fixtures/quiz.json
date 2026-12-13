@@ -1,0 +1,150 @@
+{
+  "section": 15,
+  "title": "Section 15 quiz: Fixtures",
+  "questions": [
+    {
+      "lecture": "15.1",
+      "question": "A file defines a `customersPage` fixture with `base.extend`. One test asks for `customersPage`, another test asks only for `request` and calls `/api/health`. What happens to the `customersPage` setup in the second test?",
+      "answers": [
+        "It runs before the test, like a `beforeEach` hook, and is torn down after it.",
+        "It runs once for the whole file, before the first test.",
+        "It does not run: a fixture is set up only for the tests that ask for it.",
+        "It runs, but its teardown is skipped because the test never used the page."
+      ],
+      "correct": 2,
+      "explanations": [
+        "That is how a `beforeEach` hook behaves: it runs for every test in its group, even the API-only one. A fixture is different (Lecture 15.1).",
+        "A test-scoped fixture is not set up once per file; it is set up per test that asks for it (Lecture 15.1).",
+        "Correct. Fixtures are on demand: in the real run the \"health answers\" test that asks only for `request` logged nothing and opened no page (Lecture 15.1).",
+        "Setup and teardown live in one function around `use`, and neither part runs for a test that does not ask for the fixture (Lecture 15.1)."
+      ],
+      "source": "course/lessons/15-01-why-fixtures-beat-hooks/notes.md"
+    },
+    {
+      "lecture": "15.3",
+      "question": "Inside a custom fixture, what does `await use(customersPage)` do?",
+      "answers": [
+        "It hands the value to the test and waits there while the test runs; the code after it is the teardown.",
+        "It registers the value and returns at once, so the teardown runs before the test body.",
+        "It runs the test a second time with the new value.",
+        "It stores the value for every worker, so later tests reuse the same page."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Before `use` is setup, `use` hands the value over and waits while the test runs, after `use` is teardown. The log proved the order: setup, test body, teardown (Lecture 15.3).",
+        "The teardown runs after the test, not before it; the real run printed \"fixture: setup\", \"test: body\", \"fixture: teardown\" in that order (Lecture 15.3).",
+        "`use` does not rerun anything; it hands the value to the one test that asked for it (Lecture 15.3).",
+        "A test-scoped fixture is built per test; sharing across a worker needs `{ scope: 'worker' }`, which is a different lecture (Lecture 15.3)."
+      ],
+      "source": "course/lessons/15-03-your-first-custom-fixture-and-the-use-callback/notes.md"
+    },
+    {
+      "lecture": "15.4",
+      "question": "Three chained fixtures: `customer` needs `workspace`, and `customersPage` needs `customer`. A test asks for `customersPage`. In which order are they torn down?",
+      "answers": [
+        "`workspace`, `customer`, `customersPage`: the same order as setup.",
+        "All three at the same time, in parallel.",
+        "Only `customersPage`; the others are kept for the next test.",
+        "`customersPage`, `customer`, `workspace`: the reverse of setup."
+      ],
+      "correct": 3,
+      "explanations": [
+        "That is the setup order. Teardown runs the other way round (Lecture 15.4).",
+        "Teardown is ordered, not parallel; the real log shows one line after another (Lecture 15.4).",
+        "All three are test-scoped in this lecture, so all three are torn down after each test (Lecture 15.4).",
+        "Correct. Dependencies are set up first and torn down last: socks before shoes, shoes off before socks. The log printed customersPage, customer, workspace teardown in that order (Lecture 15.4)."
+      ],
+      "source": "course/lessons/15-04-setup-and-teardown-order/notes.md"
+    },
+    {
+      "lecture": "15.5",
+      "question": "You change a worker-scoped fixture to `workspace: [async ({ playwright, page }, use, workerInfo) => { ... }, { scope: 'worker' }]`. What happens when you run the tests?",
+      "answers": [
+        "It works, and every test in the worker shares one page.",
+        "The runner refuses: a worker fixture cannot depend on a test fixture such as `page`.",
+        "It works, but the page is closed after the first test.",
+        "TypeScript accepts it and the tests time out after 30 seconds."
+      ],
+      "correct": 1,
+      "explanations": [
+        "A worker fixture lives longer than any one test, so it cannot borrow a test fixture like `page` (Lecture 15.5).",
+        "Correct. The real error: worker fixture \"workspace\" cannot depend on a test fixture \"page\". That is why the lecture's fixture makes its own API context from the worker-scoped `playwright` fixture (Lecture 15.5).",
+        "The tests never start; the error comes when the fixtures are resolved (Lecture 15.5).",
+        "There is no timeout: the runner reports the scope error at once (Lecture 15.5)."
+      ],
+      "source": "course/lessons/15-05-worker-scoped-fixtures/notes.md"
+    },
+    {
+      "lecture": "15.6",
+      "question": "An automatic fixture (`{ auto: true }`) collects console messages and, after `use()`, attaches the log only when `testInfo.status !== testInfo.expectedStatus`. A test on the broken page passes. What does its report show?",
+      "answers": [
+        "The full console log, because the broken page logs errors on purpose.",
+        "An error saying no test asked for `consoleWatch`.",
+        "No attachment: the log is written only when the test did not end as expected.",
+        "Only the uncaught error, because warnings are filtered out."
+      ],
+      "correct": 2,
+      "explanations": [
+        "The fixture collects the messages, but the check after `use()` writes them only for an unexpected result (Lecture 15.6).",
+        "An automatic fixture runs for every test although no test asks for it; that is the point of `{ auto: true }` (Lecture 15.6).",
+        "Correct. In the real run both passing tests had no attachment; the same test made to fail carried the console log in its report (Lecture 15.6).",
+        "When the log is attached it holds errors, warnings and the uncaught error; for a passing test nothing is attached at all (Lecture 15.6)."
+      ],
+      "source": "course/lessons/15-06-automatic-fixtures/notes.md"
+    },
+    {
+      "lecture": "15.7",
+      "question": "Projects in `roles.config.ts` set `use: { defaultRole: 'viewer' }`. In `fixtures.ts` someone wrote `defaultRole: async ({}, use) => use('admin')`. The run fails with \"Fixture \\\"defaultRole\\\" cannot be overridden in the configuration \\\"use\\\" section\". Which line fixes it?",
+      "answers": [
+        "`defaultRole: ['admin', { option: true }],`",
+        "`defaultRole: ['admin', { scope: 'worker' }],`",
+        "`defaultRole: ['admin', { auto: true }],`",
+        "`defaultRole: ['admin', { box: true }],`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Only fixtures registered with `{ option: true }` can be set in the config's `use`; the error text says exactly that, and `defineConfig<RoleOptions>` then autocompletes it (Lecture 15.7).",
+        "Worker scope changes how long the fixture lives, not whether the config may set it (Lecture 15.7).",
+        "`auto` makes a fixture run for every test; it does not make it an option (Lecture 15.7).",
+        "`box` hides a fixture from reports; it does not make it an option (Lecture 15.7)."
+      ],
+      "source": "course/lessons/15-07-option-fixtures-and-overriding-built-ins/notes.md"
+    },
+    {
+      "lecture": "15.8",
+      "question": "A `customersPage` fixture has two inner steps, \"sign in\" and \"open the customers table\". You want its own \"Fixture\" line gone from the report but the two steps kept. Which option do you use?",
+      "answers": [
+        "`{ box: true }`",
+        "`{ title: '' }`",
+        "`{ timeout: 0 }`",
+        "`{ box: 'self' }`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "`box: true` hides the fixture step completely, inner steps included; that was used for the `headers` helper (Lecture 15.8).",
+        "`title` renames the fixture in the report (\"sign up a workspace\"); it does not hide it (Lecture 15.8).",
+        "`timeout` gives the fixture its own time budget; it does not change the report (Lecture 15.8).",
+        "Correct. `box: 'self'` hides only the fixture itself and keeps its inner steps; the real step tree showed \"sign in\" and \"open the customers table\" without the fixture line (Lecture 15.8)."
+      ],
+      "source": "course/lessons/15-08-fixture-timeout-box-and-title/notes.md"
+    },
+    {
+      "lecture": "15.9",
+      "question": "A page object written as `readonly search: Locator = this.page.getByRole(...)` with `constructor(readonly page: Page) {}` fails on Playwright 1.65 and later with \"Cannot read properties of undefined (reading 'getByRole')\". What is the fix the lecture uses?",
+      "answers": [
+        "Import `test` from `@playwright/test` instead of from `./fixtures`.",
+        "Join the fixture files with `mergeTests` before using the page object.",
+        "Mark the page object fixture with `{ scope: 'worker' }`.",
+        "Assign the locators inside the constructor, after `this.page` is set."
+      ],
+      "correct": 3,
+      "explanations": [
+        "The import is not the problem; the field initializer runs before the parameter property `page` is set (Lecture 15.9).",
+        "`mergeTests` joins fixture modules; it does not change when class fields are initialised (Lecture 15.9).",
+        "Scope does not change the class field order, and page objects that wrap `page` are per test (Lecture 15.9).",
+        "Correct. Since 1.65 class fields follow `useDefineForClassFields`, so a field initializer that reads a constructor parameter property throws. Assigning in the constructor fixes it (Lecture 15.9)."
+      ],
+      "source": "course/lessons/15-09-mergetests-and-page-objects-as-fixtures/notes.md"
+    }
+  ]
+}

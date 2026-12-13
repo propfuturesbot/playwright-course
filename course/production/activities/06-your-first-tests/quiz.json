@@ -1,0 +1,132 @@
+{
+  "section": 6,
+  "title": "Section 6 quiz: Your first tests",
+  "questions": [
+    {
+      "lecture": "6.1",
+      "question": "The example test that `npm init playwright@latest` writes has no `launch()` and no `close()`. Where does its `page` come from?",
+      "answers": [
+        "The test creates it with `new Page()`",
+        "The runner hands each test its own `page`",
+        "It is a global variable",
+        "It comes from playwright.dev"
+      ],
+      "correct": 1,
+      "explanations": [
+        "There is no such call in the file. (Lecture 6.1)",
+        "Correct. The callback receives `{ page }`; nothing in the file launches or closes a browser. (Lecture 6.1)",
+        "It is passed in as a fixture to the async callback. (Lecture 6.1)",
+        "playwright.dev is the site under test in that example, not the source of the page. (Lecture 6.1)"
+      ],
+      "source": "course/lessons/06-01-anatomy-of-a-test-test-expect-and-the-page-fixture/notes.md"
+    },
+    {
+      "lecture": "6.2",
+      "question": "The TodoMVC test checks `await expect(page.getByTestId('todo-count')).toHaveText('1 item left')`. The counter updates a moment after Enter. What does the assertion do?",
+      "answers": [
+        "Reads the text once and fails if it is not there yet",
+        "Waits a fixed 5 seconds, then reads",
+        "Retries on its own until the page agrees or the 5 second `expect` timeout runs out",
+        "Needs a `sleep` before it"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Web-first assertions do not read once; they retry. (Lecture 6.2)",
+        "It does not always wait 5 seconds; it stops as soon as the text matches. (Lecture 6.2)",
+        "Correct. The assertions retry on their own, so there is no sleep and no manual read-then-compare. (Lecture 6.2)",
+        "No sleep is needed. (Lecture 6.2)"
+      ],
+      "source": "course/lessons/06-02-your-first-test-on-demo-playwright-dev-todomvc/notes.md"
+    },
+    {
+      "lecture": "6.3",
+      "question": "You run the Orderly customers test with 6.3's small config (no `webServer`) while Orderly is stopped. What is the error?",
+      "answers": [
+        "`page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:4100/login`",
+        "`expect(locator).toBeVisible() failed`",
+        "`Test has unknown parameter`",
+        "`strict mode violation`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Nothing listens on port 4100, so the first `page.goto` fails. (Lecture 6.3)",
+        "The test never gets that far; the first navigation fails. (Lecture 6.3)",
+        "That error is about fixture names (Section 4). (Lecture 6.3)",
+        "That error is about locators that match many elements. (Lecture 6.3)"
+      ],
+      "source": "course/lessons/06-03-the-same-test-idea-on-orderly/notes.md"
+    },
+    {
+      "lecture": "6.4",
+      "question": "You want to run only the test \"a wrong password shows an error\" from `sign-in-page.spec.ts`. Which command does that by title?",
+      "answers": [
+        "`npx playwright test --headed`",
+        "`npx playwright test --project=chromium`",
+        "`npx playwright test --list`",
+        "`npx playwright test -g \"wrong password\"`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "`--headed` shows the browser; it does not choose tests. (Lecture 6.4)",
+        "`--project` picks a project from the config, not a test. (Lecture 6.4)",
+        "`--list` lists tests without running them. (Lecture 6.4)",
+        "Correct. `-g \"wrong password\"` gave `1 passed`: \"a wrong password shows an error\". `file:line` is the other way to pick one test. (Lecture 6.4)"
+      ],
+      "source": "course/lessons/06-04-running-tests-from-the-command-line/notes.md"
+    },
+    {
+      "lecture": "6.5",
+      "question": "A failure says `Expected: \"Showing 1 to 10 of 61 customers\"`, `Received: \"Showing 1 to 10 of 60 customers\"`, `Timeout: 5000ms`, and the call log shows `14 × locator resolved to <p class=\"row-count\">...`. The test took 5.3 seconds. What does that tell you?",
+      "answers": [
+        "The element was never found",
+        "The assertion found the element and kept retrying for its full 5 seconds, but the text never matched the expected value",
+        "The page crashed",
+        "The test timeout of 30 seconds was reached"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The call log says the locator resolved every time. (Lecture 6.5)",
+        "Correct. It found the element, the value stayed 60, and the assertion retried until its 5 second `expect` timeout. (Lecture 6.5)",
+        "The page answered every time with the same text. (Lecture 6.5)",
+        "The 30 second test timeout was not reached; the 5 second assertion timeout was. (Lecture 6.5)"
+      ],
+      "source": "course/lessons/06-05-the-html-report-and-reading-a-failure-message/notes.md"
+    },
+    {
+      "lecture": "6.7",
+      "question": "`before-all.spec.ts` has a `test.beforeAll` and two tests, and the config has `fullyParallel: true`. The run printed \"Running 2 tests using 2 workers\". How many times did the `beforeAll` line print?",
+      "answers": [
+        "Once, `beforeAll` runs once per file",
+        "Never, `beforeAll` is only for describe blocks",
+        "Twice: `beforeAll` runs once in each worker",
+        "Four times"
+      ],
+      "correct": 2,
+      "explanations": [
+        "It runs once per worker, not once per file. (Lecture 6.7)",
+        "It ran; the file prints its line. (Lecture 6.7)",
+        "Correct. The two tests went to two workers and each worker ran `beforeAll`. With `--workers=1` it printed once. (Lecture 6.7)",
+        "Two workers, one `beforeAll` each: two lines. (Lecture 6.7)"
+      ],
+      "source": "course/lessons/06-07-test-describe-and-hooks-first-look/notes.md"
+    },
+    {
+      "lecture": "6.7",
+      "question": "Two tests repeat the same five sign-in lines. The lecture moves them into `test.beforeEach` inside `test.describe('Customers', ...)`. What changes in the output?",
+      "answers": [
+        "Nothing at all",
+        "The tests run only once per worker",
+        "The group title appears in the terminal and the report: `Customers › shows a seeded customer`",
+        "The tests skip the sign-in"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The group title is new in the output. (Lecture 6.7)",
+        "`beforeEach` runs before every test, not once per worker. (Lecture 6.7)",
+        "Correct. The describe title prefixes each test name. (Lecture 6.7)",
+        "They still sign in; the hook does it before every test. (Lecture 6.7)"
+      ],
+      "source": "course/lessons/06-07-test-describe-and-hooks-first-look/notes.md"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "section": 32,
+  "title": "Section 32 quiz: Framework design",
+  "questions": [
+    {
+      "lecture": "32.1",
+      "question": "In lecture 32.1, where Orderly runs is read once in `env.ts` from `ORDERLY_URL`. What happens when someone runs `ORDERLY_URL=nope npx playwright test -c .../orderly.config.ts`?",
+      "answers": [
+        "The run stops with `Error: ORDERLY_URL is not a URL: \"nope\"` before any test runs or any browser opens",
+        "Every test fails one by one with a navigation error",
+        "The tests fall back to `http://localhost:4100` without a message",
+        "The first test fails and the others are skipped"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The value is checked when the config loads, so a bad value stops the run with one clear message, and no browser opens. (Lecture 32.1)",
+        "The check runs before any test, so there are no per-test failures to read. (Lecture 32.1)",
+        "The default applies only when the variable is not set; a bad value is refused. (Lecture 32.1)",
+        "No test runs at all; the config load fails. (Lecture 32.1)"
+      ],
+      "source": "course/lessons/32-01-what-enterprise-grade-means/notes.md"
+    },
+    {
+      "lecture": "32.2",
+      "question": "In lecture 32.2, \"create an order for a new customer\" is split across the layers. Which layer checks that the order reads \"Status: Placed\"?",
+      "answers": [
+        "The flow, because it placed the order",
+        "The page object, because it holds the status locator",
+        "The test, which alone asserts",
+        "The API client, because the server knows the status"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The flow's rule is \"get the app into a state, check nothing\". (Lecture 32.2)",
+        "The page object holds locators and single user actions; it never asserts. (Lecture 32.2)",
+        "Correct. The test alone asserts: the status reads \"Status: Placed\" and the new customer's name links from the order. (Lecture 32.2)",
+        "The API client talks to the server and returns data; deciding what is correct is the test's job. (Lecture 32.2)"
+      ],
+      "source": "course/lessons/32-02-the-layers-and-the-one-rule-of-each/notes.md"
+    },
+    {
+      "lecture": "32.3",
+      "question": "A new teammate's flow imports a value from `add-customer.spec.ts` to reuse it. How does lecture 32.3 catch this?",
+      "answers": [
+        "TypeScript refuses to compile any import of a spec file",
+        "ESLint's `no-restricted-imports` with `patterns` reports \"Nothing imports a test: move shared code down.\" on the import line",
+        "The test fails at run time with a strict mode violation",
+        "A reviewer must spot it; no tool can"
+      ],
+      "correct": 1,
+      "explanations": [
+        "TypeScript allows the import; the rule is written down as lint. (Lecture 32.3)",
+        "Correct. `import-rule.eslint.config.mjs` forbids flows and data from importing a `*.spec` file, and pages from importing a flow. The shortcut got the rule's message on line 2. (Lecture 32.3)",
+        "Strict mode is about locators, not imports. (Lecture 32.3)",
+        "The import direction is checked automatically by the lint rule in this lecture. (Lecture 32.3)"
+      ],
+      "source": "course/lessons/32-03-dependency-direction-who-may-import-whom/notes.md"
+    },
+    {
+      "lecture": "32.4",
+      "question": "Lecture 32.4 writes \"find Avery Calloway's row\" in four shapes. Which description matches its component object, `CustomersTable`?",
+      "answers": [
+        "A function that takes the page and a name and returns the row",
+        "A class for the whole customers page, with the search box and the table",
+        "A named step with a `performAs` method",
+        "A class that builds every locator from the table's own root"
+      ],
+      "correct": 3,
+      "explanations": [
+        "That is the helper function shape, `findRow`. (Lecture 32.4)",
+        "That is the page object, `CustomersPage`, which owns the search box and builds its table from the component. (Lecture 32.4)",
+        "That is the Screenplay-style task, `FindCustomer`. (Lecture 32.4)",
+        "Correct. The component object takes the table's root and finds everything inside it, so any page that shows that table can reuse it. (Lecture 32.4)"
+      ],
+      "source": "course/lessons/32-04-page-objects-component-objects-tasks-and-helper-functions-honest-trade-offs/notes.md"
+    },
+    {
+      "lecture": "32.5",
+      "question": "On Orderly's waiting page the courier arrives after a random 1 to 4 seconds. A test sleeps 2 seconds and then checks `expect(await arrived.isVisible()).toBe(true)`. What did the `--repeat-each 6` run in lecture 32.5 show?",
+      "answers": [
+        "Six passes, because 2 seconds is enough on a fast machine",
+        "Six failures, because `isVisible()` never works after a sleep",
+        "Four passes and two failures, and every run took the full two seconds even when the courier came sooner",
+        "The sleep was ignored because Playwright auto-waits"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The delay is up to 4 seconds, so a 2 second sleep is sometimes too short. (Lecture 32.5)",
+        "It passed whenever the courier came within the 2 seconds. (Lecture 32.5)",
+        "Correct. A sleep is both flaky and slow. The fix is a web-first assertion, `await expect(box.getByText('The courier has arrived')).toBeVisible()`, which waits for the state, not the clock. (Lecture 32.5)",
+        "`isVisible()` answers once; nothing waits for the courier in that version. (Lecture 32.5)"
+      ],
+      "source": "course/lessons/32-05-what-goes-wrong-in-real-frameworks/notes.md"
+    },
+    {
+      "lecture": "32.5",
+      "question": "A customers page object has grown to hundreds of lines with the filters, the table and the pager in it. Which change does lecture 32.5 show?",
+      "answers": [
+        "Move the shared parts into a `BasePage` class and let every page inherit from it",
+        "Split it into components (`Filters`, `CustomersTable`, `Pagination`) that each own their locators, and compose them in the page",
+        "Move the locators into the spec file so the page object gets shorter",
+        "Keep it, but add assertions to it so the tests get shorter"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The lecture composes components instead: \"No base class to climb\". Inheritance chains are one of the failure patterns. (Lecture 32.5)",
+        "Correct. That fixes the god page object: the page holds three small components, composed rather than inherited. (Lecture 32.5)",
+        "Locators belong in page and component objects, not in tests. (Lecture 32.5)",
+        "Assertions inside page objects are the \"scattered assertions\" failure; the checks stay in the test. (Lecture 32.5)"
+      ],
+      "source": "course/lessons/32-05-what-goes-wrong-in-real-frameworks/notes.md"
+    },
+    {
+      "lecture": "32.6",
+      "question": "Following `WHERE-DOES-X-GO.md` from lecture 32.6, where does a new task that crosses pages (placing an order) go, and how is it named?",
+      "answers": [
+        "In `tests/orders/`, as `place-order.spec.ts`",
+        "In `src/utils`, as `placeOrder.ts`",
+        "In the orders page object, as a method",
+        "In `src/flows`, wrapped in `test.step`, as `place-order.flow.ts` with the class `PlaceOrderFlow`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "`tests/<feature>/` holds specs, the scenarios; the task they share goes lower. (Lecture 32.6)",
+        "`src/utils` is for small pure helpers such as dates and money. (Lecture 32.6)",
+        "A page object covers one page; a task that crosses pages is a flow. (Lecture 32.6)",
+        "Correct. Files are kebab-case with the layer as a suffix, classes PascalCase ending in the layer, fixtures camelCase. (Lecture 32.6)"
+      ],
+      "source": "course/lessons/32-06-folder-structure-and-naming/WHERE-DOES-X-GO.md"
+    }
+  ]
+}

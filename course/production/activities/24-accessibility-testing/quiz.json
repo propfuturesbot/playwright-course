@@ -1,0 +1,132 @@
+{
+  "section": 24,
+  "title": "Section 24 quiz: Accessibility testing",
+  "questions": [
+    {
+      "lecture": "24.1",
+      "question": "Which of these problems can an automated check find on every run, and which needs a person?",
+      "answers": [
+        "A machine finds both: an icon-only button with no name, and whether the form's control order makes sense",
+        "A machine finds neither; only a person can test accessibility",
+        "A machine finds an icon-only button with no accessible name; whether the order of the controls makes sense to a person needs a person",
+        "A machine judges the order; a person must find buttons without names"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The snapshot records the order of controls but cannot say whether that order makes sense. (Lecture 24.1)",
+        "Automated checks do find some problems, such as a button with no name. (Lecture 24.1)",
+        "Correct. The icon-only button's snapshot is `- button:` with no name, found every time. The order is recorded, not judged. Automated tests must be combined with manual assessment and user testing. (Lecture 24.1)",
+        "It is the other way around. (Lecture 24.1)"
+      ],
+      "source": "course/lessons/24-01-what-automated-accessibility-checks-can-and-cannot-find/notes.md"
+    },
+    {
+      "lecture": "24.2",
+      "question": "Every scan in the lesson first waits with `await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()` before `new AxeBuilder({ page }).analyze()`. Why?",
+      "answers": [
+        "`analyze()` scans the page as it is at that moment, so the content must be there first",
+        "`AxeBuilder` needs a heading to attach to",
+        "`analyze()` throws if the page has no heading",
+        "It makes the scan faster"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `analyze()` does not wait for anything; a scan of a half-loaded page checks the wrong page. (Lecture 24.2)",
+        "`AxeBuilder` takes the `page`; it does not attach to a heading. (Lecture 24.2)",
+        "No such rule; the wait is about scanning the loaded page. (Lecture 24.2)",
+        "Speed is not the reason. (Lecture 24.2)"
+      ],
+      "source": "course/lessons/24-02-your-first-scan-with-axe-core-playwright/notes.md"
+    },
+    {
+      "lecture": "24.2",
+      "question": "The shop scan fails with rule `label-content-name-mismatch`, target `.store-cart`, on `<a class=\"store-cart\" aria-label=\"Cart, 0 items\">`. What is the problem?",
+      "answers": [
+        "The link has no `href`",
+        "The cart link's accessible name (its `aria-label`) does not contain its visible text",
+        "The cart icon has no alt text",
+        "The scan was run before the page loaded"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The element has `href=\"/cart\"`; the rule is about its name. (Lecture 24.2)",
+        "Correct. \"Elements must have their visible text as part of their accessible name\", impact serious, a WCAG 2.1 A rule. It is a real issue of Orderly's storefront. (Lecture 24.2)",
+        "The rule named is about the visible text and the accessible name, not alt text. (Lecture 24.2)",
+        "The test waits for the \"Shop\" heading first; the issue is real. (Lecture 24.2)"
+      ],
+      "source": "course/lessons/24-02-your-first-scan-with-axe-core-playwright/notes.md"
+    },
+    {
+      "lecture": "24.2",
+      "question": "A full scan of the sign-in page reports rule `region` (\"All page content should be contained by landmarks\"). With `.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])` the same scan passes. Why?",
+      "answers": [
+        "`withTags` hides all violations of serious impact",
+        "`withTags` scans only the first landmark",
+        "The page changed between the two scans",
+        "`region` is a best-practice rule, not a WCAG rule, so a scan limited to WCAG A and AA tags leaves it out"
+      ],
+      "correct": 3,
+      "explanations": [
+        "`withTags` selects rules by tag, not by impact. (Lecture 24.2)",
+        "`withTags` does not change what part of the page is scanned. (Lecture 24.2)",
+        "It is the same page; only the rule set differs. (Lecture 24.2)",
+        "Correct. `withTags` runs only the rules with those tags; `region` is best practice. (Lecture 24.2)"
+      ],
+      "source": "course/lessons/24-02-your-first-scan-with-axe-core-playwright/notes.md"
+    },
+    {
+      "lecture": "24.3",
+      "question": "The cart link issue is known and ticketed. You want the shop scan green but still strict on everything else, including other elements that might break the same rule later. Which call fits?",
+      "answers": [
+        "`.disableRules(['label-content-name-mismatch'])`",
+        "`.include('.store-cart')`",
+        "`.exclude('.store-cart')`",
+        "Remove the shop test until the ticket is fixed"
+      ],
+      "correct": 2,
+      "explanations": [
+        "This switches the rule off for the whole page, so a new element with the same problem would not be caught. (Lecture 24.3)",
+        "`include` scans only that element: the opposite of what you want. (Lecture 24.3)",
+        "Correct. `exclude` skips that one element and every other element is still checked, by every rule. (Lecture 24.3)",
+        "Removing the test drops all checks on the page. (Lecture 24.3)"
+      ],
+      "source": "course/lessons/24-03-scoping-known-issues-and-an-accessibility-fixture/notes.md"
+    },
+    {
+      "lecture": "24.3",
+      "question": "Why does the lesson snapshot only each violation's rule id and targets (`toMatchSnapshot('shop-a11y.json')`) instead of the whole `results.violations` array?",
+      "answers": [
+        "The whole array is fragile, while the fingerprint changes only when a violation is added or removed",
+        "`toMatchSnapshot` cannot store JSON",
+        "The whole array would make the test pass even with new violations",
+        "Rule ids are the only field axe returns"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The docs warn that snapshotting the whole array is fragile. Any new violation still changes the fingerprint and fails the test. (Lecture 24.3)",
+        "It stores text; the fingerprint is JSON text. (Lecture 24.3)",
+        "A whole-array snapshot would also fail on a new violation; the problem the docs name is that it is fragile. (Lecture 24.3)",
+        "The results carry much more (help, html, failureSummary); the full results are attached to the report. (Lectures 24.2, 24.3)"
+      ],
+      "source": "course/lessons/24-03-scoping-known-issues-and-an-accessibility-fixture/notes.md"
+    },
+    {
+      "lecture": "24.3",
+      "question": "Ten spec files each create `new AxeBuilder({ page }).withTags([...])` with the same tags. What does the lesson do instead?",
+      "answers": [
+        "Put the tags in `playwright.config.ts` under `use`",
+        "A `makeAxeBuilder` fixture that returns an `AxeBuilder` with the shared WCAG tags",
+        "A global setup file that scans every page once",
+        "Copy the tags into a constant and keep `new AxeBuilder` in each test"
+      ],
+      "correct": 1,
+      "explanations": [
+        "AxeBuilder tags are not a Playwright `use` option. (Lecture 24.3)",
+        "Correct. `axe-test.ts` extends `test` with `makeAxeBuilder`, so every test gets one Axe setup with the same tags. (Lecture 24.3)",
+        "Scanning needs each test's own page state, such as the open dialog. (Lecture 24.3)",
+        "A constant helps a little, but the lesson shares the whole setup through a fixture. (Lecture 24.3)"
+      ],
+      "source": "course/lessons/24-03-scoping-known-issues-and-an-accessibility-fixture/notes.md"
+    }
+  ]
+}

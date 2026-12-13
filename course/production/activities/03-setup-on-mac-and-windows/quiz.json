@@ -1,0 +1,150 @@
+{
+  "section": 3,
+  "title": "Section 3 quiz: Setup on Mac and Windows",
+  "questions": [
+    {
+      "lecture": "3.1",
+      "question": "A new laptop has Node.js 20 installed. Which Node.js versions does Playwright 1.66 support, according to the lecture?",
+      "answers": [
+        "Any version from 16 up",
+        "The latest 22.x, 24.x or 26.x",
+        "Only 20.x",
+        "Only the newest odd-numbered release"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The supported list is short and does not reach back to 16. (Lecture 3.1)",
+        "Correct. The docs say \"Node.js: latest 22.x, 24.x or 26.x.\"; `check-node.mjs` and `node-version.spec.ts` check exactly `[22, 24, 26]`. (Lecture 3.1)",
+        "20 is not in the list; research notes say Node.js 20 is no longer tested since 1.65. (Lecture 3.1)",
+        "The list is 22, 24 and 26, all even. (Lecture 3.1)"
+      ],
+      "source": "course/lessons/03-01-node-js-and-vs-code-on-mac-and-windows/notes.md"
+    },
+    {
+      "lecture": "3.2",
+      "question": "The `playwright.config.ts` that `npm init playwright@latest` generated has no `headless` line. How do the tests run?",
+      "answers": [
+        "Headed, a window opens for every test",
+        "They do not run until you add `headless: true`",
+        "Headed on Mac, headless on Windows",
+        "Headless, because that is the default"
+      ],
+      "correct": 3,
+      "explanations": [
+        "No window opens unless you ask with `--headed`. (Lecture 3.2)",
+        "The scaffold's example tests run straight away with `npx playwright test`. (Lecture 3.2)",
+        "The default is the same on every system. (Lecture 3.2)",
+        "Correct. The lesson checks the config does not contain `headless`: tests run headless by default. (Lecture 3.2)"
+      ],
+      "source": "course/lessons/03-02-npm-init-playwright-latest-and-every-file-it-creates/notes.md"
+    },
+    {
+      "lecture": "3.2",
+      "question": "Which two dev dependencies does the scaffolded `package.json` list?",
+      "answers": [
+        "`@playwright/test` and `@types/node`",
+        "`playwright` and `typescript`",
+        "`@playwright/test` and `eslint`",
+        "`jest` and `@playwright/test`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `scaffold.spec.ts` checks the keys are exactly `@playwright/test` and `@types/node`. (Lecture 3.2)",
+        "`playwright` comes in as a dependency of `@playwright/test`; it is not listed by you. (Lecture 3.2)",
+        "The scaffold adds no linter. (Lecture 3.2)",
+        "Playwright Test is its own runner; no Jest is installed. (Lecture 3.2)"
+      ],
+      "source": "course/lessons/03-02-npm-init-playwright-latest-and-every-file-it-creates/notes.md"
+    },
+    {
+      "lecture": "3.3",
+      "question": "You update `@playwright/test` and run the tests. They fail with \"Executable doesn't exist\" and a box that says \"Looks like Playwright was just installed or updated.\" What fixes it?",
+      "answers": [
+        "Reinstall Node.js",
+        "Delete `playwright.config.ts`",
+        "Run `npx playwright install`, because each Playwright version pins its own browser builds",
+        "Add `headless: false`"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Node.js is fine; the browser build is missing. (Lecture 3.3)",
+        "The config is not the problem; the browser executable is. (Lecture 3.3)",
+        "Correct. Every Playwright version pins its own browser builds, so after an update the browsers must be installed again. The error box says to run `npx playwright install`. (Lecture 3.3)",
+        "Headed or headless, the browser still has to be installed. (Lecture 3.3)"
+      ],
+      "source": "course/lessons/03-03-installing-browsers-npx-playwright-install-and-with-deps/notes.md"
+    },
+    {
+      "lecture": "3.3",
+      "question": "The course repo's CI workflow installs browsers with `npx playwright install --with-deps chromium`. What does `--with-deps` add?",
+      "answers": [
+        "A second copy of Chromium",
+        "The operating-system packages the browser needs",
+        "Firefox and WebKit",
+        "The VS Code extension"
+      ],
+      "correct": 1,
+      "explanations": [
+        "It does not install another browser build. (Lecture 3.3)",
+        "Correct. In CI, `--with-deps` also installs the operating-system packages the browser needs. (Lecture 3.3)",
+        "The command names `chromium` only; `--with-deps` is about system packages. (Lecture 3.3)",
+        "The extension is installed in VS Code by a person, not by CI. (Lecture 3.3)"
+      ],
+      "source": "course/lessons/03-03-installing-browsers-npx-playwright-install-and-with-deps/notes.md"
+    },
+    {
+      "lecture": "3.4",
+      "question": "In VS Code with the Playwright extension, you want to stop the sign-in test right at the \"Sign in\" click and look at the page. What do you do?",
+      "answers": [
+        "Add `sleep(60)` before the click",
+        "Run `npx playwright test` twice",
+        "Set a breakpoint on the click line and choose Debug Test",
+        "Turn off Show Browser"
+      ],
+      "correct": 2,
+      "explanations": [
+        "There is no need for a sleep; the debugger stops the test. (Lecture 3.4)",
+        "Running twice shows nothing new. (Lecture 3.4)",
+        "Correct. The comment in `sign-in.spec.ts` says it: set a breakpoint on the click and choose Debug Test. Show Browser opens a headed browser beside the code. (Lecture 3.4)",
+        "Show Browser on is what lets you see the page. (Lecture 3.4)"
+      ],
+      "source": "course/lessons/03-04-the-playwright-vs-code-extension/notes.md"
+    },
+    {
+      "lecture": "3.5",
+      "question": "After `npm ci` and `npm start` in `app/`, how does `orderly-is-up.spec.ts` check that Orderly is really up?",
+      "answers": [
+        "It reads the terminal output",
+        "`GET /api/health` answers OK with `{ status: 'ok', version: '0.1.0' }`, and `/login` opens with the title \"Sign in · Orderly\"",
+        "It pings google.com",
+        "It opens `/api/docs` and counts endpoints"
+      ],
+      "correct": 1,
+      "explanations": [
+        "A test cannot read another terminal. It asks the app. (Lecture 3.5)",
+        "Correct. Two checks: the health endpoint answers with the status and version, and the sign-in page opens. (Lecture 3.5)",
+        "The check is against Orderly itself, on port 4100. (Lecture 3.5)",
+        "The API docs page is shown in Section 5. This test uses `/api/health` and `/login`. (Lecture 3.5)"
+      ],
+      "source": "course/lessons/03-05-clone-the-course-repo-start-orderly-or-use-github-codespaces/notes.md"
+    },
+    {
+      "lecture": "3.5",
+      "question": "You run the course tests while no Orderly is running. What does the repo's `playwright.config.ts` do?",
+      "answers": [
+        "Fails at once with \"connection refused\"",
+        "Skips all tests",
+        "Starts Orderly by itself through `webServer`, or reuses one that is already running",
+        "Asks you to start it by hand"
+      ],
+      "correct": 2,
+      "explanations": [
+        "That happens only with a config that starts nothing, like 6.3's small config. The repo config has `webServer`. (Lecture 3.5)",
+        "Nothing is skipped; the server is started first. (Lecture 3.5)",
+        "Correct. The repo's `playwright.config.ts` starts Orderly by itself (`webServer`), or reuses one already running. (Lecture 3.5)",
+        "No prompt appears; `webServer` runs the start command. (Lecture 3.5)"
+      ],
+      "source": "course/lessons/03-05-clone-the-course-repo-start-orderly-or-use-github-codespaces/notes.md"
+    }
+  ]
+}

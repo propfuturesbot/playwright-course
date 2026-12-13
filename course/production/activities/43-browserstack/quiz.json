@@ -1,0 +1,132 @@
+{
+  "section": 43,
+  "title": "Section 43 quiz: BrowserStack",
+  "questions": [
+    {
+      "lecture": "43.1",
+      "question": "A test uses `test.use({ ...devices['Pixel 7'] })` and opens Orderly's sign-in page. Which of these stays exactly as it was without emulation?",
+      "answers": [
+        "The viewport width (412 pixels)",
+        "The user agent, which now names Android 14 and a Pixel 7",
+        "Touch support",
+        "The browser engine and `navigator.platform`: still Playwright's bundled Chromium on the machine running the test"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The viewport is one of the things emulation sets: 412 x 839 in the real run. (Lecture 43.1)",
+        "Emulation sets an Android user agent; the run printed `Linux; Android 14; Pixel 7`. (Lecture 43.1)",
+        "`hasTouch` is part of the device descriptor; the run printed 1 touch point. (Lecture 43.1)",
+        "Correct. The engine stays Playwright's own Chromium build and `navigator.platform` still says MacIntel (or Linux x86_64 on the Linux recorder). A real phone with its own browser is what a cloud grid rents out. (Lecture 43.1)"
+      ],
+      "source": "course/lessons/43-01-why-a-cloud-grid-at-all/notes.md"
+    },
+    {
+      "lecture": "43.2",
+      "question": "How does the BrowserStack SDK plug into an existing Playwright project in this course?",
+      "answers": [
+        "You rewrite each test to call BrowserStack's own API",
+        "It wraps the normal command, `npx browserstack-node-sdk playwright test`, and everything vendor-specific sits in `browserstack.yml`",
+        "You add a BrowserStack reporter to `playwright.config.ts` and nothing else",
+        "You replace `@playwright/test` with BrowserStack's fork"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The test and `bs.config.ts` contain nothing BrowserStack-specific. (Lecture 43.2)",
+        "Correct. The SDK wraps the test command; `browserstack.yml` holds `projectName`, `buildName`, `platforms`, `parallelsPerPlatform`, `browserstackLocal` and so on. (Lecture 43.2)",
+        "There is no BrowserStack line in the Playwright config; the yml file and the SDK command do the work. (Lecture 43.2)",
+        "The run uses `@playwright/test` itself, pinned to a version BrowserStack supports. (Lecture 43.2)"
+      ],
+      "source": "course/lessons/43-02-the-sdk-and-browserstack-yml-first-run-and-the-dashboard/notes.md"
+    },
+    {
+      "lecture": "43.2",
+      "question": "Your `browserstack.yml` is committed to the repository. Where do the BrowserStack user name and access key go?",
+      "answers": [
+        "In `browserstack.yml` as `userName` and `accessKey`",
+        "In `playwright.config.ts` under `use`",
+        "In the environment as `BROWSERSTACK_USERNAME` and `BROWSERSTACK_ACCESS_KEY` (repository secrets in CI), left out of the yml",
+        "In the test file, read at the top with `process.env`"
+      ],
+      "correct": 2,
+      "explanations": [
+        "They are left out of the file on purpose: the SDK reads them from the environment. (Lecture 43.2)",
+        "The Playwright config holds nothing BrowserStack-specific. (Lecture 43.2)",
+        "Correct. The SDK reads `BROWSERSTACK_USERNAME` and `BROWSERSTACK_ACCESS_KEY` from the environment; the workflow takes them from repository secrets. (Lecture 43.2)",
+        "The tests know nothing about BrowserStack. (Lecture 43.2)"
+      ],
+      "source": "course/lessons/43-02-the-sdk-and-browserstack-yml-first-run-and-the-dashboard/notes.md"
+    },
+    {
+      "lecture": "43.3",
+      "question": "Orderly runs on the GitHub runner at `localhost:4100`, started by `webServer`. The browser runs at BrowserStack. What lets the remote Windows Chrome session open `http://localhost:4100/login`?",
+      "answers": [
+        "`browserstackLocal: true` in `browserstack.yml`, so the SDK starts the BrowserStack Local tunnel",
+        "Setting `baseURL` to the runner's public IP address",
+        "Adding `--headed` to the test command",
+        "Nothing: BrowserStack browsers can always see the runner's localhost"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. That one line makes the SDK start the BrowserStack Local tunnel before the run, and the remote session reached Orderly on the runner (run 49123875386). (Lecture 43.3)",
+        "The lecture keeps `baseURL` at `http://localhost:4100` and uses the tunnel. (Lecture 43.3)",
+        "Headed or headless does not change what the remote browser can reach. (Lecture 43.3)",
+        "The remote browser cannot see that machine's localhost by itself; that is why the tunnel exists. (Lecture 43.3)"
+      ],
+      "source": "course/lessons/43-03-browserstack-local-reaching-orderly-on-localhost/notes.md"
+    },
+    {
+      "lecture": "43.3",
+      "question": "Why do the BrowserStack Local tests in 43.3 sign in through the form instead of with a `request` call?",
+      "answers": [
+        "`request` calls are not allowed in Playwright 1.65",
+        "Because `request` calls would run on our side, not in the remote browser",
+        "Because the form is faster",
+        "Because Orderly has no login API"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The reason is where the call runs, not the version. (Lecture 43.3)",
+        "Correct. The tests use the browser only: a `request` call runs where the tests start, not in BrowserStack's browser, so its cookies would not be the remote session's. (Lecture 43.3)",
+        "Speed is not the reason given. (Lecture 43.3)",
+        "Orderly does have a login API; other lessons sign in through it. The point is where the call runs. (Lecture 43.3)"
+      ],
+      "source": "course/lessons/43-03-browserstack-local-reaching-orderly-on-localhost/notes.md"
+    },
+    {
+      "lecture": "43.4",
+      "question": "For the real Samsung Galaxy S22 Ultra session, `baseURL` is `http://bs-local.com:4100` instead of `http://localhost:4100`. Why?",
+      "answers": [
+        "Orderly only answers on that host name",
+        "bs-local.com is a public copy of Orderly",
+        "Real devices treat `localhost` as themselves; `bs-local.com` is BrowserStack's name for localhost on the machine running BrowserStack Local",
+        "It turns on parallel sessions"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Orderly does not check the host name; the reason is the phone. (Lecture 43.4)",
+        "There is no hosted Orderly; the tunnel reaches the one on our machine. (Lecture 43.4)",
+        "Correct. On our side `bs-local.com` also resolves to 127.0.0.1, so the same config runs locally too. (Lecture 43.4)",
+        "Parallel sessions come from `platforms` and `parallelsPerPlatform`. (Lecture 43.4)"
+      ],
+      "source": "course/lessons/43-04-real-mobile-browsers-and-parallel-sessions/notes.md"
+    },
+    {
+      "lecture": "43.5",
+      "question": "The course runs Playwright 1.66.0, and on 2026-12-13 BrowserStack's supported list ended at 1.65. How does the 43.2 workflow handle that lag?",
+      "answers": [
+        "It upgrades `package.json` to a BrowserStack fork",
+        "It skips BrowserStack until 1.66 is supported",
+        "It sets `playwright.version: latest` in `browserstack.yml`",
+        "It runs `npm install --no-save @playwright/test@1.65.2` after `npm ci`, so the grid run uses 1.65.2 and `package.json` stays on 1.66.0"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Nothing is added to `package.json`. (Lecture 43.5)",
+        "The run happened (run 49123450586) on the pinned older version. (Lecture 43.5)",
+        "BrowserStack picks the server version from the client's, so the client is pinned instead. (Lecture 43.2)",
+        "Correct. The lesson's spec prints `local: 1.66.0, BrowserStack: 1.65.2` and checks the pin is installed with `--no-save`. (Lecture 43.5)"
+      ],
+      "source": "course/lessons/43-05-limits-version-lag-and-cost/notes.md"
+    }
+  ]
+}

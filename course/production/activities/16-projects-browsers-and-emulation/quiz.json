@@ -1,0 +1,150 @@
+{
+  "section": 16,
+  "title": "Section 16 quiz: Projects, browsers and emulation",
+  "questions": [
+    {
+      "lecture": "16.1",
+      "question": "`projects.config.ts` has three projects: `desktop`, `mobile` and `german`. `order-form.spec.ts` contains one test. How does a plain run of that config list it?",
+      "answers": [
+        "Once, under the first project only.",
+        "Three times, with the project name in brackets in front: `[desktop]`, `[mobile]`, `[german]`.",
+        "Three times, but all with the same viewport and language.",
+        "Nine times, one per project and per worker."
+      ],
+      "correct": 1,
+      "explanations": [
+        "All projects run by default unless a project is excluded; one project only needs `--project` (Lecture 16.1).",
+        "Correct. A project is a group of tests running with the same configuration. The real run printed the one test three times as `[desktop]`, `[mobile]` and `[german]` (Lecture 16.1).",
+        "Each project brings its own `use`: the run logged 1280px en-US, 393px en-US and 1280px de-DE (Lecture 16.1).",
+        "The count is tests times projects: 1 x 3 = 3. Workers do not multiply tests (Lecture 16.1)."
+      ],
+      "source": "course/lessons/16-01-what-a-project-is/notes.md"
+    },
+    {
+      "lecture": "16.2",
+      "question": "A config has `chromium`, `firefox` and `webkit` projects built from the Desktop device descriptors. You want to run only the Firefox one. What do you type?",
+      "answers": [
+        "`npx playwright test --browser=firefox`",
+        "`npx playwright install firefox`",
+        "`npx playwright test --channel=firefox`",
+        "`npx playwright test --project=firefox`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Projects are selected by name; the lecture selects the Firefox project with `--project` (Lecture 16.2).",
+        "`install` downloads a browser; it does not run any test (Lecture 16.2).",
+        "A channel picks a branded Chromium build in the config; it is not how you choose a project to run (Lecture 16.2).",
+        "Correct. Playwright runs all projects by default, and `--project=firefox` runs just that one. Note it is Playwright's own Firefox build, not branded Firefox (Lecture 16.2)."
+      ],
+      "source": "course/lessons/16-02-cross-browser-runs-chromium-firefox-webkit/notes.md"
+    },
+    {
+      "lecture": "16.3",
+      "question": "Two Desktop Chrome projects run the same test headless. One adds `channel: 'chromium'`. What changes for that project?",
+      "answers": [
+        "It runs the full Chromium build in the new headless mode instead of the lightweight headless shell.",
+        "It runs the branded Google Chrome installed on the machine.",
+        "It runs headed, with a visible window.",
+        "Nothing: the version number is the same, so it is the same binary."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Headless by default is the headless shell (its brands include \"HeadlessChrome\"); `channel: 'chromium'` runs the full Chromium build in the new headless mode, and that brand is gone (Lecture 16.3).",
+        "Branded Chrome is the `chrome` channel; `chromium` is Playwright's own build (Lecture 16.3).",
+        "Both projects in the lecture stayed headless; the channel changes the binary, not headed or headless (Lecture 16.3).",
+        "Same version, different binary: the process list showed `chromium_headless_shell` for one and the full `chromium` build for the other (Lecture 16.3)."
+      ],
+      "source": "course/lessons/16-03-branded-channels-chrome-for-testing-and-the-headless-shell/notes.md"
+    },
+    {
+      "lecture": "16.4",
+      "question": "You want a Pixel 5 with a 360 x 640 viewport. Which `use` block gives you that?",
+      "answers": [
+        "`{ viewport: { width: 360, height: 640 }, ...devices['Pixel 5'] }`",
+        "`{ devices: 'Pixel 5', viewport: { width: 360, height: 640 } }`",
+        "`{ ...devices['Pixel 5'], viewport: { width: 360, height: 640 } }`",
+        "`{ isMobile: true, viewport: { width: 360, height: 640 } }`"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The spread comes last, so Pixel 5's own 393 px viewport overwrites yours: the later key wins (Lecture 16.4).",
+        "There is no `devices` option in `use`; you spread a descriptor from the `devices` registry (Lecture 16.4).",
+        "Correct. Spread the device first, then override: the later key wins. That is the lecture's \"Small phone\" project (Lecture 16.4).",
+        "This sets a mobile viewport but drops the rest of the Pixel 5 descriptor, such as `hasTouch`, the scale factor and the user agent (Lecture 16.4)."
+      ],
+      "source": "course/lessons/16-04-devices-and-mobile-emulation/notes.md"
+    },
+    {
+      "lecture": "16.5",
+      "question": "A test sets `geolocation: { latitude: 52.52, longitude: 13.4 }` with `test.use`, and the page asks for the position. In Chromium the page gets \"User denied Geolocation\". What is missing?",
+      "answers": [
+        "`locale: 'de-DE'`",
+        "`permissions: ['geolocation']`",
+        "`timezoneId: 'Europe/Berlin'`",
+        "`colorScheme: 'dark'`"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The locale changes the language the browser reports, not whether it may share a position (Lecture 16.5).",
+        "Correct. With `geolocation` alone the browser refuses; with `geolocation` plus `permissions: ['geolocation']` the page gets the position (Lecture 16.5).",
+        "The time zone changes what the browser reports for dates; it does not grant permissions (Lecture 16.5).",
+        "The colour scheme only affects `prefers-color-scheme` (Lecture 16.5)."
+      ],
+      "source": "course/lessons/16-05-locale-time-zone-geolocation-permissions-and-colour-scheme/notes.md"
+    },
+    {
+      "lecture": "16.5",
+      "question": "A project sets `timezoneId: 'Europe/Berlin'`. A `console.log` in the test code prints the Node time zone. What does it print?",
+      "answers": [
+        "Always `Europe/Berlin`, because the project sets it.",
+        "Always UTC, because Playwright resets the runner's zone.",
+        "Nothing: time zones are not available in Node.",
+        "The machine's own zone: `timezoneId` affects the browser only; the runner's zone comes from the `TZ` environment variable."
+      ],
+      "correct": 3,
+      "explanations": [
+        "`timezoneId` changes what the browser reports (`Intl`), not the Node process that runs the test code (Lecture 16.5).",
+        "The runner is not reset to UTC; the real run printed the recording machine's zone (Lecture 16.5).",
+        "Node reports its zone; the lecture logs it as `Node: America/New_York` on the recording machine (Lecture 16.5).",
+        "Correct. The browser speaks Berlin time, while the test code still runs in the machine's zone; set the runner's zone with `TZ` (Lecture 16.5)."
+      ],
+      "source": "course/lessons/16-05-locale-time-zone-geolocation-permissions-and-colour-scheme/notes.md"
+    },
+    {
+      "lecture": "16.6",
+      "question": "The `chromium` project lists `setup` in `dependencies`, and `setup` names `teardown` as its teardown project. The setup test fails with a 503. What happens to the chromium tests?",
+      "answers": [
+        "They do not run: when a dependency fails, its dependent projects are not run.",
+        "They run anyway and fail on missing data.",
+        "They run after the teardown project has finished.",
+        "They are retried until setup passes."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The real run showed setup failed, the two chromium tests \"did not run\", and the teardown project still ran (and skipped itself) (Lecture 16.6).",
+        "That is what `--no-deps` causes: it ignores dependencies and teardowns, and the tests failed because the data was not there (Lecture 16.6).",
+        "Teardown runs after all dependents finished; the dependents themselves do not run when setup fails (Lecture 16.6).",
+        "Retries are not configured in this lecture, and a failed dependency does not trigger reruns of setup (Lecture 16.6)."
+      ],
+      "source": "course/lessons/16-06-project-dependencies-and-teardown/notes.md"
+    },
+    {
+      "lecture": "16.7",
+      "question": "A config has projects `local`, `staging`, `smoke` and `slow`, where `slow` has `default: false`. Which command includes the `slow` project?",
+      "answers": [
+        "`npx playwright test`",
+        "`npx playwright test --project=local`",
+        "`npx playwright test --project=\"s*\"`",
+        "`npx playwright test --list`"
+      ],
+      "correct": 2,
+      "explanations": [
+        "A plain run leaves out `default: false` projects: the real run listed 5 tests and no `[slow]` (Lecture 16.7).",
+        "That selects only `local` (Lecture 16.7).",
+        "Correct. A wildcard that matches a `default: false` project selects it: `--project=\"s*\"` listed `[staging]`, `[smoke]` and `[slow]` (Lecture 16.7).",
+        "`--list` without `--project` lists the default projects only, so `[slow]` is missing (Lecture 16.7)."
+      ],
+      "source": "course/lessons/16-07-default-false-project-and-environments-as-projects/notes.md"
+    }
+  ]
+}

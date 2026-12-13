@@ -1,0 +1,132 @@
+{
+  "section": 17,
+  "title": "Section 17 quiz: Isolation, parallelism and locks",
+  "questions": [
+    {
+      "lecture": "17.1",
+      "question": "The first test accepts Orderly's cookie banner and switches to the dark theme. The second test in the same file opens the dashboard. What does it see?",
+      "answers": [
+        "The dark theme and no banner, because both tests share one browser.",
+        "The dark theme, but the banner again, because only cookies are cleared.",
+        "The cookie banner again and no theme in local storage: it got a fresh browser context.",
+        "An error, because the first test's context is still open."
+      ],
+      "correct": 2,
+      "explanations": [
+        "They may share one browser process, but each test gets its own context with its own cookies and local storage (Lecture 17.1).",
+        "Local storage is per context too; the real run printed \"second test: theme null\" (Lecture 17.1).",
+        "Correct. Every test gets a fresh context; the second test started with no cookies, saw the \"Cookie consent\" banner again and found no theme (Lecture 17.1).",
+        "Contexts are cheap and separate; a new one per test is the normal case, not an error (Lecture 17.1)."
+      ],
+      "source": "course/lessons/17-01-browser-contexts-the-unit-of-isolation/notes.md"
+    },
+    {
+      "lecture": "17.2",
+      "question": "A spec file has `let counter = 0` at module level and four tests that each add one and print it. It runs with `workers: 2` and `fullyParallel: true`. What is the highest value printed?",
+      "answers": [
+        "2: each worker is its own process with its own copy of the module.",
+        "4: the module is shared by all tests in the file.",
+        "1: Playwright resets module variables before every test.",
+        "It changes every run, anything from 1 to 4."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Two process ids in the log, and the counter reached 2 in each worker, never 4. Workers are operating-system processes and do not share memory (Lecture 17.2).",
+        "That would need one shared process; workers cannot communicate (Lecture 17.2).",
+        "Module state is not reset between tests in the same worker; the counter did reach 2 (Lecture 17.2).",
+        "Which worker logs first varies, but the pattern did not: 2 in each worker (Lecture 17.2)."
+      ],
+      "source": "course/lessons/17-02-workers-are-operating-system-processes/notes.md"
+    },
+    {
+      "lecture": "17.3",
+      "question": "One file with eight tests and a `beforeAll` runs in a project with `fullyParallel: true` on four workers. How often does `beforeAll` run?",
+      "answers": [
+        "Once, before the first test of the file.",
+        "Eight times, once before every test.",
+        "Never, `beforeAll` is ignored in fully parallel mode.",
+        "Once in each worker that runs tests of the file: four times here."
+      ],
+      "correct": 3,
+      "explanations": [
+        "That is the default mode, where the whole file goes to one worker (Lecture 17.3).",
+        "It is not per test; the real run printed four `beforeAll` lines for eight tests (Lecture 17.3).",
+        "It runs; each parallel worker runs `beforeAll` for itself (Lecture 17.3).",
+        "Correct. Parallel tests run in separate workers and each worker runs `beforeAll` and `afterAll` for itself: four lines in the real run (Lecture 17.3)."
+      ],
+      "source": "course/lessons/17-03-files-in-parallel-tests-in-order-and-fullyparallel/notes.md"
+    },
+    {
+      "lecture": "17.4",
+      "question": "The course config sets `fullyParallel: true`. One file must run its two tests in order, in one worker. What do you put in that file?",
+      "answers": [
+        "`test.describe.configure({ mode: 'serial' })` and accept that a failure skips the rest.",
+        "`test.describe.configure({ mode: 'default' })`",
+        "`test.describe.configure({ mode: 'parallel' })`",
+        "Nothing: tests in one file always run in order."
+      ],
+      "correct": 1,
+      "explanations": [
+        "Serial also runs in order, but on a failure the following tests are skipped and the group is retried together; the docs say serial is not recommended (Lecture 17.4).",
+        "Correct. `mode: 'default'` opts one file out of `fullyParallel`: both tests of `in-order.spec.ts` printed \"in worker 0\" (Lecture 17.4).",
+        "Parallel mode runs the tests of the group in parallel, the opposite of what you want (Lecture 17.4).",
+        "With `fullyParallel: true` the tests of a file are spread over workers unless the file opts out (Lecture 17.4)."
+      ],
+      "source": "course/lessons/17-04-test-describe-configure-modes-and-why-serial-is-not-recommended/notes.md"
+    },
+    {
+      "lecture": "17.5",
+      "question": "A test resets the whole shared demo workspace with `POST /api/test/reset`. Any test running at the same time would lose its data. How do you make it safe without making the whole suite serial?",
+      "answers": [
+        "Give it `{ lock: 'demo-board' }`.",
+        "Run the whole suite with `--workers=1`.",
+        "Give it the built-in `'-exclusive-'` lock, so it runs only when no other tests are running.",
+        "Put it in `mode: 'serial'`."
+      ],
+      "correct": 2,
+      "explanations": [
+        "A named lock only keeps out tests that take the same lock; other tests could still run during the reset (Lecture 17.5).",
+        "That slows every test down; the lecture's point is fixing it without slowing the rest of the suite (Lecture 17.5).",
+        "Correct. The built-in `'-exclusive-'` lock runs a test only when nothing else runs, which fits a reset that pulls data out from under everyone (Lecture 17.5).",
+        "Serial mode orders tests inside one group; it does not stop tests in other files from running at the same time (Lecture 17.5)."
+      ],
+      "source": "course/lessons/17-05-test-locks-and-exclusive/notes.md"
+    },
+    {
+      "lecture": "17.6",
+      "question": "A worker-scoped fixture names a per-worker file after an index. A test fails and the worker restarts. Which index stays the same for the restarted worker?",
+      "answers": [
+        "`parallelIndex`: the slot stays the same, while `workerIndex` is new.",
+        "`workerIndex`: it is fixed for the whole run.",
+        "Neither: both indexes change after a failure.",
+        "Both: a restart reuses the same process."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The failing run printed \"Worker 0: workerIndex 0\" and then \"Worker 0: workerIndex 1\": same slot, new `workerIndex`. That is why per-worker data uses `parallelIndex` (Lecture 17.6).",
+        "`workerIndex` is the one that changes on a restart (Lecture 17.6).",
+        "`parallelIndex` stayed 0 in the real run (Lecture 17.6).",
+        "A failure discards the worker process; the new one gets a new `workerIndex` (Lecture 17.6)."
+      ],
+      "source": "course/lessons/17-06-worker-index-per-worker-data-shuffle-and-maxfailures/notes.md"
+    },
+    {
+      "lecture": "17.6",
+      "question": "`npx playwright test --workers=1 --shuffle` prints `shuffle seed 725826428` and one test fails only in that order. How do you get exactly the same order again?",
+      "answers": [
+        "Run `--shuffle` again until the failure comes back.",
+        "Run with `-x`.",
+        "Run with `--repeat-each=20`.",
+        "Run `--shuffle 725826428`."
+      ],
+      "correct": 3,
+      "explanations": [
+        "A plain `--shuffle` picks a new seed every run (Lecture 17.6).",
+        "`-x` (`--max-failures=1`) stops the run at the first failure; it does not fix the order (Lecture 17.6).",
+        "`--repeat-each` repeats tests; it does not reproduce a shuffled order (Lecture 17.6).",
+        "Correct. Passing the printed seed repeats the same order: the second real run with `--shuffle 725826428` ran the tests in exactly the same order (Lecture 17.6)."
+      ],
+      "source": "course/lessons/17-06-worker-index-per-worker-data-shuffle-and-maxfailures/notes.md"
+    }
+  ]
+}

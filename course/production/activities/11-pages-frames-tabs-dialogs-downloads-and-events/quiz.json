@@ -1,0 +1,150 @@
+{
+  "section": 11,
+  "title": "Section 11 quiz: Pages, frames, tabs, dialogs, downloads and events",
+  "questions": [
+    {
+      "lecture": "11.1",
+      "question": "The order page's \"Open invoice\" link has `target=\"_blank\"`. After clicking it, a test asserts `await expect(page).toHaveTitle('Invoice ORD-1022 · Orderly')`. What happens?",
+      "answers": [
+        "It passes, because `page` follows the new tab automatically.",
+        "It fails with `Received: \"Order ORD-1022 · Orderly\"`: `page` is still the first tab; catch the new one with `context.waitForEvent('page')` started before the click.",
+        "It fails because the first tab was closed by the click.",
+        "It fails with a strict mode violation, because there are two tabs."
+      ],
+      "correct": 1,
+      "explanations": [
+        "The `page` variable keeps pointing at the first tab. (Lecture 11.1)",
+        "Correct. The new tab is a new `Page` object. The lesson starts `context.waitForEvent('page')` before the click, awaits it after, and `context.pages()` then holds both. (Lecture 11.1)",
+        "The first tab is still there and still usable; the lesson asserts on it after opening the invoice. (Lecture 11.1)",
+        "Strictness is about locators matching several elements, not about tabs. (Lecture 11.1)"
+      ],
+      "source": "course/lessons/11-01-multiple-pages-and-popups-the-new-tab-invoice/notes.md"
+    },
+    {
+      "lecture": "11.2",
+      "question": "\"Name on card\" is inside an iframe titled \"Payment form\". What happens with `await page.getByLabel('Name on card').fill('Ada Lane')`?",
+      "answers": [
+        "It works, because `getByLabel` searches every frame.",
+        "It fails at once with \"element is in a frame\".",
+        "It fills the first matching field in any frame and prints a warning.",
+        "It waits until the 30 second test timeout: a page-level locator does not see inside the frame. Use `page.frameLocator('iframe[title=\"Payment form\"]').getByLabel(...)`."
+      ],
+      "correct": 3,
+      "explanations": [
+        "Page-level locators do not enter iframes; only `page.frameLocator()` with no selector searches every frame. (Lecture 11.2)",
+        "There is no such error; the call log only says `waiting for getByLabel('Name on card')`. (Lecture 11.2)",
+        "No such behaviour; the real run timed out. (Lecture 11.2)",
+        "Correct. With no action timeout by default, the `fill` waited until `Test timeout of 30000ms exceeded`. (Lecture 11.2)"
+      ],
+      "source": "course/lessons/11-02-frames-framelocator-nested-frames-and-the-no-selector-form/notes.md"
+    },
+    {
+      "lecture": "11.3",
+      "question": "A test registers `page.on('dialog', (dialog) => console.log(dialog.message()))` and then clicks \"Show confirm\". What happens?",
+      "answers": [
+        "The question is printed, and the click never finishes until the test timeout: a listener must accept or dismiss the dialog.",
+        "The question is printed and Playwright dismisses the dialog, as it does with no listener.",
+        "The question is printed and Playwright accepts the dialog.",
+        "Nothing is printed, because `page.on('dialog')` only sees HTML modals."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The docs: a listener \"must either dialog.accept() or dialog.dismiss() the dialog\", otherwise \"actions like click will never finish\". The real run took 35.0 s. (Lecture 11.3)",
+        "Automatic dismissal happens only when there is no `dialog` listener at all. (Lecture 11.3)",
+        "Playwright never accepts on its own. (Lecture 11.3)",
+        "It is the other way round: the `dialog` event is for browser dialogs only; HTML modals are part of the page. (Lectures 11.3 and 11.4)"
+      ],
+      "source": "course/lessons/11-03-native-dialogs-and-beforeunload/notes.md"
+    },
+    {
+      "lecture": "11.4",
+      "question": "The Playground \"Edit profile\" modal is an HTML `<dialog>` with `aria-modal`. How do you test it?",
+      "answers": [
+        "With `page.on('dialog', d => d.accept())`.",
+        "With `page.frameLocator()`, because modals are frames.",
+        "With ordinary locators, e.g. `page.getByRole('dialog', { name: 'Edit profile' })`, and chain the actions inside it.",
+        "With `page.evaluate()`, because modals cannot be reached by locators."
+      ],
+      "correct": 2,
+      "explanations": [
+        "A `page.on('dialog')` listener in the lesson recorded nothing: that event is only for browser dialogs. (Lecture 11.4)",
+        "The modal is part of the page, not a frame. (Lecture 11.4)",
+        "Correct. HTML modals are part of the page; the lesson scopes actions by chaining and checks closing with `toBeHidden`. (Lecture 11.4)",
+        "Locators reach it like any other element. (Lecture 11.4)"
+      ],
+      "source": "course/lessons/11-04-html-modals-are-not-dialogs/notes.md"
+    },
+    {
+      "lecture": "11.5",
+      "question": "A test writes `const download = await page.waitForEvent('download');` and on the next line clicks \"Export CSV\". What happens?",
+      "answers": [
+        "It works; the order of the two lines does not matter.",
+        "It waits for a download that only the next line would start, until the 30 second test timeout.",
+        "It fails at once with \"No download in progress\".",
+        "The file is downloaded but deleted before the test can read it."
+      ],
+      "correct": 1,
+      "explanations": [
+        "The order matters: create the promise without `await`, click, then await it. (Lecture 11.5)",
+        "Correct. The real run: `page.waitForEvent: Test timeout of 30000ms exceeded` with `waiting for event \"download\"`. (Lecture 11.5)",
+        "There is no such error; it simply waits. (Lecture 11.5)",
+        "Files are deleted when the browser context closes, which is why the lesson copies the file with `download.saveAs()`; but here the download never even starts. (Lecture 11.5)"
+      ],
+      "source": "course/lessons/11-05-downloads-csv-and-pdf/notes.md"
+    },
+    {
+      "lecture": "11.6",
+      "question": "On the Playground broken page, an image returns 404 and an API call returns 500. What does `page.on('requestfailed')` collect?",
+      "answers": [
+        "Both requests, because their status is an error.",
+        "Only the 500 response.",
+        "Only the 404 image.",
+        "Nothing: HTTP error responses are still successful responses; check `response.status()` with `page.on('response')` instead."
+      ],
+      "correct": 3,
+      "explanations": [
+        "`requestfailed` is for requests that fail, for example by timing out; a 404 or 500 is an answer. (Lecture 11.6)",
+        "The real run's `failed` list stayed empty. (Lecture 11.6)",
+        "The real run's `failed` list stayed empty. (Lecture 11.6)",
+        "Correct. The Page API says 404 or 503 responses \"are still successful responses from HTTP standpoint\"; the real run agreed. (Lecture 11.6)"
+      ],
+      "source": "course/lessons/11-06-page-events-on-the-broken-page-console-pageerror-requestfailed/notes.md"
+    },
+    {
+      "lecture": "11.7",
+      "question": "A test runs `await page.evaluate(() => localStorage.setItem(key, '503'));` where `key` is a variable in the test. It fails with \"ReferenceError: key is not defined\". Why?",
+      "answers": [
+        "`localStorage` is not available in Playwright tests.",
+        "The function runs in the browser, where the test's `key` does not exist; pass it as the argument: `page.evaluate(([name, value]) => localStorage.setItem(name, value), [key, '503'])`.",
+        "`page.evaluate` needs `await page.reload()` before it.",
+        "`key` must be declared with `var` instead of `const`."
+      ],
+      "correct": 1,
+      "explanations": [
+        "The lesson writes Orderly's fault switch into `localStorage` with `evaluate`. (Lecture 11.7)",
+        "Correct. This is the closure mistake from the Evaluating page; the fix passes values as the argument. (Lecture 11.7)",
+        "The reload in the lesson comes after setting the switch, so the app picks it up; it does not fix the error. (Lecture 11.7)",
+        "The variable kind does not matter; the browser never sees test variables. (Lecture 11.7)"
+      ],
+      "source": "course/lessons/11-07-evaluate-and-why-handles-are-discouraged/notes.md"
+    },
+    {
+      "lecture": "11.8",
+      "question": "A file sets `test.use({ video: 'retain-on-failure' })`. What happens to videos?",
+      "answers": [
+        "Only failing tests are recorded.",
+        "Every test is recorded, and every video is kept.",
+        "Every test is recorded, and the video is kept only when the test fails.",
+        "Nothing, because `video` can only be set in the config."
+      ],
+      "correct": 2,
+      "explanations": [
+        "Recording starts before anyone knows whether the test will fail, so every test is recorded. (Lecture 11.8)",
+        "That is `'on'`. (Lecture 11.8)",
+        "Correct. In the lesson the passing run left no video; the failing run kept `video.webm`. (Lecture 11.8)",
+        "`test.use` sets the option for one file; the lesson does exactly that. (Lecture 11.8)"
+      ],
+      "source": "course/lessons/11-08-screenshots-and-videos-the-basics/notes.md"
+    }
+  ]
+}

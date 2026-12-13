@@ -1,0 +1,150 @@
+{
+  "section": 10,
+  "title": "Section 10 quiz: Assertions",
+  "questions": [
+    {
+      "lecture": "10.1",
+      "question": "\"Confirm booking\" becomes enabled 3 seconds after load. Right after `goto`, which line passes?",
+      "answers": [
+        "`expect(await confirm.isEnabled()).toBe(true);`",
+        "`expect(confirm.isEnabled()).toBe(true);`",
+        "`expect(confirm).toBeEnabled();` without `await`",
+        "`await expect(confirm).toBeEnabled();`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "`isEnabled()` reads once; right after load it is `false`, and `toBe` checks once. The real edit failed at once with `Received: false`. (Lecture 10.1)",
+        "`isEnabled()` returns a promise here, which is not `true`; and it would still be a single read. (Lecture 10.1)",
+        "Async matchers on a locator must be awaited; without `await` the test does not wait for the result. (Lecture 10.1)",
+        "Correct. A web-first assertion retries until it passes or the 5 second expect timeout ends. (Lecture 10.1)"
+      ],
+      "source": "course/lessons/10-01-web-first-assertions-retrying-versus-non-retrying/notes.md"
+    },
+    {
+      "lecture": "10.2",
+      "question": "The row-count line reads \"Showing 1 to 10 of 60 customers\". What does `await expect(summary).toHaveText('of 60')` do?",
+      "answers": [
+        "It passes, because `toHaveText` matches part of the text.",
+        "It fails after retrying for 5 seconds, because `toHaveText` with a string wants the whole text; `toContainText('of 60')` passes.",
+        "It fails at once, because `toHaveText` does not retry.",
+        "It passes, because `toHaveText` ignores numbers."
+      ],
+      "correct": 1,
+      "explanations": [
+        "Matching a part is `toContainText`. (Lecture 10.2)",
+        "Correct. The real failure showed `Expected: \"of 60\"`, `Received: \"Showing 1 to 10 of 60 customers\"`, and the test took 5.1 s. (Lecture 10.2)",
+        "`toHaveText` is in the auto-retrying list; the failed run retried for its full 5 seconds. (Lecture 10.2)",
+        "No matcher in the lesson ignores numbers. (Lecture 10.2)"
+      ],
+      "source": "course/lessons/10-02-the-common-locator-assertions/notes.md"
+    },
+    {
+      "lecture": "10.3",
+      "question": "After clicking \"Sign in\", a test runs `expect(page.url()).toBe('http://localhost:4100/dashboard')`. In 5 real runs it failed 5 times with `Received: \"http://localhost:4100/login\"`. Why, and what is the fix?",
+      "answers": [
+        "The click returns before the app has moved to `/dashboard`, and `page.url()` is read once; use `await expect(page).toHaveURL(...)`.",
+        "The sign-in failed; the demo password is wrong.",
+        "`page.url()` always returns the first URL of the test; use `page.reload()` first.",
+        "The URL needs a trailing slash: `/dashboard/`."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `toHaveURL` retries. The failure output also gives it away: no `Timeout:` line and no call log, because nothing was retried. (Lecture 10.3)",
+        "The same sign-in passes with `toHaveURL`; the read was simply too early. (Lecture 10.3)",
+        "`page.url()` returns the current URL at the moment it is called; that moment was too early. (Lecture 10.3)",
+        "The expected URL is right; `toHaveURL` with the same string passes. (Lecture 10.3)"
+      ],
+      "source": "course/lessons/10-03-page-assertions-and-tobeok/notes.md"
+    },
+    {
+      "lecture": "10.4",
+      "question": "The brief toast \"Copied to clipboard\" disappears after 1.5 seconds. Which assertion does the lesson use to check that it has gone?",
+      "answers": [
+        "`expect(await toast.isVisible()).toBe(false);`",
+        "`await expect(toast).not.toBeVisible();` because the lint prefers it",
+        "`await expect(toast).toBeHidden();`",
+        "`await page.waitForTimeout(1500);` and then nothing"
+      ],
+      "correct": 2,
+      "explanations": [
+        "This is the anti-pattern: `isVisible()` answers at that instant, while the toast is still there. Real runs: 5 failed of 5. (Lecture 10.4)",
+        "It works, but the repository's lint warns `playwright/no-useless-not` (\"Use toBeHidden() instead\"). (Lecture 10.4)",
+        "Correct. `toBeHidden()` keeps checking until the toast has gone. (Lecture 10.4)",
+        "A sleep checks nothing. (Lectures 9.5 and 10.4)"
+      ],
+      "source": "course/lessons/10-04-negation-and-the-expect-await-x-isvisible-anti-pattern/notes.md"
+    },
+    {
+      "lecture": "10.5",
+      "question": "A test checks five saved fields with `expect.soft(details, 'company should be saved')` and similar lines. Two fields are wrong. What does the run report?",
+      "answers": [
+        "Only the first wrong field; soft assertions stop the test like normal ones.",
+        "Nothing; soft assertions never fail a test.",
+        "Both wrong fields, but only in the HTML report, never in the terminal.",
+        "Both failures, each starting with its custom message, then the test goes on until a hard check such as `expect(test.info().errors).toHaveLength(0)` stops it."
+      ],
+      "correct": 3,
+      "explanations": [
+        "A failed soft check is recorded and the test goes on. (Lecture 10.5)",
+        "A failed soft check still fails the test; it just does not stop it at that line. (Lecture 10.5)",
+        "The real run printed both errors in the terminal, `Error: company should be saved` and `Error: tier should be saved`. (Lecture 10.5)",
+        "Correct. The real run reported both soft failures, then `Expected length: 0`, `Received length: 2`. (Lecture 10.5)"
+      ],
+      "source": "course/lessons/10-05-soft-assertions-and-custom-messages/notes.md"
+    },
+    {
+      "lecture": "10.6",
+      "question": "What are the default timeouts of `expect.poll` and `toPass`?",
+      "answers": [
+        "`expect.poll`: 5 seconds. `toPass`: 0 (no timeout of its own), and it does not use the expect timeout.",
+        "Both use the 5 second expect timeout.",
+        "Both use the 30 second test timeout.",
+        "`expect.poll`: no timeout. `toPass`: 5 seconds."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. \"By default `toPass` has timeout 0 and does not respect custom expect timeout\", so the lesson gives it a `timeout`; `expect.poll` defaults to 5 seconds with intervals `[100, 250, 500, 1000]`. (Lecture 10.6)",
+        "Only `expect.poll` defaults to 5 seconds. (Lecture 10.6)",
+        "The lesson names neither as using the test timeout as its own default. (Lecture 10.6)",
+        "It is the other way round. (Lecture 10.6)"
+      ],
+      "source": "course/lessons/10-06-expect-poll-and-topass/notes.md"
+    },
+    {
+      "lecture": "10.7",
+      "question": "Only the report status checks on the dashboard need 10 seconds. Which setting gives them more time without slowing every other assertion in the run?",
+      "answers": [
+        "`expect: { timeout: 10_000 }` in the config.",
+        "`const slowExpect = expect.configure({ timeout: 10_000 })`, used only for those checks.",
+        "Raise the 30 second test timeout for the file.",
+        "`actionTimeout: 10_000` in `use`."
+      ],
+      "correct": 1,
+      "explanations": [
+        "That works but is the widest setting: it also hides pages that got slow, so the lesson shows it last, with a warning. (Lecture 10.7)",
+        "Correct. `expect.configure` returns a pre-configured `expect`; other checks keep the 5 second default. A single assertion can also take `{ timeout: 10_000 }`. (Lecture 10.7)",
+        "The test timeout and the 5 second expect timeout are separate defaults; each assertion would still give up after 5 seconds. (Lecture 10.7)",
+        "`actionTimeout` is a `use` option for actions, not for assertions. (Lectures 10.7 and 13.3)"
+      ],
+      "source": "course/lessons/10-07-expect-configure-and-assertion-timeouts/notes.md"
+    },
+    {
+      "lecture": "10.8",
+      "question": "You check a customer from `GET /api/customers/cus_001` and only care about a few fields. Which matcher allows the extra properties in the response?",
+      "answers": [
+        "`toStrictEqual`",
+        "`toBe`",
+        "`toMatchObject`",
+        "`toHaveLength`"
+      ],
+      "correct": 2,
+      "explanations": [
+        "`toStrictEqual` checks `undefined` properties and object types; it does not ignore extra fields. (Lecture 10.8)",
+        "`toBe` is `Object.is` equality, for single values. (Lecture 10.8)",
+        "Correct. `toMatchObject` allows extra properties; `expect.objectContaining` inside `toEqual` does the same as an asymmetric matcher. (Lecture 10.8)",
+        "`toHaveLength` checks a length, used on the search result array. (Lecture 10.8)"
+      ],
+      "source": "course/lessons/10-08-value-matchers-and-asymmetric-matchers/notes.md"
+    }
+  ]
+}

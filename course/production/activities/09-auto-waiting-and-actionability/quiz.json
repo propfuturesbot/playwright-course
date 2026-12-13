@@ -1,0 +1,150 @@
+{
+  "section": 9,
+  "title": "Section 9 quiz: Auto-waiting and actionability",
+  "questions": [
+    {
+      "lecture": "9.1",
+      "question": "\"Confirm booking\" is disabled for 3 seconds after the page loads. A test calls `confirm.click({ timeout: 1000 })` right after `goto`. Which line does the call log repeat before the `TimeoutError`?",
+      "answers": [
+        "`- element is not visible`",
+        "`- element is not stable`",
+        "`- element is not enabled`",
+        "`- <div ...> intercepts pointer events`"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The button is on screen the whole time; visibility is not what fails. (Lecture 9.1)",
+        "\"Claim reward\" is the button that moves; \"Confirm booking\" stays still. (Lecture 9.1)",
+        "Correct. The real call log shows `waiting for element to be visible, enabled and stable` then `element is not enabled`; the plain `click()` simply waits until the button is enabled. (Lecture 9.1)",
+        "That line belongs to the Receives Events check, seen with the overlay on \"Send report\". (Lectures 9.1 and 9.2)"
+      ],
+      "source": "course/lessons/09-01-the-six-actionability-checks/notes.md"
+    },
+    {
+      "lecture": "9.1",
+      "question": "According to the actionability page, which statement about the checks is true?",
+      "answers": [
+        "An element with zero opacity counts as visible, and \"stable\" means the same bounding box for at least two animation frames.",
+        "An element with zero opacity counts as hidden, and \"stable\" means no CSS animation is defined on it.",
+        "There are five checks; \"Not Inert\" is not part of Playwright 1.66.",
+        "`fill()` needs the same checks as `click()`, including Receives Events."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Both facts are from the actionability page as recorded in the notes. (Lecture 9.1)",
+        "Zero opacity counts as visible, and stable is about the bounding box over two animation frames. (Lecture 9.1)",
+        "There are six checks. Not Inert arrived in 1.65; older material lists five. (Lecture 9.1)",
+        "`fill` needs Visible, Enabled, Editable and Not Inert; `click` needs Visible, Stable, Receives Events, Enabled and Not Inert. (Lecture 9.1)"
+      ],
+      "source": "course/lessons/09-01-the-six-actionability-checks/notes.md"
+    },
+    {
+      "lecture": "9.2",
+      "question": "The order form's \"Due date\" field is read-only. A test calls `await dueDate.fill('2026-02-02');` with no `timeout` option. What does the run show?",
+      "answers": [
+        "It fails at once with \"Element is read-only\".",
+        "It types the date anyway, because `fill()` runs no actionability checks.",
+        "It fails after 5 seconds, the default action timeout of the test runner.",
+        "It keeps waiting for the field to become editable until the 30 second test timeout, with no call log."
+      ],
+      "correct": 3,
+      "explanations": [
+        "`fill` does not fail at once; it waits for the Editable check. (Lecture 9.2)",
+        "`fill` runs Visible, Enabled, Editable and Not Inert. Editable means enabled and not readonly. (Lecture 9.2)",
+        "The test runner has no default action timeout. 5 seconds is the expect timeout. (Lecture 9.2)",
+        "Correct. Without `timeout` the real run ran into the 30 s test timeout with no call log. With `{ timeout: 2000 }` the log says `element is not editable`. (Lecture 9.2)"
+      ],
+      "source": "course/lessons/09-02-which-action-waits-for-what-and-reading-a-timeout/notes.md"
+    },
+    {
+      "lecture": "9.2",
+      "question": "Which of these actions run no actionability checks at all?",
+      "answers": [
+        "`click`, `dblclick` and `hover`",
+        "`fill`, `clear` and `check`",
+        "`blur`, `dispatchEvent`, `focus`, `press`, `pressSequentially` and `setInputFiles`",
+        "`dragTo` and `hover`"
+      ],
+      "correct": 2,
+      "explanations": [
+        "`click` needs five checks; `hover` needs Visible, Stable and Receives Events. (Lecture 9.2)",
+        "`fill` and `clear` need Visible, Enabled, Editable and Not Inert. (Lecture 9.2)",
+        "Correct. That is the \"no checks\" row of the per-action table. (Lecture 9.2)",
+        "`hover` and `dragTo` both wait for Visible, Stable and Receives Events. (Lecture 9.2)"
+      ],
+      "source": "course/lessons/09-02-which-action-waits-for-what-and-reading-a-timeout/notes.md"
+    },
+    {
+      "lecture": "9.3",
+      "question": "After clicking \"Sign in\", the app redirects to `/dashboard`. What does the lesson use to wait for the new address?",
+      "answers": [
+        "`page.waitForNavigation()` around the click.",
+        "`page.waitForURL('**/dashboard')`, or the retrying assertion `expect(page).toHaveURL(...)`.",
+        "`page.waitForLoadState()` after every click, then read `page.url()`.",
+        "Nothing; `click()` waits until the next page has loaded."
+      ],
+      "correct": 1,
+      "explanations": [
+        "`page.waitForNavigation` is deprecated: \"This method is inherently racy, please use page.waitForURL() instead.\" (Lecture 9.3)",
+        "Correct. `waitForURL` waits for the redirect; `toHaveURL` is the retrying assertion on the same thing. (Lecture 9.3)",
+        "The lesson adds no load waits: `goto` waits for `load` and actions wait for their elements. (Lecture 9.3)",
+        "The lesson waits for the address explicitly after the click. (Lecture 9.3)"
+      ],
+      "source": "course/lessons/09-03-no-wait-for-page-load-navigation-waitforurl-and-hydration/notes.md"
+    },
+    {
+      "lecture": "9.3",
+      "question": "The Playground \"Subscribe\" button looks ready at once but ignores clicks for 2 seconds, until its click handler is attached. Where does the lesson say the real fix belongs?",
+      "answers": [
+        "In the app: keep the button disabled until its click handler is attached.",
+        "In the test: add `force: true` to the click.",
+        "In the config: raise the expect timeout to 10 seconds.",
+        "In the test: click the button twice."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The test waits for the app's `data-hydrated=\"true\"` signal as a workaround; the comment says the real fix is to keep the control disabled until hydration completes. Then auto-waiting (Enabled) handles it. (Lecture 9.3)",
+        "The button is visible, enabled and receives events; the click lands and does nothing. Forcing changes nothing. (Lecture 9.3)",
+        "Without the hydration wait the click is lost, so \"Subscribed (1 click)\" never appears, however long the assertion waits. (Lecture 9.3)",
+        "A second click is a guess, not a wait for the real signal. (Lecture 9.3)"
+      ],
+      "source": "course/lessons/09-03-no-wait-for-page-load-navigation-waitforurl-and-hydration/notes.md"
+    },
+    {
+      "lecture": "9.4",
+      "question": "A test clicks \"Dashboard\" and then calls `await page.waitForResponse('**/api/widgets/rates')`. In 13 real runs, what happened, and what is the fix?",
+      "answers": [
+        "It always passed, so the order does not matter.",
+        "It always hung; use `page.waitForTimeout()` instead.",
+        "It hung 3 times and passed 10 times; start `waitForResponse` without `await` before the click, then await it after.",
+        "It failed with a strict mode error; use a regular expression instead of a glob."
+      ],
+      "correct": 2,
+      "explanations": [
+        "It hung 3 of 13 times: a race. (Lecture 9.4)",
+        "The notes say never claim it \"always hangs\"; and a sleep is not a fix. (Lectures 9.4 and 9.5)",
+        "Correct. The response can arrive before the wait starts. Start waiting, act, then await. (Lecture 9.4)",
+        "Globs, regular expressions and predicates all work; the problem is the order, not the pattern. (Lecture 9.4)"
+      ],
+      "source": "course/lessons/09-04-waiting-for-the-network-waitforresponse-started-before-the-action/notes.md"
+    },
+    {
+      "lecture": "9.5",
+      "question": "With Orderly's delay switch on, a test does `await page.waitForTimeout(3000)` and then `expect(await table.isVisible()).toBe(true)`. It fails. What should it do instead?",
+      "answers": [
+        "Raise the sleep to `waitForTimeout(10000)`.",
+        "`await expect(table).toBeVisible({ timeout: 10_000 })`, which checks again and again until the table is there.",
+        "Wrap the sleep in `test.step` so the report shows it.",
+        "Call `table.isVisible({ timeout: 10_000 })`."
+      ],
+      "correct": 1,
+      "explanations": [
+        "A longer sleep still guesses and always costs the full time. The docs: \"Never wait for timeout in production. Tests that wait for time are inherently flaky.\" (Lecture 9.5)",
+        "Correct. Three seconds is enough without the delay switch and too short with it: \"the sleep guesses, the assertion checks.\" (Lecture 9.5)",
+        "A step changes the report, not the timing. (Lecture 9.5)",
+        "`isVisible()` answers once at that instant; the lesson uses a web-first assertion. (Lecture 9.5)"
+      ],
+      "source": "course/lessons/09-05-why-waitfortimeout-is-the-wrong-tool-and-what-to-use/notes.md"
+    }
+  ]
+}

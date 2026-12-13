@@ -1,0 +1,150 @@
+{
+  "section": 25,
+  "title": "Section 25 quiz: Advanced browser features",
+  "questions": [
+    {
+      "lecture": "25.1",
+      "question": "A test waits for `context.waitForEvent('serviceworker')` on Orderly's offline catalog, then goes offline at once and reloads. Sometimes the saved catalog is not shown. What is missing?",
+      "answers": [
+        "A longer expect timeout after the reload",
+        "`serviceWorkers: 'block'` in `use`",
+        "A switch to Firefox, which supports service workers better",
+        "A wait until the worker is activated and controls the page, because the event fires before that"
+      ],
+      "correct": 3,
+      "explanations": [
+        "If the worker never controlled the page, the reload has nothing to fall back on; waiting longer does not help. (Lecture 25.1)",
+        "That switches service workers off entirely: there would be no offline catalog. (Lecture 25.1)",
+        "Service worker testing is supported on Chromium-based browsers only. (Lecture 25.1)",
+        "Correct. The `serviceworker` event fires before the worker controls the page; the lesson waits with `getRegistration()` and `controllerchange` before going offline. (Lecture 25.1)"
+      ],
+      "source": "course/lessons/25-01-service-workers/notes.md"
+    },
+    {
+      "lecture": "25.1",
+      "question": "The offline catalog's service worker fetches `/api/store/products` for the page. You want to mock that worker request. What does the lesson use?",
+      "answers": [
+        "`context.route(...)` and fulfil only when `route.request().serviceWorker()` is set",
+        "`page.route(...)` on the catalog page",
+        "`page.on('request')` and change the request there",
+        "`request.newContext()` with a fake base URL"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Worker requests are reported on the context, and only the worker-owned request is routable with `context.route`. (Lecture 25.1)",
+        "The page's route does not see the request the worker makes; the context does. (Lecture 25.1)",
+        "Events let you observe requests, not change them. (Lecture 25.1)",
+        "An API request context sends its own requests; it does not intercept the browser's. (Lecture 25.1)"
+      ],
+      "source": "course/lessons/25-01-service-workers/notes.md"
+    },
+    {
+      "lecture": "25.2",
+      "question": "To test the \"Orderly helper\" Chrome extension headless, what does the lesson's `fixtures.ts` override `context` with?",
+      "answers": [
+        "`browser.newContext({ extensions: [path] })`",
+        "`chromium.launchPersistentContext('', { channel: 'chromium', args: [...] })` with the two extension arguments",
+        "`firefox.launch({ args: [...] })`",
+        "The normal `context` fixture with `headless: false` only"
+      ],
+      "correct": 1,
+      "explanations": [
+        "There is no `extensions` option on `newContext`; extensions need a persistent context. (Lecture 25.2)",
+        "Correct. Persistent context only, bundled Chromium, `channel: 'chromium'` for headless, and the two `--...-extension` arguments. (Lecture 25.2)",
+        "The lesson tests a Chrome extension in Chromium. (Lecture 25.2)",
+        "A normal context cannot load the extension, headed or not. (Lecture 25.2)"
+      ],
+      "source": "course/lessons/25-02-testing-a-chrome-extension/notes.md"
+    },
+    {
+      "lecture": "25.3",
+      "question": "A setup test signs in with a passkey and must save a state file that lets later tests start signed in and hold the passkey. Which call does the lesson use?",
+      "answers": [
+        "`context.storageState({ path })`, which saves the passkey by default",
+        "`page.localStorage.items()` written to a file",
+        "`context.storageState({ path, indexedDB: true, credentials: true })`",
+        "`context.credentials.install()` at the end of the setup"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Passkeys and IndexedDB are saved only when you ask for them with the options. (Lecture 25.3)",
+        "That holds local storage only, not the cookie, IndexedDB or the passkey. (Lecture 25.3)",
+        "Correct. The saved file had cookies, IndexedDB (database `orderly-device`) and `credentials` with the passkey and its private key. (Lecture 25.3)",
+        "`install()` comes first: it makes the virtual authenticator answer `navigator.credentials.create()` and `.get()`. It does not save anything. (Lecture 25.3)"
+      ],
+      "source": "course/lessons/25-03-passkeys-and-storage-state-extras/notes.md"
+    },
+    {
+      "lecture": "25.4",
+      "question": "In the component test, after picking France in the combobox story, the test sets an error message from the outside and checks the choice is kept. Which call changes the story's props?",
+      "answers": [
+        "`await mount('Combobox/Countries')` a second time",
+        "`await page.reload()`",
+        "`await page.evaluate(() => setProps({ error }))`",
+        "`await component.update({ error: 'Check the country.' })`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Mounting again starts a fresh component and loses the choice. (Lecture 25.4)",
+        "A reload resets the story. (Lecture 25.4)",
+        "There is no such page function; props go through the component handle. (Lecture 25.4)",
+        "Correct. `component.update(props)` re-renders into the same root, so the input still says France and the value is still `FR`. (Lecture 25.4)"
+      ],
+      "source": "course/lessons/25-04-component-testing-with-the-stories-model/notes.md"
+    },
+    {
+      "lecture": "25.5",
+      "question": "You write a plain Node script with the `playwright` package to save a picture of the dashboard. What is true compared with a test?",
+      "answers": [
+        "You close the context and browser yourself, and there are no web-first assertions",
+        "Fixtures like `page` are still provided automatically",
+        "You run it with `npx playwright test`",
+        "It must import from `@playwright/test`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. In library mode you call `context.close()` and `browser.close()` yourself, and web-first assertions belong to the test runner. (Lecture 25.5)",
+        "Fixtures come from the test runner; the script creates its browser, context and page itself. (Lecture 25.5)",
+        "It runs with `node dashboard-picture.mjs`. (Lecture 25.5)",
+        "It imports from `playwright`, which is installed as a dependency of `@playwright/test`. (Lecture 25.5)"
+      ],
+      "source": "course/lessons/25-05-library-mode-playwright-without-the-test-runner/notes.md"
+    },
+    {
+      "lecture": "25.6",
+      "question": "A test with `video: { mode: 'on' }` checks inside the test body that the video file exists. When can it check reliably?",
+      "answers": [
+        "Right after `page.goto`",
+        "After `page.close()`, because the video is only available after the page or context is closed",
+        "Only in `globalTeardown`",
+        "Never; videos are written only to the HTML report"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The video is still being recorded then. (Lecture 25.6)",
+        "Correct. The lesson's first test checks the file after `page.close()`. (Lecture 25.6)",
+        "It can be checked in the test, after the page is closed. (Lecture 25.6)",
+        "The files were written under `test-results/` as `video.webm`. (Lecture 25.6)"
+      ],
+      "source": "course/lessons/25-06-recordings-video-options-and-page-screencast/notes.md"
+    },
+    {
+      "lecture": "25.7",
+      "question": "A desktop app embeds a WebView2. How does Playwright reach it?",
+      "answers": [
+        "With `chromium.launch({ webview2: true })`",
+        "Through a Selenium Grid hub only",
+        "Start the app with a remote debugging port, then `chromium.connectOverCDP()`, then `browser.contexts()[0]` and its first page",
+        "It cannot; Playwright only drives browsers it launched"
+      ],
+      "correct": 2,
+      "explanations": [
+        "There is no such launch option. (Lecture 25.7)",
+        "Selenium Grid is a separate, experimental feature for Chrome or Edge through `SELENIUM_REMOTE_URL`. (Lecture 25.7)",
+        "Correct. The lesson shows the mechanism on any machine: a Chromium started with `--remote-debugging-port`, attached with `connectOverCDP`. A real WebView2 app needs Windows. (Lecture 25.7)",
+        "The lesson attaches to a browser it did not launch. (Lecture 25.7)"
+      ],
+      "source": "course/lessons/25-07-awareness-webview2-and-selenium-grid/notes.md"
+    }
+  ]
+}

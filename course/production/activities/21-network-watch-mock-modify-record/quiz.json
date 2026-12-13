@@ -1,0 +1,150 @@
+{
+  "section": 21,
+  "title": "Section 21 quiz: Network: watch, mock, modify, record",
+  "questions": [
+    {
+      "lecture": "21.1",
+      "question": "On Orderly's broken page an image answers 404 and an API call answers 500. A test listens to `response` and `requestfailed`. Where do those two show up?",
+      "answers": [
+        "As `requestfailed` events, because the status is an error.",
+        "Nowhere: error statuses are dropped by Playwright.",
+        "As `response` events: an HTTP error is still a successful response; only the closed-port call fires `requestfailed`.",
+        "As `console` messages only."
+      ],
+      "correct": 2,
+      "explanations": [
+        "A 404 or 500 is an answer from the server, so the request did not fail at the network level (Lecture 21.1).",
+        "They are reported; the run logged both under `bad` (Lecture 21.1).",
+        "Correct. The 404 and 500 were logged as responses; only \"Call a closed port\" gave `requestfailed` with `net::ERR_CONNECTION_REFUSED` (Lecture 21.1).",
+        "The browser may log them, but the test saw them as network responses (Lecture 21.1)."
+      ],
+      "source": "course/lessons/21-01-watching-the-network-request-and-response-events/notes.md"
+    },
+    {
+      "lecture": "21.2",
+      "question": "A test clicks \"Dashboard\", waits for the sales table, and only then calls `page.waitForResponse('**/api/reports/sales')`. What happens?",
+      "answers": [
+        "It times out: the response came and went before anyone listened. Start the wait before the click.",
+        "It returns the response, because Playwright buffers past responses.",
+        "It returns the next report response a second later.",
+        "It fails with a strict-mode error."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The real run ended with \"Test timeout of 30000ms exceeded.\" while \"waiting for response\". Start `waitForResponse` first, then click, then await the promise (Lecture 21.2).",
+        "`waitForResponse` waits for a future response; it does not look back (Lecture 21.2).",
+        "The report is requested once on load; nothing comes later (Lecture 21.2).",
+        "Strict mode is about locators that match many elements, not about waiting for responses (Lecture 21.2)."
+      ],
+      "source": "course/lessons/21-02-waitforresponse-without-races/notes.md"
+    },
+    {
+      "lecture": "21.3",
+      "question": "\"Open invoice\" opens a new tab. A `page.route` on the first page mocks the invoice, but the tab shows the real invoice. What do you change?",
+      "answers": [
+        "Register the route after the click.",
+        "Use `route.continue()` instead of `route.fulfill()`.",
+        "Add `{ times: 1 }` to the route.",
+        "Use `context.route`, which covers every page of the context, popups included."
+      ],
+      "correct": 3,
+      "explanations": [
+        "Routes must be in place before the request; the issue here is which page the route belongs to (Lecture 21.3).",
+        "`continue` sends the request to the real server, the opposite of a mock (Lecture 21.3).",
+        "The route never sees the tab's request, so a count does not help (Lecture 21.3).",
+        "Correct. `page.route` covers one page; `context.route` covers the whole context, so the tab showed our HTML (Lecture 21.3)."
+      ],
+      "source": "course/lessons/21-03-your-first-mock-page-route-context-route-and-route-fulfill/notes.md"
+    },
+    {
+      "lecture": "21.4",
+      "question": "Two handlers match `**/api/**`. The one registered last aborts the weather call and calls `route.fallback()` for everything else. What happens to the other requests?",
+      "answers": [
+        "They go straight to the network, skipping the first handler.",
+        "They are passed to the earlier handler, which then decides what to do with them.",
+        "They are aborted too.",
+        "They wait until the test ends."
+      ],
+      "correct": 1,
+      "explanations": [
+        "That is what `route.continue()` does; `fallback` gives other matching handlers a turn first (Lecture 21.4).",
+        "Correct. Handlers run in the opposite order of registration, and `route.fallback()` hands the request to the earlier handler, which in the lecture slowed it down (Lecture 21.4).",
+        "Only the weather call is aborted (Lecture 21.4).",
+        "`fallback` passes the request on at once (Lecture 21.4)."
+      ],
+      "source": "course/lessons/21-04-route-continue-route-abort-and-route-fallback/notes.md"
+    },
+    {
+      "lecture": "21.6",
+      "question": "The customers page loads `/api/customers?page=1&pageSize=10&sort=name&order=asc`. Your handler on `**/api/customers` never fires. Which pattern does fire?",
+      "answers": [
+        "`**/api/customers?**`",
+        "`*/api/customers?**`",
+        "`**/api/customers/*`",
+        "`**/api/customer`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. A glob must match the whole URL, query string included; `?` is a literal question mark and `**` matches the rest. It fired once (Lecture 21.6).",
+        "`*` stops at a slash, so this fired 0 times (Lecture 21.6).",
+        "There is no slash after `customers` in this URL (Lecture 21.6).",
+        "The glob must match the entire URL; this matches neither the path nor the query (Lecture 21.6)."
+      ],
+      "source": "course/lessons/21-06-why-did-my-route-not-fire-globs-hidden-headers-and-service-workers/notes.md"
+    },
+    {
+      "lecture": "21.7",
+      "question": "A test replays `rates-only.har` (recorded with the rates call only) for every widget URL with `page.routeFromHAR`. The page also asks for the weather. What happens to that call?",
+      "answers": [
+        "It goes to the real server.",
+        "It is answered with the rates payload.",
+        "It hangs until the test times out.",
+        "It is aborted, so the widget says \"Weather is unavailable.\""
+      ],
+      "correct": 3,
+      "explanations": [
+        "By default a request not found in the HAR is not sent to the network (Lecture 21.7).",
+        "Replay matches URL and method strictly (Lecture 21.7).",
+        "It does not hang; it is aborted at once (Lecture 21.7).",
+        "Correct. `notFound` defaults to aborting unmatched requests; the widget showed \"Weather is unavailable.\" (Lecture 21.7)."
+      ],
+      "source": "course/lessons/21-07-har-record-real-traffic-and-replay-it/notes.md"
+    },
+    {
+      "lecture": "21.8",
+      "question": "You call `page.routeWebSocket('**/api/live/orders', ...)` after `page.goto('/playground/live')`. The mock never sees the page's subscribe message. Why?",
+      "answers": [
+        "WebSocket routes only work in Firefox.",
+        "Only WebSockets created after the call are routed; set the route before `page.goto`.",
+        "`routeWebSocket` needs `ws.connectToServer()` to receive messages.",
+        "The page sends no messages over WebSockets."
+      ],
+      "correct": 1,
+      "explanations": [
+        "The lecture ran it on Chromium (Lecture 21.8).",
+        "Correct. Only WebSockets created after the call are routed, so the lecture sets the route before `page.goto` (Lecture 21.8).",
+        "The first test had no server at all: `ws.onMessage` got the subscribe message and `ws.send` answered (Lecture 21.8).",
+        "The page sends `{\"type\":\"subscribe\",\"channel\":\"orders\"}` (Lecture 21.8)."
+      ],
+      "source": "course/lessons/21-08-websocket-mocking-with-routewebsocket/notes.md"
+    },
+    {
+      "lecture": "21.9",
+      "question": "Which mocking plan matches the line the lecture draws?",
+      "answers": [
+        "Mock every `/api/` call so tests never depend on the server.",
+        "Never mock; always test against real third parties.",
+        "Fake the vendors (rates, weather) and keep Orderly's own API real.",
+        "Mock Orderly's API and call the real vendors."
+      ],
+      "correct": 2,
+      "explanations": [
+        "Mocking Orderly itself would hide the bugs the tests exist to find (Lecture 21.9).",
+        "Best practices say to avoid testing third-party dependencies and to mock them (Lecture 21.9).",
+        "Correct. Fake the vendors, never Orderly itself: the widgets were mocked while the Customers number came from the real API (Lecture 21.9).",
+        "That is backwards: the vendors are what you fake (Lecture 21.9)."
+      ],
+      "source": "course/lessons/21-09-when-to-mock-and-when-not-to/notes.md"
+    }
+  ]
+}

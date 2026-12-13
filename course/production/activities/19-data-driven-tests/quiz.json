@@ -1,0 +1,132 @@
+{
+  "section": 19,
+  "title": "Section 19 quiz: Data-driven tests",
+  "questions": [
+    {
+      "lecture": "19.1",
+      "question": "A file loops over five invalid quantities with `forEach` and creates one test per row. Someone moves the `test.beforeEach(...)` inside the `forEach` callback, before `test(...)`. A counter in the hook is expected to be 1 in each test. What does it show?",
+      "answers": [
+        "1, as before: the hook still runs once per test.",
+        "0: hooks inside a loop are ignored.",
+        "5: five hooks are registered at file level, and each runs before every test.",
+        "An error: hooks cannot be declared inside `forEach`."
+      ],
+      "correct": 2,
+      "explanations": [
+        "Each loop iteration registers its own file-level hook, so the count is no longer 1 (Lecture 19.1).",
+        "They are not ignored; they all run (Lecture 19.1).",
+        "Correct. The real output: \"Expected: 1, Received: 5\". Put `beforeEach` and friends outside the `forEach` most of the time (Lecture 19.1).",
+        "No error is raised; the hooks run five times each test, which is the bug (Lecture 19.1)."
+      ],
+      "source": "course/lessons/19-01-parameterise-with-foreach-and-where-the-hooks-go/notes.md"
+    },
+    {
+      "lecture": "19.1",
+      "question": "In a loop over `['admin', 'manager']`, each iteration needs its own `beforeEach` that signs in as that user. Where does the hook go?",
+      "answers": [
+        "Inside a `test.describe` within the loop, with its own `beforeEach`.",
+        "Outside the loop, with an `if` on the user name.",
+        "In the config, under `use`.",
+        "Directly inside the `forEach` callback, without a describe."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. For hooks that differ per iteration the docs put a `describe()` inside the loop with its own hook; `per-user.spec.ts` does exactly that (Lecture 19.1).",
+        "A hook outside the loop runs for every test and cannot know which row a test belongs to without extra state (Lecture 19.1).",
+        "Moving the variation into the config is a different technique, project parameters (Lecture 19.1).",
+        "Without a describe the hook is registered at file level and runs for every test, as the deliberate failure showed (Lecture 19.1)."
+      ],
+      "source": "course/lessons/19-01-parameterise-with-foreach-and-where-the-hooks-go/notes.md"
+    },
+    {
+      "lecture": "19.2",
+      "question": "`account.spec.ts` has no loop, yet the report shows it three times, under `[admin]`, `[manager]` and `[viewer]`. How does that work?",
+      "answers": [
+        "The spec is copied three times at build time.",
+        "A typed option fixture `role` is set in each project's `use`, and an overridden `page` fixture signs in as that role.",
+        "The test reads `process.env.ROLE` three times.",
+        "`--repeat-each=3` with a different role each repeat."
+      ],
+      "correct": 1,
+      "explanations": [
+        "No copying: the variation lives in the config (Lecture 19.2).",
+        "Correct. `role` is declared with `{ option: true }`, the config uses `defineConfig<TestOptions>` with three projects setting `role`, and the overridden `page` arrives signed in (Lecture 19.2).",
+        "Environment variables are 19.4; this lecture uses project-level options (Lecture 19.2).",
+        "`--repeat-each` repeats the same test with the same options (Lecture 19.2)."
+      ],
+      "source": "course/lessons/19-02-project-level-parameters/notes.md"
+    },
+    {
+      "lecture": "19.3",
+      "question": "`products.spec.ts` reads `products.csv` at the top of the module and calls `test()` in a `for...of` loop. What does `npx playwright test products.spec.ts --list` show?",
+      "answers": [
+        "One test called `products`, because the file is read during the run.",
+        "Nothing until the tests run, because the CSV is read in `beforeAll`.",
+        "An error, because files cannot be read in a spec.",
+        "One test per CSV row, named from the `test_case` column."
+      ],
+      "correct": 3,
+      "explanations": [
+        "The file is read while Playwright collects the tests, so every row is already a test (Lecture 19.3).",
+        "It is read at module level, not in a hook; `--list` showed the five tests before anything ran (Lecture 19.3).",
+        "The runner runs in Node.js, so a spec can read files from disk directly (Lecture 19.3).",
+        "Correct. `--list` printed \"product page: chair\" and the other four, then \"Total: 5 tests in 1 file\" (Lecture 19.3)."
+      ],
+      "source": "course/lessons/19-03-tests-from-a-csv-file/notes.md"
+    },
+    {
+      "lecture": "19.4",
+      "question": "`env-login.spec.ts` reads `ORDERLY_EMAIL` and `ORDERLY_PASSWORD` from `process.env`. How do you pass them on macOS or Linux?",
+      "answers": [
+        "`ORDERLY_EMAIL=manager@orderly.test ORDERLY_PASSWORD=orderly123 npx playwright test env-login.spec.ts`",
+        "`npx playwright test env-login.spec.ts --env ORDERLY_EMAIL=manager@orderly.test`",
+        "Write them into the spec file as constants.",
+        "`$env:ORDERLY_EMAIL=\"manager@orderly.test\"; npx playwright test env-login.spec.ts`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The Bash form puts the variables in front of the command; without them the test skips with a clear reason (Lecture 19.4).",
+        "The lecture passes them as environment variables of the shell, not as a CLI flag (Lecture 19.4).",
+        "The point is to keep secrets out of the source; on a real project they are a CI secret (Lecture 19.4).",
+        "That is the PowerShell form, for Windows (Lecture 19.4)."
+      ],
+      "source": "course/lessons/19-04-environment-driven-data-and-a-first-look-at-test-data-builders/notes.md"
+    },
+    {
+      "lecture": "19.4",
+      "question": "A customer builder uses `const id = 'fixed';` for the name and email. `--repeat-each=2` runs the test twice against the shared demo workspace. What happens?",
+      "answers": [
+        "Both repeats pass, because each repeat gets a fresh workspace.",
+        "The first repeat fails and the second passes.",
+        "Both pass, because the email is trimmed and lower-cased.",
+        "The first repeat passes; the second cannot save because the email already exists."
+      ],
+      "correct": 3,
+      "explanations": [
+        "The tests create customers in the shared demo workspace, where a collision shows at once (Lecture 19.4).",
+        "The first save succeeds; the duplicate comes second (Lecture 19.4).",
+        "Normalising the email does not make two identical emails different (Lecture 19.4).",
+        "Correct. The second repeat failed after 5.2 s waiting for \"Customer fixed\". The builder makes the id unique with `testInfo.testId` plus the time (Lecture 19.4)."
+      ],
+      "source": "course/lessons/19-04-environment-driven-data-and-a-first-look-at-test-data-builders/notes.md"
+    },
+    {
+      "lecture": "19.4",
+      "question": "Why does the builder add the time to `testInfo.testId` instead of using `testId` alone?",
+      "answers": [
+        "`testId` changes on every repeat, so it is not stable.",
+        "`testId` is only available in hooks.",
+        "`testId` is the same in a second run started at the same time against the same Orderly, so two runs could collide.",
+        "Orderly rejects emails without a timestamp."
+      ],
+      "correct": 2,
+      "explanations": [
+        "`testId` alone was enough for repeats inside one run; the problem is a second, parallel run (Lecture 19.4).",
+        "`test.info()` gives the current `TestInfo` inside the test, which is where the builder reads it (Lecture 19.4).",
+        "Correct. Two runs started one second apart in two shells both passed only because of the time suffix (Lecture 19.4).",
+        "Orderly only rejects a duplicate email in the workspace (Lecture 19.4)."
+      ],
+      "source": "course/lessons/19-04-environment-driven-data-and-a-first-look-at-test-data-builders/notes.md"
+    }
+  ]
+}

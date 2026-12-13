@@ -1,0 +1,150 @@
+{
+  "section": 38,
+  "title": "Section 38 quiz: Red builds, finding and fixing failures",
+  "questions": [
+    {
+      "lecture": "38.1",
+      "question": "A test fails with `apiRequestContext.get: connect ECONNREFUSED ::1:4199` before any app code runs. In the triage method, which bucket is it?",
+      "answers": [
+        "App bug",
+        "Test bug",
+        "Environment",
+        "Flaky"
+      ],
+      "correct": 2,
+      "explanations": [
+        "No app code was involved; nothing answered on that port. (Lecture 38.1)",
+        "The test's assertions never ran; the connection was refused first. (Lecture 38.1)",
+        "Correct. Nothing runs on port 4199, so the request fails with connection refused before the app is involved. (Lecture 38.1)",
+        "Flaky means it fails and then passes on a retry; this fails every time. (Lecture 38.1)"
+      ],
+      "source": "course/lessons/38-01-the-triage-method-app-bug-test-bug-flaky-environment/notes.md"
+    },
+    {
+      "lecture": "38.2",
+      "question": "A red CI test read the report badge once with `textContent()` and got \"Report status: Running\". Its trace shows `GET /api/reports/sales` with no response yet. What is the fix the trace points to?",
+      "answers": [
+        "A web-first assertion that retries until the badge says \"Report status: Ready\".",
+        "Add `retries: 3` so a later attempt catches the ready state.",
+        "Turn on `trace: 'on'` for every test.",
+        "Read the badge twice with `textContent()`."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `dashboard.spec.ts` replaces the one-time read with an assertion that retries until the report is ready. (Lecture 38.2)",
+        "Retries hide the cause; the read is still taken too early. (Lecture 38.2)",
+        "The docs call `trace: 'on'` performance heavy, and it does not fix the test. (Lecture 38.2)",
+        "Any one-time read can still come too early; the assertion has to wait. (Lecture 38.2)"
+      ],
+      "source": "course/lessons/38-02-downloading-and-reading-a-ci-trace/notes.md"
+    },
+    {
+      "lecture": "38.3",
+      "question": "Three tests failed. Before fixing them, you also renamed one test's title. Then you run `--last-failed`. How many tests run, and why?",
+      "answers": [
+        "Three, because `--last-failed` matches failed tests by file name.",
+        "Two, because the last-run file stores test ids and the renamed test counts as a different test.",
+        "All tests in the project, because the titles changed.",
+        "None, because the last-run file is deleted after every run."
+      ],
+      "correct": 1,
+      "explanations": [
+        "The last-run file holds test ids, not file names. (Lecture 38.3)",
+        "Correct. This trap happened while making the lesson: after a title change `--last-failed` ran only 2 tests. Change the code, not the title. (Lecture 38.3)",
+        "`--last-failed` only runs tests whose ids are in the file. (Lecture 38.3)",
+        "The file stays at `<outputDir>/.last-run.json` until the next run writes it. (Lecture 38.3)"
+      ],
+      "source": "course/lessons/38-03-run-less-learn-sooner-last-failed-and-only-changed/notes.md"
+    },
+    {
+      "lecture": "38.3",
+      "question": "The pull-request workflow runs `--only-changed=origin/$GITHUB_BASE_REF` first. Why does it run the full suite afterwards?",
+      "answers": [
+        "Because `--only-changed` only works on the main branch.",
+        "Because `--only-changed` cannot read Git history.",
+        "Because the full suite is needed to write the last-run file.",
+        "Because the docs call `--only-changed` a heuristic that might miss tests."
+      ],
+      "correct": 3,
+      "explanations": [
+        "It compares against any ref, here the pull request's base branch. (Lecture 38.3)",
+        "It needs Git history, which is why the checkout uses `fetch-depth: 0`. (Lecture 38.3)",
+        "Every run writes the last-run file; that is not the reason. (Lecture 38.3)",
+        "Correct. Changed tests run first for fast feedback, then everything, because the heuristic can miss tests. (Lecture 38.3)"
+      ],
+      "source": "course/lessons/38-03-run-less-learn-sooner-last-failed-and-only-changed/notes.md"
+    },
+    {
+      "lecture": "38.4",
+      "question": "`policy.config.ts` sets `retries: [{ count: 1 }, { count: 3, condition: /Target crashed|worker process exited unexpectedly/ }]`. An ordinary assertion fails. How many retries does that test get?",
+      "answers": [
+        "One, because only the first entry applies to an assertion failure.",
+        "Three, because the largest count always wins.",
+        "Four, because the counts add up.",
+        "None, because a condition is set."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The condition matches only crashes. The largest `count` among the entries that apply is used, and for an assertion failure only `{ count: 1 }` applies. The real run gave one retry. (Lecture 38.4)",
+        "The largest count among the entries that apply; the crash entry does not apply here. (Lecture 38.4)",
+        "Counts are not added. (Lecture 38.4)",
+        "The first entry has no condition, so it applies to every failure. (Lecture 38.4)"
+      ],
+      "source": "course/lessons/38-04-a-flaky-test-policy-fail-on-flaky-tests-quarantine-tags-conditional-retries/notes.md"
+    },
+    {
+      "lecture": "38.8",
+      "question": "Two tests run at once and both create the same customer in the shared demo workspace. One gets 409. The config has `retries: 1`. What happens on the retry?",
+      "answers": [
+        "It passes, because the other test has finished.",
+        "It is skipped automatically.",
+        "It gets 409 again, because the customer still exists; a retry is not a fix for shared data.",
+        "Playwright deletes the customer before retrying."
+      ],
+      "correct": 2,
+      "explanations": [
+        "The record the other test created is still there. (Lecture 38.8)",
+        "Retries do not skip tests. (Lecture 38.8)",
+        "Correct. The real run failed on the retry with the same 409; the fix is a fresh workspace per test. (Lecture 38.8)",
+        "Playwright does not clean your data; that is the test's job. (Lecture 38.8)"
+      ],
+      "source": "course/lessons/38-08-lab-fix-four-red-runs-end-to-end/notes.md"
+    },
+    {
+      "lecture": "38.6",
+      "question": "A test formats its expected due date with `toLocaleDateString()` and passes with `TZ=Asia/Kolkata` but fails with `TZ=America/New_York`. Someone adds `timezoneId: 'UTC'` to `use`. Why does that not fix it?",
+      "answers": [
+        "`timezoneId` only works in Firefox.",
+        "`timezoneId` changes the browser only; the test process follows `TZ`, so the fix belongs in the test's own date code.",
+        "`timezoneId` must be set on the command line instead.",
+        "Orderly ignores the browser's time zone, so the test cannot be fixed."
+      ],
+      "correct": 1,
+      "explanations": [
+        "The lecture runs Chromium; the reason is where the date is formatted. (Lecture 38.6)",
+        "Correct. The expected date is computed in Node, which uses `TZ`. The fix formats it with `timeZone: 'UTC'`, as Orderly shows dates in UTC. (Lecture 38.6)",
+        "It is a `use` option; the problem is that it does not reach the test process. (Lecture 38.6)",
+        "It can be fixed: format the expected date in UTC, like the app. (Lecture 38.6)"
+      ],
+      "source": "course/lessons/38-06-passes-locally-fails-in-ci-2-viewport-fonts-time-zone/notes.md"
+    },
+    {
+      "lecture": "38.7",
+      "question": "A screenshot test has only `product-cards-chromium-darwin.png` committed. What happens when it runs on a Linux runner?",
+      "answers": [
+        "It uses the darwin file and passes if the pixels are close.",
+        "It converts the darwin file to Linux automatically.",
+        "It skips the comparison on Linux.",
+        "It looks for `product-cards-chromium-linux.png`, finds none and fails, writing the actual image."
+      ],
+      "correct": 3,
+      "explanations": [
+        "Snapshot names carry the platform, so a Mac file is never used on Linux. (Lecture 38.7)",
+        "There is no conversion; baselines are made in the same environment, here the pinned Docker image. (Lecture 38.7)",
+        "A missing baseline is a failure, not a skip. (Lecture 38.7)",
+        "Correct. The baseline file name includes the platform; the lecture makes the Linux baseline inside `mcr.microsoft.com/playwright:v1.66.0-noble`. (Lecture 38.7)"
+      ],
+      "source": "course/lessons/38-07-visual-baselines-in-ci-via-docker/notes.md"
+    }
+  ]
+}

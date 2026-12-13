@@ -1,0 +1,150 @@
+{
+  "section": 41,
+  "title": "Section 41 quiz: Allure reports",
+  "questions": [
+    {
+      "lecture": "41.1",
+      "question": "Every Allure setup in this section has two parts. What are they?",
+      "answers": [
+        "The `allure-playwright` reporter, which writes result files to `allure-results/`, and the Allure report tool, which turns them into a report.",
+        "A Java server and a browser extension.",
+        "The HTML reporter and the JSON reporter.",
+        "The `allure-results/` folder and the `playwright-report/` folder, which Allure merges."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Part one is the reporter in the Playwright config; part two is the report tool, here Allure 3 from npm with its `allurerc.mjs`. (Lecture 41.1)",
+        "Allure 2 is a Java command-line tool, and Allure 3 is an npm package; neither is a server plus extension. (Lecture 41.1)",
+        "Those are Playwright's own reporters, not Allure. (Lecture 41.1)",
+        "Allure reads its own result files; it does not merge the HTML report. (Lecture 41.1)"
+      ],
+      "source": "course/lessons/41-01-allure-report-2-and-allure-report-3/notes.md"
+    },
+    {
+      "lecture": "41.2",
+      "question": "You run the tests twice in a row with `allure-playwright` and then run `npx allure generate allure-results`. What goes wrong if you skip a cleanup step?",
+      "answers": [
+        "Nothing; each run replaces `allure-results/`.",
+        "The second run fails because the folder exists.",
+        "`allure-playwright` never empties `allure-results/`, so the second run's results are added to the first run's.",
+        "`generate` refuses to run with more than one result file."
+      ],
+      "correct": 2,
+      "explanations": [
+        "It does not replace the folder. (Lecture 41.2)",
+        "The run works; the folder just keeps growing. (Lecture 41.2)",
+        "Correct. Delete `allure-results/` before a fresh run; lecture 41.4 does it with `rm -rf allure-results`. (Lecture 41.2)",
+        "One result file per test is normal; `generate` reads them all. (Lecture 41.2)"
+      ],
+      "source": "course/lessons/41-02-setting-up-allure-playwright/notes.md"
+    },
+    {
+      "lecture": "41.2",
+      "question": "A teammate's `npx allure generate` fails on an older Node. Which Node version does the Allure 3 tool need?",
+      "answers": [
+        "Any Node 18 or newer.",
+        "Node 22.18 or newer.",
+        "Java 17, not Node.",
+        "Exactly Node 26."
+      ],
+      "correct": 1,
+      "explanations": [
+        "That is too old for the `allure` tool. (Lecture 41.2)",
+        "Correct. The `allure` tool (3.34.1 in this repository) needs Node 22.18 or newer; the 41.1 check test fails otherwise. (Lecture 41.2)",
+        "Java is what Allure 2 needs; Allure 3 is an npm package. (Lecture 41.1)",
+        "22.18 or newer is enough; the run used Node 22.23.5. (Lecture 41.2)"
+      ],
+      "source": "course/lessons/41-02-setting-up-allure-playwright/notes.md"
+    },
+    {
+      "lecture": "41.3",
+      "question": "A test title contains `@allure.label.owner:Orders_team`. What does the real report show besides the owner label?",
+      "answers": [
+        "Nothing else; Playwright ignores the text.",
+        "An error, because `@` is not allowed in titles.",
+        "A new suite named after the owner.",
+        "The title text also becomes a tag `allure.label.owner:Orders_team`, because Playwright reads the `@...` word in the title as a tag."
+      ],
+      "correct": 3,
+      "explanations": [
+        "Playwright reads `@` words in titles as tags. (Lecture 41.3)",
+        "The run passed; titles may contain `@` words. (Lecture 41.3)",
+        "It adds a label and a tag, not a suite. (Lecture 41.3)",
+        "Correct. The owner label even appeared twice (`Orders_team Orders_team`) in the real report. (Lecture 41.3)"
+      ],
+      "source": "course/lessons/41-03-steps-labels-and-attachments/notes.md"
+    },
+    {
+      "lecture": "41.3",
+      "question": "The test page in Allure is crowded with automatic hook and fixture steps. Which reporter option leaves only your named steps?",
+      "answers": [
+        "`detail: false` on `allure-playwright`",
+        "`trace: 'off'` in `use`",
+        "`onlyFailures: true` on `allure-playwright`",
+        "`resultsDir: 'steps'`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `detail: false` hides the automatic hook and fixture steps. (Lecture 41.3)",
+        "Traces are a separate feature; steps stay. (Lecture 41.3)",
+        "That option filters tests by outcome in Playwright's own reporters, not steps. (Lecture 41.3)",
+        "`resultsDir` only says where the result files go. (Lecture 41.2)"
+      ],
+      "source": "course/lessons/41-03-steps-labels-and-attachments/notes.md"
+    },
+    {
+      "lecture": "41.4",
+      "question": "How does Allure 3 keep history between runs in lecture 41.4?",
+      "answers": [
+        "It copies `allure-report/history` into `allure-results/history` before each generate.",
+        "It reads old runs from the Playwright HTML report.",
+        "Each `generate` reads one JSONL file at `historyPath` and, with `appendHistory` (default `true`), appends the current run.",
+        "History needs a database server."
+      ],
+      "correct": 2,
+      "explanations": [
+        "That is how Allure 2 does it, keeping up to 20 runs. (Lecture 41.4)",
+        "Allure does not read the HTML report. (Lecture 41.4)",
+        "Correct. Three runs gave a 3-line `history.jsonl` and three bars in \"Status dynamics\". (Lecture 41.4)",
+        "It is one file next to the config. (Lecture 41.4)"
+      ],
+      "source": "course/lessons/41-04-history-and-trends-and-their-limits/notes.md"
+    },
+    {
+      "lecture": "41.5",
+      "question": "Allure's official Allure 3 GitHub Pages recipe does not carry history between runs. How does `allure-pages.yml` keep it?",
+      "answers": [
+        "It caches `allure-results/` with `actions/cache`.",
+        "It turns on `appendHistory: false`.",
+        "It uploads `history.jsonl` to Slack.",
+        "It restores `history.jsonl` from the `gh-pages` branch (with `continue-on-error`, for the first run), generates, then copies `history.jsonl` into the published report."
+      ],
+      "correct": 3,
+      "explanations": [
+        "No cache is used; the history file lives on the `gh-pages` branch. (Lecture 41.5)",
+        "That would stop history from growing. (Lecture 41.5)",
+        "Slack is not involved. (Lecture 41.5)",
+        "Correct. The first run's restore failed as expected (`couldn't find remote ref gh-pages`); after three runs the branch's `history.jsonl` had 3 lines. (Lecture 41.5)"
+      ],
+      "source": "course/lessons/41-05-publishing-allure-to-github-pages-from-actions/notes.md"
+    },
+    {
+      "lecture": "41.6",
+      "question": "`allurerc.mjs` has a categories rule named \"Wrong number on screen\" with `statuses: ['failed']` and `message: /toContainText/`. A test fails on `expect(...).toContainText('17')`. Where do you find it?",
+      "answers": [
+        "Only in the Playwright HTML report.",
+        "In the Categories tab under \"Wrong number on screen\".",
+        "Under \"Broken tests\".",
+        "Nowhere; categories only work in Allure 2."
+      ],
+      "correct": 1,
+      "explanations": [
+        "The same run also wrote an Allure report. (Lecture 41.6)",
+        "Correct. The real report showed \"Wrong number on screen\" (1) in the Categories tab. (Lecture 41.6)",
+        "That rule matches the `broken` status; this test failed an assertion. (Lecture 41.6)",
+        "Categories exist in Allure 3 as `categories.rules`. (Lecture 41.6)"
+      ],
+      "source": "course/lessons/41-06-environment-categories-and-allure-versus-the-html-report/notes.md"
+    }
+  ]
+}

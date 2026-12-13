@@ -1,0 +1,132 @@
+{
+  "section": 5,
+  "title": "Section 5 quiz: Meet Orderly, the app we test",
+  "questions": [
+    {
+      "lecture": "5.1",
+      "question": "A test signs in as the viewer of a fresh workspace and saves a new customer on `/customers/new`. What does the page show?",
+      "answers": [
+        "\"Customer saved\"",
+        "The alert \"You do not have permission to do that.\" (the API answered 403)",
+        "A blank page",
+        "The sign-in page"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Only manager and admin can create customers. (Lecture 5.1)",
+        "Correct. The viewer reads only; the save answered 403 and the form showed that alert. (Lecture 5.1)",
+        "The form stays on screen and shows an alert. (Lecture 5.1)",
+        "The viewer is signed in; the action is refused, not the session. (Lecture 5.1)"
+      ],
+      "source": "course/lessons/05-01-a-tour-of-orderly-and-its-roles/notes.md"
+    },
+    {
+      "lecture": "5.1",
+      "question": "A manager tries `DELETE /api/customers/cus_060` through `page.request`. What comes back, and why `cus_060`?",
+      "answers": [
+        "200, managers can delete",
+        "409, because cus_060 has open orders",
+        "403, the role does not allow deleting; cus_060 has no open orders, so the 403 is about the role",
+        "401, the manager is not signed in"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Only the admin can delete customers. (Lecture 5.1)",
+        "`cus_060` has no open orders; that is why it was chosen. (Lecture 5.1)",
+        "Correct. Manager can create and edit but not delete. Picking a customer with no open orders makes the 403 about the role. (Lecture 5.1)",
+        "The manager is signed in; the request carries the session cookie. (Lecture 5.1)"
+      ],
+      "source": "course/lessons/05-01-a-tour-of-orderly-and-its-roles/notes.md"
+    },
+    {
+      "lecture": "5.1",
+      "question": "You sign in as viewer, manager and admin in turn. Does the back office look different for each role?",
+      "answers": [
+        "No. The UI looks the same (the \"New customer\" link shows for the viewer too); the role shows in the Account menu and when an action is refused",
+        "Yes, the viewer sees no Customers page at all",
+        "Yes, each role has its own colour theme",
+        "No, and the API allows everything to everyone"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The Account menu says \"Role: viewer\" and so on, and the difference shows when an action is refused. (Lecture 5.1)",
+        "The viewer can read the customers page. (Lecture 5.1)",
+        "The notes record no per-role theme; the role shows in the Account menu. (Lecture 5.1)",
+        "The API refuses actions the role does not allow, with 403. (Lecture 5.1)"
+      ],
+      "source": "course/lessons/05-01-a-tour-of-orderly-and-its-roles/notes.md"
+    },
+    {
+      "lecture": "5.2",
+      "question": "A test signs up a new workspace, deletes one customer (59 left), then calls `POST /api/test/reset`. What does the customers page show after a reload?",
+      "answers": [
+        "59 customers, the reset only clears the cache",
+        "No customers at all",
+        "All 60 customers again: the workspace is back to the exact seed",
+        "An error, reset is admin-only"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The reset puts the caller's workspace back to the exact seed. (Lecture 5.2)",
+        "It restores the seed, it does not empty it. (Lecture 5.2)",
+        "Correct. \"Put the caller's workspace back to the exact seed\": the test sees \"of 60 customers\" again. (Lecture 5.2)",
+        "`POST /api/test/reset` is allowed for any role. (Lecture 5.2)"
+      ],
+      "source": "course/lessons/05-02-your-own-workspace-the-reset-and-the-rest-api-with-its-openapi-page/notes.md"
+    },
+    {
+      "lecture": "5.2",
+      "question": "The workspace test calls the API with `page.request.delete(...)` and never sets an `Authorization` header. How is it signed in?",
+      "answers": [
+        "It is not; the API is open",
+        "`page.request` sends the page's session cookie along",
+        "Playwright adds a bearer token automatically",
+        "The test API ignores sign-in"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Without a session or token the API answers 401 (Section 2). (Lecture 5.2)",
+        "Correct. `page.request` shares the page's cookies, so the session from sign-up goes along. API clients can send the login token as a bearer token instead. (Lecture 5.2)",
+        "No token is added by Playwright; the cookie does the work. (Lecture 5.2)",
+        "The test API still knows whose workspace it is from the session. (Lecture 5.2)"
+      ],
+      "source": "course/lessons/05-02-your-own-workspace-the-reset-and-the-rest-api-with-its-openapi-page/notes.md"
+    },
+    {
+      "lecture": "5.3",
+      "question": "A test sends `GET /api/health` with the header `x-orderly-fail: 503`, then `GET /login` with the same header. What happens?",
+      "answers": [
+        "Both answer 503",
+        "Both answer 200",
+        "`/api/health` answers 200 and `/login` 503",
+        "`/api/health` answers 503 with error code `forced_failure`; `/login` still answers 200, because only `/api` listens to the switches"
+      ],
+      "correct": 3,
+      "explanations": [
+        "`/login` is not under `/api`, so it ignores the header. (Lecture 5.3)",
+        "The header forces the API call to fail. (Lecture 5.3)",
+        "It is the other way round. (Lecture 5.3)",
+        "Correct. Only `/api` listens: 503 and `forced_failure` for the health call, 200 for `/login`. (Lecture 5.3)"
+      ],
+      "source": "course/lessons/05-03-built-to-teach-the-buggy-build-delay-and-fault-switches/notes.md"
+    },
+    {
+      "lecture": "5.3",
+      "question": "How does the lecture make the web app's own calls fail, so the customers page shows \"Customers failed to load\"?",
+      "answers": [
+        "It sets `localStorage` key `orderly.fail` to `500` with `page.addInitScript`, then removes it and presses \"Try again\"",
+        "It stops the Orderly server",
+        "It deletes all customers",
+        "It uses the buggy build"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The web app forwards the switch from localStorage; removing the key and pressing \"Try again\" brings the data back. (Lecture 5.3)",
+        "The server keeps running; the switch makes one kind of call fail. (Lecture 5.3)",
+        "No data is changed; the switch fakes a failure. (Lecture 5.3)",
+        "The notes for this lecture say the buggy build half is not ready; the delay and fault switches are what is tested. (Lecture 5.3)"
+      ],
+      "source": "course/lessons/05-03-built-to-teach-the-buggy-build-delay-and-fault-switches/notes.md"
+    }
+  ]
+}

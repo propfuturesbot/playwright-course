@@ -1,0 +1,150 @@
+{
+  "section": 2,
+  "title": "Section 2 quiz: Web and test automation from zero",
+  "questions": [
+    {
+      "lecture": "2.1",
+      "question": "A test fetches the HTML that Orderly's server sends for `/customers` with `page.request.get('/customers')`. Does that HTML contain the row \"Avery Abbot\"?",
+      "answers": [
+        "Yes, every row is in the HTML source",
+        "No. The body is only `<div id=\"root\"></div>`; the app's JavaScript asks `/api/customers` for the list after the page loads",
+        "Only the first ten rows are in the source",
+        "Yes, but CSS hides it until the page loads"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The real run printed the body: only `<div id=\"root\"></div>`. The test expects the source not to contain \"Avery Abbot\". (Lecture 2.1)",
+        "Correct. The rows come from `GET /api/customers` after the page loads; the test waits for that response (status 200) and then sees the row. (Lecture 2.1)",
+        "No row is in the source at all; all rows are added by JavaScript. (Lecture 2.1)",
+        "The rows are not hidden, they are not there yet. JavaScript adds them from the API answer. (Lecture 2.1)"
+      ],
+      "source": "course/lessons/02-01-how-a-browser-turns-html-css-and-javascript-into-a-page/notes.md"
+    },
+    {
+      "lecture": "2.1",
+      "question": "On `/playground/locators` the \"Hidden duplicates\" exercise has two \"Apply coupon\" buttons in the DOM, one inside a parent with `display: none`. What do `toHaveCount` and `filter({ visible: true })` report?",
+      "answers": [
+        "2 in the DOM, 1 visible",
+        "1 in the DOM, 1 visible",
+        "2 in the DOM, 2 visible",
+        "0, because hidden elements are not in the DOM"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The test counts 2 in the DOM, 1 with `filter({ visible: true })`, and the hidden one's parent has computed `display` `none`. (Lecture 2.1)",
+        "The hidden copy is still in the DOM. CSS only stops it from being drawn. (Lecture 2.1)",
+        "One copy sits in a `display: none` container, so only one is visible. (Lecture 2.1)",
+        "An element can be in the DOM and still not be drawn. That is the point of the second test. (Lecture 2.1)"
+      ],
+      "source": "course/lessons/02-01-how-a-browser-turns-html-css-and-javascript-into-a-page/notes.md"
+    },
+    {
+      "lecture": "2.2",
+      "question": "On Orderly's customers page, \"New customer\" looks like a button. What does `page.getByRole('button', { name: 'New customer' })` find?",
+      "answers": [
+        "The New customer button",
+        "Nothing: its role in the accessibility tree is link, so the test asks for `getByRole('link', { name: 'New customer' })`",
+        "Two elements, a button and a link",
+        "The Export CSV button"
+      ],
+      "correct": 1,
+      "explanations": [
+        "It looks like a button, but the accessibility tree shows `link \"New customer\"`. (Lecture 2.2)",
+        "Correct. The button locator has count 0; the link locator clicks it and lands on `/customers/new`. (Lecture 2.2)",
+        "There is only one element, and its role is link. (Lecture 2.2)",
+        "The name must match. \"Export CSV\" is a different button. (Lecture 2.2)"
+      ],
+      "source": "course/lessons/02-02-the-accessibility-tree-and-why-playwright-locators-lean-on-it/notes.md"
+    },
+    {
+      "lecture": "2.2",
+      "question": "The lesson also finds \"New customer\" with the CSS path `main .page-header .page-actions > :nth-child(2)`. It works today. Why does the lecture still prefer the role and name?",
+      "answers": [
+        "CSS paths are slower",
+        "CSS is not allowed in Playwright",
+        "A redesign that moves the element breaks the path, but not the role and name",
+        "The CSS path finds the wrong element today"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Speed is not the argument made. The argument is what survives a change. (Lecture 2.2)",
+        "Playwright accepts CSS; the test uses it. It is just fragile. (Lecture 2.2)",
+        "Correct. The comment in the test says it: a redesign that moves it breaks this path, not the role and name. (Lecture 2.2)",
+        "Today it finds the right element (`toHaveText('New customer')` passes). The problem is tomorrow. (Lecture 2.2)"
+      ],
+      "source": "course/lessons/02-02-the-accessibility-tree-and-why-playwright-locators-lean-on-it/notes.md"
+    },
+    {
+      "lecture": "2.3",
+      "question": "Through the `request` fixture, a test sends `POST /api/customers` with an empty JSON body and a valid bearer token, then `GET /api/customers` with no `Authorization` header at all. Which status codes come back?",
+      "answers": [
+        "201, then 200",
+        "500, then 404",
+        "400, then 403",
+        "422 Unprocessable Entity, then 401 Unauthorized"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The empty body is rejected, and the missing token is too. (Lecture 2.3)",
+        "Neither is a server error or a missing page. Both are the client's mistake: 4xx. (Lecture 2.3)",
+        "The real answers were different 4xx codes. (Lecture 2.3)",
+        "Correct. The empty POST got 422 with \"Name is required.\" and \"Email is required.\"; the GET without the header got 401. (Lecture 2.3)"
+      ],
+      "source": "course/lessons/02-03-http-basics-requests-responses-status-codes-and-headers/notes.md"
+    },
+    {
+      "lecture": "2.4",
+      "question": "The rule \"quantity must be at least 1\" on an Orderly order: at which level does the lecture test that rule itself, and why?",
+      "answers": [
+        "At the API level: `POST /api/orders` with quantity 0 answers 422. No page, many cases, quick",
+        "End to end only, because only a full journey is real",
+        "In the UI test, by pressing Increase",
+        "It cannot be tested, it is server code"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The API test is \"the rule itself. No page, many cases, quick\": 0 gives 422, 1 gives 201. (Lecture 2.4)",
+        "The end-to-end test is one whole journey (sign in, order, invoice). Checking every rule that way is slow. (Lecture 2.4)",
+        "The UI test checks what a person sees on the form: Increase makes it 2 and $9.00. (Lecture 2.4)",
+        "The API test checks the server's rule directly with `request.post`. (Lecture 2.4)"
+      ],
+      "source": "course/lessons/02-04-ui-api-and-end-to-end-tests-and-the-test-pyramid/notes.md"
+    },
+    {
+      "lecture": "2.5",
+      "question": "The sign-in test in lecture 2.5 has no `launch()` and no `close()`. Who opens and cleans up the browser?",
+      "answers": [
+        "Nobody, the browser stays open",
+        "The Playwright Test runner: it hands the test a `page` in a fresh browser context and cleans up after",
+        "The test must call `browser.close()` in a hook",
+        "Orderly opens the browser"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The runner cleans up; a test never leaves a browser behind. (Lecture 2.5)",
+        "Correct. \"The runner hands us a page in a fresh browser context. No launch, no close.\" A standalone Library script would launch and close its own browser. (Lecture 2.5)",
+        "That is what a Library script does. Playwright Test does it for you. (Lecture 2.5)",
+        "Orderly is the app under test; it does not drive browsers. (Lecture 2.5)"
+      ],
+      "source": "course/lessons/02-05-what-playwright-is-playwright-test-playwright-library-and-the-browsers/notes.md"
+    },
+    {
+      "lecture": "2.6",
+      "question": "\"Confirm booking\" on `/playground/waiting` is disabled for the first 3 seconds. The test checks `toBeDisabled()` and then calls `confirm.click()` with no sleep. What happens?",
+      "answers": [
+        "The click fails at once because the button is disabled",
+        "The click happens on the disabled button and nothing changes",
+        "The click waits on its own until the button is enabled, then the assertion waits for \"Booking confirmed\"",
+        "The test must add `waitForTimeout(3000)` first"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Playwright does not fail at once; it waits for the button to be ready. (Lecture 2.6)",
+        "Before clicking, Playwright waits for the element to be enabled, among other checks. (Lecture 2.6)",
+        "Correct. No sleep and no wait call: the click waits by itself, and the web-first assertion waits too. (Lecture 2.6)",
+        "No sleep is needed; the test passes without one. (Lecture 2.6)"
+      ],
+      "source": "course/lessons/02-06-how-playwright-s-approach-differs-from-selenium-and-cypress/notes.md"
+    }
+  ]
+}

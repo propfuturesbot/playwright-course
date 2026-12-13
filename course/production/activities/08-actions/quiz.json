@@ -1,0 +1,150 @@
+{
+  "section": 8,
+  "title": "Section 8 quiz: Actions",
+  "questions": [
+    {
+      "lecture": "8.3",
+      "question": "The \"Cheese\" checkbox is already ticked. A test runs this:\n`await cheese.click();`\n`await expect(cheese).toBeChecked();`\nWhat happens?",
+      "answers": [
+        "It passes, because `click()` on a ticked box leaves it ticked.",
+        "It fails with \"Received: unchecked\", because `click()` toggles the box and so clears it.",
+        "It fails with a strict mode violation, because there are four topping checkboxes.",
+        "It passes, because `toBeChecked()` retries until the box is ticked again."
+      ],
+      "correct": 1,
+      "explanations": [
+        "That is what `check()` does: \"If the element is already checked, this method returns immediately\". `click()` simply clicks. (Lecture 8.3)",
+        "Correct. A click toggles. The lesson's real run of this edit failed with `Expected: checked`, `Received: unchecked`. Use `check()` to state the result you want. (Lecture 8.3)",
+        "`getByRole('checkbox', { name: 'Cheese' })` matches one element, so there is no strictness problem. (Lecture 8.3)",
+        "The assertion does retry, but nothing ticks the box again, so it fails after its 5 second timeout. (Lecture 8.3)"
+      ],
+      "source": "course/lessons/08-03-checkboxes-radios-and-setchecked/notes.md"
+    },
+    {
+      "lecture": "8.2",
+      "question": "The Playground \"Card number\" field builds its value from key presses and ignores a value set in one step. Which line fills it so that it shows \"4242 4242 4242 4242\"?",
+      "answers": [
+        "`await card.fill('4242424242424242');`",
+        "`await card.press('4242424242424242');`",
+        "`await card.type('4242424242424242');`",
+        "`await card.pressSequentially('4242424242424242', { delay: 50 });`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "This is the lesson's deliberate failure: after `fill()` the field still had the value `\"\"`. (Lecture 8.2)",
+        "`press()` sends a single key or a shortcut such as `'Control+K'`, not a whole string of digits. (Lecture 8.2)",
+        "`locator.type()` is in the Deprecated section of the Locator API page. It is named in the lecture and never used. (Lecture 8.2)",
+        "Correct. `pressSequentially()` presses the keys one by one; `delay` is the time between key presses in milliseconds. (Lecture 8.2)"
+      ],
+      "source": "course/lessons/08-02-typing-fill-presssequentially-press-and-shortcuts/notes.md"
+    },
+    {
+      "lecture": "8.4",
+      "question": "The customers page \"Country\" filter is an `input` with `role=\"combobox\"`, not a `<select>`. How do you pick \"Germany\" in a test?",
+      "answers": [
+        "Click the combobox, then click `page.getByRole('option', { name: 'Germany' })`, as a user would.",
+        "`await page.getByRole('combobox', { name: 'Country' }).selectOption('Germany');`",
+        "`await page.getByRole('combobox', { name: 'Country' }).selectOption({ label: 'Germany' });`",
+        "`await page.getByRole('combobox', { name: 'Country' }).check();`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. A custom combobox is driven like a user: open it, then click the option by role. The lesson's test then sees \"Showing 1 to 8 of 8 customers\". (Lecture 8.4)",
+        "This is the lesson's deliberate failure: it fails at once with \"Element is not a <select> element\". (Lecture 8.4)",
+        "Picking by label is a `selectOption` form for native selects. On this input it throws the same \"not a <select> element\" error. (Lecture 8.4)",
+        "`check()` is for checkboxes, radios and switches, not for comboboxes. (Lectures 8.3 and 8.4)"
+      ],
+      "source": "course/lessons/08-04-selectoption-and-custom-comboboxes/notes.md"
+    },
+    {
+      "lecture": "8.7",
+      "question": "You want to upload a file through the operating system's file chooser. In which order do the steps go?",
+      "answers": [
+        "Click the upload control, then `await page.waitForEvent('filechooser')`, then `chooser.setFiles(path)`.",
+        "`await page.waitForEvent('filechooser')`, then click the upload control, then `chooser.setFiles(path)`.",
+        "Start `page.waitForEvent('filechooser')` without `await`, click, then await the promise and call `chooser.setFiles(path)`.",
+        "Call `chooser.setFiles(path)` first, then click the control so the chooser picks the file up."
+      ],
+      "correct": 2,
+      "explanations": [
+        "Starting to wait after the click can miss the event. The lesson starts waiting first. (Lecture 8.7)",
+        "Awaiting first means the test waits for an event that only the next line, the click, would cause. (Lecture 8.7)",
+        "Correct. \"Start waiting first, then click, then await\", as in the lesson's spec. (Lecture 8.7)",
+        "There is no chooser object before the event has fired. (Lecture 8.7)"
+      ],
+      "source": "course/lessons/08-07-file-upload-setinputfiles-and-the-file-chooser/notes.md"
+    },
+    {
+      "lecture": "8.9",
+      "question": "\"Send report\" is covered by a \"Loading...\" overlay for 2 seconds. A teammate writes `click({ force: true })` on it. What happens in Orderly?",
+      "answers": [
+        "The click waits for the overlay to go, as a plain click does, and the test passes.",
+        "The forced click does not wait for the overlay, lands on it, and \"Report sent\" never appears, so the test fails.",
+        "Playwright refuses the option and throws \"force is not supported on buttons\".",
+        "The test passes in about 150 ms, because force sends the click event straight to the button."
+      ],
+      "correct": 1,
+      "explanations": [
+        "That is the plain `click()`, which waits until the button would really receive the click. `force` turns that check off. (Lecture 8.9)",
+        "Correct. `force` \"disables non-essential checks, e.g. the receives-events check\". The real run failed on `getByText('Report sent')`: element(s) not found. (Lecture 8.9)",
+        "`force` is a real click option; no such error exists. (Lecture 8.9)",
+        "That describes `dispatchEvent('click')`, which passed in 158 ms while the overlay was still on top: green, but no user could have done it. (Lecture 8.9)"
+      ],
+      "source": "course/lessons/08-09-focus-blur-dispatchevent-and-the-force-option/notes.md"
+    },
+    {
+      "lecture": "8.6",
+      "question": "In the manual drag on the \"Priorities\" list, the test calls `target.hover()` twice between `page.mouse.down()` and `page.mouse.up()`. Why twice?",
+      "answers": [
+        "The docs advise at least two mouse moves for pages that rely on the `dragover` event.",
+        "The first `hover()` only scrolls the target into view; the second one moves the mouse.",
+        "`hover()` has a 50% chance of missing a moving element, so the second call is a retry.",
+        "Two moves are needed because `dragTo()` always fails on lists built with pointer events."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The Actions guide says pages relying on `dragover` need at least two mouse moves; the spec's comment says \"Two moves over the target, as the docs advise.\" (Lecture 8.6)",
+        "`hover()` scrolls and moves in one call; the lesson gives no such split. (Lecture 8.6)",
+        "There is no such chance; `hover()` waits for Visible, Stable and Receives Events. (Lectures 8.5 and 8.6)",
+        "The notes say the opposite: `dragTo()` also passed on the Priorities list, so the lecture must not claim it fails there. (Lecture 8.6)"
+      ],
+      "source": "course/lessons/08-06-drag-and-drop-dragto-manual-mouse-and-locator-drop/notes.md"
+    },
+    {
+      "lecture": "8.8",
+      "question": "The \"Inventory rows\" list holds 10,000 rows but keeps only the rows near the visible window in the DOM. How does the lesson reach \"Row 9000\"?",
+      "answers": [
+        "`await row.click()`: every action scrolls its element into view first, so the row appears.",
+        "`await page.mouse.wheel(0, 10)` once over the page.",
+        "`await row.scrollIntoViewIfNeeded()` on the row locator.",
+        "Scroll the box with `locator.evaluate()` (setting `scrollTop`), then a web-first assertion waits for the row."
+      ],
+      "correct": 3,
+      "explanations": [
+        "An action can only scroll an element that exists. Before scrolling, `toHaveCount(0)` shows \"Row 9000\" is not in the DOM at all. (Lecture 8.8)",
+        "A small wheel turn moves the page a few pixels, nowhere near row 9000, and the lesson does not use it here. (Lecture 8.8)",
+        "`scrollIntoViewIfNeeded()` needs the element to exist; it is used on the feed's \"Scroll for more\", which does exist. (Lecture 8.8)",
+        "Correct. Rows are 32 px high, so the spec sets `scrollTop` to `8999 * 32`, then `await expect(row).toBeVisible()` waits for the row to be rendered. (Lecture 8.8)"
+      ],
+      "source": "course/lessons/08-08-scrolling-and-virtualized-lists/notes.md"
+    },
+    {
+      "lecture": "8.1",
+      "question": "The \"Volume\" slider runs from 0 to 100 and starts at 50. The lesson runs `await volume.click({ position: { x: 1, y: 5 } });`. What is the value afterwards, and why?",
+      "answers": [
+        "50, because `position` is relative to the centre of the element, so this click barely moves.",
+        "100, because `position` counts from the right end of a slider.",
+        "0, because `position` counts from the top-left corner of the element, so the click lands at the left end.",
+        "It throws, because `position` is only allowed on `dblclick()`."
+      ],
+      "correct": 2,
+      "explanations": [
+        "`position` is not measured from the centre. (Lecture 8.1)",
+        "Nothing in the lesson counts from the right end. (Lecture 8.1)",
+        "Correct. x and y count from the top-left corner; the real run gave `0`. (Lecture 8.1)",
+        "`position` is a `click()` option; the lesson uses it on `click()`. (Lecture 8.1)"
+      ],
+      "source": "course/lessons/08-01-the-click-family-and-its-options/notes.md"
+    }
+  ]
+}

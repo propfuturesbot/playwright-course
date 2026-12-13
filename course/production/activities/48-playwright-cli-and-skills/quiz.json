@@ -1,0 +1,132 @@
+{
+  "section": 48,
+  "title": "Section 48 quiz: Playwright CLI and skills",
+  "questions": [
+    {
+      "lecture": "48.1",
+      "question": "The lecture measures what each tool puts in front of the model. Which statement matches the real numbers?",
+      "answers": [
+        "The CLI loads 100 command schemas into every session",
+        "MCP's 25 tool schemas (21838 characters) are in every session; the CLI's `open` prints a 284-character status and leaves the snapshot in a file",
+        "The skill file `SKILL.md` is loaded into every session",
+        "Both tools print the full page snapshot every time"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The CLI puts no schemas in the session; the agent learns its commands from the skill. (Lecture 48.1)",
+        "Correct. The snapshot (3603 characters) waits in the file until the agent needs it. (Lecture 48.1)",
+        "`SKILL.md` (16873 characters) is a manual on the shelf: the agent opens it when it needs the commands. (Lecture 48.1)",
+        "The CLI's `open` links to a snapshot file instead of printing it. (Lecture 48.1)"
+      ],
+      "source": "course/lessons/48-01-why-the-docs-point-coding-agents-at-playwright-cli-and-skills/notes.md"
+    },
+    {
+      "lecture": "48.2",
+      "question": "You run `npx playwright-cli install --skills` in the Orderly project. Where does the skill land?",
+      "answers": [
+        "`node_modules/.bin/playwright-cli`",
+        "`.agents/skills/playwright-cli`",
+        "`~/.playwright/skills`",
+        "`.claude/skills/playwright-cli`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "That is where the command lives, not the skill. (Lecture 48.2)",
+        "That folder is what `--skills=agents` writes. (Lecture 48.2)",
+        "The skill is installed into the project. (Lecture 48.2)",
+        "Correct. The real run printed `Skill installed to .claude/skills/playwright-cli`, holding `SKILL.md` and a `references/` folder. (Lecture 48.2)"
+      ],
+      "source": "course/lessons/48-02-installing-the-cli-and-its-skills/notes.md"
+    },
+    {
+      "lecture": "48.3",
+      "question": "An agent signs in on `-s=admin`, runs `npx playwright-cli -s=admin close`, then opens `/dashboard` again on `-s=admin`. Where does it land, and why?",
+      "answers": [
+        "On the dashboard: CLI sessions are saved to disk by default",
+        "On an error page: closed sessions cannot be reopened",
+        "On `/login?next=%2Fdashboard`: the CLI profile is in memory (`user-data-dir: <in-memory>`), so the login is gone until `state-load` restores a state saved with `state-save`",
+        "On the viewer's dashboard"
+      ],
+      "correct": 2,
+      "explanations": [
+        "`list` shows `user-data-dir: <in-memory>`; nothing is kept on close. (Lecture 48.3)",
+        "The session reopens; it is just signed out. (Lecture 48.3)",
+        "Correct. That is the real output, and `state-load admin-auth.json` then brought the dashboard back. (Lecture 48.3)",
+        "Named sessions do not share logins. (Lecture 48.3)"
+      ],
+      "source": "course/lessons/48-03-sessions-and-snapshots/notes.md"
+    },
+    {
+      "lecture": "48.3",
+      "question": "What do the named sessions `-s=admin` and `-s=viewer` give the agent?",
+      "answers": [
+        "Two browsers, each with its own cookies and login",
+        "Two tabs in the same browser, sharing one login",
+        "Two users in the same cookie jar",
+        "Two copies of the same session"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `list` shows both sessions, each its own browser; the lesson's test shows two contexts do not share a login. (Lecture 48.3)",
+        "They are separate browsers, so the logins are separate. (Lecture 48.3)",
+        "Each session has its own cookies. (Lecture 48.3)",
+        "Each name is a separate session. (Lecture 48.3)"
+      ],
+      "source": "course/lessons/48-03-sessions-and-snapshots/notes.md"
+    },
+    {
+      "lecture": "48.4",
+      "question": "A test paused with `--debug=cli`. The failing step is `await expect(` on line 16, with `.toContainText('Customer created')` on line 18. Which command runs the test to that step?",
+      "answers": [
+        "`pause-at customer-saved.spec.ts:16`",
+        "`resume`",
+        "`step-over` once",
+        "`pause-at customer-saved.spec.ts:18`, the line the step reports"
+      ],
+      "correct": 3,
+      "explanations": [
+        "In the real run, `pause-at ...:16` ran the test to its end without stopping. (Lecture 48.4)",
+        "`resume` runs on to the end. (Lecture 48.4)",
+        "One `step-over` moves one action, from navigate to the first fill. (Lecture 48.4)",
+        "Correct. `pause-at` must name the line the step reports (18, the `toContainText` line), not the line where `await expect(` starts. (Lecture 48.4)"
+      ],
+      "source": "course/lessons/48-04-debugging-a-failing-test-with-debug-cli-and-npx-playwright-trace/notes.md"
+    },
+    {
+      "lecture": "48.4",
+      "question": "The test waits for \"Customer created\" and fails with `Received string: \"\"`. With the CLI attached, `find \"Customer saved\"` finds 1 match, `requests --filter=customers` shows `POST /api/customers => [201] Created`, and `console error` shows 0 errors. App or test?",
+      "answers": [
+        "The test: the app saved the customer and said \"Customer saved\"; the expected text is stale",
+        "The app: the toast is empty",
+        "The network: the request failed",
+        "Neither: the test is flaky"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The call log agrees: the locator resolved to \"Customer saved\" ten times while the assertion waited. (Lecture 48.4)",
+        "`Received \"\"` only means the toast had gone by the end of the timeout. (Lecture 48.4)",
+        "The request returned 201. (Lecture 48.4)",
+        "It fails the same way every time: the text it expects never appears. (Lecture 48.4)"
+      ],
+      "source": "course/lessons/48-04-debugging-a-failing-test-with-debug-cli-and-npx-playwright-trace/notes.md"
+    },
+    {
+      "lecture": "48.5",
+      "question": "What are the defaults of each tool, as their own help texts print them in Playwright 1.66.0?",
+      "answers": [
+        "Both are headless and in memory",
+        "Both are headed and keep the profile on disk",
+        "MCP is headed by default and keeps its profile on disk unless `--isolated`; the CLI is headless and in memory unless `--headed` or `--persistent`",
+        "MCP is headless; the CLI is headed"
+      ],
+      "correct": 2,
+      "explanations": [
+        "MCP's `--headless` help says \"headed by default\". (Lecture 48.5)",
+        "The CLI's `open` offers `--headed` and `--persistent`, so it is headless and in memory by default. (Lecture 48.5)",
+        "Correct. That is why the course's MCP test client starts MCP with `--headless --isolated`, the opposite of its defaults, so it can run on a server. (Lecture 48.5)",
+        "It is the other way round. (Lecture 48.5)"
+      ],
+      "source": "course/lessons/48-05-cli-or-mcp-when-to-use-each/notes.md"
+    }
+  ]
+}

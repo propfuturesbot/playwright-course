@@ -1,0 +1,132 @@
+{
+  "section": 44,
+  "title": "Section 44 quiz: Sauce Labs",
+  "questions": [
+    {
+      "lecture": "44.1",
+      "question": "What does `saucectl run` do with the folder named in `rootDir`?",
+      "answers": [
+        "It bundles the folder, uploads it and runs the tests inside a Sauce virtual machine",
+        "It keeps the tests on your machine and drives a remote browser in Sauce's cloud",
+        "It converts the tests to Selenium scripts",
+        "It only uploads an existing JUnit file"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. saucectl is not a remote browser: your tests themselves run inside Sauce's VM. (Lecture 44.1)",
+        "That describes a remote-browser model; saucectl ships the tests to Sauce instead. (Lecture 44.1)",
+        "The suite runs as Playwright tests on Sauce's Playwright version. (Lecture 44.1)",
+        "Results come back through `artifacts.download`, but the tests run in Sauce first. (Lecture 44.1)"
+      ],
+      "source": "course/lessons/44-01-the-saucectl-model-your-tests-run-inside-sauce/notes.md"
+    },
+    {
+      "lecture": "44.1",
+      "question": "The first Sauce run failed before any test ran with `SyntaxError: Invalid regular expression: /**/*.spec.ts/gi: Nothing to repeat`. Which change fixed it?",
+      "answers": [
+        "Upgrading `playwright.version` to 1.66.0",
+        "Adding `webServer` to `sauce.config.ts`",
+        "Writing `testMatch: ['.*\\.spec\\.ts']`: Sauce's Playwright runner builds a regular expression from `testMatch`, not a glob",
+        "Renaming the spec to `todo.test.ts`"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Sauce did not offer 1.66.0; the version is pinned at 1.63.0. (Lecture 44.1)",
+        "The Sauce config deliberately has no `webServer`. (Lecture 44.1)",
+        "Correct. `**` is not valid at the start of a regular expression; the regex form made the second run (49123867109) pass. (Lecture 44.1)",
+        "The file name was fine; the pattern was the problem. (Lecture 44.1)"
+      ],
+      "source": "course/lessons/44-01-the-saucectl-model-your-tests-run-inside-sauce/notes.md"
+    },
+    {
+      "lecture": "44.1",
+      "question": "Why does the Sauce lesson folder have its own small `sauce.config.ts` instead of using the repository's Playwright config?",
+      "answers": [
+        "Sauce needs a JSON config",
+        "The repository config uses `webServer` and paths outside `rootDir`, which do not exist in Sauce's VM",
+        "The repository config has too many projects for the trial",
+        "Sauce rejects any config named `playwright.config.ts`"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The uploaded config is TypeScript; Sauce's runner accepted it. (Lecture 44.1)",
+        "Correct. Only `rootDir` is uploaded, and Sauce starts the browser, so the small config has no `webServer` and no outside paths. (Lecture 44.1)",
+        "Projects are not the reason given. (Lecture 44.1)",
+        "The file name is not the reason; what the config points at is. (Lecture 44.1)"
+      ],
+      "source": "course/lessons/44-01-the-saucectl-model-your-tests-run-inside-sauce/notes.md"
+    },
+    {
+      "lecture": "44.2",
+      "question": "In 44.2 the tests reach Orderly at `http://orderly.test:4100` through Sauce Connect, not at `http://localhost:4100`. Why?",
+      "answers": [
+        "Orderly refuses requests to localhost",
+        "orderly.test is Sauce's hosted copy of Orderly",
+        "It makes the tunnel faster",
+        "In Sauce's VM, localhost is the VM itself; orderly.test exists only in the hosts file of the machine running Sauce Connect, so the tunnel resolves it to our Orderly"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Orderly answers on any host name; it does not check it. (Lecture 44.2)",
+        "There is no hosted Orderly; it runs on the GitHub runner. (Lecture 44.2)",
+        "Speed is not the reason. (Lecture 44.2)",
+        "Correct. Sauce Connect 5 also denies localhost by default, so a name from the runner's `/etc/hosts` is the docs' own workaround. (Lecture 44.2)"
+      ],
+      "source": "course/lessons/44-02-sauce-connect-and-getting-results-back/notes.md"
+    },
+    {
+      "lecture": "44.2",
+      "question": "The tests ran in Sauce's VM. How did `junit.xml` get back to the GitHub run?",
+      "answers": [
+        "`artifacts.download` in `.sauce/config.yml` brought it back, one folder per suite",
+        "Playwright's HTML reporter uploaded it",
+        "The tunnel streamed it back during the run",
+        "It had to be downloaded by hand from the Sauce website"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The uploaded artifact held `artifacts/orderly-via-tunnel--Windows-11-chromium/junit.xml`: one folder per suite. (Lecture 44.2)",
+        "The HTML reporter is documented as not working as expected on Sauce; the config uses `list` and `junit`. (Lecture 44.3)",
+        "The tunnel carries the browser's traffic to Orderly, not the results. (Lecture 44.2)",
+        "The download is part of the config, so it is automatic. (Lecture 44.2)"
+      ],
+      "source": "course/lessons/44-02-sauce-connect-and-getting-results-back/notes.md"
+    },
+    {
+      "lecture": "44.3",
+      "question": "A teammate adds a test titled with an emoji to the folder saucectl uploads, and `launchOptions` to a project in `sauce.config.ts`. What does the house-rules spec from this section tell you?",
+      "answers": [
+        "Both are fine on Sauce",
+        "Only the emoji is a problem",
+        "Both break documented rules: Sauce rejects non-ASCII titles and emoji, and `launchOptions` are not allowed in projects",
+        "Only `launchOptions` is a problem"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The spec checks both rules and would fail on each. (Lecture 44.3)",
+        "`launchOptions` in projects is also on the documented list of limits. (Lecture 44.3)",
+        "Correct. The spec checks titles are plain printable ASCII and that the uploaded config has no `launchOptions`, no `'html'` reporter and no `webServer`. (Lecture 44.3)",
+        "Non-ASCII titles are rejected too. (Lecture 44.3)"
+      ],
+      "source": "course/lessons/44-03-limits-version-lag-and-cost/notes.md"
+    },
+    {
+      "lecture": "44.4",
+      "question": "Which route in this section runs the same Chromium build as your local Playwright, with no version lag?",
+      "answers": [
+        "BrowserStack with the pinned 1.65.2 client",
+        "Self-hosted: `npx playwright run-server`, connected with `chromium.connect`",
+        "Sauce Labs on 1.63.0",
+        "Playwright Workspaces, run in the lecture"
+      ],
+      "correct": 1,
+      "explanations": [
+        "BrowserStack ran 1.65.2 while the course is on 1.66.0. (Lecture 44.4)",
+        "Correct. The lecture's run printed the same Chromium build (160.0.8195.19) for the remote and the local browser: your own version, so no lag. (Lecture 44.4)",
+        "Sauce was pinned at 1.63.0, three minor versions behind. (Lecture 44.4)",
+        "Workspaces was not run: it needs an Azure subscription. (Lecture 44.4)"
+      ],
+      "source": "course/lessons/44-04-browserstack-sauce-labs-playwright-workspaces-or-self-hosted/notes.md"
+    }
+  ]
+}

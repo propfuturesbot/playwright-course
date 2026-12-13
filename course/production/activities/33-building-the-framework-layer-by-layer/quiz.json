@@ -1,0 +1,150 @@
+{
+  "section": 33,
+  "title": "Section 33 quiz: Building the framework layer by layer",
+  "questions": [
+    {
+      "lecture": "33.1",
+      "question": "Lecture 33.1's `loadEnv` checks `ORDERLY_BASE_URL`, `ORDERLY_API_TOKEN` and `ORDERLY_ENV`. The lesson config is started without the token. What happens?",
+      "answers": [
+        "The tests run and each API call fails with 401",
+        "The run stops at start-up with \"Bad environment: ORDERLY_API_TOKEN is missing\"",
+        "The error message prints the token's value so you can check it",
+        "`loadEnv` stops at the first problem and ignores the other variables"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The check runs when the config loads, before any test. (Lecture 33.1)",
+        "Correct. The config imports the typed `env`, so a missing variable stops the run at start-up with the variable named. (Lecture 33.1)",
+        "The error names the variables, never their values. (Lecture 33.1)",
+        "`loadEnv` collects every problem and throws one error; the schema test shows all three bad variables named. (Lecture 33.1)"
+      ],
+      "source": "course/lessons/33-01-typed-env-and-config-with-validation/notes.md"
+    },
+    {
+      "lecture": "33.2",
+      "question": "What does the base `ApiClient` of lecture 33.2 do for every test that uses it?",
+      "answers": [
+        "Wraps one `APIRequestContext` made with `request.newContext()`, sets `baseURL` and the bearer token once, and returns `{ status, body }` from every call",
+        "Throws on any status that is not 2xx, so tests never see a 422",
+        "Opens a browser page and sends requests through it",
+        "Stores the token in a global variable shared by all workers"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Tests never repeat headers or JSON parsing, and still see the status: the second test checks a 422 on purpose. (Lecture 33.2)",
+        "The client returns the status so a test can assert on errors, like the 422 for a customer without an email. (Lecture 33.2)",
+        "It wraps an `APIRequestContext`; no browser is involved. (Lecture 33.2)",
+        "The token goes into the context's `extraHTTPHeaders`; it comes from a fresh workspace. (Lecture 33.2)"
+      ],
+      "source": "course/lessons/33-02-a-base-api-client/notes.md"
+    },
+    {
+      "lecture": "33.3",
+      "question": "Lecture 33.3 renames `name` to `fullName` in a copy of Orderly's OpenAPI document, regenerates the types and type-checks the customers client. What happens?",
+      "answers": [
+        "Nothing until a test runs and fails at the server",
+        "The generator refuses the new document",
+        "`tsc` fails with `Property 'name' does not exist on type 'Customer'` before any test of the client runs",
+        "The client silently sends `fullName` instead"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The point of typed clients is that the drift is caught by the type check, without running a test. (Lecture 33.3)",
+        "The generator produces the new types; it is the client code that no longer fits them. (Lecture 33.3)",
+        "Correct. Types come from the service's own document, so a renamed field shows up as TS2339 in the client. (Lecture 33.3)",
+        "The client code still uses `name`, and the type check reports it. (Lecture 33.3)"
+      ],
+      "source": "course/lessons/33-03-resource-clients-typed-from-openapi/notes.md"
+    },
+    {
+      "lecture": "33.5",
+      "question": "The `DatePicker` component of lecture 33.5 opens Orderly's calendar and moves month by month to the target month. Why does its test call `page.clock.setFixedTime()`?",
+      "answers": [
+        "To make the toast disappear faster",
+        "To stop all timers in the page",
+        "Because the date picker needs a fixed time zone",
+        "Because the calendar opens on the browser's today, so the starting month depends on the date"
+      ],
+      "correct": 3,
+      "explanations": [
+        "`setFixedTime` fixes `Date.now()` while timers keep running, so the toast's 4 second timer still runs. (Lecture 33.5)",
+        "Timers keep running with `setFixedTime`; only the current date is fixed. (Lecture 33.5)",
+        "The issue is the date, not the time zone: the calendar opens on `Date.now()`. (Lecture 33.5)",
+        "Correct. With today fixed, the number of \"Next month\" clicks is the same on every run. (Lecture 33.5)"
+      ],
+      "source": "course/lessons/33-05-component-objects-2-modal-toast-and-date-picker/notes.md"
+    },
+    {
+      "lecture": "33.7",
+      "question": "`PlaceOrderFlow.forNewCustomer()` from lecture 33.7 creates a customer and places an order across two pages. Which description matches it?",
+      "answers": [
+        "It asserts that the order shows \"Status: Placed\" before returning",
+        "It runs inside one `test.step('Place an order for a new customer')`, waits for each page, checks nothing about the thing under test, and returns the new order's id",
+        "It is a page object for `/orders/new`",
+        "It must be called through the API client"
+      ],
+      "correct": 1,
+      "explanations": [
+        "A flow asserts nothing about the thing under test; the test does the checking. (Lecture 33.7)",
+        "Correct. `test.step()` returns the value of its body, which is how the flow hands back the id, and the report shows the flow as one named step. (Lecture 33.7)",
+        "It uses page objects for two pages; a flow crosses pages. (Lecture 33.7)",
+        "`placeOrderByApi()` is the faster API route to the same state; `forNewCustomer()` goes through the UI. (Lecture 33.7)"
+      ],
+      "source": "course/lessons/33-07-flows-tasks-that-cross-pages/notes.md"
+    },
+    {
+      "lecture": "33.9",
+      "question": "In lecture 33.9, each worker gets one Orderly workspace. How does every test still start from the seed data?",
+      "answers": [
+        "An automatic test fixture calls `POST /api/test/reset` with the worker's token before every test",
+        "Each test creates a new workspace in `beforeEach`",
+        "The worker restarts after every test",
+        "Tests run with `--workers=1`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The worker-scoped fixture creates the workspace once (and deletes it when the worker ends); the `{ auto: true }` reset fixture puts it back to the seed before each test. (Lecture 33.9)",
+        "That is the per-test approach of earlier lessons; here the workspace is per worker and reset per test. (Lecture 33.9)",
+        "Workers are reused between tests; the reset fixture restores the data. (Lecture 33.9)",
+        "The lecture runs with 4 workers, one workspace each. (Lecture 33.9)"
+      ],
+      "source": "course/lessons/33-09-a-workspace-per-worker-and-auth-per-role/notes.md"
+    },
+    {
+      "lecture": "33.11",
+      "question": "Your custom matcher `toShowOrderStatus(status)` must work with `.not` and must be importable together with an API matcher module. What does lecture 33.11 do?",
+      "answers": [
+        "Writes both matchers in the spec file and uses `expect.soft`",
+        "Uses `expect.poll` inside each spec instead of a matcher",
+        "Reads `this.isNot` inside the matcher, returns `pass`, `message` and `name`, and combines the modules with `mergeExpects` in `expect.ts`",
+        "Throws an error when the status does not match, so `.not` is not needed"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The matchers live in their own modules and the spec imports one merged `expect`. (Lecture 33.11)",
+        "The lecture writes custom matchers with `expect.extend`; the UI matcher retries through a web-first `toHaveText` inside it. (Lecture 33.11)",
+        "Correct. `expect.ts` merges the API and UI matcher modules with `mergeExpects` and is the only `expect` the spec imports. (Lecture 33.11)",
+        "A matcher returns a result with `pass`; reading `this.isNot` is what makes `.not` work. (Lecture 33.11)"
+      ],
+      "source": "course/lessons/33-11-custom-matchers-expect-extend-and-mergeexpects/notes.md"
+    },
+    {
+      "lecture": "33.12",
+      "question": "In lecture 33.12 an automatic fixture attaches the API client's call log, `api-calls.json`, to the report. When does it attach it?",
+      "answers": [
+        "After every test",
+        "Only when the test did not end as expected: `testInfo.status !== testInfo.expectedStatus`",
+        "Only on the first retry",
+        "Only when the run uses `--trace on`"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Attaching on every test would bury the useful evidence; the fixture checks the outcome first. (Lecture 33.12)",
+        "Correct. A failing test then carries `POST /api/customers 422` (attached by the client) and `api-calls.json` (attached by the fixture, only because the test failed). (Lecture 33.12)",
+        "The check is on the status, not on the retry number. (Lecture 33.12)",
+        "The attachment does not depend on the trace option. (Lecture 33.12)"
+      ],
+      "source": "course/lessons/33-12-logging-and-attachments/notes.md"
+    }
+  ]
+}

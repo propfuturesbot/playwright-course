@@ -1,0 +1,150 @@
+{
+  "section": 4,
+  "title": "Section 4 quiz: Just enough TypeScript for tests",
+  "questions": [
+    {
+      "lecture": "4.1",
+      "question": "A test declares `const orderTotal: number = '852';`. What catches it, and when?",
+      "answers": [
+        "`npx tsc -p tsconfig.json --noEmit`, before any browser opens: \"Type 'string' is not assignable to type 'number'.\"",
+        "The browser, when the page loads",
+        "Nothing, TypeScript allows it",
+        "Orderly's API returns 422"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The type check refuses it with TS2322, and VS Code underlines the line in red. (Lecture 4.1)",
+        "The browser never sees TypeScript types. (Lecture 4.1)",
+        "A string in a `number` jar is exactly what types forbid. (Lecture 4.1)",
+        "The value never reaches the API; the type check stops it first. (Lecture 4.1)"
+      ],
+      "source": "course/lessons/04-01-variables-and-types/notes.md"
+    },
+    {
+      "lecture": "4.3",
+      "question": "A test is written `async ({ page, requests }) => { ... }` (a typo for `request`). What happens when you run it?",
+      "answers": [
+        "`requests` is `undefined` and the test passes",
+        "The test fails: \"Test has unknown parameter \\\"requests\\\".\"",
+        "Playwright creates a new fixture called `requests`",
+        "The test runs twice"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Playwright checks the fixture names you destructure. (Lecture 4.3)",
+        "Correct. The real run said `Test has unknown parameter \"requests\".`; `tsc` also reports that `requests` does not exist on the fixtures type. (Lecture 4.3)",
+        "Fixtures must be defined first (lecture 4.7 shows `base.extend`); a typo does not create one. (Lecture 4.3)",
+        "Nothing repeats; the test does not start. (Lecture 4.3)"
+      ],
+      "source": "course/lessons/04-03-objects-arrays-and-destructuring/notes.md"
+    },
+    {
+      "lecture": "4.4",
+      "question": "Someone removes `await` from `page.getByRole('link', { name: 'New customer' }).click();`. The next line is `expect(page.url()).toContain('/customers/new');`. What does the run show?",
+      "answers": [
+        "The test passes, only slower",
+        "Only the click fails, with a timeout",
+        "The URL check fails first (still on `/customers`), then `locator.click: Test ended.`",
+        "TypeScript refuses to compile it"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The test ran on before the click happened, so it failed. (Lecture 4.4)",
+        "The URL check fails first, because the click has not happened yet. (Lecture 4.4)",
+        "Correct. \"Received string: http://localhost:4100/customers\", then the click is cut off with `locator.click: Test ended.` (Lecture 4.4)",
+        "TypeScript compiles it; ESLint's `no-floating-promises` is what catches it (lecture 4.8). (Lecture 4.4)"
+      ],
+      "source": "course/lessons/04-04-promises-and-async-await-why-every-playwright-call-is-awaited/notes.md"
+    },
+    {
+      "lecture": "4.4",
+      "question": "Which of these needs `await`?",
+      "answers": [
+        "`expect(page.url()).toContain('/customers/new')`",
+        "`expect(title).toBe('Customers · Orderly')`",
+        "`expect(buzzer).toBeInstanceOf(Promise)`",
+        "`expect(page.getByRole('heading', { name: 'New customer' })).toBeVisible()`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "`page.url()` is a plain value; `toContain` does not retry. No `await`. (Lecture 4.4)",
+        "`toBe` on a plain value needs no `await`. (Lecture 4.4)",
+        "`toBeInstanceOf` is a generic matcher on a plain value. No `await`. (Lecture 4.4)",
+        "Correct. `toBeVisible()` is an async assertion: it waits and retries, so it must be awaited. (Lecture 4.4)"
+      ],
+      "source": "course/lessons/04-04-promises-and-async-await-why-every-playwright-call-is-awaited/notes.md"
+    },
+    {
+      "lecture": "4.5",
+      "question": "A test imports `{ fullname }` from `./customer-name`, but the module exports `fullName`. What does `npx playwright test` show?",
+      "answers": [
+        "A clear compile error before the test starts",
+        "`TypeError: (0 , _customerName.fullname) is not a function`, only when that line runs",
+        "Nothing, imports are case-insensitive",
+        "A strict mode violation"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Playwright does not type-check; the compile error comes from `tsc` (TS2724, \"Did you mean 'fullName'?\"). (Lecture 4.5)",
+        "Correct. Playwright does not type-check, so the test only fails when the line runs, with that TypeError. (Lecture 4.5)",
+        "Names are case-sensitive: `fullname` is not `fullName`. (Lecture 4.5)",
+        "Strict mode is about locators matching many elements, not imports. (Lecture 4.5)"
+      ],
+      "source": "course/lessons/04-05-modules-import-and-export/notes.md"
+    },
+    {
+      "lecture": "4.6",
+      "question": "A page object assigns locators in field initializers: `readonly email = this.page.getByLabel('Email');` with `constructor(private readonly page: Page) {}`. On Playwright 1.66 the test throws \"Cannot read properties of undefined (reading 'getByLabel')\". Which fix does the lecture choose?",
+      "answers": [
+        "Declare the fields and assign the locators in the constructor, after `page` exists",
+        "Set `\"useDefineForClassFields\": false` for the whole project",
+        "Add `await` before `this.page`",
+        "Downgrade Playwright"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `login-page.ts` assigns the locators in the constructor, as the docs' page object example does. (Lecture 4.6)",
+        "That option makes the old form run again, but the lecture shows it and does not choose it: it brings back legacy class semantics for the whole project. (Lecture 4.6)",
+        "`getByLabel` is not async, and `this.page` is simply undefined at that moment. (Lecture 4.6)",
+        "The behaviour follows the tsconfig since 1.65; the fix is in the class. (Lecture 4.6)"
+      ],
+      "source": "course/lessons/04-06-classes-and-the-1-65-usedefineforclassfields-change/notes.md"
+    },
+    {
+      "lecture": "4.7",
+      "question": "In `base.extend<CustomerFixtures>({ firstCustomer: ... })`, what do the angle brackets do?",
+      "answers": [
+        "They make the fixture run once per worker",
+        "They tell TypeScript which fixtures this new `test` adds and what type each has",
+        "They import `CustomerFixtures` from the API",
+        "Nothing, they are a comment"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The generic says nothing about when the fixture runs; it is about types. (Lecture 4.7)",
+        "Correct. The generic tells TypeScript which fixture the new `test` adds (`firstCustomer`) and that its type is `Customer`. (Lecture 4.7)",
+        "Types come from `customer.ts` with `import type`, not from the API. (Lecture 4.7)",
+        "They are a type argument that `tsc` checks. (Lecture 4.7)"
+      ],
+      "source": "course/lessons/04-07-interfaces-types-and-generics-as-fixtures-use-them/notes.md"
+    },
+    {
+      "lecture": "4.8",
+      "question": "A test has `const pageSize: number = '10';`. `npx playwright test` runs it and it passes. Why, and what catches it?",
+      "answers": [
+        "Playwright fixed the type silently; nothing else is needed",
+        "The test is wrong; it should fail",
+        "ESLint `no-floating-promises` catches it",
+        "Playwright transforms TypeScript but does not type-check; `npx tsc -p tsconfig.json --noEmit` refuses it"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Nothing was fixed; the type error is simply not checked by the runner. (Lecture 4.8)",
+        "It really passed: the page text \"Showing 1 to 10 of 60 customers\" is the same with a string. (Lecture 4.8)",
+        "That rule is for promises that are not awaited, the 4.4 bug. (Lecture 4.8)",
+        "Correct. The run printed `1 passed`; `tsc` exited 2 with TS2322. That is why CI runs both `tsc` and ESLint. (Lecture 4.8)"
+      ],
+      "source": "course/lessons/04-08-tsconfig-tsc-noemit-and-eslint-no-floating-promises/notes.md"
+    }
+  ]
+}

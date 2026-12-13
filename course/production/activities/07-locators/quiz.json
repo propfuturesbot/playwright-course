@@ -1,0 +1,150 @@
+{
+  "section": 7,
+  "title": "Section 7 quiz: Locators",
+  "questions": [
+    {
+      "lecture": "7.1",
+      "question": "A test builds the locator \"first name in the Customers table\" before opening the page, sees \"Avery Abbot\", then clicks the Name column header so the table re-sorts. What does the same locator find now?",
+      "answers": [
+        "\"Avery Abbot\" still, the locator remembers its element",
+        "\"Jonas Lowry\": a locator searches the page again each time it is used",
+        "Nothing, the element was detached",
+        "A strict mode error"
+      ],
+      "correct": 1,
+      "explanations": [
+        "A locator is a description, not an element; it does not remember. (Lecture 7.1)",
+        "Correct. Same locator, new search, new first row: \"Jonas Lowry\". (Lecture 7.1)",
+        "Because it searches again, it finds the new first row. (Lecture 7.1)",
+        "The locator matches one row header here; no strictness problem. (Lecture 7.1)"
+      ],
+      "source": "course/lessons/07-01-what-a-locator-really-is/notes.md"
+    },
+    {
+      "lecture": "7.2",
+      "question": "`page.getByRole('button', { name: 'place order' })` on the order form. The button's name is \"Place order\". Does it match?",
+      "answers": [
+        "No, the case is different",
+        "Only with a regular expression",
+        "Yes: a string name matches any part of the name, in any case",
+        "Only with `exact: true`"
+      ],
+      "correct": 2,
+      "explanations": [
+        "A plain string is case-insensitive. (Lecture 7.2)",
+        "A regex also works, but a string is enough. (Lecture 7.2)",
+        "Correct. By default matching is case-insensitive and searches for a substring. `exact: true` means whole name, same case. (Lecture 7.2)",
+        "`exact: true` would make it fail, because the case differs. (Lecture 7.2)"
+      ],
+      "source": "course/lessons/07-02-getbyrole-first-and-why/notes.md"
+    },
+    {
+      "lecture": "7.3",
+      "question": "On the Playground page, the catalog search field has no label, only the placeholder \"Search the catalog\". Which locator does the lecture use?",
+      "answers": [
+        "`page.getByPlaceholder('Search the catalog')`",
+        "`page.getByLabel('Search the catalog')`",
+        "`page.getByTitle('Search the catalog')`",
+        "`page.getByAltText('Search the catalog')`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `getByPlaceholder` is for a field that has no label. (Lecture 7.3)",
+        "There is no label to find it by. (Lecture 7.3)",
+        "`getByTitle` reads the `title` attribute, like \"Stock keeping unit\" on \"SKU\". (Lecture 7.3)",
+        "`getByAltText` is for images, like the floor plan. (Lecture 7.3)"
+      ],
+      "source": "course/lessons/07-03-the-other-built-in-locators-text-label-placeholder-alt-text-title/notes.md"
+    },
+    {
+      "lecture": "7.4",
+      "question": "A team's app marks elements with `data-qa`, not `data-testid`. How do you make `getByTestId` read `data-qa`?",
+      "answers": [
+        "Write `getByTestId('data-qa=choose-team')`",
+        "Set `testIdAttribute: 'data-qa'`, with `test.use` for one file or under `use` in `playwright.config.ts` for the project",
+        "You cannot; use CSS instead",
+        "Rename every attribute in the app"
+      ],
+      "correct": 1,
+      "explanations": [
+        "`getByTestId` takes only the value. (Lecture 7.4)",
+        "Correct. `test.use({ testIdAttribute: 'data-qa' })` changes it for the file; the same option under `use` in the config changes it for the whole project. (Lecture 7.4)",
+        "The option exists exactly for this. (Lecture 7.4)",
+        "No app change is needed. (Lecture 7.4)"
+      ],
+      "source": "course/lessons/07-04-getbytestid-and-testidattribute/notes.md"
+    },
+    {
+      "lecture": "7.5",
+      "question": "A test writes `table.getByRole('row').filter({ has: table.getByRole('rowheader') })` and expects 10 rows. It gets 0. Why?",
+      "answers": [
+        "The table has no row headers",
+        "The inner `has` locator is matched relative to each row, so it looks for a table inside each row; the fix is `has: page.getByRole('rowheader')`",
+        "`filter` does not support `has`",
+        "The rows are hidden"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Data rows do have a row header (the name). (Lecture 7.5)",
+        "Correct. The inner locator is matched relative to the outer one. Starting it from `page` makes it \"a row header inside this row\". (Lecture 7.5)",
+        "`has` is one of the documented `filter()` options. (Lecture 7.5)",
+        "Visibility is not the issue; the call log says 0 elements. (Lecture 7.5)"
+      ],
+      "source": "course/lessons/07-05-filtering-locators-with-filter/notes.md"
+    },
+    {
+      "lecture": "7.7",
+      "question": "`page.getByRole('button', { name: 'Actions for' }).click()` fails with \"strict mode violation ... resolved to 10 elements\". Someone adds `.first()`. What happens?",
+      "answers": [
+        "The test is now correct",
+        "The error goes away, but the click opens the first row's menu (Avery Abbot), and the test fails later on the menu it expected",
+        "Playwright retries the strict error until one element is left",
+        "It throws a new strict mode error"
+      ],
+      "correct": 1,
+      "explanations": [
+        "It silences the error by clicking the wrong row. (Lecture 7.7)",
+        "Correct. The fix is to scope the button to the row: `getByRole('row').filter({ hasText: 'Blake Birch' })`. (Lecture 7.7)",
+        "A strict mode violation is not retried; it failed at once (0.3 s). (Lecture 7.7)",
+        "`first()` always picks one element, so there is no strict error. (Lecture 7.7)"
+      ],
+      "source": "course/lessons/07-07-strictness-and-why-first-and-nth-are-the-wrong-fix/notes.md"
+    },
+    {
+      "lecture": "7.8",
+      "question": "After sorting the customers by Created, a test checks `names.nth(1)` is \"Blake Birch\". Why is `nth()` fine here when 7.7 calls it the wrong fix?",
+      "answers": [
+        "`nth()` is always fine",
+        "Because the table is small",
+        "\"The second oldest customer\" is the requirement itself, so the position is the point",
+        "Because `nth()` is one-based"
+      ],
+      "correct": 2,
+      "explanations": [
+        "7.7 shows how `first()` hides a wrong click. Position is fine only when it is what you test. (Lecture 7.8)",
+        "Size has nothing to do with it. (Lecture 7.8)",
+        "Correct. After a sort, the position is the requirement, so `nth(1)` is legitimate. (Lecture 7.8)",
+        "`nth()` is zero-based: `nth(1)` is the second row. (Lecture 7.8)"
+      ],
+      "source": "course/lessons/07-08-lists-and-tables-the-orderly-customers-table/notes.md"
+    },
+    {
+      "lecture": "7.9",
+      "question": "On `/playground/shadow`, the \"Reveal code\" button sits in a closed shadow root. What does `page.getByRole('button', { name: 'Reveal code' })` find?",
+      "answers": [
+        "The button, locators pierce every shadow root",
+        "Two buttons",
+        "The button, but only with XPath",
+        "Nothing: closed shadow roots cannot be reached (`toHaveCount(0)`)"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Locators pierce open shadow roots, not closed ones. (Lecture 7.9)",
+        "There is one button, and it cannot be found. (Lecture 7.9)",
+        "XPath does not pierce shadow roots at all. (Lecture 7.9)",
+        "Correct. Open and nested open roots need nothing special; the closed root's button has count 0. (Lecture 7.9)"
+      ],
+      "source": "course/lessons/07-09-shadow-dom-and-visible-only-matching/notes.md"
+    }
+  ]
+}

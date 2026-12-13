@@ -1,0 +1,132 @@
+{
+  "section": 29,
+  "title": "Section 29 quiz: UI and API together",
+  "questions": [
+    {
+      "lecture": "29.1",
+      "question": "A UI test only needs to search the customers table for a customer and find that customer's order. How does lecture 29.1 get the customer and the order in place?",
+      "answers": [
+        "A fixture creates them with `request.post('/api/customers')` and `request.post('/api/orders')`, and the code after `use` cancels the order and deletes the customer",
+        "A `beforeAll` hook fills the New customer form and the order form once for the whole file",
+        "The test uses the seeded customers and never creates its own data",
+        "The test fills the New customer form first, then searches for the name it typed"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The `seeded` fixture does the stage crew's work through the API, signs the browser in, calls `use`, and tidies up afterwards: it cancels the order and deletes the customer. No form is filled. (Lecture 29.1)",
+        "Lecture 29.1 fills no form at all for setup; the data goes in through the API, which is the point of the lecture. (Lecture 29.1)",
+        "The fixture creates a fresh workspace and its own customer, \"Robin Vale\", with a placed order, so the test controls its data. (Lecture 29.1)",
+        "Typing the customer in through the form is the slow setup the lecture removes; the spec only does what users see: search and check the row. (Lecture 29.1)"
+      ],
+      "source": "course/lessons/29-01-seed-by-api-assert-in-the-ui/notes.md"
+    },
+    {
+      "lecture": "29.2",
+      "question": "An admin edits a customer's Company in the UI and the toast \"Customer saved\" appears. The test then checks the stored customer. Which call does lecture 29.2 use, and why that one?",
+      "answers": [
+        "`request.get('/api/customers/cus_002')`, because the `request` fixture is always signed in as the admin",
+        "`page.request.get('/api/customers/cus_002')`, because it shares the browser's session cookie and needs no separate login",
+        "`page.goto('/api/customers/cus_002')`, because the browser shows the JSON",
+        "No call: the toast already proves the save"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The lecture uses `page.request` because it shares the browser's session cookie and needs no separate login; the `request` fixture does not share the page's cookies. (Lecture 29.2)",
+        "Correct. `page.request` shares cookies with the page, so it asks the server as the same signed-in admin, and the test expects company \"Copperline Holdings\" and version 2. (Lecture 29.2)",
+        "The lecture asks the server through `page.request` and reads the JSON body; it does not navigate the page to an API address. (Lecture 29.2)",
+        "The notes say it plainly: the toast is not proof, so the test asks the server what it stored. (Lecture 29.2)"
+      ],
+      "source": "course/lessons/29-02-act-in-the-ui-assert-by-api-the-audit-log/notes.md"
+    },
+    {
+      "lecture": "29.2",
+      "question": "After the edit, the audit entry for `PUT /api/customers/cus_002` may land a moment later. How does lecture 29.2 check `GET /api/audit` without a sleep?",
+      "answers": [
+        "`await page.waitForTimeout(1000)` and then one call to `GET /api/audit`",
+        "`expect(await audit.json()).toContainEqual(...)` once, right after the save",
+        "It does not check the audit log, because Orderly has no audit log",
+        "`expect.poll` reads `GET /api/audit` again and again until the entry with status 200 is in the list"
+      ],
+      "correct": 3,
+      "explanations": [
+        "A fixed wait is exactly what the lecture avoids; `expect.poll` retries instead. (Lecture 29.2)",
+        "A single read can come too early; the lecture polls because the entry may land a moment later. (Lecture 29.2)",
+        "Orderly has no audit log page yet, but the audit log exists in the API as `GET /api/audit` (admin only), and the test reads it there. (Lecture 29.2)",
+        "Correct. `expect.poll` calls the function until the returned items contain the `PUT /api/customers/cus_002` entry with status 200 (default timeout 5 seconds). (Lecture 29.2)"
+      ],
+      "source": "course/lessons/29-02-act-in-the-ui-assert-by-api-the-audit-log/notes.md"
+    },
+    {
+      "lecture": "29.3",
+      "question": "In lecture 29.3, browser tests open straight on `/dashboard` without the sign-in form. What makes that work?",
+      "answers": [
+        "Each browser test posts the sign-in form in a `beforeEach` hook",
+        "The chromium project sets `baseURL` to the dashboard",
+        "A `setup` project signs in with `request.post('/api/auth/login')` and saves `request.storageState({ path })`; the chromium project loads that file as `storageState` and has `dependencies: ['setup']`",
+        "The tests use `globalSetup` to click through the sign-in page once"
+      ],
+      "correct": 2,
+      "explanations": [
+        "No form is used anywhere in 29.3; the sign-in is one API call in the setup project. (Lecture 29.3)",
+        "`baseURL` only shortens addresses; it does not sign anyone in. (Lecture 29.3)",
+        "Correct. Storage state has the same format for a request context and a browser context, so the saved file under `playwright/.auth/` gives every browser test the `orderly_session` cookie. (Lecture 29.3)",
+        "The lecture uses a setup project with a dependency, not `globalSetup`, and signs in through the API, not through the page. (Lecture 29.3)"
+      ],
+      "source": "course/lessons/29-03-log-in-by-api-reuse-the-session-in-the-browser/notes.md"
+    },
+    {
+      "lecture": "29.4",
+      "question": "Orderly's GraphQL directory sends the operations `Viewer`, `DirectoryStats` and `Customers` to the same address, `POST /api/graphql`. You want only `Customers` mocked. Which route handler does lecture 29.4 use?",
+      "answers": [
+        "Read `route.request().postDataJSON().operationName`; if it is `Customers`, `route.fulfill({ json })`, otherwise `route.fallback()`",
+        "`page.route('**/api/graphql?operationName=Customers', ...)`, because the operation name is in the URL",
+        "`route.fulfill({ json })` for every request to `**/api/graphql`",
+        "`route.abort()` for every request except `Customers`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. One URL serves all three operations, so the handler decides by `operationName` in the body. `route.fallback()` passes the other operations on to the next handler or the network, so the stats and the signed-in user stay real. (Lecture 29.4)",
+        "The three operations share one address and the name is in the POST body, so a URL pattern cannot tell them apart. (Lecture 29.4)",
+        "That answers `Viewer` and `DirectoryStats` with the customers body too; the lecture's test checks that those two reach the real server. (Lecture 29.4)",
+        "Aborting the other operations would break the page; the lecture lets them reach the server with `route.fallback()`. (Lecture 29.4)"
+      ],
+      "source": "course/lessons/29-04-mocking-by-graphql-operation/notes.md"
+    },
+    {
+      "lecture": "29.5",
+      "question": "Lecture 29.5 checks the same ten customer rules twice: through the New customer form and through `POST /api/customers`. What did the logged run show?",
+      "answers": [
+        "Both levels took about the same time, so the level does not matter",
+        "API tests took 43 to 91 ms each and UI tests 254 to 393 ms each, read from the HTML report's Speedboard tab",
+        "The UI tests found messages the API tests could not see",
+        "The API tests failed because the API returns different messages from the form"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The run showed a clear gap between the levels, which is the reason to measure before choosing. (Lecture 29.5)",
+        "Correct. All 20 tests passed; the API checks were several times faster. The Speedboard tab sorts tests by duration. (Lecture 29.5)",
+        "The form shows the server's messages for the length limits and the duplicate email, so both levels check the same words. (Lecture 29.5)",
+        "All 20 tests passed; both levels assert the same message for each rule. (Lecture 29.5)"
+      ],
+      "source": "course/lessons/29-05-choosing-the-level-for-a-check-with-a-real-speed-comparison/notes.md"
+    },
+    {
+      "lecture": "29.6",
+      "question": "An interviewer asks how you combine UI and API in one test. Which description matches the hybrid test from lecture 29.6?",
+      "answers": [
+        "Everything in the browser, so the test is closest to the user",
+        "Everything through the API, and one screenshot at the end",
+        "Sign in through the form, seed through the form, then check the database directly",
+        "Seed the customer by API, sign in by API with `page.request`, edit the Company in the UI, then verify the stored customer by API"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The lecture's point is the opposite: only the part that needs a browser uses one. (Lecture 29.6)",
+        "The Company edit and the \"Customer saved\" toast are done and seen in the UI; that part is what the browser is for. (Lecture 29.6)",
+        "The test signs in and seeds through the API, and verifies through the API, not through the database. (Lecture 29.6)",
+        "Correct. Seed by API, log in by API (`page.request` shares its cookies with the page), act in the UI, verify by API: the slow, click-heavy part is only the part that needs a browser. (Lecture 29.6)"
+      ],
+      "source": "course/lessons/29-06-interview-corner-ui-and-api-together/notes.md"
+    }
+  ]
+}

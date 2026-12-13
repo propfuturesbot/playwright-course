@@ -1,0 +1,132 @@
+{
+  "section": 50,
+  "title": "Section 50 quiz: Teaching the AI your framework",
+  "questions": [
+    {
+      "lecture": "50.1",
+      "question": "In the course repo, Claude Code reads `CLAUDE.md` and other tools read `AGENTS.md`. How are the two files set up so the rules exist in one place?",
+      "answers": [
+        "Both files hold the same seven rules, copied by hand",
+        "`CLAUDE.md` is a short file whose `@AGENTS.md` line imports the handbook; `AGENTS.md` holds the rules and `CLAUDE.md` holds none",
+        "`AGENTS.md` imports `CLAUDE.md` with an `@CLAUDE.md` line",
+        "`CLAUDE.md` holds the rules and `AGENTS.md` is left empty"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Two copies drift apart; the lecture checks that `CLAUDE.md` holds 0 rules. (Lecture 50.1)",
+        "Correct. `one-handbook.spec.ts` checks it: AGENTS.md has 7 rules, CLAUDE.md has 0 and points at the handbook with `@AGENTS.md`. (Lecture 50.1)",
+        "The import goes the other way: `CLAUDE.md` imports `@AGENTS.md`. (Lecture 50.1)",
+        "The rules live in `AGENTS.md`, the file every tool can read. (Lecture 50.1)"
+      ],
+      "source": "course/lessons/50-01-the-project-handbook-agents-md-and-claude-md/notes.md"
+    },
+    {
+      "lecture": "50.2",
+      "question": "Agents keep writing a test that expects a viewer not to see the \"Delete customer\" button. In Orderly a viewer does see it, and the API answers 403. Where does this fact belong?",
+      "answers": [
+        "In the handbook's \"Facts that are easy to get wrong\" section, next to the other app facts agents get wrong",
+        "Nowhere: agents should find it by running the app",
+        "In the `description` line of every skill",
+        "In a comment at the top of each existing test"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The 50.2 handbook has a section \"Facts that are easy to get wrong\" with exactly this line: a viewer sees \"Delete customer\" but the API answers 403. (Lecture 50.2)",
+        "The lecture writes the fact down because agents get it wrong. (Lecture 50.2)",
+        "A skill's `description` tells the agent when to use the skill, not facts about the app. (Lecture 50.3)",
+        "Comments in tests are not what the agent loads as rules; the handbook is. (Lecture 50.2)"
+      ],
+      "source": "course/lessons/50-02-writing-the-handbook-what-belongs-in-it-and-what-does-not/notes.md"
+    },
+    {
+      "lecture": "50.3",
+      "question": "You write `.claude/skills/write-test/SKILL.md`. Which field does Claude use to decide when to apply the skill on its own?",
+      "answers": [
+        "`allowed-tools`",
+        "`name`",
+        "`description`",
+        "`disable-model-invocation`"
+      ],
+      "correct": 2,
+      "explanations": [
+        "`allowed-tools` limits the tools the skill may use; it does not decide when the skill applies. (Lecture 50.3)",
+        "`name` is how you call it by hand, as `/write-test`. (Lecture 50.3)",
+        "Correct. All fields are optional, `description` is recommended, and the docs say Claude uses it to decide when to apply the skill. (Lecture 50.3)",
+        "`disable-model-invocation: true` stops automatic loading; it does not describe when to load. (Lecture 50.3)"
+      ],
+      "source": "course/lessons/50-03-skills-as-task-recipes-the-anatomy-of-a-skill-md/notes.md"
+    },
+    {
+      "lecture": "50.4",
+      "question": "Each building skill has one outcome and one hard stop. What is the hard stop of `explore-app`?",
+      "answers": [
+        "It stops when the page needs a signed-in user",
+        "It stops after five scenarios",
+        "It stops when an element has no role, label or test id",
+        "It writes the scenario file and may not write any test file"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The skill signs in itself, as the role the feature is for, in a fresh workspace. (Lecture 50.4)",
+        "There is no scenario limit; one feature per session is the scope. (Lecture 50.4)",
+        "That is the hard stop of `add-page-object`. (Lecture 50.4)",
+        "Correct. `explore-app` ends in `scenarios/tasks-board.md` and may not write tests; writing a `*.spec.ts` file is its hard stop. (Lecture 50.4)"
+      ],
+      "source": "course/lessons/50-04-three-skills-for-building-explore-app-write-test-add-page-object/notes.md"
+    },
+    {
+      "lecture": "50.5",
+      "question": "The `review-test` skill asks \"could this pass when the feature is broken?\" about the drag-and-drop test from 50.4. What did the real check show, and what was the fix?",
+      "answers": [
+        "It could not pass: a failed save always turned it red",
+        "With the save answering 500 after 3 seconds, the test still passed 3 of 3 runs; the fix waits for the save, reloads and asserts again",
+        "It failed only on WebKit; the fix runs it on Chromium only",
+        "It passed only because of retries; the fix sets `retries: 0`"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Only an immediate 500 turned it red, because the board rolls back quickly; a slow failing save did not. (Lecture 50.5)",
+        "Correct. The board moves the card at once and saves afterwards, so a slow failing save left the test green; `reviewed.spec.ts` waits for the save, reloads and asserts again, and adds a test that proves the check can fail. (Lecture 50.5)",
+        "Browsers were not the issue; the optimistic update was. (Lecture 50.5)",
+        "Retries were not involved; the test passed on its first attempt each time. (Lecture 50.5)"
+      ],
+      "source": "course/lessons/50-05-three-skills-for-checking-review-test-triage-failure-map-framework/notes.md"
+    },
+    {
+      "lecture": "50.6",
+      "question": "Your team also uses Copilot and Cursor. How does the course give them the same rules without a second copy?",
+      "answers": [
+        "Thin tool files (`.github/copilot-instructions.md`, `.github/instructions/tests.instructions.md`, `.cursor/rules/tests.mdc`) that point at `AGENTS.md` and repeat none of its rules",
+        "A copy of every rule in each tool's file, kept in sync by hand",
+        "Copilot and Cursor read `CLAUDE.md`, so nothing else is needed",
+        "A skill per tool in `.claude/skills/`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. One handbook and three thin files; `one-handbook.spec.ts` checks each names `AGENTS.md` and repeats none of its rules. (Lectures 50.6, 50.1)",
+        "Copies drift; the lecture's point is one source. (Lecture 50.6)",
+        "The lecture writes per-tool files: Copilot's in `.github`, Cursor's in `.cursor/rules`. (Lecture 50.6)",
+        "`.claude/skills/` is for Claude Code skills, not for Copilot or Cursor rules. (Lectures 50.3, 50.6)"
+      ],
+      "source": "course/lessons/50-06-the-same-rules-for-copilot-and-cursor/notes.md"
+    },
+    {
+      "lecture": "50.7",
+      "question": "Someone renames `npm run test:lessons` to `npm run test:e2e` in the handbook, but not in `package.json`. What does `lint-rules.mjs` do?",
+      "answers": [
+        "Nothing: it only checks file paths",
+        "It rewrites the handbook back to the old name",
+        "It prints the file and line that names a script not in `package.json`, and exits 1",
+        "It adds the missing script to `package.json`"
+      ],
+      "correct": 2,
+      "explanations": [
+        "It checks both `npm run` scripts and paths. (Lecture 50.7)",
+        "It only reports; it changes no file. (Lecture 50.7)",
+        "Correct. The real output was `x …/AGENTS.md:6 names \"npm run test:e2e\", which is not in package.json` and `1 stale rule(s)`, exit code 1. (Lecture 50.7)",
+        "A check that edits code to make itself pass would hide the stale rule. (Lecture 50.7)"
+      ],
+      "source": "course/lessons/50-07-keeping-rules-and-code-in-sync-lint-the-rules/notes.md"
+    }
+  ]
+}

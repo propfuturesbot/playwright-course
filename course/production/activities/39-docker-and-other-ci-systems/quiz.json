@@ -1,0 +1,132 @@
+{
+  "section": 39,
+  "title": "Section 39 quiz: Docker and other CI systems",
+  "questions": [
+    {
+      "lecture": "39.1",
+      "question": "`run-in-docker.sh` starts the official image with `--init` and `--ipc=host`. What does each flag prevent?",
+      "answers": [
+        "`--init` installs the browsers; `--ipc=host` opens Orderly's port to the laptop.",
+        "`--init` avoids zombie processes; `--ipc=host` keeps Chromium from running out of memory and crashing.",
+        "`--init` runs `npm ci`; `--ipc=host` turns on the Chromium sandbox.",
+        "Both only speed up the container's start."
+      ],
+      "correct": 1,
+      "explanations": [
+        "The browsers are already in the image, and the container has its own network. (Lecture 39.1)",
+        "Correct. These are the docs' recommended flags: `--init` for PID 1 and zombie processes, `--ipc=host` because without it Chromium can run out of memory and crash. (Lecture 39.1)",
+        "`npm ci` is run by the script; the sandbox is about the user, not IPC. (Lecture 39.1)",
+        "They are about stability, not start-up speed. (Lecture 39.1)"
+      ],
+      "source": "course/lessons/39-01-the-playwright-image-what-is-inside-the-recommended-flags-a-local-run/notes.md"
+    },
+    {
+      "lecture": "39.1",
+      "question": "Why does `run-in-docker.sh` run `npm ci` inside `mcr.microsoft.com/playwright:v1.66.0-noble` before the tests?",
+      "answers": [
+        "The Playwright package is not included in the image; it holds the browsers and their Linux libraries, so the project installs its own packages.",
+        "The image has no Node.js, so `npm ci` installs it.",
+        "`npm ci` downloads the browsers into `/ms-playwright`.",
+        "It is only needed on Alpine-based images."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The docs say the Playwright package is not included in the image and should be installed separately; the laptop's macOS `node_modules` are kept out of the Linux container. (Lecture 39.1)",
+        "The image ships Node v26.15.0. (Lecture 39.1)",
+        "The browsers are already in `/ms-playwright` (chromium-1259, firefox-1586, webkit-2405). (Lecture 39.1)",
+        "Alpine (musl) is not supported at all. (Lecture 39.1)"
+      ],
+      "source": "course/lessons/39-01-the-playwright-image-what-is-inside-the-recommended-flags-a-local-run/notes.md"
+    },
+    {
+      "lecture": "39.1",
+      "question": "By default the Playwright image runs as `root`. What does the lecture say about that?",
+      "answers": [
+        "Root is required for `--ipc=host` to work.",
+        "Root makes the image safe for any website.",
+        "Root disables the Chromium sandbox; that is fine for trusted end-to-end tests, but the image is not recommended for visiting untrusted websites.",
+        "Root makes Firefox unavailable in the image."
+      ],
+      "correct": 2,
+      "explanations": [
+        "The flag has nothing to do with the user. (Lecture 39.1)",
+        "The opposite: the docs advise against untrusted websites with this image. (Lecture 39.1)",
+        "Correct. For untrusted sites the docs suggest a separate user and the seccomp profile. (Lecture 39.1)",
+        "The image ships Firefox as well. (Lecture 39.1)"
+      ],
+      "source": "course/lessons/39-01-the-playwright-image-what-is-inside-the-recommended-flags-a-local-run/notes.md"
+    },
+    {
+      "lecture": "39.2",
+      "question": "The GitLab CI job uses `parallel: 2`. Which test command splits the suite across those two jobs?",
+      "answers": [
+        "`npx playwright test --workers=$CI_NODE_TOTAL`",
+        "`npx playwright test --project=$CI_NODE_INDEX`",
+        "`npx playwright test --repeat-each=2`",
+        "`npx playwright test --shard=$CI_NODE_INDEX/$CI_NODE_TOTAL`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Workers are processes inside one job, not a split across jobs. (Lecture 39.2)",
+        "The index is a shard number, not a project name. (Lecture 39.2)",
+        "That would run every test twice, not split them. (Lecture 39.2)",
+        "Correct. GitLab sets `CI_NODE_INDEX` and `CI_NODE_TOTAL` for parallel jobs; the local rehearsal printed shard 1 of 2 and shard 2 of 2, two tests each. (Lecture 39.2)"
+      ],
+      "source": "course/lessons/39-02-jenkins-and-gitlab-ci-as-the-docs-show-them/notes.md"
+    },
+    {
+      "lecture": "39.3",
+      "question": "In the Azure pipeline, `PublishTestResults@2` and `PublishPipelineArtifact@1` both have `condition: succeededOrFailed()`. What else does the Playwright config need for the Tests tab to work?",
+      "answers": [
+        "The `junit` reporter, writing `test-results/e2e-junit-results.xml` where the task looks.",
+        "The `github` reporter.",
+        "The `blob` reporter, merged with `merge-reports`.",
+        "Nothing; Azure reads the HTML report directly."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `PublishTestResults@2` reads a JUnit file, so `azure.config.ts` adds the `junit` reporter with that `outputFile` next to `html`. (Lecture 39.3)",
+        "The `github` reporter writes GitHub workflow commands, not a file for Azure. (Lecture 39.3)",
+        "Blob reports are for merging shards, not for Azure's Tests tab. (Lecture 39.3)",
+        "The HTML report is uploaded as an artifact; the Tests tab needs `testResultsFormat: 'JUnit'`. (Lecture 39.3)"
+      ],
+      "source": "course/lessons/39-03-azure-pipelines-as-the-docs-show-it/notes.md"
+    },
+    {
+      "lecture": "39.3",
+      "question": "A first run of `azure.config.ts` put the HTML report in the repository root instead of the lesson folder. Why, and what fixed it?",
+      "answers": [
+        "Azure moves reports to the root; the fix is a pipeline variable.",
+        "The html reporter's default folder is relative to the working directory; naming `outputFolder: 'playwright-report'` in the config puts it next to the config file.",
+        "The `junit` reporter overwrote the folder; the fix was to remove it.",
+        "Playwright always writes reports to the root; the pipeline copies them back."
+      ],
+      "correct": 1,
+      "explanations": [
+        "This was a local run, not Azure. (Lecture 39.3)",
+        "Correct. The default folder follows the working directory, while `outputFolder` and the junit `outputFile` given in the config land next to the config file. (Lecture 39.3)",
+        "Both reporters stay; they write different files. (Lecture 39.3)",
+        "With `outputFolder` set, the report lands in the lesson folder. (Lecture 39.3)"
+      ],
+      "source": "course/lessons/39-03-azure-pipelines-as-the-docs-show-it/notes.md"
+    },
+    {
+      "lecture": "39.4",
+      "question": "A workflow runs on `deployment_status` and passes the preview's address in. How do the tests end up hitting the preview instead of a local Orderly?",
+      "answers": [
+        "The workflow edits `playwright.config.ts` with `sed`.",
+        "Playwright reads `target_url` from the GitHub event by itself.",
+        "The step sets `PLAYWRIGHT_TEST_BASE_URL` from `github.event.deployment_status.target_url`; `preview.config.ts` uses it as `baseURL` and starts no `webServer` when it is set.",
+        "The tests use absolute URLs copied from the deployment."
+      ],
+      "correct": 2,
+      "explanations": [
+        "Nothing is edited; an environment variable carries the address. (Lecture 39.4)",
+        "The docs set the variable; the config is what reads it. (Lecture 39.4)",
+        "Correct. The job also runs only when `github.event.deployment_status.state == 'success'`. (Lecture 39.4)",
+        "The tests use relative paths, so `baseURL` decides the host. (Lecture 39.4)"
+      ],
+      "source": "course/lessons/39-04-deployment-triggered-runs-against-a-preview-url/notes.md"
+    }
+  ]
+}

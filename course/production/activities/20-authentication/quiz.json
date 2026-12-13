@@ -1,0 +1,150 @@
+{
+  "section": 20,
+  "title": "Section 20 quiz: Authentication",
+  "questions": [
+    {
+      "lecture": "20.1",
+      "question": "A test signs in once and saves `page.context().storageState({ path: authFile })`. Other tests set `test.use({ storageState: authFile })`. What happens when those tests start?",
+      "answers": [
+        "They reuse the first test's browser page.",
+        "Every new context they get starts with the saved cookies and local storage, so they start signed in.",
+        "They sign in again through the form, but faster.",
+        "They share one context, so they must run in serial mode."
+      ],
+      "correct": 1,
+      "explanations": [
+        "Pages are not shared; each test still gets its own context, built from the saved state (Lecture 20.1).",
+        "Correct. The saved file holds the `orderly_session` cookie; `/dashboard` and `/customers` opened with no login form (Lecture 20.1).",
+        "No form is shown; the session cookie is already in the new context (Lecture 20.1).",
+        "Each test gets a new context; the lecture used serial mode only so the save came first, a job that 20.2 moves into a setup project (Lecture 20.1)."
+      ],
+      "source": "course/lessons/20-01-storagestate-log-in-once-reuse-everywhere/notes.md"
+    },
+    {
+      "lecture": "20.2",
+      "question": "Why does the lecture log in with a setup project instead of `globalSetup`?",
+      "answers": [
+        "`globalSetup` cannot write files.",
+        "`globalSetup` runs after the tests.",
+        "A setup project is faster because it skips the browser.",
+        "The setup is a normal test, so it gets a report entry, a trace, fixtures and config options."
+      ],
+      "correct": 3,
+      "explanations": [
+        "Writing a file is possible in both; the difference is what the runner gives you (Lecture 20.2).",
+        "`globalSetup` runs before the tests too; it simply is not a test (Lecture 20.2).",
+        "The lecture's setup signs in through the login page in a browser (Lecture 20.2).",
+        "Correct. Project dependencies are the recommended approach: with `globalSetup` there is no report entry, no trace, no fixtures, and options like `headless` and `testIdAttribute` are not applied (Lecture 20.2)."
+      ],
+      "source": "course/lessons/20-02-the-setup-project-and-why-not-globalsetup/notes.md"
+    },
+    {
+      "lecture": "20.2",
+      "question": "The `chromium` project depends on `setup`, which saves `playwright/.auth/user.json`. Someone deletes `storageState: authFile` from the `chromium` project. Setup still passes. What does a dashboard test show?",
+      "answers": [
+        "It lands on `/login?next=%2Fdashboard`: the tests no longer load the saved state.",
+        "It passes, because setup already signed in the browser.",
+        "Setup fails, because nothing reads its file.",
+        "It passes on the second run, when the file exists."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The real failure: Expected pattern `/\\/dashboard$/`, Received `http://localhost:4100/login?next=%2Fdashboard` (Lecture 20.2).",
+        "Setup signs in its own context; other tests only start signed in if they load the saved state (Lecture 20.2).",
+        "Setup does not know who reads its file; it passed in the real run (Lecture 20.2).",
+        "The file existed already; the project simply does not use it (Lecture 20.2)."
+      ],
+      "source": "course/lessons/20-02-the-setup-project-and-why-not-globalsetup/notes.md"
+    },
+    {
+      "lecture": "20.3",
+      "question": "In the \"one account per worker\" recipe, the state file name comes from `test.info().parallelIndex`, not `workerIndex`. Why?",
+      "answers": [
+        "`workerIndex` is not available in worker fixtures.",
+        "`parallelIndex` is random, so files never collide.",
+        "A restarted worker keeps its `parallelIndex` but gets a new `workerIndex`, so the slot finds its own file again.",
+        "`parallelIndex` is the same for every worker, so all workers share one file."
+      ],
+      "correct": 2,
+      "explanations": [
+        "`workerIndex` exists; it just changes when a worker restarts (Lecture 20.3).",
+        "It is not random; it is the worker's slot number (Lecture 20.3).",
+        "Correct. After a failure the new worker keeps the slot's `parallelIndex`, so it reuses its own account file (Lecture 20.3).",
+        "Each worker has its own slot and its own account; sharing one account is the problem this recipe solves (Lecture 20.3)."
+      ],
+      "source": "course/lessons/20-03-one-account-per-worker/notes.md"
+    },
+    {
+      "lecture": "20.4",
+      "question": "A setup test logs in with the `request` fixture: `POST /api/auth/login`, then `request.storageState({ path })`. Can browser tests load that file?",
+      "answers": [
+        "No, a request context's state is a different format.",
+        "Yes: storage state is interchangeable between `APIRequestContext` and `BrowserContext`.",
+        "Only after converting it with `page.evaluate`.",
+        "Only if the setup also opened the login page."
+      ],
+      "correct": 1,
+      "explanations": [
+        "It is the same format; that is why the API login works (Lecture 20.4).",
+        "Correct. `orders.test.ts` started signed in from the API-made file, with no login page ever shown (Lecture 20.4).",
+        "No conversion is needed (Lecture 20.4).",
+        "The point is to skip the login page in setup; the login form is tested once in its own spec (Lecture 20.4)."
+      ],
+      "source": "course/lessons/20-04-log-in-through-the-api/notes.md"
+    },
+    {
+      "lecture": "20.5",
+      "question": "One test needs the admin to mark an order paid and the viewer to see the change. How does the lecture put two users in one test?",
+      "answers": [
+        "Sign out and sign in again on the same page.",
+        "Use `test.use({ storageState })` twice in the test body.",
+        "Run the test in two projects.",
+        "Call `browser.newContext({ storageState })` twice, once with each role's file."
+      ],
+      "correct": 3,
+      "explanations": [
+        "The lecture avoids logging out and in inside a test (Lecture 20.5).",
+        "`test.use` applies to a file or group, not to two users inside one test (Lecture 20.5).",
+        "Two projects would run the test twice, each as one user (Lecture 20.5).",
+        "Correct. Two contexts with two state files; the viewer's page showed \"Status: Paid\" after a reload. `adminPage` and `viewerPage` fixtures wrap the same idea (Lecture 20.5)."
+      ],
+      "source": "course/lessons/20-05-multiple-roles-and-two-roles-in-one-test/notes.md"
+    },
+    {
+      "lecture": "20.6",
+      "question": "Every test in a config starts signed in. The login page test must start signed out. What does it write?",
+      "answers": [
+        "`test.use({ storageState: { cookies: [], origins: [] } })`",
+        "`test.skip()`",
+        "`await page.context().clearCookies()` after `page.goto('/login')`",
+        "`test.use({ storageState: 'playwright/.auth/none.json' })`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. An empty state opts that file out; `login-page.test.ts` landed on the sign-in page (Lecture 20.6).",
+        "Skipping does not test the login page at all (Lecture 20.6).",
+        "The lecture opts out before the context is created, with an empty storage state (Lecture 20.6).",
+        "There is no such file; the opt-out is an empty state object (Lecture 20.6)."
+      ],
+      "source": "course/lessons/20-06-session-storage-indexeddb-opting-out-and-keeping-auth-files-out-of-git/notes.md"
+    },
+    {
+      "lecture": "20.6",
+      "question": "Orderly's store keeps the order receipt in session storage. Does `storageState()` save it?",
+      "answers": [
+        "Yes, session storage is saved with local storage.",
+        "Yes, but only with `indexedDB: true`.",
+        "No: save it with `page.evaluate` and restore it with `context.addInitScript` before any page script runs.",
+        "No, and there is no way to restore it in a test."
+      ],
+      "correct": 2,
+      "explanations": [
+        "Playwright does not persist session storage; the lecture proved the receipt was missing from the saved state (Lecture 20.6).",
+        "`indexedDB: true` adds IndexedDB, not session storage (Lecture 20.6).",
+        "Correct. Save it with `page.evaluate(() => JSON.stringify(sessionStorage))` and restore it in a new context with `context.addInitScript`; the receipt came back (Lecture 20.6).",
+        "It can be restored; the lecture did it with an init script (Lecture 20.6)."
+      ],
+      "source": "course/lessons/20-06-session-storage-indexeddb-opting-out-and-keeping-auth-files-out-of-git/notes.md"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "section": 40,
+  "title": "Section 40 quiz: Reporters",
+  "questions": [
+    {
+      "lecture": "40.1",
+      "question": "The config says `reporter: process.env.CI ? 'dot' : 'list'`. What does each side give you?",
+      "answers": [
+        "`dot` on CI: one character per attempt; `list` locally: one line per attempt.",
+        "`dot` on CI writes an HTML report; `list` locally opens it.",
+        "`dot` prints only failures; `list` prints only passes.",
+        "Both print the same output; only the colours differ."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. That is the docs' idiom: `list` is the default locally and `dot` the default on CI. (Lecture 40.1)",
+        "Neither writes HTML; that is the `html` reporter. (Lecture 40.1)",
+        "That describes neither; `failures` is the reporter with no progress output. (Lecture 40.1)",
+        "The real runs look very different: lines versus `···×F×±`. (Lecture 40.1)"
+      ],
+      "source": "course/lessons/40-01-the-built-in-reporters-and-when-to-use-each/notes.md"
+    },
+    {
+      "lecture": "40.1",
+      "question": "With `retries: 1`, the `dot` reporter printed `···×F×±`. What does the last character, `±`, mean?",
+      "answers": [
+        "A skipped test.",
+        "A test that failed for good.",
+        "A test that passed on retry.",
+        "A test that timed out."
+      ],
+      "correct": 2,
+      "explanations": [
+        "Skipped is `°`. (Lecture 40.1)",
+        "A final failure is `F`. (Lecture 40.1)",
+        "Correct. `·` passed, `×` failed and will be retried, `F` failed, `±` passed on retry, `°` skipped. (Lecture 40.1)",
+        "There is no separate timeout character in that list. (Lecture 40.1)"
+      ],
+      "source": "course/lessons/40-01-the-built-in-reporters-and-when-to-use-each/notes.md"
+    },
+    {
+      "lecture": "40.2",
+      "question": "The config has the `failures` and `html` reporters. You run with `--reporter=dot`. Is an HTML report written?",
+      "answers": [
+        "Yes; `--reporter` adds `dot` to the configured list.",
+        "No; `--reporter` on the command line replaces the whole configured list. Use `--add-reporter` to keep it.",
+        "Yes, but only for failed tests.",
+        "No, because `dot` and `html` cannot be used together in any way."
+      ],
+      "correct": 1,
+      "explanations": [
+        "Adding is what `--add-reporter` does. (Lecture 40.2)",
+        "Correct. After the real `--reporter=dot` run, `ls playwright-report` answered \"No such file or directory\". (Lecture 40.2)",
+        "No HTML report was written at all. (Lecture 40.2)",
+        "They can be combined in a reporter array or with `--add-reporter`. (Lecture 40.2)"
+      ],
+      "source": "course/lessons/40-02-several-reporters-at-once-add-reporter-and-onlyfailures/notes.md"
+    },
+    {
+      "lecture": "40.2",
+      "question": "`onlyFailures: true` is set on the html reporter. Which tests does the report keep?",
+      "answers": [
+        "Only tests that failed on their final attempt.",
+        "Only skipped tests.",
+        "All tests, but without traces.",
+        "Tests with unexpected outcomes, flaky ones and interrupted ones."
+      ],
+      "correct": 3,
+      "explanations": [
+        "Flaky and interrupted tests are kept too. (Lecture 40.2)",
+        "Skipped tests are not what the option keeps. (Lecture 40.2)",
+        "The option filters tests; it does not strip traces. (Lecture 40.2)",
+        "Correct. The 1.65 release notes describe it that way, on `html`, `json` and `junit`. (Lecture 40.2)"
+      ],
+      "source": "course/lessons/40-02-several-reporters-at-once-add-reporter-and-onlyfailures/notes.md"
+    },
+    {
+      "lecture": "40.3",
+      "question": "A run on two projects writes a JUnit file with `includeProjectInTestName: true`. A test fails, is retried and fails again. How does it appear in `junit.xml`?",
+      "answers": [
+        "As one `<testcase>` named with its project, for example `[chromium] open orders count`, whose time covers both attempts.",
+        "As two `<testcase>` elements, one per attempt.",
+        "It is left out, because JUnit has no retries.",
+        "As one `<testcase>` with no project in its name."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The real file showed one testcase with 10.263 s for both attempts, and its failure text lists `Retry #1`. (Lecture 40.3)",
+        "A retried test is one testcase. (Lecture 40.3)",
+        "It is there, with a `<failure>` element. (Lecture 40.3)",
+        "`includeProjectInTestName` puts the project into the name, so two browsers can be told apart. (Lecture 40.3)"
+      ],
+      "source": "course/lessons/40-03-junit-and-json-output-for-other-tools/notes.md"
+    },
+    {
+      "lecture": "40.4",
+      "question": "A custom reporter must count a flaky test once, as flaky. `onTestEnd` is called once per attempt. What does `summary-reporter.ts` do?",
+      "answers": [
+        "It counts every `onTestEnd` call as one test.",
+        "It reads the HTML report after the run.",
+        "It keeps the latest `TestResult` per `TestCase` in a map and calls `test.outcome()` in `onEnd`.",
+        "It sets `retries: 0` so there is only one attempt."
+      ],
+      "correct": 2,
+      "explanations": [
+        "That would count a retried test twice. (Lecture 40.4)",
+        "The reporter works from the Reporter API events, not from another report. (Lecture 40.4)",
+        "Correct. A retry overwrites the map entry, and `outcome()` decides from all attempts: expected, unexpected, flaky or skipped. (Lecture 40.4)",
+        "A reporter watches results; it does not change the config. (Lecture 40.4)"
+      ],
+      "source": "course/lessons/40-04-writing-a-custom-reporter-with-the-reporter-api/notes.md"
+    },
+    {
+      "lecture": "40.4",
+      "question": "The first version of the summary printed `Error: [2mexpect([22m[31mlocator[39m...`. What caused the odd characters, and what fixed it?",
+      "answers": [
+        "A wrong file encoding; saving the file as UTF-16 fixed it.",
+        "Playwright's error messages carry terminal colour codes; `stripVTControlCharacters` from `node:util` removes them.",
+        "The `dot` reporter mixed its output in; removing `dot` fixed it.",
+        "The error was cut off; printing `error.stack` fixed it."
+      ],
+      "correct": 1,
+      "explanations": [
+        "The file encoding was fine. (Lecture 40.4)",
+        "Correct. The message is coloured for terminals; the reporter strips the codes before printing. (Lecture 40.4)",
+        "The codes were inside the error message itself. (Lecture 40.4)",
+        "The text was complete; it carried colour codes. (Lecture 40.4)"
+      ],
+      "source": "course/lessons/40-04-writing-a-custom-reporter-with-the-reporter-api/notes.md"
+    },
+    {
+      "lecture": "40.5",
+      "question": "The Slack reporter posts from `onEnd`. The suite is sharded into four jobs. Where should the message be sent from?",
+      "answers": [
+        "From every shard, so nobody misses a failure.",
+        "From the first shard only.",
+        "From the test files, in an `afterAll` hook.",
+        "From the merge job, because each shard runs its own reporter."
+      ],
+      "correct": 3,
+      "explanations": [
+        "That gives four messages per run. (Lecture 40.5)",
+        "The first shard does not know the other shards' results. (Lecture 40.5)",
+        "The message belongs in the reporter's `onEnd`, once per run. (Lecture 40.5)",
+        "Correct. With shards each shard runs its own reporter, so send from the merge job (`merge-reports`, lecture 37.4). (Lecture 40.5)"
+      ],
+      "source": "course/lessons/40-05-a-slack-notification-from-the-custom-reporter/notes.md"
+    }
+  ]
+}

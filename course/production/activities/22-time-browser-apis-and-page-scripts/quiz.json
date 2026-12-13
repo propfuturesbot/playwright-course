@@ -1,0 +1,132 @@
+{
+  "section": 22,
+  "title": "Section 22 quiz: Time, browser APIs and page scripts",
+  "questions": [
+    {
+      "lecture": "22.1",
+      "question": "On Orderly's `/orders` page, ORD-1040 is due on 2026-01-15. A test calls `await page.goto('/orders')` and then `await page.clock.setFixedTime(new Date('2026-01-15T10:00:00Z'))`, and expects the label \"Due today\". The label still shows \"Overdue by ... days\". What fixes it?",
+      "answers": [
+        "Add `await page.reload()` before `page.goto`",
+        "Call `page.clock.setFixedTime` before `page.goto`, so the page reads the fixed date when it starts",
+        "Set `timezoneId: 'UTC'` in `use`",
+        "Wait longer with `toHaveText('Due today', { timeout: 30000 })`"
+      ],
+      "correct": 1,
+      "explanations": [
+        "A reload before the first navigation does nothing useful; the clock is still set too late. (Lecture 22.1)",
+        "Correct. The lesson calls `setFixedTime` before `page.goto` so the page reads the chosen today. Orderly reads the clock once when the page mounts, so a later call does not change the label. (Lecture 22.1)",
+        "The time zone only changes how the browser shows times. The page would still read the real date. (Lecture 22.1)",
+        "Waiting does not help: the label was computed once from the real date and will not change by itself. (Lecture 22.1)"
+      ],
+      "source": "course/lessons/22-01-fixing-the-date-with-page-clock-setfixedtime/notes.md"
+    },
+    {
+      "lecture": "22.2",
+      "question": "After `page.clock.install()` and `pauseAt`, the \"Confirm booking\" button (enabled by a 3-second `setTimeout`) is still disabled after `runFor(2000)`. The next line is changed from `runFor(1000)` to `runFor(999)`. What happens at `await expect(confirm).toBeEnabled()`?",
+      "answers": [
+        "It passes, because Playwright rounds clock steps up to whole seconds",
+        "It passes, because the paused clock resumes on its own after the expect starts",
+        "It fails after the 5-second expect timeout with \"Received: disabled\", because time does not move by itself",
+        "It throws at once, because `runFor` accepts only whole seconds"
+      ],
+      "correct": 2,
+      "explanations": [
+        "There is no rounding. 2999 ms of fake time is short of the 3000 ms timer. (Lecture 22.2)",
+        "A paused clock stays paused until you move it or call `resume()`. (Lecture 22.2)",
+        "Correct. The real run of this deliberate failure ended with `Expected: enabled`, `Received: disabled`, `Timeout: 5000ms`. With a paused clock, timers fire only when you move time. (Lecture 22.2)",
+        "`runFor` takes milliseconds; 999 is a valid value. The failure comes from the assertion. (Lecture 22.2)"
+      ],
+      "source": "course/lessons/22-02-time-travel-install-pauseat-fastforward-runfor/notes.md"
+    },
+    {
+      "lecture": "22.2",
+      "question": "A toast disappears after a 4-second timer. You want the test to check it is gone without waiting 4 real seconds. Which call does the lesson use after the toast appears?",
+      "answers": [
+        "`await page.clock.fastForward('05:00')`",
+        "`await page.waitForTimeout(4000)`",
+        "`await page.clock.setFixedTime(new Date())`",
+        "`await page.clock.resume()` alone"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `fastForward` is like closing the laptop lid: due timers fire once, so the toast is gone at once. The test finished in about 200 ms. (Lecture 22.2)",
+        "This waits 4 real seconds, which is exactly what clock control avoids. (Lecture 22.2)",
+        "`setFixedTime` fixes `Date.now()` but does not fire the waiting timer. (Lecture 22.1)",
+        "`resume()` gives normal time back; the toast would still need 4 real seconds. (Lecture 22.2)"
+      ],
+      "source": "course/lessons/22-02-time-travel-install-pauseat-fastforward-runfor/notes.md"
+    },
+    {
+      "lecture": "22.3",
+      "question": "You want Orderly's \"Copy email\" button to fail as if the browser blocked the clipboard. Playwright has no option for that. What does the lesson do?",
+      "answers": [
+        "`page.evaluate` after `page.goto`, to delete `navigator.clipboard`",
+        "`context.clearPermissions()` before the click",
+        "`page.route('**/clipboard', route => route.abort())`",
+        "`page.addInitScript` that replaces `navigator.clipboard` with `Object.defineProperty`, before `page.goto`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "`page.evaluate` runs after the page's own scripts. An init script runs before them, on every navigation. (Lecture 22.3)",
+        "Clearing grants is not how the lesson makes the copy fail; it replaces the API itself. (Lecture 22.3)",
+        "The clipboard is a browser API, not a network request; there is nothing to route. (Lecture 22.3)",
+        "Correct. The init script runs before Orderly's scripts and replaces the read-only `navigator.clipboard`. The page then shows its own toast \"Copying is not allowed in this browser.\" (Lecture 22.3)"
+      ],
+      "source": "course/lessons/22-03-page-scripts-addinitscript-mocking-browser-apis-exposefunction/notes.md"
+    },
+    {
+      "lecture": "22.3",
+      "question": "In the lesson, a mocked `writeText` calls `window.recordCopy(text)`, and the test later checks an array with both copied values. What makes `recordCopy` exist in the page?",
+      "answers": [
+        "`page.addInitScript` defines it inside the page",
+        "`page.exposeFunction('recordCopy', ...)`, a function that runs in the test and can be called from the page",
+        "`page.evaluate` copies the function into the page",
+        "`test.use({ recordCopy })` in the config"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The init script only replaces `navigator.clipboard`; the function it calls lives in the test. (Lecture 22.3)",
+        "Correct. `exposeFunction` is a phone line from the page to the test: each call pushes into the test's `copies` array. (Lecture 22.3)",
+        "`page.evaluate` passes one argument into the page; it does not install a callback to the test. (Lecture 22.3)",
+        "There is no such option; `test.use` sets fixtures and options, not page functions. (Lecture 22.3)"
+      ],
+      "source": "course/lessons/22-03-page-scripts-addinitscript-mocking-browser-apis-exposefunction/notes.md"
+    },
+    {
+      "lecture": "22.4",
+      "question": "A test sets `geolocation` and `permissions: ['geolocation']` with `test.use`. Mid-test, the user should be in Lisbon instead of Berlin. What does the lesson call?",
+      "answers": [
+        "`context.setGeolocation({ latitude: 38.7223, longitude: -9.1393 })`",
+        "`test.use({ geolocation: ... })` inside the test body",
+        "`page.addInitScript` that overwrites `navigator.geolocation`",
+        "`context.grantPermissions(['geolocation'])` with new coordinates"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `context.setGeolocation()` moves the browser for all pages of the context; the next read gave `38.7223,-9.1393`. (Lecture 22.4)",
+        "`test.use` is not called inside a test body; it configures the file or describe block. (Lecture 22.4)",
+        "No mock is needed: Playwright has a built-in option for location. (Lecture 22.4)",
+        "`grantPermissions` grants permissions; it takes no coordinates. (Lecture 22.4)"
+      ],
+      "source": "course/lessons/22-04-permissions-geolocation-and-offline/notes.md"
+    },
+    {
+      "lecture": "22.5",
+      "question": "A test writes `orderly.theme` with `page.localStorage.setItem` and a draft with `page.sessionStorage.setItem`, then calls `context.storageState()`. What is in the saved state?",
+      "answers": [
+        "Both values, because both are web storage",
+        "Neither value; `storageState` saves cookies only",
+        "Only the session storage value, because it belongs to the current tab",
+        "The local storage value, but not the session storage value"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The real run showed `orderly.theme` in the state and not the session value. (Lecture 22.5)",
+        "Local storage is saved too; the run found `orderly.theme` in it. (Lecture 22.5)",
+        "It is the other way around: session storage is not persisted by Playwright. (Lecture 22.5)",
+        "Correct. Cookies and local storage are saved; session storage is not. The lesson's assertion proves it. (Lecture 22.5)"
+      ],
+      "source": "course/lessons/22-05-clipboard-and-web-storage-page-localstorage-page-sessionstorage/notes.md"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "section": 46,
+  "title": "Section 46 quiz: AI basics for test engineers",
+  "questions": [
+    {
+      "lecture": "46.1",
+      "question": "Asked to \"add a test for the Orderly customers table\", a model guesses `getByRole('table', { name: 'Customer list' })` from general knowledge. On the real page that locator matches 0 tables. What step of the agent loop was skipped?",
+      "answers": [
+        "Act: the test was never written",
+        "Read: nobody looked at what the page says about itself (its table is captioned \"Customers\")",
+        "Check: the test was run too often",
+        "None: 0 matches is the expected result"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The test was written; it was written from a guess. (Lecture 46.1)",
+        "Correct. The table's accessibility snapshot shows `table \"Customers\"` with the row \"Avery Abbot\". A test built only from what was read passes. (Lecture 46.1)",
+        "Running the test is the check, and it is what reveals the guess. (Lecture 46.1)",
+        "0 matches means the locator finds nothing; the lecture shows it as the wrong guess. (Lecture 46.1)"
+      ],
+      "source": "course/lessons/46-01-what-an-llm-and-a-coding-agent-are-in-plain-words/notes.md"
+    },
+    {
+      "lecture": "46.1",
+      "question": "In the lecture's plain-words picture, what does a coding agent add on top of a chat model?",
+      "answers": [
+        "A larger memory of your project, learned during training",
+        "Guaranteed correct code",
+        "A loop of read, act and check: it can read the project and the page, write code, and run the tests to check it",
+        "Access to the internet only"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The model knows nothing about your project until it reads it. (Lecture 46.1)",
+        "The lecture's point is the opposite: a plausible guess can be wrong, and the run is what checks it. (Lecture 46.1)",
+        "Correct. The lecture does that loop by hand: read the table as text, write a test from what was read, run it. (Lecture 46.1)",
+        "The tools that matter here are the project, the page and the test runner. (Lecture 46.1)"
+      ],
+      "source": "course/lessons/46-01-what-an-llm-and-a-coding-agent-are-in-plain-words/notes.md"
+    },
+    {
+      "lecture": "46.2",
+      "question": "The lecture measures what lands in the agent's context: rule files 2576 characters, Playwright MCP's 25 tool schemas 21838 characters, one page snapshot of /customers 8424 characters. What is the point?",
+      "answers": [
+        "Tool schemas are free because they are not text",
+        "Only the rule files count against the context",
+        "Snapshots are never sent to the model",
+        "All of it shares one limited context, so what you load (rules, tools, pages) has a cost"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The schemas are text: 21838 characters of it. (Lecture 46.2)",
+        "Rules, tool schemas and page text all sit in the same context. (Lecture 46.2)",
+        "A snapshot is exactly the page read back as text for the model. (Lecture 46.2)",
+        "Correct. The desk has limited space: whatever is on it is all the worker can see, so you choose what goes on it. (Lecture 46.2)"
+      ],
+      "source": "course/lessons/46-02-context-rule-files-tools-and-mcp-in-one-picture/notes.md"
+    },
+    {
+      "lecture": "46.2",
+      "question": "The course's `CLAUDE.md` contains one line, `@AGENTS.md`. What does that line do?",
+      "answers": [
+        "It pulls the shared handbook in `AGENTS.md` into the context with `CLAUDE.md`, loaded every session",
+        "It mentions a teammate called AGENTS",
+        "It disables `AGENTS.md`",
+        "It starts the Playwright MCP server"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `CLAUDE.md` imports files with `@path`; together the two files are 2576 characters loaded every session. (Lecture 46.2)",
+        "In a rule file `@path` is an import, not a mention. (Lecture 46.2)",
+        "It does the opposite: it loads it. (Lecture 46.2)",
+        "MCP servers are configured separately; the rule file only adds text to the context. (Lecture 46.2)"
+      ],
+      "source": "course/lessons/46-02-context-rule-files-tools-and-mcp-in-one-picture/notes.md"
+    },
+    {
+      "lecture": "46.3",
+      "question": "A draft test on Orderly's dashboard sleeps with `await new Promise((done) => setTimeout(done, 3000))`, then checks the \"Sales by category\" table. It passes, and ESLint with the repo's config reports 0 errors and 0 warnings. Why?",
+      "answers": [
+        "Because the sleep is correct when it is under five seconds",
+        "Because ESLint does not lint test files",
+        "Because the rule `no-wait-for-timeout` catches `page.waitForTimeout` by name and does not see a hand-made `setTimeout` sleep",
+        "Because the table check makes the sleep harmless"
+      ],
+      "correct": 2,
+      "explanations": [
+        "A fixed wait is against the course's rules at any length. (Lecture 46.3)",
+        "The lecture lints this very file with ESLint's Node API: it is linted, and it is quiet. (Lecture 46.3)",
+        "Correct. Green and lint-quiet: only a reviewer (\"No sleeps\" on the checklist) catches it. (Lecture 46.3)",
+        "The table check is fine, but it would have waited for the table by itself; the sleep adds nothing. (Lecture 46.3)"
+      ],
+      "source": "course/lessons/46-03-what-ai-is-good-and-bad-at-in-testing-and-the-risks/notes.md"
+    },
+    {
+      "lecture": "46.3",
+      "question": "In a probe run, the \"Sales by category\" table appeared 3323 ms after `goto` while the status still read \"Report status: Running\". What does that tell you about the sleeping draft test?",
+      "answers": [
+        "The sleep proves nothing about the report: the table shows before the job is ready, so a test about the report must wait for the app's own signal, \"Report status: Ready\"",
+        "The sleep should be raised to 3400 ms",
+        "The table is broken",
+        "The test should use `page.waitForTimeout` instead"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The reviewed test waits for `report-status` to read \"Report status: Ready\" (up to 10 seconds), then checks the table. (Lecture 46.3)",
+        "A longer sleep is still a guess, and still against the rules. (Lecture 46.3)",
+        "The table is fine; it just appears before the report job finishes. (Lecture 46.3)",
+        "`page.waitForTimeout` is the banned fixed wait by name. (Lecture 46.3)"
+      ],
+      "source": "course/lessons/46-03-what-ai-is-good-and-bad-at-in-testing-and-the-risks/notes.md"
+    }
+  ]
+}

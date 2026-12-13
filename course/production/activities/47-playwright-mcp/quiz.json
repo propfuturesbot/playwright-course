@@ -1,0 +1,150 @@
+{
+  "section": 47,
+  "title": "Section 47 quiz: Playwright MCP",
+  "questions": [
+    {
+      "lecture": "47.1",
+      "question": "Through Playwright MCP, how does an agent type the email into Orderly's sign-in form?",
+      "answers": [
+        "It takes a screenshot and clicks pixel coordinates",
+        "It writes a Playwright test and runs it",
+        "It calls `browser_snapshot`, reads the ref of `textbox \"Email\"`, and calls `browser_type` with that ref; the server answers with the Playwright code it ran",
+        "It sends raw JavaScript to the page"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Coordinate tools are vision mode, not the default. The default cycle uses the snapshot. (Lecture 47.1)",
+        "The agent calls tools; it does not need a test file for this. (Lecture 47.1)",
+        "Correct. The cycle is navigate, snapshot (roles, names, refs), type by ref, snapshot again. The answer included `await page.getByRole('textbox', { name: 'Email' }).fill(...)`. (Lecture 47.1)",
+        "The lecture's cycle uses `browser_type` by ref, not page scripts. (Lecture 47.1)"
+      ],
+      "source": "course/lessons/47-01-what-playwright-mcp-is/notes.md"
+    },
+    {
+      "lecture": "47.2",
+      "question": "Why does the course's `.mcp.json` start `npx @playwright/mcp@0.0.87` instead of `@playwright/mcp@latest`?",
+      "answers": [
+        "Because 0.0.87 is the only version that supports Claude Code",
+        "Because `@latest` does not work with `npx`",
+        "Because pinned versions run faster",
+        "Because the package is still 0.0.x and its flags change, so the version is pinned"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The documented Claude Code command works with any version you give it. (Lecture 47.2)",
+        "`@latest` works with `npx`; the choice is about stability, not support. (Lecture 47.2)",
+        "Speed is not the reason. (Lecture 47.2)",
+        "Correct. The server is pinned so a flag change in a new 0.0.x release cannot break the course's config. (Lecture 47.2)"
+      ],
+      "source": "course/lessons/47-02-installing-playwright-mcp-in-vs-code-and-claude-code/notes.md"
+    },
+    {
+      "lecture": "47.3",
+      "question": "The agent found `rowheader \"Avery Abbot\" [ref=e113]` on /customers, then navigated to /orders and called `browser_click { target: \"e113\" }`. The server answered `Ref e113 not found in the current page snapshot. Try capturing new snapshot.` What should the agent do?",
+      "answers": [
+        "Take a new snapshot of the current page and use a ref from it",
+        "Retry the same click until it works",
+        "Switch to vision mode",
+        "Restart the MCP server"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Refs belong to one snapshot of one page; after the page changes, the old ref is stale and a fresh snapshot gives new refs. (Lecture 47.3)",
+        "The ref is gone from the current page; retrying cannot bring it back. (Lecture 47.3)",
+        "Vision mode is for things the tree cannot show, like a canvas drawing. (Lecture 47.3)",
+        "Nothing is wrong with the server; the ref is stale. (Lecture 47.3)"
+      ],
+      "source": "course/lessons/47-03-accessibility-snapshots-and-refs-and-when-vision-mode-is-needed/notes.md"
+    },
+    {
+      "lecture": "47.3",
+      "question": "On Orderly's `/playground/mouse`, the snapshot shows the drawing canvas as a single node, `img \"Drawing canvas\"`. The agent must draw a stroke on it. What does it need?",
+      "answers": [
+        "A deeper `browser_snapshot`",
+        "`--caps=vision`, which adds coordinate tools such as `browser_mouse_drag_xy`",
+        "`browser_find` with the text \"stroke\"",
+        "Nothing: `browser_click` on the canvas ref draws the stroke"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The tree has nothing inside the canvas to show, at any depth. (Lecture 47.3)",
+        "Correct. With vision, `browser_mouse_drag_xy` drew the stroke and the counter text changed from \"Strokes: 0\" to \"Strokes: 1\". Without it, none of the `browser_mouse_*_xy` tools are listed. (Lecture 47.3)",
+        "The drawing is invisible to the text tree, so there is nothing to find. (Lecture 47.3)",
+        "A click is not a drag; drawing needs coordinates. (Lecture 47.3)"
+      ],
+      "source": "course/lessons/47-03-accessibility-snapshots-and-refs-and-when-vision-mode-is-needed/notes.md"
+    },
+    {
+      "lecture": "47.4",
+      "question": "The agent must mock Orderly's exchange-rates call. With the default configuration it has 25 core tools and no `browser_route`. What do you change?",
+      "answers": [
+        "Nothing: `browser_evaluate` can mock routes",
+        "Add `--caps=network` (the course's `.mcp.json` turns on `network` and `storage` only)",
+        "Add `--caps=vision`",
+        "Install a second MCP server"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Route mocking is its own tool group; the core list has no route tool. (Lecture 47.4)",
+        "Correct. `network` adds `browser_route`, `browser_route_list`, `browser_unroute` and `browser_network_state_set`; open only the drawers the task needs. (Lecture 47.4)",
+        "Vision adds coordinate mouse tools, not routes. (Lecture 47.4)",
+        "The same server has the tools; `--caps` opens them. (Lecture 47.4)"
+      ],
+      "source": "course/lessons/47-04-the-tool-groups-and-caps/notes.md"
+    },
+    {
+      "lecture": "47.5",
+      "question": "Two agents explore Orderly at once, one as admin and one as viewer. The second agent's first call fails with `Browser is already in use ..., use --isolated to run multiple instances of the same browser`. What setup fixes it?",
+      "answers": [
+        "Start both with `--headless`",
+        "Use the same storage state file for both",
+        "Run each with `--isolated` and its own `--storage-state` file (admin, viewer)",
+        "Use `--extension` for both"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Headless or headed does not change who holds the persistent profile. (Lecture 47.5)",
+        "One shared state would sign both in as the same user. (Lecture 47.5)",
+        "Correct. The default persistent profile can be held by one browser only; `--isolated` keeps each profile in memory, and each loads its own saved login. (Lecture 47.5)",
+        "`--extension` connects to a running browser for logins you cannot script (SSO, 2FA). (Lecture 47.5)"
+      ],
+      "source": "course/lessons/47-05-profiles-persistent-isolated-storage-state-extension/notes.md"
+    },
+    {
+      "lecture": "47.6",
+      "question": "Your team runs Playwright MCP with `--allowed-origins=http://localhost:4100`. A colleague says: \"So the agent can't reach anything else, we're safe.\" What is true?",
+      "answers": [
+        "The origin list blocks other sites in the browser (example.com got `net::ERR_BLOCKED_BY_CLIENT`), but `--help` says it does not serve as a security boundary",
+        "The origin list is a full sandbox for the agent",
+        "The origin list also removes `browser_run_code_unsafe`",
+        "The origin list has no effect at all"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The help text says twice that the origin lists do not serve as a security boundary. (Lecture 47.6)",
+        "The tool's own help says it is not a security boundary. (Lecture 47.6)",
+        "`browser_run_code_unsafe` stays in the default tool list; no `--help` flag removes it. The team denies it by name in Claude Code permissions. (Lecture 47.6)",
+        "It does block other origins in the browser, as the real run shows. (Lecture 47.6)"
+      ],
+      "source": "course/lessons/47-06-security-notes-browser-run-code-unsafe-and-what-is-not-a-boundary/notes.md"
+    },
+    {
+      "lecture": "47.7",
+      "question": "In 47.7 the agent walks Orderly's \"New order\" form with Playwright MCP. What does it produce?",
+      "answers": [
+        "A finished Playwright test suite",
+        "A screenshot gallery",
+        "A bug report in Jira",
+        "A scenario list (`scenarios/order-form.md`, in the format of `SCENARIO-FORMAT.md`), with no test code, that a person then prunes"
+      ],
+      "correct": 3,
+      "explanations": [
+        "No test code is written in this lecture. (Lecture 47.7)",
+        "The output is a written scenario list. (Lecture 47.7)",
+        "Nothing is filed; the agent ends with a report. (Lecture 47.7)",
+        "Correct. Each scenario has an id, priority, type, steps and expected result; `order-form-facts.spec.ts` checks two facts it rests on, such as the 403 for a viewer's order. (Lecture 47.7)"
+      ],
+      "source": "course/lessons/47-07-exploring-orderly-with-an-agent-from-a-walk-to-a-scenario-list/notes.md"
+    }
+  ]
+}

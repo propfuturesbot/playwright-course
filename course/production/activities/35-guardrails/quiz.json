@@ -1,0 +1,132 @@
+{
+  "section": 35,
+  "title": "Section 35 quiz: Guardrails",
+  "questions": [
+    {
+      "lecture": "35.1",
+      "question": "A spec contains `const query: number = 'Driftwood';`. What happens when you run `npx playwright test` on it?",
+      "answers": [
+        "The run stops with a TypeScript error before any test starts",
+        "The test still runs, because Playwright transforms TypeScript but does not type-check it; `npx tsc -p tsconfig.json --noEmit` reports the error",
+        "ESLint runs automatically and blocks the test",
+        "Playwright converts the string to a number"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Playwright does not type-check; the broken test in the lecture still passed under `npx playwright test`. (Lecture 35.1)",
+        "Correct. That is why type-checking is a separate step: `tsc` printed TS2322 \"Type 'string' is not assignable to type 'number'\". (Lecture 35.1)",
+        "ESLint is a separate command; `npx playwright test` does not run it. (Lecture 35.1)",
+        "Types are removed, not converted; the value stays a string at run time. (Lecture 35.1)"
+      ],
+      "source": "course/lessons/35-01-type-check-and-lint-tsc-noemit-and-eslint/notes.md"
+    },
+    {
+      "lecture": "35.1",
+      "question": "In lecture 35.1 the line `page.getByLabel('Search customers').fill(query);` lost its `await`, and the test still passed. Which check caught it in the real run?",
+      "answers": [
+        "`playwright/missing-playwright-await` from eslint-plugin-playwright",
+        "`tsc --noEmit`",
+        "`@typescript-eslint/no-floating-promises`, the type-aware rule from typescript-eslint",
+        "The test runner's `--forbid-only` flag"
+      ],
+      "correct": 2,
+      "explanations": [
+        "On this line the plugin's rule stayed quiet in the real run. (Lecture 35.1)",
+        "A missing `await` on a call whose result is unused is not a type error; `tsc` reported only the type mistakes. (Lecture 35.1)",
+        "Correct. It reported \"Promises must be awaited...\" at 15:3. Say \"the TypeScript rule caught it\", not the plugin. (Lecture 35.1)",
+        "`--forbid-only` is about `test.only`, not about awaits. (Lecture 35.1)"
+      ],
+      "source": "course/lessons/35-01-type-check-and-lint-tsc-noemit-and-eslint/notes.md"
+    },
+    {
+      "lecture": "35.2",
+      "question": "The framework rule \"no locators in spec files\" must ban `locator()` and every `getBy*()` in specs. How is it enforced in lecture 35.2?",
+      "answers": [
+        "ESLint's own `no-restricted-syntax` with an AST selector and the message \"No locators in specs: add it to a page object\"",
+        "The plugin rule `playwright/no-raw-locators`",
+        "A `tsc` compiler option",
+        "A code review checklist item only"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The plugin has no \"no locators in this folder\" rule, so the core rule with a selector and a message does it. (Lecture 35.2)",
+        "`no-raw-locators` only bans `page.locator()`, not `getBy*`. (Lecture 35.2)",
+        "TypeScript has no option for this; it is a lint rule. (Lecture 35.2)",
+        "The point of the lecture is to make the rule automatic, so it runs on every change. (Lecture 35.2)"
+      ],
+      "source": "course/lessons/35-02-architecture-rules-as-lint-no-locators-in-tests-no-sleeps-no-bare-page-in-flows/notes.md"
+    },
+    {
+      "lecture": "35.2",
+      "question": "`playwright/no-wait-for-timeout` is set to \"warn\" in eslint-plugin-playwright's `flat/recommended` config. What does lecture 35.2 do with it?",
+      "answers": [
+        "Turns it off, because `waitForTimeout` is fine in flows",
+        "Leaves it at \"warn\"",
+        "Replaces it with a separate script that searches for the word",
+        "Raises it to \"error\", so a `waitForTimeout` anywhere fails the lint"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The rule is \"no sleeps\" everywhere; the docs list `waitForTimeout` under Deprecated. (Lecture 35.2)",
+        "A warning does not stop a change; the lecture makes it an error. (Lecture 35.2)",
+        "A separate script was not needed; the plugin rule does it. (Lecture 35.2)",
+        "Correct. In the deliberate failure the flow's `waitForTimeout(500)` was reported as an error, next to the \"No bare page in flows\" error on the same line. (Lecture 35.2)"
+      ],
+      "source": "course/lessons/35-02-architecture-rules-as-lint-no-locators-in-tests-no-sleeps-no-bare-page-in-flows/notes.md"
+    },
+    {
+      "lecture": "35.3",
+      "question": "`gate.config.ts` has `forbidOnly: !!process.env.CI`, and someone left `test.only` in `smoke.spec.ts`. What happens locally and on CI?",
+      "answers": [
+        "Both runs fail at once",
+        "Locally the run quietly runs one test of two; with `CI=1` it stops before any test with \"item focused with '.only' is not allowed due to the 'forbidOnly' option\"",
+        "Both runs run all tests, because `test.only` is ignored in config files",
+        "Locally it fails; on CI it runs only the focused test"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Without `CI` the option is false, so the local run is green with one test; that is how a focused test slips into a commit. (Lecture 35.3)",
+        "Correct. The runner sets `CI`, so the pull-request gate stops the run. The pre-commit hook catches it earlier with `--list --forbid-only`. (Lecture 35.3)",
+        "`test.only` does focus the run; locally only one test ran. (Lecture 35.3)",
+        "It is the other way round: green locally, stopped on CI. (Lecture 35.3)"
+      ],
+      "source": "course/lessons/35-03-pre-commit-and-pull-request-checks/notes.md"
+    },
+    {
+      "lecture": "35.4",
+      "question": "A pull request's test fills the new customer form, calls `checkSaved()` in the page object, and asserts `toHaveURL(/customers/)`. Lint reports 0 errors and the test passes. What does the review checklist of lecture 35.4 find?",
+      "answers": [
+        "Nothing: green and lint-clean means it is ready",
+        "Only that the test name is too long",
+        "That it should use `page.waitForTimeout` before the assertion",
+        "A weak assertion that `/customers/new` already satisfies, the real check hidden in a page object, a vague name and a literal email"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Both versions passed and lint was silent; only the review found the difference. (Lecture 35.4)",
+        "The vague name \"customers test 1\" is one finding among several. (Lecture 35.4)",
+        "Sleeps are banned by the lint rules of 35.2; the fix is a meaningful assertion in the test. (Lecture 35.4)",
+        "Correct. The reviewed version has a behaviour name, data from `buildCustomer()` and the heading assertion in the test. The weak URL assertion also silences `playwright/expect-expect`. (Lecture 35.4)"
+      ],
+      "source": "course/lessons/35-04-the-code-review-checklist/notes.md"
+    },
+    {
+      "lecture": "35.5",
+      "question": "How does lecture 35.5 stop `ARCHITECTURE.md`, `BEST-PRACTICES.md` and `ADOPTING.md` from going stale?",
+      "answers": [
+        "`docs-check.spec.ts` reads every backticked path in the three files and fails when one does not exist; `docs-check.yml` runs it on every pull request",
+        "A reviewer rereads all three documents every month",
+        "The docs are generated from the code, so they cannot go stale",
+        "A spell checker runs on every commit"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. A doc that names a deleted file is the first sign of a stale doc. The check needs no browser and runs in milliseconds; renaming a path to `pre-commit.sh` made it fail. (Lecture 35.5)",
+        "The lecture makes the check automatic instead of relying on a person. (Lecture 35.5)",
+        "The three files are written by hand beside the code; the check keeps their paths honest. (Lecture 35.5)",
+        "The check is about file paths that exist, not spelling. (Lecture 35.5)"
+      ],
+      "source": "course/lessons/35-05-docs-in-the-repo-architecture-best-practices-adopting/notes.md"
+    }
+  ]
+}

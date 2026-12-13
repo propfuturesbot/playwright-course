@@ -1,0 +1,150 @@
+{
+  "section": 54,
+  "title": "Section 54 quiz: Interview preparation",
+  "questions": [
+    {
+      "lecture": "54.1",
+      "question": "An interviewer asks for the runner's default timeouts. What does the 54.1 run log for a test and for one assertion?",
+      "answers": [
+        "60 s per test and 10 s per assertion",
+        "30 s per test (`testInfo.timeout` is 30000) and 5 s per `expect` (`Timeout: 5000ms`)",
+        "No test timeout, and 5 s per assertion",
+        "30 s per test and 30 s per assertion"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Those are not the defaults the run logged. (Lecture 54.1)",
+        "Correct. The test logs `test timeout: 30000 ms`, and an assertion on missing text gives up with `Timeout: 5000ms`, the default expect timeout. (Lecture 54.1)",
+        "Every test has a timeout; the default is 30 s. (Lecture 54.1)",
+        "The expect timeout is separate and shorter: 5 s. (Lecture 54.1)"
+      ],
+      "source": "course/lessons/54-01-question-bank-playwright-fundamentals/notes.md"
+    },
+    {
+      "lecture": "54.2",
+      "question": "A click on `getByRole('table', { name: 'Customers' }).getByRole('row')` throws a strict mode violation (11 elements). What answer does the interviewer want?",
+      "answers": [
+        "Add `.first()` so the click picks one row",
+        "Switch to a CSS selector, which is not strict",
+        "Narrow to the one row you mean with `filter({ hasText })`, not `.first()`",
+        "Wrap the click in `try` and ignore the error"
+      ],
+      "correct": 2,
+      "explanations": [
+        "`.first()` silences the error and clicks whatever comes first; the outline lists it as the wrong fix. (Lecture 54.2)",
+        "Strict mode applies to every locator action, whatever the selector. (Lecture 54.2)",
+        "Correct. The lecture fixes it with `filter({ hasText })` to one row. (Lecture 54.2)",
+        "Ignoring the error means the test no longer does what it says. (Lecture 54.2)"
+      ],
+      "source": "course/lessons/54-02-question-bank-locators-waiting-and-assertions/notes.md"
+    },
+    {
+      "lecture": "54.3",
+      "question": "With a worker-scoped `users` fixture and `retries: 1`, a test fails on its first attempt and passes on retry. What does the 54.3 log show?",
+      "answers": [
+        "Worker 0 is torn down, a new worker 1 sets `users` up again, the retry passes, and the summary reports the test as flaky",
+        "The same worker retries the test with the same `users`",
+        "The retry is skipped because the fixture is worker-scoped",
+        "The summary reports the test as passed, with no other mark"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The log reads `users: teardown in worker 0`, `users: setup in worker 1`, `attempt 1, worker 1`, and the run ends `1 flaky`. (Lecture 54.3)",
+        "A failed test discards its worker; the retry runs in a new one. (Lecture 54.3)",
+        "The retry runs; the fixture is set up again in the new worker. (Lecture 54.3)",
+        "A test that passes only on retry is reported as flaky. (Lecture 54.3)"
+      ],
+      "source": "course/lessons/54-03-question-bank-runner-fixtures-and-parallelism/notes.md"
+    },
+    {
+      "lecture": "54.4",
+      "question": "You call `request.get('/api/customers?tier=gold', { params: { status: 'active' } })` on Playwright 1.66. Which URL is sent?",
+      "answers": [
+        "`/api/customers?status=active`, the params replace the query",
+        "`/api/customers?tier=gold`, the params are ignored",
+        "An error: a URL with a query cannot take `params`",
+        "`/api/customers?tier=gold&status=active`, both are kept"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Since 1.65, params are added to the existing query, not replacing it. (Lecture 54.4)",
+        "The params are applied. (Lecture 54.4)",
+        "It works; the logged URL shows both. (Lecture 54.4)",
+        "Correct. The run logged `http://localhost:4100/api/customers?tier=gold&status=active`. (Lecture 54.4)"
+      ],
+      "source": "course/lessons/54-04-question-bank-api-testing/notes.md"
+    },
+    {
+      "lecture": "54.5",
+      "question": "In the 54.5 example, one test asks for the `customers` fixture (which depends on `users`); another asks only for `users`. What does the log show about fixtures?",
+      "answers": [
+        "Both tests get both fixtures, because they are in the same file",
+        "Neither runs until the end of the file",
+        "Fixtures are lazy: the first test gets both fixtures, the second gets only `users`",
+        "Only the first test gets a fresh workspace"
+      ],
+      "correct": 2,
+      "explanations": [
+        "A fixture runs only for a test that asks for it, directly or through another fixture. (Lecture 54.5)",
+        "Each test's fixtures run when that test starts. (Lecture 54.5)",
+        "Correct. The log prints \"fresh workspace\" and \"signed-in customers page\" for the first test and only \"fresh workspace\" for the second. (Lecture 54.5)",
+        "Both tests ask for `users`, so both get a fresh workspace. (Lecture 54.5)"
+      ],
+      "source": "course/lessons/54-05-question-bank-architecture-and-framework-design/notes.md"
+    },
+    {
+      "lecture": "54.6",
+      "question": "Why does the report upload step in the course's `ci.yml` run with `if: ${{ !cancelled() }}`?",
+      "answers": [
+        "So the report is uploaded even when the test step failed, which is when you need it most",
+        "So the upload runs only when every test passed",
+        "So the upload is skipped on pull requests",
+        "So the step can cache browser binaries"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Without it, a failed test step would stop the job before the upload; `!cancelled()` runs it unless the run was cancelled. (Lecture 54.6)",
+        "That would lose the report exactly when tests fail. (Lecture 54.6)",
+        "The condition is about cancellation, not the event. (Lecture 54.6)",
+        "No step caches browsers; the docs advise against it. (Lecture 54.6)"
+      ],
+      "source": "course/lessons/54-06-question-bank-ci-flaky-tests-and-debugging/notes.md"
+    },
+    {
+      "lecture": "54.7",
+      "question": "\"What does the healer do if it thinks the app is broken, and why is that a risk?\" Which answer matches the course?",
+      "answers": [
+        "It files a bug in the tracker, which can create duplicate tickets",
+        "It marks the test `test.fixme()` when it is confident the test is correct; a skip can hide a real failure unless a person reads it",
+        "It stops and asks the user, which slows the run",
+        "It reverts the last app commit, which can lose work"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The healer card says nothing about filing bugs. (Lecture 54.7)",
+        "Correct. The card written by `init-agents` says to mark the test `test.fixme()` when it has high confidence the test is correct; the report shows it as skipped, which is the risk. (Lectures 54.7, 49.5)",
+        "The card says \"Do not ask user questions\". (Lecture 49.5)",
+        "The healer patches tests, not the app. (Lecture 49.5)"
+      ],
+      "source": "course/lessons/54-07-question-bank-ai-in-testing/notes.md"
+    },
+    {
+      "lecture": "54.8",
+      "question": "Live task: \"test that sorting the customers table by name works.\" Following the routine, what is step 1, the smallest pass?",
+      "answers": [
+        "Read all 60 customers through the API and compare them with the table",
+        "Write a page object for the customers page first",
+        "Take a screenshot before and after the click",
+        "Click the Name sort button and assert the Name column header's `aria-sort` is `descending`, because Name is already the default ascending sort"
+      ],
+      "correct": 3,
+      "explanations": [
+        "That is far more than the smallest pass. (Lecture 54.8)",
+        "The routine starts with the smallest passing test, then improves. (Lecture 54.8)",
+        "The lecture asserts on the page's state, not on screenshots. (Lecture 54.8)",
+        "Correct. Step 1 asserts the header says it sorted; step 2 improves it by polling until the row headers equal a descending sorted copy. (Lecture 54.8)"
+      ],
+      "source": "course/lessons/54-08-live-coding-practice-and-how-to-talk-about-your-framework/notes.md"
+    }
+  ]
+}

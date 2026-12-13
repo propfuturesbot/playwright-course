@@ -1,0 +1,150 @@
+{
+  "section": 37,
+  "title": "Section 37 quiz: Sharding and parallel runs at scale",
+  "questions": [
+    {
+      "lecture": "37.1",
+      "question": "What is the difference between workers and shards?",
+      "answers": [
+        "Workers are slices of the suite on separate machines; shards are processes on one machine.",
+        "Workers and shards are two names for the same setting.",
+        "Workers are OS processes on one machine; shards are slices of the suite, each run on its own machine.",
+        "Shards only exist on GitHub Actions; workers only exist on a laptop."
+      ],
+      "correct": 2,
+      "explanations": [
+        "It is the other way round. (Lecture 37.1)",
+        "They are two different kinds of parallelism, and they can be combined. (Lecture 37.1)",
+        "Correct. Workers are processes orchestrated by the test runner on one machine; `--shard=x/y` cuts the suite into slices that run on several machines at once. (Lecture 37.1)",
+        "Both work anywhere: the lecture runs `--shard=1/2` and `--shard=2/2` locally as well. (Lecture 37.1)"
+      ],
+      "source": "course/lessons/37-01-workers-versus-shards/notes.md"
+    },
+    {
+      "lecture": "37.2",
+      "question": "A suite has one long file with six tests and three small files. With the default config (no `fullyParallel`), it is listed with `--shard=2/4`. What does shard 2 get?",
+      "answers": [
+        "Nothing: `Total: 0 tests in 0 files`, because by default shards get whole files and the long file fills shard 1.",
+        "Three of the six tests from the long file.",
+        "Exactly a quarter of all the tests.",
+        "All the small files, because the long file is split evenly over the other shards."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The real `--list` output showed shard 1 with all six tests of the long file and shard 2 with none. (Lecture 37.2)",
+        "Splitting one file test by test needs `fullyParallel: true`. (Lecture 37.2)",
+        "Without `fullyParallel` the unit is a whole file, so the shards are uneven. (Lecture 37.2)",
+        "Files are not split in the default mode, and the real output gave shard 2 nothing. (Lecture 37.2)"
+      ],
+      "source": "course/lessons/37-02-shard-and-how-balancing-works/notes.md"
+    },
+    {
+      "lecture": "37.3",
+      "question": "A sharded run uses `--grep @release-blocker --shard=1/4`, and no test carries that tag. What happens in Playwright 1.66, and how do you allow it?",
+      "answers": [
+        "The run passes silently; there is nothing to allow.",
+        "Only shard 1 fails; the other shards pass.",
+        "Playwright picks the nearest matching tag instead.",
+        "It fails with `Error: No tests found` (exit code 1); `--pass-with-no-tests` turns that into a pass."
+      ],
+      "correct": 3,
+      "explanations": [
+        "Since 1.65 a sharded run that matches nothing fails. (Lecture 37.3)",
+        "The rule is about the whole suite: nothing matches across all shards, so no shard has a test to run. (Lecture 37.3)",
+        "`--grep` matches or it does not; nothing is guessed. (Lecture 37.3)",
+        "Correct. The real run printed `Error: No tests found` with exit code 1, and with `--pass-with-no-tests` it exited 0. (Lecture 37.3)"
+      ],
+      "source": "course/lessons/37-03-matrix-sharding-in-github-actions-and-pass-with-no-tests/notes.md"
+    },
+    {
+      "lecture": "37.3",
+      "question": "In the matrix of four shard jobs, why does the workflow set `fail-fast: false`?",
+      "answers": [
+        "It makes failed tests retry on another shard.",
+        "It keeps the other shards running when one shard goes red.",
+        "It stops Playwright from failing on the first error inside a shard.",
+        "It is required for `--shard` to read the matrix values."
+      ],
+      "correct": 1,
+      "explanations": [
+        "It has nothing to do with retries. (Lecture 37.3)",
+        "Correct. Without it, one red shard would cancel the others, and you would lose their results. (Lecture 37.3)",
+        "It is a GitHub matrix setting, not a Playwright option. (Lecture 37.3)",
+        "`--shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}` works either way. (Lecture 37.3)"
+      ],
+      "source": "course/lessons/37-03-matrix-sharding-in-github-actions-and-pass-with-no-tests/notes.md"
+    },
+    {
+      "lecture": "37.4",
+      "question": "Four shards each write a `blob` report, and one `merge-reports` job builds the HTML report. Where does the lecture put the `github` reporter, and why?",
+      "answers": [
+        "In every shard's config, so each shard annotates its own failures.",
+        "Nowhere; `github` cannot be used with sharding.",
+        "Only in `merge.config.ts`, so it runs once instead of in every shard and the annotations do not multiply.",
+        "On the command line of every shard with `--reporter=github`."
+      ],
+      "correct": 2,
+      "explanations": [
+        "That is the matrix caveat: one annotation per job, multiplied. (Lecture 37.4)",
+        "It works; the merge run printed its `::notice` summary. (Lecture 37.4)",
+        "Correct. The merge config adds `github` once; the merged run printed one `::notice` with the total. (Lecture 37.4)",
+        "Passing `--reporter` replaces the configured reporters, which is exactly what the lecture avoids. (Lecture 37.4)"
+      ],
+      "source": "course/lessons/37-04-the-blob-reporter-and-merge-reports/notes.md"
+    },
+    {
+      "lecture": "37.5",
+      "question": "Timed on one laptop, the suite took 6.7 s with one worker. As four one-worker shards, the slowest shard took 4.7 s, but the machine time added up to 9.8 s. Why did the machine time grow?",
+      "answers": [
+        "Every shard pays again for starting Orderly and a browser.",
+        "Shards run the same tests twice to compare results.",
+        "Sharding turns off `fullyParallel`.",
+        "The shards share one worker, so they wait for each other."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The wait drops to the slowest shard, but each shard repeats the start-up work, and on GitHub that machine time is what is billed. (Lecture 37.5)",
+        "Each test runs in exactly one shard. (Lecture 37.5)",
+        "`fullyParallel` is a config setting and stays as it is. (Lecture 37.5)",
+        "Each shard runs on its own machine with its own worker. (Lecture 37.5)"
+      ],
+      "source": "course/lessons/37-05-workers-runner-size-and-cost/notes.md"
+    },
+    {
+      "lecture": "37.6",
+      "question": "The config already has the `list` and `html` reporters. You want a `perfetto.json` timeline as well, without losing the HTML report. Which flag do you use?",
+      "answers": [
+        "`--reporter=perfetto`",
+        "`--trace=perfetto`",
+        "`--speedboard`",
+        "`--add-reporter=perfetto`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "`--reporter` replaces the configured reporters, so the HTML report would not be written. (Lecture 37.6)",
+        "`perfetto` is a reporter, not a trace mode. (Lecture 37.6)",
+        "The Speedboard is a tab of the HTML report, not a flag. (Lecture 37.6)",
+        "Correct. `--add-reporter` adds a reporter on top of the configured ones and writes a Trace Event Format file with one lane per worker. (Lecture 37.6)"
+      ],
+      "source": "course/lessons/37-06-measuring-the-speedboard-and-the-perfetto-reporter/notes.md"
+    },
+    {
+      "lecture": "37.7",
+      "question": "The Pages workflow's first real run failed at `actions/configure-pages` with \"Get Pages site failed\". What fixed it?",
+      "answers": [
+        "Giving the deploy job `contents: write`.",
+        "Setting the repository's Pages source to \"GitHub Actions\" in Settings.",
+        "Moving the report into the repository root.",
+        "Adding `--pass-with-no-tests` to the shard jobs."
+      ],
+      "correct": 1,
+      "explanations": [
+        "The deploy job uses `pages: write` and `id-token: write`; the failure was a repository setting. (Lecture 37.7)",
+        "Correct. After the owner set Settings, Pages, Source to \"GitHub Actions\", the next run deployed the merged report. (Lecture 37.7)",
+        "The merge job moves the report into a short `site` folder; the location was not the problem. (Lecture 37.7)",
+        "The four shards and the merge had passed; only the Pages part failed. (Lecture 37.7)"
+      ],
+      "source": "course/lessons/37-07-publishing-the-merged-report-to-github-pages/notes.md"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "section": 28,
+  "title": "Section 28 quiz: Serious API testing",
+  "questions": [
+    {
+      "lecture": "28.1",
+      "question": "You want the same create and delete requests sent as admin, manager and viewer. How does the lesson's `asRole(role)` fixture make each role's requests?",
+      "answers": [
+        "It signs in through the UI three times in one browser",
+        "It changes the `Authorization` header on the shared `request` fixture between calls",
+        "It creates one request context per role with `playwright.request.newContext({ baseURL, extraHTTPHeaders })` carrying that role's bearer token, and disposes them after `use`",
+        "It uses `httpCredentials` with each role's password"
+      ],
+      "correct": 2,
+      "explanations": [
+        "No browser is involved; these are API contexts. (Lecture 28.1)",
+        "Each role gets its own context, so the headers never mix. (Lecture 28.1)",
+        "Correct. Results: admin create 201 and delete 200, manager 201 and 403, viewer 403 and 403. (Lecture 28.1)",
+        "`httpCredentials` is for HTTP Basic auth only, and Orderly has none. (Lecture 28.1)"
+      ],
+      "source": "course/lessons/28-01-token-and-cookie-auth-in-api-tests/notes.md"
+    },
+    {
+      "lecture": "28.2",
+      "question": "A negative test posts a customer with a three-letter country, \"USA\". Which assertion does the lesson use?",
+      "answers": [
+        "`expect(response.ok()).toBe(false)`",
+        "`expect(response.status()).toBeGreaterThanOrEqual(400)`",
+        "`await expect(response).not.toBeOK()`",
+        "`expect(response.status()).toBe(422)` and `toEqual` on the whole error body, including `fields: { country: 'Country must be a two-letter code.' }`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "This passes for any refusal, even one for the wrong reason. (Lecture 28.2)",
+        "Same problem: any error status passes, including a 401 from a missing token. (Lecture 28.2)",
+        "Useful, but it does not check the right field and message. (Lecture 28.2)",
+        "Correct. The exact status and the whole body check that the right field and message are reported, not only \"it failed\". (Lecture 28.2)"
+      ],
+      "source": "course/lessons/28-02-negative-tests-409-and-422/notes.md"
+    },
+    {
+      "lecture": "28.3",
+      "question": "Two users read customer `cus_002` with `ETag: \"1\"`. The first saves with `If-Match: \"1\"` and is accepted. The second also saves with `If-Match: \"1\"`. What happens?",
+      "answers": [
+        "412 `precondition_failed`, and the first save is not overwritten",
+        "200, and the second save overwrites the first",
+        "409 `duplicate_email`",
+        "428, because two saves came too close together"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The first save's answer carried the new ETag `\"2\"`; the stale `\"1\"` is refused and a final read still shows the first save. (Lecture 28.3)",
+        "That would be the lost update the ETag prevents. (Lecture 28.3)",
+        "409 `duplicate_email` is for an email that already exists. (Lecture 28.2)",
+        "Orderly answers 412 to a stale `If-Match`. (Lecture 28.3)"
+      ],
+      "source": "course/lessons/28-03-concurrency-rules-etag-if-match-and-the-idempotency-key/notes.md"
+    },
+    {
+      "lecture": "28.4",
+      "question": "A Zod schema for Orderly's customer list reads the array from `data` and the test fails with \"Invalid input: expected array, received undefined\". What is the fix?",
+      "answers": [
+        "Make the array optional in the schema",
+        "Name the field `items`, as in `CustomerList` in the OpenAPI document",
+        "Use `z.any()` for the list",
+        "Switch from Zod to a TypeScript type"
+      ],
+      "correct": 1,
+      "explanations": [
+        "That would hide the mistake instead of matching the contract. (Lecture 28.4)",
+        "Correct. This happened while the lesson was written: the list's array is `items`. (Lecture 28.4)",
+        "Then the schema checks nothing. (Lecture 28.4)",
+        "A type is not checked at run time; the schema is. (Lectures 27.3, 28.4)"
+      ],
+      "source": "course/lessons/28-04-schema-validation-with-zod-or-ajv/notes.md"
+    },
+    {
+      "lecture": "28.5",
+      "question": "On a fresh workspace with 60 customers, a test asks for `page: 7, pageSize: 10`. What does Orderly answer?",
+      "answers": [
+        "404 Not Found",
+        "422, because the page is out of range",
+        "`items: []` with `page: 7` and the real `total: 60`",
+        "The last page again"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The list endpoint still answers; the step expects `toBeOK()`. (Lecture 28.5)",
+        "Only invalid parameters such as page size 11 get 422. (Lectures 26.4, 28.5)",
+        "Correct. A page past the end returns an empty `items` with the real total. (Lecture 28.5)",
+        "The server does not clamp the page. (Lecture 28.5)"
+      ],
+      "source": "course/lessons/28-05-pagination-sorting-and-filtering/notes.md"
+    },
+    {
+      "lecture": "28.5",
+      "question": "Which check proves pagination does not skip or repeat records, as in the lesson?",
+      "answers": [
+        "Read page 1 and check it has 25 items",
+        "Read page 2 and check `page` is 2",
+        "Check `total` is 60 on page 1",
+        "Read every page at 25 per page, collect the ids, and check there are 60 of them and 60 unique ones"
+      ],
+      "correct": 3,
+      "explanations": [
+        "One page cannot show a skip or a repeat across pages. (Lecture 28.5)",
+        "The page number alone says nothing about the contents. (Lecture 28.5)",
+        "The total is right even when pages overlap. (Lecture 28.5)",
+        "Correct. `seen` has length 60 and `new Set(seen).size` is 60; the last page is half full (10). (Lecture 28.5)"
+      ],
+      "source": "course/lessons/28-05-pagination-sorting-and-filtering/notes.md"
+    },
+    {
+      "lecture": "28.6",
+      "question": "The lesson's data fixtures clean up at two levels. Which pairing is right?",
+      "answers": [
+        "A worker-scoped `workspace` fixture deleted with `DELETE /api/test/workspace` (broad), and a test-scoped `newCustomer` fixture that deletes each customer it created (narrow)",
+        "A test-scoped workspace per test, and no customer cleanup",
+        "`POST /api/test/seed` before each test",
+        "A `globalTeardown` that deletes every customer"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. One fresh workspace per worker, deleted afterwards; each created customer is deleted after `use`. (Lecture 28.6)",
+        "The lesson's workspace is worker-scoped, and created customers are deleted. (Lecture 28.6)",
+        "That endpoint does not exist in Orderly; `POST /api/test/reset` is the other broad option. (Lecture 28.6)",
+        "The lesson cleans up in fixtures, close to the data each one made. (Lecture 28.6)"
+      ],
+      "source": "course/lessons/28-06-test-data-builders-with-faker-and-cleanup/notes.md"
+    },
+    {
+      "lecture": "28.7",
+      "question": "A GraphQL query asks for a field that does not exist (`nickname`). What does Orderly answer, and what should the test assert?",
+      "answers": [
+        "400; assert the status",
+        "200 with no `data` and an `errors` list; assert on `errors`, not only on the status",
+        "404; assert the status",
+        "422 with `fields.nickname`; assert the body"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The status is 200 even for an invalid query. (Lecture 28.7)",
+        "Correct. The message is `Cannot query field \"nickname\" on type \"Customer\".` A successful query must assert `errors` is undefined as well as the `data`. (Lecture 28.7)",
+        "GraphQL answers on the one endpoint `POST /api/graphql`. (Lecture 28.7)",
+        "That is the REST validation shape; GraphQL reports errors in its own `errors` list. (Lecture 28.7)"
+      ],
+      "source": "course/lessons/28-07-graphql-requests/notes.md"
+    }
+  ]
+}

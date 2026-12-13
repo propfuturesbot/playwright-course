@@ -1,0 +1,132 @@
+{
+  "section": 53,
+  "title": "Section 53 quiz: Capstone",
+  "questions": [
+    {
+      "lecture": "53.1",
+      "question": "Your one-page test plan for Orderly has six rows. What does each row give, so the plan decides what you test first and how?",
+      "answers": [
+        "The area, the risk if it breaks, a priority (P1 to P3) and the layer that tests it (UI, API or both)",
+        "The list of defects you expect to find",
+        "Only the page URL and the number of tests",
+        "The test file names and their run times"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Rows are orders, roles, API contract, customers, products and tasks, each with risk, priority and layer; P1 rows get first checks. (Lecture 53.1)",
+        "The plan names no defect on purpose: nobody hands over a list of defects. (Lecture 53.1)",
+        "The plan is about risk and layer, not counts. (Lecture 53.1)",
+        "File names come later; each test points back to its plan row instead. (Lecture 53.1)"
+      ],
+      "source": "course/lessons/53-01-the-brief-and-your-test-plan/notes.md"
+    },
+    {
+      "lecture": "53.1",
+      "question": "How does each first-check test in `plan.spec.ts` point back at the plan, so a red test leads to a plan row?",
+      "answers": [
+        "Its file name is the plan row's title",
+        "It prints the whole plan before it runs",
+        "It carries the `@p1` tag and a `plan` annotation with its row number, and an `afterEach` logs `row N: <title>`",
+        "It links to the plan in a code comment"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The three tests share one file, `plan.spec.ts`. (Lecture 53.1)",
+        "Only the row line is logged, after each test. (Lecture 53.1)",
+        "Correct. The tag, the annotation and the logged row line make every result point back at the plan. (Lecture 53.1)",
+        "A comment is not in the report; the annotation and the log are. (Lecture 53.1)"
+      ],
+      "source": "course/lessons/53-01-the-brief-and-your-test-plan/notes.md"
+    },
+    {
+      "lecture": "53.2",
+      "question": "You want the same suite to run against Orderly's normal build and its buggy build. What does `capstone.config.ts` change between the two projects?",
+      "answers": [
+        "A different `baseURL` for each build",
+        "A different test folder for each build",
+        "`retries: 2` on the buggy project",
+        "Only configuration: the `buggy` project sets `extraHTTPHeaders: { 'x-orderly-build': 'buggy' }`, which covers the page and the `request` fixture"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Both projects use the same `baseURL`; the header selects the build. (Lecture 53.2)",
+        "One suite, two builds: the tests are the same. (Lecture 53.2)",
+        "The config has `retries: 0`. (Lecture 53.2)",
+        "Correct. The buggy build is selected only by that header (or `?build=buggy`); routes, labels and test ids are the same. (Lecture 53.2)"
+      ],
+      "source": "course/lessons/53-02-build-your-suite-against-the-buggy-build/notes.md"
+    },
+    {
+      "lecture": "53.2",
+      "question": "On the buggy build, `getByTestId('order-total')` expected \"$13.50\" and received \"$4.50\", on all 14 polls. Why is that evidence of an app bug and not a slow page?",
+      "answers": [
+        "Because the test has no retries",
+        "The value never changed across 14 polls, and the form itself had shown $13.50 for three Notebook A5 before the order was placed",
+        "Because the normal project was skipped",
+        "Because $4.50 is a round number"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Retries are about whole tests; the evidence is in the call log of one attempt. (Lecture 53.2)",
+        "Correct. The form computed $13.50 itself; the saved order shows one unit's price on every poll, so the server's total ignores the quantity. (Lecture 53.2)",
+        "The normal project ran and passed. (Lecture 53.2)",
+        "$4.50 matters because it is the price of one unit, not because it is round. (Lecture 53.2)"
+      ],
+      "source": "course/lessons/53-02-build-your-suite-against-the-buggy-build/notes.md"
+    },
+    {
+      "lecture": "53.3",
+      "question": "The capstone workflow runs a matrix of `build: [normal, buggy]`. The buggy job must fail, but the run should stay green. How is that done?",
+      "answers": [
+        "The buggy job uses `continue-on-error`, so the run stays green while that job shows red; both jobs upload their report",
+        "The buggy job is skipped on pull requests",
+        "The workflow sets `retries` until the buggy job passes",
+        "The buggy tests are marked `test.fixme()`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `continue-on-error: ${{ matrix.build == 'buggy' }}`; run 49136083947 was a success with the buggy job failed, and artifacts `report-normal` and `report-buggy` were uploaded. (Lecture 53.3)",
+        "The workflow runs on `workflow_dispatch` only, and both jobs run. (Lecture 53.3)",
+        "Retries would not change a real defect, and the config has none. (Lecture 53.3)",
+        "Skipping the tests would hide the defects the capstone is about. (Lecture 53.3)"
+      ],
+      "source": "course/lessons/53-03-ci-and-the-defect-report/notes.md"
+    },
+    {
+      "lecture": "53.3",
+      "question": "What makes the capstone's defect report something a developer can act on?",
+      "answers": [
+        "A screenshot of the red CI job",
+        "The test file attached as the only evidence",
+        "A one-line title and a severity",
+        "Every field of the template: severity, where, found by with the run link, numbered steps a person can follow, expected, actual, evidence"
+      ],
+      "correct": 3,
+      "explanations": [
+        "A screenshot alone does not say how to reproduce it. (Lecture 53.3)",
+        "The report must be reproducible from the page alone, not only from the test. (Lecture 53.3)",
+        "Those are only two of the fields. (Lecture 53.3)",
+        "Correct. The template asks that a developer can reproduce it from the page alone; `defect-report.spec.ts` checks each defect has every field, numbered steps and a run link. (Lecture 53.3)"
+      ],
+      "source": "course/lessons/53-03-ci-and-the-defect-report/notes.md"
+    },
+    {
+      "lecture": "53.4",
+      "question": "Your capstone README has a \"What the suite checks\" list. How does the course make it easy for a stranger to check that list?",
+      "answers": [
+        "The list links to each test file on GitHub",
+        "The test titles in `smoke.spec.ts` match the list word for word, so the terminal output can be read against the README",
+        "The README embeds the full HTML report",
+        "The list is generated from the report after each run"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The check is the run, not links. (Lecture 53.4)",
+        "Correct. The three titles (customers search, products by API, a viewer refused with 403) match the list word for word. (Lecture 53.4)",
+        "The README points to the run and the pipeline badge, not an embedded report. (Lecture 53.4)",
+        "The list is written by hand and kept matching the titles. (Lecture 53.4)"
+      ],
+      "source": "course/lessons/53-04-presenting-it-on-your-cv-and-github/notes.md"
+    }
+  ]
+}

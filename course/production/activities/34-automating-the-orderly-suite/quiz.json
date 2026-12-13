@@ -1,0 +1,132 @@
+{
+  "section": 34,
+  "title": "Section 34 quiz: Automating the Orderly suite",
+  "questions": [
+    {
+      "lecture": "34.1",
+      "question": "Lecture 34.1 writes the customers scenario list before any code. At which level is \"A duplicate email is refused (409)\" automated?",
+      "answers": [
+        "UI, because the user sees the message",
+        "Not at all, because the server handles it",
+        "Both UI and API, to be safe",
+        "API, in the API suite of lecture 34.6"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The scenario list marks it [API, 34.6]; the UI tests cover what only the UI can show, such as the field error for a badly formed email. (Lecture 34.1)",
+        "It is automated, in the API suite. (Lecture 34.1)",
+        "Each scenario gets the level where it is cheapest to check fully; this one is marked API only. (Lecture 34.1)",
+        "Correct. Each line of the list carries its level; the duplicate email is an API check (409), written in 34.6. (Lecture 34.1)"
+      ],
+      "source": "course/lessons/34-01-from-feature-to-scenarios-to-tests-customers/notes.md"
+    },
+    {
+      "lecture": "34.2",
+      "question": "Lecture 34.2's second order test runs in the time zone `Pacific/Kiritimati`, where it is already 16 January when it is 15 January in UTC. What does it show about the \"Due in 3 days\" label?",
+      "answers": [
+        "The label still counts days in UTC",
+        "The label says \"Due in 2 days\", because the browser is a day ahead",
+        "The label disappears in time zones east of UTC",
+        "The test has to change the server's time zone too"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The due label is computed in the browser from `Date.now()` in UTC days, so it is the same in Kiritimati. `page.clock.setFixedTime()` pins today to the seed day. (Lecture 34.2)",
+        "The run passed with the same label: the label counts UTC days. (Lecture 34.2)",
+        "The label is shown and the test passed. (Lecture 34.2)",
+        "`timezoneId` affects the browser only, and that is all the test changes. (Lecture 34.2)"
+      ],
+      "source": "course/lessons/34-02-orders-forms-dates-and-a-multi-page-flow/notes.md"
+    },
+    {
+      "lecture": "34.3",
+      "question": "A test clicks the customer file's \"Download\" link and must check the file's content. Which pattern does lecture 34.3 use?",
+      "answers": [
+        "Click, then `await page.waitForEvent('download')`",
+        "Start `page.waitForEvent('download')` before the click, await the click, then await the download and `download.saveAs()` it",
+        "Click, wait two seconds, then read the browser's Downloads folder",
+        "Check only that the link has an `href`"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Waiting after the click can miss the event; the promise is started before the click. (Lecture 34.3)",
+        "Correct. The test then compares the saved file's content with what was uploaded. The lecture checks what is inside a file, not only that one arrived. (Lecture 34.3)",
+        "The lecture uses the download event and `saveAs()`, never a sleep. (Lecture 34.3)",
+        "The lecture checks the content, byte for byte for the CSV export. (Lecture 34.3)"
+      ],
+      "source": "course/lessons/34-03-files-upload-and-download/notes.md"
+    },
+    {
+      "lecture": "34.4",
+      "question": "The dashboard's \"Sales report\" shows a progress bar for about 3 seconds and the status badge turns \"Ready\" after about 4. How does lecture 34.4 test this?",
+      "answers": [
+        "`page.waitForTimeout(5000)`, then check everything",
+        "Mock every report request so it answers at once",
+        "Retrying assertions with a longer timeout on the screen, and `expect.poll` on `GET /api/reports/status` through `page.request` until it says `ready`",
+        "Raise the global expect timeout to 60 seconds for the whole suite"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The lecture tests the slow dashboard without a single sleep. (Lecture 34.4)",
+        "The lecture tests the real slow data; mocking would skip the behaviour under test. (Lecture 34.4)",
+        "Correct. The 10 second timeouts leave room over the app's 3000 ms and 4000 ms defaults, and `--repeat-each=5` gave 20 passed. (Lecture 34.4)",
+        "Only these checks get a longer timeout; the default `expect.poll` timeout is 5 seconds. (Lecture 34.4)"
+      ],
+      "source": "course/lessons/34-04-dashboard-live-data-and-slow-data/notes.md"
+    },
+    {
+      "lecture": "34.5",
+      "question": "In Orderly, what happens when a viewer presses \"Delete customer\", as checked in lecture 34.5?",
+      "answers": [
+        "The button is hidden for viewers",
+        "The customer is deleted, because the UI does not check roles",
+        "The browser shows a native alert \"Forbidden\" and nothing is sent",
+        "The viewer sees the button; after the confirm, the DELETE call answers 403 and the UI shows \"You do not have permission to do that.\""
+      ],
+      "correct": 3,
+      "explanations": [
+        "The UI does not hide the delete button from a viewer. (Lecture 34.5)",
+        "The server refuses: only admin may delete customers. (Lecture 34.5)",
+        "The request is sent; the server answers 403 and the web app turns it into a message. (Lecture 34.5)",
+        "Correct. The test accepts the native confirm, sees the refusal in the UI, and the same refusal is checked at the API next to the admin's 200. (Lecture 34.5)"
+      ],
+      "source": "course/lessons/34-05-roles-admin-manager-and-viewer/notes.md"
+    },
+    {
+      "lecture": "34.6",
+      "question": "In the API suite of lecture 34.6, a customer update is sent with a stale `If-Match` version. Which status does Orderly answer?",
+      "answers": [
+        "409, like every conflict",
+        "412 `precondition_failed`",
+        "422 with the field named",
+        "200, and the later write wins"
+      ],
+      "correct": 1,
+      "explanations": [
+        "409 is what Orderly answers for a duplicate email and an illegal status move; the outline's 409 was corrected to the real code. (Lecture 34.6)",
+        "Correct. The test is named \"a stale update is refused with 412\". The tests use the real codes, not the ones in the outline. (Lecture 34.6)",
+        "422 is for validation errors, such as a badly formed email. (Lecture 34.6)",
+        "A stale `If-Match` is refused. (Lecture 34.6)"
+      ],
+      "source": "course/lessons/34-06-the-api-suite/notes.md"
+    },
+    {
+      "lecture": "34.8",
+      "question": "The first visual baseline of the customers page in lecture 34.8 was unstable: 1225 pixels differed on the next run. What was the cause and the fix?",
+      "answers": [
+        "Font rendering on macOS; the fix was a higher `maxDiffPixels`",
+        "The generated workspace name had a different width each run and moved the navigation links; the test now creates its workspace with a fixed name",
+        "A blinking cursor; the fix was to mask the search box",
+        "The seed data changes every day; the fix was `ORDERLY_SEED_DATE`"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The cause was in the test's own data, and the fix removed it instead of loosening the comparison. (Lecture 34.8)",
+        "Correct. `POST /api/test/workspaces` takes `{ \"name\": \"...\" }`; with a fixed name, three repeats and the full run passed. (Lecture 34.8)",
+        "The difference came from the workspace name in the navigation, not from the search box. (Lecture 34.8)",
+        "The runs already used a fixed seed day; the changing part was the workspace name. (Lecture 34.8)"
+      ],
+      "source": "course/lessons/34-08-visual-and-accessibility-suites-and-the-smoke-and-regression-split/notes.md"
+    }
+  ]
+}

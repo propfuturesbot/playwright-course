@@ -1,0 +1,132 @@
+{
+  "section": 13,
+  "title": "Section 13 quiz: Configuration",
+  "questions": [
+    {
+      "lecture": "13.1",
+      "question": "Someone moves `baseURL: 'http://localhost:4100'` out of `use` and up to the top level of `defineConfig`. What happens?",
+      "answers": [
+        "Nothing changes; Playwright reads `baseURL` at either level.",
+        "The runner refuses to start with \"Unknown option baseURL\".",
+        "`npx tsc --noEmit` reports `error TS2769: No overload matches this call`, and the run fails with \"Cannot navigate to invalid URL\" on `page.goto('/login')`.",
+        "The tests run against `about:blank` and pass."
+      ],
+      "correct": 2,
+      "explanations": [
+        "`baseURL` is a `use` option; at the top level it does nothing. (Lecture 13.1)",
+        "The runner does not reject the misplaced option; only the type check and the failing navigation give it away. (Lecture 13.1)",
+        "Correct. Runner options are top level; what every test gets goes in `use`. (Lecture 13.1)",
+        "Both tests failed in the real run. (Lecture 13.1)"
+      ],
+      "source": "course/lessons/13-01-defineconfig-runner-options-and-use-options/notes.md"
+    },
+    {
+      "lecture": "13.2",
+      "question": "A config has `testMatch: ['**/*.spec.ts', '**/*.setup.ts']`. Someone renames `tests/ui/login.spec.ts` to `tests/ui/login.ts`. What does `npx playwright test --list` show?",
+      "answers": [
+        "The sign-in test is gone from the list, with no warning.",
+        "A warning: \"login.ts looks like a test but does not match testMatch\".",
+        "The sign-in test, because `testDir` includes every file in the folder.",
+        "An error: \"No tests found\"."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The real `--list` went from 3 tests to 2, silently. `--list` shows what would run without running it. (Lecture 13.2)",
+        "No warning was printed in the real run. (Lecture 13.2)",
+        "`testDir` says where to look; `testMatch` decides which file names count as tests. (Lecture 13.2)",
+        "The other files still match, so two tests are listed. (Lecture 13.2)"
+      ],
+      "source": "course/lessons/13-02-which-files-are-tests-testdir-testmatch-testignore/notes.md"
+    },
+    {
+      "lecture": "13.3",
+      "question": "With no setting in the config, what are the values of the `actionTimeout` and `navigationTimeout` fixtures in Playwright Test 1.66?",
+      "answers": [
+        "5000 and 30000",
+        "30000 and 30000",
+        "0 and 30000",
+        "0 and 0, meaning no timeout of their own"
+      ],
+      "correct": 3,
+      "explanations": [
+        "5 seconds is the expect timeout and 30 seconds the test timeout, not these. (Lecture 13.3)",
+        "The real run printed `action 0, navigation 0`. (Lecture 13.3)",
+        "The real run printed `navigation 0` as well. (Lecture 13.3)",
+        "Correct. The lesson's test asserts both are `0`; the real run printed `other: action 0, navigation 0, headless true`. (Lecture 13.3)"
+      ],
+      "source": "course/lessons/13-03-a-tour-of-the-use-options/notes.md"
+    },
+    {
+      "lecture": "13.4",
+      "question": "The global `use` sets `locale: 'en-US'`, the `german` project sets `de-DE`, and a `test.describe` calls `test.use({ locale: 'ar-EG' })`. Which locale does a test inside that describe get in the `german` project?",
+      "answers": [
+        "`en-US`, because the global `use` always wins.",
+        "`ar-EG`, because `test.use` wins over the project and the global `use`.",
+        "`de-DE`, because the project wins over `test.use`.",
+        "It depends on which project runs first."
+      ],
+      "correct": 1,
+      "explanations": [
+        "The global `use` is only the starting point. (Lecture 13.4)",
+        "Correct. The real run printed `german: ar-EG, ar-EG` for that test. (Lecture 13.4)",
+        "The project's `use` wins over the global one, but `test.use` wins over both. (Lecture 13.4)",
+        "The scopes are fixed: global, then project, then `test.use`. (Lecture 13.4)"
+      ],
+      "source": "course/lessons/13-04-three-scopes-global-project-and-test-use/notes.md"
+    },
+    {
+      "lecture": "13.5",
+      "question": "Orderly is already running on port 4100. You run a config with `webServer.reuseExistingServer: !process.env.CI` and `CI=1` set. What happens?",
+      "answers": [
+        "The run reuses the running Orderly.",
+        "A second Orderly starts on a free port.",
+        "The running Orderly is stopped and restarted.",
+        "The run stops with \"http://localhost:4100/api/health is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.\""
+      ],
+      "correct": 3,
+      "explanations": [
+        "With `CI=1`, `reuseExistingServer` is `false`, so reusing is not allowed. (Lecture 13.5)",
+        "`webServer` does not pick another port. (Lecture 13.5)",
+        "Playwright does not stop a server it did not start. (Lecture 13.5)",
+        "Correct. That is the real error from the lesson's deliberate failure. (Lecture 13.5)"
+      ],
+      "source": "course/lessons/13-05-webserver-let-the-run-start-orderly/notes.md"
+    },
+    {
+      "lecture": "13.6",
+      "question": "The config's reporter is `list`. What is the difference between `--reporter=dot` and `--add-reporter=dot` for one run?",
+      "answers": [
+        "None; both print only dots.",
+        "`--reporter=dot` replaces `list` (only dots); `--add-reporter=dot` keeps `list` and adds `dot`, so both print.",
+        "`--add-reporter=dot` replaces `list`; `--reporter=dot` adds to it.",
+        "Both change the config file permanently."
+      ],
+      "correct": 1,
+      "explanations": [
+        "The real runs printed different output. (Lecture 13.6)",
+        "Correct. Seen in the lesson's real runs. (Lecture 13.6)",
+        "It is the other way round. (Lecture 13.6)",
+        "Command-line flags override the config for one run only. (Lecture 13.6)"
+      ],
+      "source": "course/lessons/13-06-environment-variables-env-and-the-cli-flags-that-override-config/notes.md"
+    },
+    {
+      "lecture": "13.6",
+      "question": "How does the lesson's `env.config.ts` let the same suite point at another Orderly without editing the config?",
+      "answers": [
+        "It hard-codes both addresses and picks one at random.",
+        "It reads `baseURL` from a committed `.env` file only.",
+        "It takes `baseURL` from `process.env.ORDERLY_URL` with `http://localhost:4100` as the default, after loading a `.env` next to the config if one exists.",
+        "It asks for the address on the command line with `--base-url`."
+      ],
+      "correct": 2,
+      "explanations": [
+        "Nothing is random; the environment decides. (Lecture 13.6)",
+        "`.env` is never committed (`.gitignore` has `.env` and `.env.*` with `!.env.example`); a variable on the command line also works. (Lecture 13.6)",
+        "Correct. Running with `ORDERLY_URL=http://127.0.0.1:4100` changed `baseURL` with no `.env` file. (Lecture 13.6)",
+        "The lesson uses an environment variable, not such a flag. (Lecture 13.6)"
+      ],
+      "source": "course/lessons/13-06-environment-variables-env-and-the-cli-flags-that-override-config/notes.md"
+    }
+  ]
+}

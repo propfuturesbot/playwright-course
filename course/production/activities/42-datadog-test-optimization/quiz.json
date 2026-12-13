@@ -1,0 +1,132 @@
+{
+  "section": 42,
+  "title": "Section 42 quiz: Datadog Test Optimization",
+  "questions": [
+    {
+      "lecture": "42.1",
+      "question": "Last night's Playwright report for Orderly says `2 passed, 0 failed`. Your manager asks which test failed at least once in the last ten nights. What can answer that?",
+      "answers": [
+        "Last night's HTML report, opened with `npx playwright show-report`",
+        "A stored history of every night's results, queried across runs",
+        "Turning on `retries: 2` in the Playwright config",
+        "The trace of last night's slowest test"
+      ],
+      "correct": 1,
+      "explanations": [
+        "A report describes one run only. In the lecture the last report said 2 passed, 0 failed, although the order list test had failed on night 7. (Lecture 42.1)",
+        "Correct. Ten JSON reports kept side by side showed the order list test failed 1 of 10 nights, on night 7. Storing and querying that history is what a test-observability product does for you. (Lecture 42.1)",
+        "Retries change how tonight's run ends; they do not tell you what happened on earlier nights. (Lecture 42.1)",
+        "A trace shows one test in one run. The question is about many runs. (Lecture 42.1)"
+      ],
+      "source": "course/lessons/42-01-what-test-observability-is-for/notes.md"
+    },
+    {
+      "lecture": "42.2",
+      "question": "On a GitHub-hosted runner you load `dd-trace` with `NODE_OPTIONS: -r dd-trace/ci/init` and set `DD_API_KEY`, `DD_SITE` and `DD_SERVICE` on the test step. There is no Datadog agent on the runner. Which variable is still missing for agentless mode?",
+      "answers": [
+        "`DD_ENV: ci`",
+        "`DD_TEST_SESSION_NAME: orderly-e2e`",
+        "`PLAYWRIGHT_JSON_OUTPUT_NAME`",
+        "`DD_CIVISIBILITY_AGENTLESS_ENABLED: true`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "`DD_ENV` names the environment in Datadog. It does not switch agentless mode on. (Lecture 42.2)",
+        "The session name groups the run in Datadog. It does not switch agentless mode on. (Lecture 42.2)",
+        "That variable belongs to Playwright's JSON reporter (the do-it-yourself history of 42.1), not to dd-trace. (Lecture 42.2)",
+        "Correct. The API key alone does not switch agentless mode on; the workflow sets `DD_CIVISIBILITY_AGENTLESS_ENABLED: true` on the test step. (Lecture 42.2)"
+      ],
+      "source": "course/lessons/42-02-setup-dd-trace-in-agentless-mode-on-github-actions/notes.md"
+    },
+    {
+      "lecture": "42.2",
+      "question": "A teammate moves `NODE_OPTIONS: -r dd-trace/ci/init` from the test step to a job-level `env:` block, \"so every step is traced\". `dd-trace` is installed in a later step with `npm install --no-save`. What happens?",
+      "answers": [
+        "The job fails at the first Node step, `npm ci`, which tries to preload `dd-trace/ci/init` before it is installed",
+        "Every step is traced and the run is reported twice",
+        "Nothing changes: `NODE_OPTIONS` is read only by Playwright",
+        "Datadog switches to the JUnit upload instead"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Set for the whole job, `npm ci` (the first Node process) tries to load the tracer before it exists and the job fails at \"Install dependencies\". That is why the variable sits only on the test step. (Lecture 42.2)",
+        "The job never gets that far: the install step fails first. (Lecture 42.2)",
+        "`NODE_OPTIONS` applies to every Node process the step starts, `npm ci` included. (Lecture 42.2)",
+        "The JUnit upload is a separate path with its own command, `datadog-ci junit upload`. Nothing switches to it by itself. (Lecture 42.4)"
+      ],
+      "source": "course/lessons/42-02-setup-dd-trace-in-agentless-mode-on-github-actions/notes.md"
+    },
+    {
+      "lecture": "42.3",
+      "question": "With Early Flake Detection on, Datadog ran the new toast test 11 times: the first attempt failed, 3 retries passed and 7 were skipped. Playwright's own `retries` is `0`. How did the GitHub job end?",
+      "answers": [
+        "Green: the retries passed, so Datadog marks the run as passed",
+        "Skipped: Datadog stopped the job after three retries",
+        "Red: Playwright still counts the failed first attempt",
+        "Green with a warning, because the test is flaky"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Passing retries make the test flaky in Datadog's eyes, but they do not turn the job green. (Lecture 42.3)",
+        "The job ran to the end; only some of the extra retries were skipped. (Lecture 42.3)",
+        "Correct. Run 49123698094 ended red (exit code 1): Playwright counts the failed first attempt. (Lecture 42.3)",
+        "There is no \"green with a warning\" here: the job ended red. (Lecture 42.3)"
+      ],
+      "source": "course/lessons/42-03-flaky-test-features-that-support-playwright/notes.md"
+    },
+    {
+      "lecture": "42.3",
+      "question": "Why does the lecture run the 42.2 workflow before the 42.3 flaky-test workflow?",
+      "answers": [
+        "To warm up Orderly's database",
+        "So Datadog already knows the existing tests, and the toast test is \"new\" on its first run, which is what Early Flake Detection retries",
+        "Because 42.3 reuses the JSON reports of 42.2",
+        "To install `dd-trace` into `package.json` once"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Every run starts its own Orderly with an in-memory database; nothing carries over. (Lecture 42.3)",
+        "Correct. Early Flake Detection retries new tests (up to 10 times). Running 42.2 first makes the old tests known, so only the toast test counts as new. (Lecture 42.3)",
+        "42.3 reports through `dd-trace`, not through JSON files. (Lecture 42.3)",
+        "`dd-trace` is installed with `npm install --no-save` in each workflow; `package.json` does not change. (Lecture 42.2)"
+      ],
+      "source": "course/lessons/42-03-flaky-test-features-that-support-playwright/notes.md"
+    },
+    {
+      "lecture": "42.4",
+      "question": "You add the JUnit fallback: `datadog-ci junit upload --service orderly-e2e-junit` after the tests. You pass the same secret as `DD_API_KEY`, as for the tracer. What should you do instead?",
+      "answers": [
+        "Map the secret and site to `DATADOG_API_KEY` and `DATADOG_SITE`, the names the upload reads, and run the step with `if: always()`",
+        "Add `NODE_OPTIONS: -r dd-trace/ci/init` to the upload step",
+        "Put the API key on the command line with `--api-key`",
+        "Nothing: both tools read `DD_API_KEY`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The upload reads `DATADOG_API_KEY` and `DATADOG_SITE`, not the tracer's names; the workflow maps the same secret and variable to them, and `if: always()` uploads a failed run too. (Lecture 42.4)",
+        "The JUnit fallback is the path without the tracer. (Lecture 42.4)",
+        "The workflow passes the key through the environment from a secret; it is never printed or put on a command line. (Lecture 42.2)",
+        "The tracer reads `DD_API_KEY`; the upload reads `DATADOG_API_KEY`. (Lecture 42.4)"
+      ],
+      "source": "course/lessons/42-04-what-is-not-supported-and-what-it-costs/notes.md"
+    },
+    {
+      "lecture": "42.4",
+      "question": "The JUnit fallback is easier to set up than `dd-trace`. What do you give up when Datadog only receives `test-results/junit.xml`?",
+      "answers": [
+        "The test names",
+        "The pass or fail result of each test",
+        "The run time of each test",
+        "Steps, traces and screenshots: the file carries names, times and results only"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The file has the names, for example `name=\"the order list has rows\"`. (Lecture 42.4)",
+        "The file has the results: `failures=\"0\"` and one `<testcase>` per test. (Lecture 42.4)",
+        "Times are in the file. (Lecture 42.4)",
+        "Correct. The lesson's spec reads the real file: 3 test cases, 0 failures, a test name, and no trace. Datadog shows a thinner run than the tracer gives. (Lecture 42.4)"
+      ],
+      "source": "course/lessons/42-04-what-is-not-supported-and-what-it-costs/notes.md"
+    }
+  ]
+}

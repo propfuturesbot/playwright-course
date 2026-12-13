@@ -1,0 +1,114 @@
+{
+  "section": 52,
+  "title": "Section 52 quiz: Agents with Jira and GitHub",
+  "questions": [
+    {
+      "lecture": "52.1",
+      "question": "The project MCP file connects the remote GitHub MCP server for the first session, which only reads. Which headers make it narrow from the start?",
+      "answers": [
+        "`X-MCP-Toolsets: repos,issues,pull_requests` and `X-MCP-Readonly: true`",
+        "`X-MCP-Admin: false` and `X-MCP-Scope: repo`",
+        "No headers: the server is read-only unless you pay for write access",
+        "`Authorization: Bearer` with the token value written in the file"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `mcp.json` limits the toolsets to repos, issues and pull requests and turns on read-only with `X-MCP-Readonly: true`. (Lecture 52.1)",
+        "Those are not headers the lecture uses. (Lecture 52.1)",
+        "The lecture limits the server with headers in the file. (Lecture 52.1)",
+        "The token is the placeholder `${GITHUB_PAT}` from the person's environment, never written in the file. (Lecture 52.1)"
+      ],
+      "source": "course/lessons/52-01-connecting-the-github-mcp-and-atlassian-mcp-servers/notes.md"
+    },
+    {
+      "lecture": "52.1",
+      "question": "Why does the Atlassian entry in `mcp.json` hold only `type` and `url`, with no key?",
+      "answers": [
+        "The key goes in `package.json` instead",
+        "Jira does not need sign-in for MCP",
+        "The remote Atlassian server signs in with OAuth 2.1 in the browser (`/mcp`), so no key is stored at all",
+        "The key is read from `.env` automatically"
+      ],
+      "correct": 2,
+      "explanations": [
+        "No key is stored anywhere in the repo for Atlassian. (Lecture 52.1)",
+        "It needs sign-in; it happens in the browser. (Lecture 52.1)",
+        "Correct. `mcp-file.spec.ts` checks the Atlassian entry is only `type` and `url`: OAuth, no key. (Lecture 52.1)",
+        "Nothing reads a key from `.env`; 52.3 even denies reading `.env`. (Lectures 52.1, 52.3)"
+      ],
+      "source": "course/lessons/52-01-connecting-the-github-mcp-and-atlassian-mcp-servers/notes.md"
+    },
+    {
+      "lecture": "52.1",
+      "question": "You add the GitHub server with `claude mcp add-json github '{...\"Bearer '\"$GITHUB_PAT\"'\"...}'` instead of using the `.mcp.json` file. What is the catch?",
+      "answers": [
+        "`add-json` cannot add HTTP servers",
+        "`add-json` ignores the `X-MCP-Toolsets` header",
+        "The server is added for all users of the machine",
+        "The shell expands `$GITHUB_PAT`, so the real token is written into Claude Code's local config; the `.mcp.json` route keeps `${GITHUB_PAT}` unexpanded"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Claude Code 2.1.1+ uses `claude mcp add-json` for HTTP servers with headers. (Lecture 52.1)",
+        "The command in the lecture passes the toolsets header. (Lecture 52.1)",
+        "The lecture's warning is about where the token ends up. (Lecture 52.1)",
+        "Correct. The notes warn that `add-json` with `$GITHUB_PAT` writes the expanded token into the local config. (Lecture 52.1)"
+      ],
+      "source": "course/lessons/52-01-connecting-the-github-mcp-and-atlassian-mcp-servers/notes.md"
+    },
+    {
+      "lecture": "52.2",
+      "question": "The agent read the CSV export story and wrote three scenarios. A person approved CSV-01 and CSV-02 and rejected CSV-03 (\"not worth a test\"). What does the agent write next?",
+      "answers": [
+        "Tests for all three, with CSV-03 marked `test.skip`",
+        "Tests for the approved rows only; the PR text says CSV-03 was not approved and has no test",
+        "Nothing until the Jira ticket is closed",
+        "A test for CSV-03 only, since it was the one in doubt"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Rejected rows get no test at all. (Lecture 52.2)",
+        "Correct. `customers-export.spec.ts` covers CSV-01 and CSV-02, and `pr-description.md` states CSV-03 has no test. (Lecture 52.2)",
+        "The chain goes ticket, scenarios, approved tests, draft PR; closing the ticket is not a step. (Lecture 52.2)",
+        "A rejected row is not written. (Lecture 52.2)"
+      ],
+      "source": "course/lessons/52-02-from-ticket-to-test-plan-to-pr/notes.md"
+    },
+    {
+      "lecture": "52.2",
+      "question": "How do the export tests link the HTML report back to the Jira story?",
+      "answers": [
+        "An `issue` annotation on the `describe` whose description is the ticket link, taken from `ORDERLY_TICKET_URL`",
+        "The ticket key in each test title",
+        "A custom reporter that calls Jira after the run",
+        "The Atlassian MCP server adds the link during the run"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `annotation: { type: 'issue', description: TICKET_URL }` on `test.describe`; the link comes from `ORDERLY_TICKET_URL`, never invented. (Lecture 52.2)",
+        "The titles name the scenario (CSV-01, CSV-02), not the ticket. (Lecture 52.2)",
+        "No reporter calls Jira; the test run makes no external call. (Lecture 52.2)",
+        "The MCP server is used by the agent, not by the test run. (Lecture 52.2)"
+      ],
+      "source": "course/lessons/52-02-from-ticket-to-test-plan-to-pr/notes.md"
+    },
+    {
+      "lecture": "52.3",
+      "question": "In the 52.3 policy, what happens when the agent tries to merge its own pull request?",
+      "answers": [
+        "It asks a person first",
+        "It is allowed, because CI is green",
+        "It is denied: `mcp__github__merge_pull_request` and `Bash(gh pr merge:*)` are in `deny`, and the merge tool is not on the server's `X-MCP-Tools` list",
+        "It is allowed for draft pull requests only"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Asking first is for pushing files, opening a pull request and every Atlassian tool. (Lecture 52.3)",
+        "Green CI does not change the permission rules. (Lecture 52.3)",
+        "Correct. Merging is denied both in Claude Code's permissions and by leaving the tool off the GitHub server's allowlist; a person merges. (Lecture 52.3)",
+        "The notes say \"draft only\" is not enforceable by these files, and merging is denied in any case. (Lecture 52.3)"
+      ],
+      "source": "course/lessons/52-03-guardrails-permissions-and-what-stays-human/notes.md"
+    }
+  ]
+}

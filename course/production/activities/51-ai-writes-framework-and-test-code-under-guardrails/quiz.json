@@ -1,0 +1,132 @@
+{
+  "section": 51,
+  "title": "Section 51 quiz: AI writes framework and test code, under guardrails",
+  "questions": [
+    {
+      "lecture": "51.1",
+      "question": "Scenario ORD-01 says the new order must show in the Orders table and in the audit log. Orderly has no audit log page. How does the finished test check the audit log?",
+      "answers": [
+        "It skips that step and notes it in the report",
+        "It opens the admin settings page and reads the log there",
+        "Through the `api` fixture: `GET /api/audit` (admin only) must hold a `POST /api/orders` entry with status 201",
+        "It reads the server's log file after the run"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The scenario asks for it, so the test checks it at the layer where it exists. (Lecture 51.1)",
+        "There is no audit log page in Orderly. (Lecture 51.1)",
+        "Correct. `GET /api/audit` lists audit entries of mutating calls, newest first, admin only; after the order it returned `POST /api/orders` with status 201. (Lecture 51.1)",
+        "Tests in the course check the app through its UI and API, not its log files. (Lecture 51.1)"
+      ],
+      "source": "course/lessons/51-01-from-scenario-to-test-inside-our-layers/notes.md"
+    },
+    {
+      "lecture": "51.2",
+      "question": "The first version of `DatePicker.pick()` checked `await target.isVisible()` right after clicking \"Open calendar\". The test timed out. Why, and what fixed it?",
+      "answers": [
+        "`isVisible()` does not wait: the calendar had not rendered yet, so the loop clicked \"Next month\" once too often; waiting with `expect(this.grid).toBeVisible()` first fixed it",
+        "`isVisible()` waits 30 seconds by default; a shorter timeout fixed it",
+        "The day button had no accessible name; a test id fixed it",
+        "The browser clock was not fixed; `page.clock.setFixedTime` alone fixed it"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. A one-time check ran before the grid existed, so the month loop overshot and the day was never found; a web-first assertion on the grid first fixed it. (Lecture 51.2)",
+        "`isVisible()` checks once and does not wait at all; that was the problem. (Lecture 51.2)",
+        "Day buttons are named by the long date, for example \"Thursday, January 1, 2026\". (Lecture 51.2)",
+        "The fixture does fix the clock, but the timeout came from the check that did not wait. (Lecture 51.2)"
+      ],
+      "source": "course/lessons/51-02-the-agent-adds-a-page-object-and-a-fixture/notes.md"
+    },
+    {
+      "lecture": "51.3",
+      "question": "Why does the 51.3 prompt ask for a test for every error status the OpenAPI document lists, and say a 200-only test is not done?",
+      "answers": [
+        "Error tests run faster than 200 tests",
+        "The contract lists only error statuses",
+        "Playwright cannot check a 200 response against the contract",
+        "Agents tend to stop at the 200 path; the contract lists 409, 412 and 422 cases that need their own tests"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Speed is not the reason given. (Lecture 51.3)",
+        "The contract lists 200 and 201 responses as well as 401, 403, 404, 409, 412 and 422. (Lecture 51.3)",
+        "The lesson's tests check 200 responses too, for paging and sorting. (Lecture 51.3)",
+        "Correct. The prompt asks for the error cases because agents tend to stop at the 200 path; the finished tests cover 422 for a page size not allowed, 409 `duplicate_email`, 422 with the field named and 412 for a stale `If-Match`. (Lecture 51.3)"
+      ],
+      "source": "course/lessons/51-03-the-agent-writes-api-tests-from-the-openapi-document/notes.md"
+    },
+    {
+      "lecture": "51.4",
+      "question": "The agent's branch is green in CI. What did the `review-test` pass still find?",
+      "answers": [
+        "Nothing: green CI means the review can be skipped",
+        "`DatePicker.pick()` only moved forward, and the one proving test only picked a later month, so it could not catch it",
+        "The agent's code used `waitForTimeout`",
+        "The pipeline skipped the agent's tests because they were in a new folder"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The lecture's point is that review asks what a machine cannot: could this pass when the feature is broken? (Lecture 51.4)",
+        "Correct. Finding 1: a date in an earlier month clicks \"Next month\" until it times out; the fix works out the direction, and a second test picks an earlier month. (Lecture 51.4)",
+        "That is not one of the findings. (Lecture 51.4)",
+        "The pull request meets the same gates as every human change: the repo's own `ci.yml`. (Lecture 51.4)"
+      ],
+      "source": "course/lessons/51-04-review-workflow-the-agent-s-pr-passes-the-same-ci/notes.md"
+    },
+    {
+      "lecture": "51.5",
+      "question": "In the agent's triage of the red night run, which failure was classed as a test bug?",
+      "answers": [
+        "An order total of 450 where 1350 was expected",
+        "A viewer's DELETE answered 200 instead of 403",
+        "A test waited for the toast \"Customer created\" while the app showed \"Customer saved\"",
+        "The orders page listing orders"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The total ignored the quantity: an app bug. (Lecture 51.5)",
+        "A missing permission check: an app bug. (Lecture 51.5)",
+        "Correct. The save worked (201) and the toast said \"Customer saved\"; the test was stale. (Lecture 51.5)",
+        "That test passed. (Lecture 51.5)"
+      ],
+      "source": "course/lessons/51-05-agent-run-triage-of-a-red-ci-run-from-traces/notes.md"
+    },
+    {
+      "lecture": "51.6",
+      "question": "A draft test places an order for one Wireless keyboard ($59.00), then checks that the Orders table contains \"$59.00\". It is green. What does the reviewer's question \"would it fail if nothing was placed?\" show?",
+      "answers": [
+        "The same check is green with no order at all, because two seeded orders also total $59.00; the fix reads its own order number from the toast and checks that row",
+        "The check fails without an order, so the test is good",
+        "The check is flaky because the table loads slowly",
+        "The total is formatted differently in the table"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. ORD-1037 and ORD-1013 are seeded with a $59.00 total; the reviewed test finds its own row (ORD-1041) and checks its customer and total. (Lecture 51.6)",
+        "The second test in the lecture shows the opposite: green with nothing placed. (Lecture 51.6)",
+        "The problem was a check that matched by chance, not timing. (Lecture 51.6)",
+        "The rows show \"$59.00\"; that is why the check matched them. (Lecture 51.6)"
+      ],
+      "source": "course/lessons/51-06-where-a-human-must-decide/notes.md"
+    },
+    {
+      "lecture": "51.7",
+      "question": "On one short task (sign in as the viewer, report the dashboard heading and stat labels), the Playwright MCP session cost 0.089 USD and the playwright-cli session 0.091 USD. What does the lecture let you say?",
+      "answers": [
+        "The CLI is always cheaper than MCP",
+        "MCP is always cheaper than the CLI",
+        "Agents cost too much to use for testing",
+        "On this one task they cost about the same; one task is not a benchmark"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The figures on this task show the CLI slightly more expensive, and one task proves nothing general. (Lecture 51.7)",
+        "One task cannot support \"always\". (Lecture 51.7)",
+        "The lecture logs real figures; it does not draw that conclusion. (Lecture 51.7)",
+        "Correct. The notes say to say only that: about the same on this task, and one task is not a benchmark. (Lecture 51.7)"
+      ],
+      "source": "course/lessons/51-07-cost-and-speed-measured-on-real-sessions/notes.md"
+    }
+  ]
+}

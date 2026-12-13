@@ -1,0 +1,132 @@
+{
+  "section": 26,
+  "title": "Section 26 quiz: APIs and HTTP from zero",
+  "questions": [
+    {
+      "lecture": "26.1",
+      "question": "On Orderly, a test sends `PUT /api/customers/<id>` with only a new email, twice in a row. What does the lesson show?",
+      "answers": [
+        "The first PUT replaces the whole record, so the name is lost",
+        "Both answer 200, the name stays the same and the second PUT leaves the same result",
+        "The second PUT answers 409 because the email already exists",
+        "PUT is refused with 404 because Orderly updates with PATCH"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Orderly's PUT changes only the fields you send; the name stayed Noor Haddad. (Lecture 26.1)",
+        "Correct. The run printed `PUT #1: 200 Noor Haddad noor.h@example.test` and the same for `PUT #2`. (Lecture 26.1)",
+        "It is the same customer's own email, and the second call answered 200. (Lecture 26.1)",
+        "It is the other way around: PATCH answered 404, because Orderly has no PATCH route. (Lecture 26.1)"
+      ],
+      "source": "course/lessons/26-01-what-an-api-is-rest-and-http-methods/notes.md"
+    },
+    {
+      "lecture": "26.1",
+      "question": "A test deletes a customer with `DELETE /api/customers/<id>` (200) and then sends `GET` to the same address. What status does Orderly answer?",
+      "answers": [
+        "200 with an empty body",
+        "204 No Content",
+        "410 Gone",
+        "404"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The record is gone; Orderly does not answer 200 for it. (Lecture 26.1)",
+        "204 is not what the run showed for the GET. (Lecture 26.1)",
+        "Orderly does not use 410 here. (Lecture 26.1)",
+        "Correct. The run printed `GET after DELETE: 404`. (Lecture 26.1)"
+      ],
+      "source": "course/lessons/26-01-what-an-api-is-rest-and-http-methods/notes.md"
+    },
+    {
+      "lecture": "26.2",
+      "question": "An admin creates a customer with `POST /api/customers`. Besides the status, which header tells you where the new record lives?",
+      "answers": [
+        "`location`, for example `/api/customers/cus_061`, with status 201",
+        "`content-type`, with status 200",
+        "`etag`, with status 201",
+        "`referrer-policy`, with status 202"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The run printed `201 /api/customers/cus_061`: status 201 and the `location` header. (Lecture 26.2)",
+        "`content-type` says the body is `application/json`; a create answers 201, not 200. (Lecture 26.2)",
+        "The ETag is the record's version (`\"1\"` on a single record); it does not point at the record. (Lecture 26.2)",
+        "That header has nothing to do with the new record, and the status is 201. (Lecture 26.2)"
+      ],
+      "source": "course/lessons/26-02-status-codes-headers-and-json/notes.md"
+    },
+    {
+      "lecture": "26.3",
+      "question": "A request with a wrong token gets one status; a viewer with a valid token creating a customer gets another. Which pair is right?",
+      "answers": [
+        "403, then 401",
+        "401, then 422",
+        "401, then 403",
+        "400, then 403"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Swapped: 401 means \"who are you?\", 403 means \"you may not\". (Lecture 26.3)",
+        "422 is for invalid data, not for missing permission. (Lecture 26.2)",
+        "Correct. A wrong or missing token is 401; a valid token is not permission, so the viewer gets 403. (Lectures 26.2, 26.3)",
+        "Orderly answers 401 to a wrong token. (Lecture 26.2)"
+      ],
+      "source": "course/lessons/26-03-how-apis-know-who-you-are-auth-schemes/notes.md"
+    },
+    {
+      "lecture": "26.2",
+      "question": "A test creates a customer with an email that already exists in another letter case, and another test sends an unknown tier. What does Orderly answer?",
+      "answers": [
+        "201 for both: the server fixes the data",
+        "409 `duplicate_email` for the email, and 422 with an error body that names the field for the tier",
+        "422 for both",
+        "500 for both"
+      ],
+      "correct": 1,
+      "explanations": [
+        "Both are refused. (Lecture 26.2)",
+        "Correct. A conflict with existing data is 409; invalid data is 422, and the error body names the field. (Lecture 26.2)",
+        "The duplicate is a conflict, 409, not a validation error. (Lecture 26.2)",
+        "These are client errors with clear bodies, not server errors. (Lecture 26.2)"
+      ],
+      "source": "course/lessons/26-02-status-codes-headers-and-json/notes.md"
+    },
+    {
+      "lecture": "26.3",
+      "question": "After signing in on `/login`, why does `page.request.get('/api/me')` answer 200 without any `Authorization` header?",
+      "answers": [
+        "Orderly does not check auth on `/api/me`",
+        "Playwright adds the bearer token automatically",
+        "The token is stored in local storage and sent from there",
+        "`page.request` shares the browser context's cookies, so the HttpOnly `orderly_session` cookie travels with the call"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Without credentials Orderly answers 401 (\"Sign in to continue.\"). (Lecture 26.3)",
+        "Playwright adds no token; the cookie does the work here. (Lecture 26.3)",
+        "The UI signs in with a cookie, not a stored token. (Lecture 26.3)",
+        "Correct. The UI uses the cookie scheme, the API also accepts `Authorization: Bearer <token>`; Orderly's OpenAPI lists both, `cookieAuth` and `bearerAuth`. (Lecture 26.3)"
+      ],
+      "source": "course/lessons/26-03-how-apis-know-who-you-are-auth-schemes/notes.md"
+    },
+    {
+      "lecture": "26.4",
+      "question": "Orderly's customers page only offers page sizes 10, 25 and 50. An API test sends `pageSize=11`. What does it prove?",
+      "answers": [
+        "Nothing; the UI already prevents it",
+        "That the server returns 11 rows",
+        "That the server itself enforces the rule: 422 with `fields.pageSize` \"Page size must be 10, 25 or 50.\"",
+        "That the OpenAPI page is out of date"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The UI hides the rule; only an API test shows whether the server enforces it. (Lecture 26.4)",
+        "The server refuses the request. (Lecture 26.4)",
+        "Correct. The API test proves a rule the UI hides, with an exact error body. The OpenAPI document lists `pageSize` as enum 10, 25, 50. (Lecture 26.4)",
+        "The document agrees: `pageSize` has the enum 10, 25, 50 and a documented 422. (Lecture 26.4)"
+      ],
+      "source": "course/lessons/26-04-reading-orderly-s-openapi-page-and-what-an-api-test-proves/notes.md"
+    }
+  ]
+}

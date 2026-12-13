@@ -1,0 +1,132 @@
+{
+  "section": 49,
+  "title": "Section 49 quiz: Test agents: planner, generator, healer",
+  "questions": [
+    {
+      "lecture": "49.1",
+      "question": "You run `npx playwright init-agents --loop=claude` in an empty folder. Which server does the MCP file it writes start for the three agents?",
+      "answers": [
+        "`npx @playwright/mcp@latest`, the general Playwright MCP server",
+        "`npx playwright run-test-mcp-server`, registered under the name `playwright-test`",
+        "No server: the agents drive the browser through `playwright-cli`",
+        "A server you must install separately before the agents work"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The lecture checks this on purpose: the test agents do not use `@playwright/mcp`. (Lecture 49.1)",
+        "Correct. Both MCP files start `npx playwright run-test-mcp-server` under the name `playwright-test`, a server bundled with Playwright, and the agent cards list `mcp__playwright-test__*` tools. (Lecture 49.1)",
+        "The agent cards list `mcp__playwright-test__*` tools such as `planner_setup_page` and `test_run`; they go through the MCP server. (Lecture 49.1)",
+        "The server is bundled with Playwright; `init-agents` only writes the file that starts it. (Lecture 49.1)"
+      ],
+      "source": "course/lessons/49-01-init-agents-and-what-it-writes/notes.md"
+    },
+    {
+      "lecture": "49.1",
+      "question": "A teammate uses Claude Code, another uses VS Code with Copilot. What does `--loop=claude` write that `--loop=vscode` does not?",
+      "answers": [
+        "`.github/agents/*.agent.md` and a `copilot-setup-steps.yml` workflow",
+        "A `specs/` folder and a `seed.spec.ts`",
+        "`.vscode/mcp.json` with a `servers` key",
+        "`.claude/agents/*.md` and a `.mcp.json` with an `mcpServers` key"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Those are what the VS Code loop writes. (Lecture 49.1)",
+        "Both loops write `specs/README.md` and a `seed.spec.ts`. (Lecture 49.1)",
+        "That is the VS Code loop's MCP file. (Lecture 49.1)",
+        "Correct. The Claude Code loop writes `.claude/agents/*.md` and `.mcp.json` (`mcpServers`); the VS Code loop writes `.github/agents/*.agent.md`, `.vscode/mcp.json` (`servers`) and a Copilot setup workflow. (Lecture 49.1)"
+      ],
+      "source": "course/lessons/49-01-init-agents-and-what-it-writes/notes.md"
+    },
+    {
+      "lecture": "49.2",
+      "question": "The seed `init-agents` writes is an empty test on plain `@playwright/test`. Why does the course replace it with a seed that imports `test` from `./fixtures`?",
+      "answers": [
+        "The planner runs the seed first and the generator copies it, so both start signed in as a manager on a fresh workspace, like every course test",
+        "The seed must import fixtures or `init-agents` refuses to run",
+        "An empty seed makes the healer mark every test `test.fixme()`",
+        "Fixtures make the planner write its plan faster"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Our `fixtures.ts` creates a fresh seeded workspace and overrides `page` to start signed in as its manager; the planner runs the seed and the generator uses it as the example. (Lecture 49.2)",
+        "`init-agents` wrote and ran its own empty seed; nothing refuses it. (Lecture 49.2)",
+        "The seed has nothing to do with the healer's `fixme` rule. (Lecture 49.2)",
+        "The lecture's reason is where the agents start, not speed. (Lecture 49.2)"
+      ],
+      "source": "course/lessons/49-02-the-seed-test-using-our-fixtures/notes.md"
+    },
+    {
+      "lecture": "49.3",
+      "question": "The planner saved a plan for creating and editing customers. What does a person do before the plan goes to the generator?",
+      "answers": [
+        "Nothing: the generator rejects scenarios that are weak",
+        "Rewrite the plan in the format of the course's earlier test cases",
+        "Delete weak scenarios, then check that every expected result left in the plan is true on Orderly today",
+        "Add `test.fixme()` to every scenario that might fail"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The generator writes what it is given; the lecture has a person prune the plan. (Lecture 49.3)",
+        "The plan keeps the format the docs show (overview, groups with a `**Seed:**` line, numbered scenarios). (Lecture 49.3)",
+        "Correct. A person deletes two weak scenarios (1.5 and 2.3), and `plan-check.spec.ts` proves every remaining expected result is true, so the plan does not promise things the app does not do. (Lecture 49.3)",
+        "`test.fixme()` is the healer's tool for a broken app, not a planning step. (Lecture 49.3)"
+      ],
+      "source": "course/lessons/49-03-planner-from-a-request-to-a-spec/notes.md"
+    },
+    {
+      "lecture": "49.4",
+      "question": "The generator's two tests run green against Orderly. Why does the lecture still change them?",
+      "answers": [
+        "They are missing the `// spec:` and `// seed:` header lines",
+        "Their locators sit in the test; they are moved into a `CustomerFormPage` page object with a fixture, so the tests only state intent",
+        "Generated tests cannot import fixtures, so they must be rewritten by hand",
+        "The generator writes all scenarios into one file, and the course wants one file per scenario"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The generated files do start with `// spec:` and `// seed:`. (Lecture 49.4)",
+        "Correct. The seed gave them our fixtures, but the locators were still in the test; `reshaped/` moves them into a page object (locators assigned in the constructor) and a fixture. (Lecture 49.4)",
+        "The generated tests import our fixtures through the seed. (Lecture 49.4)",
+        "The generator already writes one file per scenario. (Lecture 49.4)"
+      ],
+      "source": "course/lessons/49-04-generator-from-the-spec-to-tests/notes.md"
+    },
+    {
+      "lecture": "49.5",
+      "question": "A test fails waiting for a button named \"Submit order\"; the app's button is \"Place order\" and works. The healer proposes four patches. Which one do you accept?",
+      "answers": [
+        "Change the button name in the locator to \"Place order\"",
+        "Raise the test timeout so the button has longer to appear",
+        "Mark the test `test.fixme()` with a comment",
+        "Remove the click and the assertion after it"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The test is stale and the app is right, so the acceptable patch is one changed name. (Lecture 49.5)",
+        "A stretched timeout hides the problem; the button with that name will never appear. (Lecture 49.5)",
+        "`fixme` is for when the app is broken. Here the app is right, and a skip would hide a working feature from the suite. (Lecture 49.5)",
+        "That removes the check instead of fixing it. A person must read every healer change. (Lecture 49.5)"
+      ],
+      "source": "course/lessons/49-05-healer-on-a-real-failure-and-skip-if-the-app-is-broken/notes.md"
+    },
+    {
+      "lecture": "49.6",
+      "question": "After an upgrade from Playwright 1.58.2 to 1.66.0, the old planner card still asks for `browser_run_code`. What does the lecture show, and what do you do?",
+      "answers": [
+        "Nothing changed between the versions, so the old cards are fine",
+        "Pin the test server to 1.58.2 so the old tool name keeps working",
+        "Delete the planner card; the generator can plan on its own",
+        "The 1.66.0 test server no longer has that tool; run `init-agents` again so the cards match the installed version"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The diff is real: the planner lost `browser_run_code` and gained `browser_network_request` and `browser_run_code_unsafe`. (Lecture 49.6)",
+        "The lecture follows the docs: regenerate the definitions whenever Playwright is updated. (Lecture 49.6)",
+        "The three agents have separate jobs; the lecture regenerates the cards, it does not remove one. (Lecture 49.6)",
+        "Correct. The 1.66.0 server lists 92 tools without `browser_run_code`; the docs say agent definitions should be regenerated whenever Playwright is updated. (Lecture 49.6)"
+      ],
+      "source": "course/lessons/49-06-regenerating-after-upgrades-and-honest-limits/notes.md"
+    }
+  ]
+}

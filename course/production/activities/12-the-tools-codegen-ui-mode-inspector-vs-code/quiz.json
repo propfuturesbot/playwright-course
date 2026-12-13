@@ -1,0 +1,132 @@
+{
+  "section": 12,
+  "title": "Section 12 quiz: The tools: codegen, UI mode, Inspector, VS Code",
+  "questions": [
+    {
+      "lecture": "12.1",
+      "question": "You want to record a test as a user who is already signed in to Orderly, without signing in during every recording. Which pair of codegen flags does that?",
+      "answers": [
+        "`--user-data-dir` once, then `--http-credentials` for each recording.",
+        "`--save-har` once, then `--load-storage`.",
+        "`--save-storage=playwright/.auth/codegen.json` once, then `--load-storage=playwright/.auth/codegen.json`.",
+        "`--device` once, then `--lang` for each recording."
+      ],
+      "correct": 2,
+      "explanations": [
+        "`--user-data-dir` and `--http-credentials` are only named in the lesson; Orderly has no HTTP Basic auth. (Lecture 12.1)",
+        "`--save-har` saves network activity, not a signed-in session. (Lecture 12.1)",
+        "Correct. `--save-storage` saves the context storage state at the end; `--load-storage` loads it. The file holds a session cookie: never commit or share it. (Lecture 12.1)",
+        "These emulate a device and a language, not a session. (Lecture 12.1)"
+      ],
+      "source": "course/lessons/12-01-codegen-in-depth-with-emulation-and-auth-flags/notes.md"
+    },
+    {
+      "lecture": "12.1",
+      "question": "In Playwright 1.66.0, which codegen flag sets the browser window size, according to the real `npx playwright codegen --help`?",
+      "answers": [
+        "`--viewport-size=\"800,600\"`",
+        "`--viewport=\"800,600\"`",
+        "`--window-size=\"800,600\"`",
+        "`--size=\"800x600\"`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The docs text says `--viewport`, but `codegen --help` on 1.66.0 lists only `--viewport-size <size>`. (Lecture 12.1)",
+        "This is the name in the docs text, but it is not in the 1.66.0 help output. (Lecture 12.1)",
+        "Not a codegen flag in the help output. (Lecture 12.1)",
+        "Not a codegen flag in the help output. (Lecture 12.1)"
+      ],
+      "source": "course/lessons/12-01-codegen-in-depth-with-emulation-and-auth-flags/notes.md"
+    },
+    {
+      "lecture": "12.3",
+      "question": "What does `npx playwright test --debug` change compared with a normal run?",
+      "answers": [
+        "It only turns on the HTML report.",
+        "It runs headless with traces on for every test.",
+        "It retries every failing test once with the Inspector.",
+        "It opens a headed browser with the Inspector, sets the default timeout to 0 and runs tests one by one."
+      ],
+      "correct": 3,
+      "explanations": [
+        "The report is not what `--debug` is about. (Lecture 12.3)",
+        "`--debug` is headed. (Lecture 12.3)",
+        "It does not retry; it stops at the first failure (`--max-failures=1`). (Lecture 12.3)",
+        "Correct. The command-line page says it is a shortcut for `PWDEBUG=1` plus `--timeout=0 --max-failures=1 --headed --workers=1`. (Lecture 12.3)"
+      ],
+      "source": "course/lessons/12-03-the-inspector-and-page-pause/notes.md"
+    },
+    {
+      "lecture": "12.3",
+      "question": "Someone commits a test with `await page.pause();` in it. What happens on CI, where tests run headless without `--debug`?",
+      "answers": [
+        "The run hangs until the global timeout.",
+        "The pause does nothing and the test passes; it only stops local headed or `--debug` runs. The lint gives only a warning, so the review has to catch it.",
+        "The test fails with \"page.pause() is not allowed in CI\".",
+        "TypeScript refuses to compile the file."
+      ],
+      "correct": 1,
+      "explanations": [
+        "`page.pause()` \"requires Playwright to be started in a headed mode\"; headless, the real run passed in 309 ms. (Lecture 12.3)",
+        "Correct. The real headless run gave `1 passed`; `npx eslint` reported `playwright/no-page-pause` as a warning, not an error. (Lecture 12.3)",
+        "No such error exists; the pause silently does nothing. (Lecture 12.3)",
+        "`page.pause()` is a valid call; only the lint warns. (Lecture 12.3)"
+      ],
+      "source": "course/lessons/12-03-the-inspector-and-page-pause/notes.md"
+    },
+    {
+      "lecture": "12.2",
+      "question": "In UI mode you click the eye icon next to \"search narrows the table\" and then change a locator in your editor. What happens?",
+      "answers": [
+        "Watch mode re-runs that test by itself when the file changes.",
+        "UI mode closes, because the source changed.",
+        "Nothing until you press the Run button for the whole suite.",
+        "The test is skipped from now on."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The eye icon turns on watch mode for that test, so the edit makes it re-run on its own. (Lecture 12.2)",
+        "UI mode stays open; that is the point of watch mode. (Lecture 12.2)",
+        "With watch mode on, no button is needed. (Lecture 12.2)",
+        "The eye icon watches a test; it does not skip it. (Lecture 12.2)"
+      ],
+      "source": "course/lessons/12-02-ui-mode-panels-and-watch-mode/notes.md"
+    },
+    {
+      "lecture": "12.4",
+      "question": "In the VS Code extension, what does \"Record at cursor\" need before it can add steps in the middle of a test?",
+      "answers": [
+        "A Copilot account.",
+        "A test that is currently failing.",
+        "A browser opened with \"Show Browser\".",
+        "The `firefox` project selected."
+      ],
+      "correct": 2,
+      "explanations": [
+        "Copilot is only needed for the \"Fix with AI\" sparkle, which the lesson does not show. (Lecture 12.4)",
+        "Recording works on passing tests too; the lesson records into the first, passing test. (Lecture 12.4)",
+        "Correct. Per the Test generator page, `Record at cursor` needs a browser opened with `Show Browser`. (Lecture 12.4)",
+        "No project choice is required; only `chromium` is on by default in this repository. (Lecture 12.4)"
+      ],
+      "source": "course/lessons/12-04-the-vs-code-extension-run-debug-pick-locator-record-at-cursor/notes.md"
+    },
+    {
+      "lecture": "12.5",
+      "question": "A teammate wants to paste the full `DEBUG=pw:api` log of a failing run into a public GitHub issue. What should you tell them?",
+      "answers": [
+        "Fine: the log only contains Playwright method names.",
+        "Remove secrets first: the log includes request and response headers, such as the `set-cookie: orderly_session=...` value of the sign-in.",
+        "The log is empty on CI, so there is nothing to paste.",
+        "Use `PWDEBUG=console` instead, which writes a cleaner log file."
+      ],
+      "correct": 1,
+      "explanations": [
+        "The real log also contains every request and response header of the sign-in. (Lecture 12.5)",
+        "Correct. An API log can hold session cookies and tokens; do not paste it publicly without removing them. (Lecture 12.5)",
+        "`DEBUG=pw:api` is the tool for a machine with no display; it prints the log there too. (Lecture 12.5)",
+        "`PWDEBUG=console` opens a headed browser with a `playwright` object in DevTools; it does not write a log file. (Lecture 12.5)"
+      ],
+      "source": "course/lessons/12-05-pwdebug-console-and-debug-pw-api/notes.md"
+    }
+  ]
+}

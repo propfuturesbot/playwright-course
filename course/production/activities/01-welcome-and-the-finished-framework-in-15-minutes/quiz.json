@@ -1,0 +1,132 @@
+{
+  "section": 1,
+  "title": "Section 1 quiz: Welcome, and the finished framework in 15 minutes",
+  "questions": [
+    {
+      "lecture": "1.2",
+      "question": "The API test in the preview sends `POST /api/customers` and `GET /api/customers/:id` without opening any page. Which built-in fixture does it ask for to do that?",
+      "answers": [
+        "`page`",
+        "`request`",
+        "`browser`",
+        "`context`"
+      ],
+      "correct": 1,
+      "explanations": [
+        "`page` is a browser tab. The UI test uses it; the API test opens no page at all. (Lecture 1.2)",
+        "Correct. The API test takes `{ request }`, the built-in fixture that sends HTTP calls straight to Orderly's REST API. It is isolated per test. (Lecture 1.2)",
+        "`browser` would start a browser. The point of the API test is that no browser window opens. (Lecture 1.2)",
+        "`context` is a browser context. The API test does not need one; it uses the `request` fixture. (Lecture 1.2)"
+      ],
+      "source": "course/lessons/01-02-preview-one-ui-test-and-one-api-test-on-orderly/notes.md"
+    },
+    {
+      "lecture": "1.2",
+      "question": "The preview UI test types \"Avery Abbot\" into the \"Search customers\" box. Exactly one customer matches. Which assertion does the test make on the rows of the \"Customers\" table?",
+      "answers": [
+        "`toHaveCount(1)`, one row for the one customer",
+        "`toHaveCount(0)`, because the search hides the other rows",
+        "`toHaveCount(2)`, a header row plus the one match",
+        "`toHaveCount(10)`, one full page of results"
+      ],
+      "correct": 2,
+      "explanations": [
+        "The header row is a row too. `getByRole('row')` counts it, so one match gives two rows. (Lecture 1.2)",
+        "The match itself is a row, and so is the header. Zero would mean the table is gone. (Lecture 1.2)",
+        "Correct. The comment in the test says it: a header row plus the one match, so `toHaveCount(2)`. (Lecture 1.2)",
+        "Ten rows is a full first page before any search. After the search only one customer is left. (Lecture 1.2)"
+      ],
+      "source": "course/lessons/01-02-preview-one-ui-test-and-one-api-test-on-orderly/notes.md"
+    },
+    {
+      "lecture": "1.2",
+      "question": "The real run printed the API test at 45 ms and the UI test at almost one second. What does the lecture take from those two numbers?",
+      "answers": [
+        "The UI test is broken and needs a fix",
+        "API tests skip the server, so they are not real tests",
+        "The two tests check the same thing, so one can be deleted",
+        "An API test is much faster than a UI test, because no page has to load"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Both tests passed in that run. The time difference is normal, not a defect. (Lecture 1.2)",
+        "The API test talks to the real Orderly server through its REST API. It skips the browser, not the server. (Lecture 1.2)",
+        "They check different doors into the same shop: the customers screen and the API. (Lecture 1.2)",
+        "Correct. The timings show the point of the lecture: the API test took 45 ms, the UI test almost a second. (Lecture 1.2)"
+      ],
+      "source": "course/lessons/01-02-preview-one-ui-test-and-one-api-test-on-orderly/notes.md"
+    },
+    {
+      "lecture": "1.2",
+      "question": "The API test calls `createWorkspace(request)` before it creates \"Noor Haddad\". Why?",
+      "answers": [
+        "So it never changes the shared \"Demo Company\" data that the UI test reads",
+        "Because `POST /api/customers` only works on Mondays",
+        "Because the `request` fixture cannot send headers otherwise",
+        "To make the test slower and more realistic"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The API test creates its own workspace, so it never changes the shared \"Demo Company\" data that the UI test reads. (Lecture 1.2)",
+        "There is no such rule. The workspace is about isolating test data. (Lecture 1.2)",
+        "The test sends its own `Authorization: Bearer` header with the workspace admin's token. The workspace is about data, not headers. (Lecture 1.2)",
+        "The workspace keeps data apart; it is not there to slow anything down. (Lecture 1.2)"
+      ],
+      "source": "course/lessons/01-02-preview-one-ui-test-and-one-api-test-on-orderly/notes.md"
+    },
+    {
+      "lecture": "1.3",
+      "question": "The CI config has `retries: process.env.CI ? 2 : 0` and `trace: 'on-first-retry'`. On CI the checkout test fails every time. When is the trace recorded?",
+      "answers": [
+        "On the first try only",
+        "On the first retry",
+        "On every try, three traces in all",
+        "Never, traces are only for local runs"
+      ],
+      "correct": 1,
+      "explanations": [
+        "The comment in the config says no trace on the first try. (Lecture 1.3)",
+        "Correct. No trace on the first try; a full trace on the first retry. The real red run shows `attachment #2: trace` on retry #1. (Lecture 1.3)",
+        "`on-first-retry` records once, on the first retry, not on every try. (Lecture 1.3)",
+        "The lecture downloads a trace from a real GitHub Actions run, so traces work on CI. (Lecture 1.3)"
+      ],
+      "source": "course/lessons/01-03-preview-the-ci-run-and-the-trace/notes.md"
+    },
+    {
+      "lecture": "1.3",
+      "question": "The first version of the checkout test read the total right after clicking \"Place order\" and passed. The fixed version waits for the heading `Order ORD-...` first. What was wrong with the first version?",
+      "answers": [
+        "It clicked the wrong button",
+        "It used the wrong product price",
+        "It read the form's own total before the saved order's page loaded, so it could not see what the server saved",
+        "It needed a longer timeout"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Both versions click the same \"Place order\" buttons. (Lecture 1.3)",
+        "The price was right: three notebooks at $4.50 is $13.50. (Lecture 1.3)",
+        "Correct. It read the form's total, not the saved order. Waiting for the saved order's heading makes it check what was really saved. (Lecture 1.3)",
+        "Time was not the problem; it checked the wrong page. (Lecture 1.3)"
+      ],
+      "source": "course/lessons/01-03-preview-the-ci-run-and-the-trace/notes.md"
+    },
+    {
+      "lecture": "1.3",
+      "question": "The lesson workflow uploads `playwright-report` with `if: ${{ !cancelled() }}`. In the real red run, what did that give us?",
+      "answers": [
+        "The upload step still ran after the tests failed, so the report and its trace could be downloaded",
+        "It cancelled the run as soon as one test failed",
+        "It turned the red run green",
+        "It skipped the retries"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The run failed, the upload step ran anyway, and the `playwright-report` artifact was downloaded with `gh run download` and opened with `npx playwright show-report`. (Lecture 1.3)",
+        "Nothing was cancelled: the test ran three times (two retries) and failed. (Lecture 1.3)",
+        "The run stayed a failure: `1 failed`. (Lecture 1.3)",
+        "The retries happened: `retry #1` and `retry #2` are in the log. (Lecture 1.3)"
+      ],
+      "source": "course/lessons/01-03-preview-the-ci-run-and-the-trace/notes.md"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "section": 45,
+  "title": "Section 45 quiz: Jira and TestRail",
+  "questions": [
+    {
+      "lecture": "45.1",
+      "question": "You want the Orderly test \"create an order\" linked to Jira story ORD-12, and runnable with `--grep @smoke`. Which test declaration does both?",
+      "answers": [
+        "`test('create an order', { tag: '@smoke', annotation: { type: 'issue', description: 'https://.../browse/ORD-12' } }, async ({ page }) => { ... })`",
+        "`test('create an order', { tag: 'smoke', issue: 'ORD-12' }, async ({ page }) => { ... })`",
+        "`test.skip('create an order @smoke ORD-12', async ({ page }) => { ... })`",
+        "`test('create an order', async ({ page }) => { console.log('ORD-12 smoke'); ... })`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. The details object takes `tag` (starting with `@`) and `annotation: { type, description }`; the HTML report shows the URL as a link. (Lecture 45.1)",
+        "Tags start with `@`, and there is no `issue` key: links go in an annotation. (Lecture 45.1)",
+        "`test.skip` would not run the test at all. (Lecture 45.1)",
+        "A log line is not an annotation and does not show in the report's Annotations panel. (Lecture 45.1)"
+      ],
+      "source": "course/lessons/45-01-linking-tests-to-issues-with-annotations-and-tags/notes.md"
+    },
+    {
+      "lecture": "45.2",
+      "question": "The same Orderly test fails on three nights in a row. How does the course's Jira reporter avoid filing three bugs?",
+      "answers": [
+        "It files a bug only on the first failure of the week",
+        "It searches for an open bug carrying the test's label (a short hash of its title path) and comments on it if found; it creates a bug only when none is open",
+        "It deletes old bugs before creating a new one",
+        "Jira merges duplicates by itself"
+      ],
+      "correct": 1,
+      "explanations": [
+        "There is no time window; the dedupe is by label. (Lecture 45.2)",
+        "Correct. The second real run answered `Jira: commented on KAN-4` instead of creating a new bug. (Lecture 45.2)",
+        "The reporter only searches, comments and creates. (Lecture 45.2)",
+        "The reporter does the deduplication with a JQL search on the label. (Lecture 45.2)"
+      ],
+      "source": "course/lessons/45-02-a-reporter-that-files-and-updates-jira-bugs-through-rest/notes.md"
+    },
+    {
+      "lecture": "45.2",
+      "question": "Jira is unreachable during the run, and one Orderly test passes and one fails. What does the course's Jira reporter do?",
+      "answers": [
+        "It throws, so the run crashes",
+        "It retries until Jira answers",
+        "It logs `Jira not updated: ...` and the exit code stays the tests' own",
+        "It marks every test as failed"
+      ],
+      "correct": 2,
+      "explanations": [
+        "A Jira error is logged, never thrown. (Lecture 45.2)",
+        "It does not retry; it logs and moves on. (Lecture 45.2)",
+        "Correct. With Jira unreachable the real run printed `Jira not updated: TypeError: fetch failed`, and the exit code was still the tests' own. (Lecture 45.2)",
+        "The reporter never changes test results. (Lecture 45.2)"
+      ],
+      "source": "course/lessons/45-02-a-reporter-that-files-and-updates-jira-bugs-through-rest/notes.md"
+    },
+    {
+      "lecture": "45.3",
+      "question": "To import results into Xray Cloud, the workflow authenticates and posts the JUnit XML. Which credentials does it use?",
+      "answers": [
+        "The Jira API token from 45.2",
+        "A Jira user's password",
+        "None: the endpoint is public",
+        "An Xray API key stored as two secrets, `XRAY_CLIENT_ID` and `XRAY_CLIENT_SECRET`"
+      ],
+      "correct": 3,
+      "explanations": [
+        "Xray Cloud does not accept the Jira API token. (Lecture 45.3)",
+        "Passwords are not used anywhere in this section. (Lecture 45.3)",
+        "The workflow first calls `/api/v2/authenticate` to get a token. (Lecture 45.3)",
+        "Correct. The workflow authenticates at `https://xray.cloud.getxray.app/api/v2/authenticate` with the client id and secret, masks the token and posts the XML to `/api/v2/import/execution/junit`. (Lecture 45.3)"
+      ],
+      "source": "course/lessons/45-03-xray-or-zephyr-importing-results-from-junit/notes.md"
+    },
+    {
+      "lecture": "45.4",
+      "question": "How does `trcli` get the TestRail API key in the course's workflow, without the key ever appearing on the command line?",
+      "answers": [
+        "From the `TR_CLI_KEY` environment variable, filled from a repository secret; trcli reads `TR_CLI_*` variables",
+        "From a `testrail.json` file committed to the repo",
+        "From the JUnit file",
+        "It asks for it interactively"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. Host, user, project and key come from `TR_CLI_HOST`, `TR_CLI_USERNAME`, `TR_CLI_PROJECT` and `TR_CLI_KEY`. (Lecture 45.4)",
+        "Keys never go in committed files; the key is a repository secret. (Lecture 45.4)",
+        "The JUnit file holds results only. (Lecture 45.4)",
+        "CI cannot answer prompts; `-y` and environment variables keep it non-interactive. (Lecture 45.4)"
+      ],
+      "source": "course/lessons/45-04-testrail-with-trcli/notes.md"
+    },
+    {
+      "lecture": "45.5",
+      "question": "Your TestRail cases already exist. Each title carries its ID, like `[C1] the sign-in page of Orderly`. Which upload puts the results on those cases without creating new ones?",
+      "answers": [
+        "`trcli -y parse_junit --case-matcher auto`",
+        "`trcli -n parse_junit --case-matcher name`",
+        "`trcli parse_junit` with no matcher, then delete the duplicates",
+        "Upload the HTML report instead"
+      ],
+      "correct": 1,
+      "explanations": [
+        "That is the lecture's `wrong` mode: `-y` with the default matcher creates new cases, the duplicates shown on camera. (Lecture 45.5)",
+        "Correct. `--case-matcher name` reads the `[C123]` pattern from the name, and `-n` never creates cases, as the trcli README recommends for fixed IDs. (Lecture 45.5)",
+        "Creating duplicates and cleaning up by hand is what the right mode avoids. (Lecture 45.5)",
+        "trcli reads the JUnit file, not the HTML report. (Lecture 45.4)"
+      ],
+      "source": "course/lessons/45-05-mapping-tests-to-testrail-case-ids/notes.md"
+    },
+    {
+      "lecture": "45.6",
+      "question": "During a run the test-management tool is down. The tests pass, and the sync reporter's upload fails with `TypeError: fetch failed`. What is the build's exit code?",
+      "answers": [
+        "1, because a reporter failed",
+        "It depends on how long the timeout is",
+        "2, a reporter error",
+        "0: the reporter prints a warning, the run's result stays the tests' own, and `junit.xml` keeps the results"
+      ],
+      "correct": 3,
+      "explanations": [
+        "The reporter catches its own errors, so it cannot fail the build. (Lecture 45.6)",
+        "The 10-second timeout only stops a slow tool from holding the build; the exit code is the tests' either way. (Lecture 45.6)",
+        "No reporter error reaches the exit code. (Lecture 45.6)",
+        "Correct. The real run printed `Test management not updated: TypeError: fetch failed`, `Results kept in test-results/junit.xml` and `exit code 0`. (Lecture 45.6)"
+      ],
+      "source": "course/lessons/45-06-keeping-test-management-in-sync-without-depending-on-it/notes.md"
+    },
+    {
+      "lecture": "45.7",
+      "question": "Which part of this section works with no paid account at all?",
+      "answers": [
+        "Importing results into Xray",
+        "Uploading results with trcli to TestRail",
+        "Linking tests to issues with annotations and tags",
+        "Zephyr imports"
+      ],
+      "correct": 2,
+      "explanations": [
+        "Xray is a paid Marketplace app, billed per Jira user. (Lecture 45.7)",
+        "TestRail has no free plan. (Lecture 45.7)",
+        "Correct. 45.1's spec has an `issue` annotation and a `@smoke` tag and no `process.env` at all: no secret, no bill. (Lecture 45.7)",
+        "Zephyr, like Xray, is a paid Jira Marketplace app. (Lecture 45.3)"
+      ],
+      "source": "course/lessons/45-07-what-needs-a-paid-plan/notes.md"
+    }
+  ]
+}

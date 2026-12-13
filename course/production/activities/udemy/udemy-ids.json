@@ -1,0 +1,385 @@
+{
+ "course_id": 7499933,
+ "created": "2026-12-13",
+ "order_in_each_section": "lectures, then Debugging session (assignment), then Practice Role Play, then the section quiz",
+ "sections": {
+  "1": {
+   "quiz_id": 8370205,
+   "quiz_questions": 7,
+   "assignment_id": 8301229,
+   "assignment_questions": 4,
+   "role_play_id": 62113
+  },
+  "2": {
+   "quiz_id": 8370207,
+   "quiz_questions": 8,
+   "assignment_id": 8301231,
+   "assignment_questions": 4,
+   "role_play_id": 62114
+  },
+  "3": {
+   "quiz_id": 8370209,
+   "quiz_questions": 8,
+   "assignment_id": 8301233,
+   "assignment_questions": 4,
+   "role_play_id": 62115
+  },
+  "4": {
+   "quiz_id": 8370211,
+   "quiz_questions": 8,
+   "assignment_id": 8301235,
+   "assignment_questions": 4,
+   "role_play_id": 62116
+  },
+  "5": {
+   "quiz_id": 8370213,
+   "quiz_questions": 7,
+   "assignment_id": 8301237,
+   "assignment_questions": 4,
+   "role_play_id": 62117
+  },
+  "6": {
+   "quiz_id": 8370215,
+   "quiz_questions": 7,
+   "assignment_id": 8301239,
+   "assignment_questions": 4,
+   "role_play_id": 62118
+  },
+  "7": {
+   "quiz_id": 8370217,
+   "quiz_questions": 8,
+   "assignment_id": 8301241,
+   "assignment_questions": 4,
+   "role_play_id": 62119
+  },
+  "8": {
+   "quiz_id": 8370219,
+   "quiz_questions": 8,
+   "assignment_id": 8301243,
+   "assignment_questions": 4,
+   "role_play_id": 62120
+  },
+  "9": {
+   "quiz_id": 8370223,
+   "quiz_questions": 8,
+   "assignment_id": 8301245,
+   "assignment_questions": 4,
+   "role_play_id": 62121
+  },
+  "10": {
+   "quiz_id": 8370225,
+   "quiz_questions": 8,
+   "assignment_id": 8301247,
+   "assignment_questions": 4,
+   "role_play_id": 62122
+  },
+  "11": {
+   "quiz_id": 8370227,
+   "quiz_questions": 8,
+   "assignment_id": 8301249,
+   "assignment_questions": 4,
+   "role_play_id": 62123
+  },
+  "12": {
+   "quiz_id": 8370229,
+   "quiz_questions": 7,
+   "assignment_id": 8301251,
+   "assignment_questions": 4,
+   "role_play_id": 62124
+  },
+  "13": {
+   "quiz_id": 8370231,
+   "quiz_questions": 7,
+   "assignment_id": 8301253,
+   "assignment_questions": 4,
+   "role_play_id": 62125
+  },
+  "14": {
+   "quiz_id": 8370233,
+   "quiz_questions": 8,
+   "assignment_id": 8301255,
+   "assignment_questions": 4,
+   "role_play_id": 62126
+  },
+  "15": {
+   "quiz_id": 8370235,
+   "quiz_questions": 8,
+   "assignment_id": 8301257,
+   "assignment_questions": 4,
+   "role_play_id": 62127
+  },
+  "16": {
+   "quiz_id": 8370237,
+   "quiz_questions": 8,
+   "assignment_id": 8301259,
+   "assignment_questions": 4,
+   "role_play_id": 62128
+  },
+  "17": {
+   "quiz_id": 8370239,
+   "quiz_questions": 7,
+   "assignment_id": 8301261,
+   "assignment_questions": 4,
+   "role_play_id": 62129
+  },
+  "18": {
+   "quiz_id": 8370241,
+   "quiz_questions": 8,
+   "assignment_id": 8301263,
+   "assignment_questions": 4,
+   "role_play_id": 62130
+  },
+  "19": {
+   "quiz_id": 8370243,
+   "quiz_questions": 7,
+   "assignment_id": 8301265,
+   "assignment_questions": 4,
+   "role_play_id": 62131
+  },
+  "20": {
+   "quiz_id": 8370245,
+   "quiz_questions": 8,
+   "assignment_id": 8301267,
+   "assignment_questions": 4,
+   "role_play_id": 62132
+  },
+  "21": {
+   "quiz_id": 8370247,
+   "quiz_questions": 8,
+   "assignment_id": 8301269,
+   "assignment_questions": 4,
+   "role_play_id": 62133
+  },
+  "22": {
+   "quiz_id": 8370249,
+   "quiz_questions": 7,
+   "assignment_id": 8301271,
+   "assignment_questions": 4,
+   "role_play_id": 62134
+  },
+  "23": {
+   "quiz_id": 8370251,
+   "quiz_questions": 8,
+   "assignment_id": 8301273,
+   "assignment_questions": 4,
+   "role_play_id": 62135
+  },
+  "24": {
+   "quiz_id": 8370253,
+   "quiz_questions": 7,
+   "assignment_id": 8301275,
+   "assignment_questions": 4,
+   "role_play_id": 62136
+  },
+  "25": {
+   "quiz_id": 8370255,
+   "quiz_questions": 8,
+   "assignment_id": 8301277,
+   "assignment_questions": 4,
+   "role_play_id": 62137
+  },
+  "26": {
+   "quiz_id": 8370257,
+   "quiz_questions": 7,
+   "assignment_id": 8301279,
+   "assignment_questions": 4,
+   "role_play_id": 62138
+  },
+  "27": {
+   "quiz_id": 8370259,
+   "quiz_questions": 8,
+   "assignment_id": 8301281,
+   "assignment_questions": 4,
+   "role_play_id": 62139
+  },
+  "28": {
+   "quiz_id": 8370261,
+   "quiz_questions": 8,
+   "assignment_id": 8301283,
+   "assignment_questions": 4,
+   "role_play_id": 62140
+  },
+  "29": {
+   "quiz_id": 8370263,
+   "quiz_questions": 7,
+   "assignment_id": 8301285,
+   "assignment_questions": 4,
+   "role_play_id": 62141
+  },
+  "30": {
+   "quiz_id": 8370267,
+   "quiz_questions": 8,
+   "assignment_id": 8301287,
+   "assignment_questions": 4,
+   "role_play_id": 62142
+  },
+  "31": {
+   "quiz_id": 8370269,
+   "quiz_questions": 8,
+   "assignment_id": 8301289,
+   "assignment_questions": 4,
+   "role_play_id": 62143
+  },
+  "32": {
+   "quiz_id": 8370271,
+   "quiz_questions": 7,
+   "assignment_id": 8301291,
+   "assignment_questions": 4,
+   "role_play_id": 62144
+  },
+  "33": {
+   "quiz_id": 8370273,
+   "quiz_questions": 8,
+   "assignment_id": 8301293,
+   "assignment_questions": 4,
+   "role_play_id": 62145
+  },
+  "34": {
+   "quiz_id": 8370275,
+   "quiz_questions": 7,
+   "assignment_id": 8301295,
+   "assignment_questions": 4,
+   "role_play_id": 62146
+  },
+  "35": {
+   "quiz_id": 8370277,
+   "quiz_questions": 7,
+   "assignment_id": 8301297,
+   "assignment_questions": 4,
+   "role_play_id": 62147
+  },
+  "36": {
+   "quiz_id": 8370279,
+   "quiz_questions": 8,
+   "assignment_id": 8301299,
+   "assignment_questions": 4,
+   "role_play_id": 62148
+  },
+  "37": {
+   "quiz_id": 8370281,
+   "quiz_questions": 8,
+   "assignment_id": 8301301,
+   "assignment_questions": 4,
+   "role_play_id": 62149
+  },
+  "38": {
+   "quiz_id": 8370283,
+   "quiz_questions": 8,
+   "assignment_id": 8301303,
+   "assignment_questions": 4,
+   "role_play_id": 62150
+  },
+  "39": {
+   "quiz_id": 8370285,
+   "quiz_questions": 7,
+   "assignment_id": 8301305,
+   "assignment_questions": 4,
+   "role_play_id": 62151
+  },
+  "40": {
+   "quiz_id": 8370287,
+   "quiz_questions": 8,
+   "assignment_id": 8301307,
+   "assignment_questions": 4,
+   "role_play_id": 62152
+  },
+  "41": {
+   "quiz_id": 8370291,
+   "quiz_questions": 8,
+   "assignment_id": 8301309,
+   "assignment_questions": 4,
+   "role_play_id": 62153
+  },
+  "42": {
+   "quiz_id": 8370293,
+   "quiz_questions": 7,
+   "assignment_id": 8301311,
+   "assignment_questions": 4,
+   "role_play_id": 62154
+  },
+  "43": {
+   "quiz_id": 8370297,
+   "quiz_questions": 7,
+   "assignment_id": 8301313,
+   "assignment_questions": 4,
+   "role_play_id": 62155
+  },
+  "44": {
+   "quiz_id": 8370299,
+   "quiz_questions": 7,
+   "assignment_id": 8301315,
+   "assignment_questions": 4,
+   "role_play_id": 62156
+  },
+  "45": {
+   "quiz_id": 8370301,
+   "quiz_questions": 8,
+   "assignment_id": 8301317,
+   "assignment_questions": 4,
+   "role_play_id": 62157
+  },
+  "46": {
+   "quiz_id": 8370303,
+   "quiz_questions": 6,
+   "assignment_id": 8301319,
+   "assignment_questions": 4,
+   "role_play_id": 62158
+  },
+  "47": {
+   "quiz_id": 8370305,
+   "quiz_questions": 8,
+   "assignment_id": 8301321,
+   "assignment_questions": 4,
+   "role_play_id": 62159
+  },
+  "48": {
+   "quiz_id": 8370309,
+   "quiz_questions": 7,
+   "assignment_id": 8301323,
+   "assignment_questions": 4,
+   "role_play_id": 62160
+  },
+  "49": {
+   "quiz_id": 8370313,
+   "quiz_questions": 7,
+   "assignment_id": 8301325,
+   "assignment_questions": 4,
+   "role_play_id": 62161
+  },
+  "50": {
+   "quiz_id": 8370317,
+   "quiz_questions": 7,
+   "assignment_id": 8301327,
+   "assignment_questions": 4,
+   "role_play_id": 62162
+  },
+  "51": {
+   "quiz_id": 8370319,
+   "quiz_questions": 7,
+   "assignment_id": 8301329,
+   "assignment_questions": 4,
+   "role_play_id": 62163
+  },
+  "52": {
+   "quiz_id": 8370321,
+   "quiz_questions": 6,
+   "assignment_id": 8301331,
+   "assignment_questions": 4,
+   "role_play_id": 62164
+  },
+  "53": {
+   "quiz_id": 8370325,
+   "quiz_questions": 7,
+   "assignment_id": 8301333,
+   "assignment_questions": 4,
+   "role_play_id": 62165
+  },
+  "54": {
+   "quiz_id": 8370327,
+   "quiz_questions": 8,
+   "assignment_id": 8301335,
+   "assignment_questions": 4,
+   "role_play_id": 62166
+  }
+ }
+}

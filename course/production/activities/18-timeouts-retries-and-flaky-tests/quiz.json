@@ -1,0 +1,150 @@
+{
+  "section": 18,
+  "title": "Section 18 quiz: Timeouts, retries and flaky tests",
+  "questions": [
+    {
+      "lecture": "18.1",
+      "question": "Your config sets no `actionTimeout` and no `navigationTimeout`. A `click()` waits on a button that never becomes enabled. What stops it?",
+      "answers": [
+        "The expect timeout of 5 seconds.",
+        "The test timeout (30 seconds by default): the runner sets no default action or navigation timeout.",
+        "A default action timeout of 10 seconds.",
+        "Nothing: it waits forever unless `globalTimeout` is set."
+      ],
+      "correct": 1,
+      "explanations": [
+        "The expect timeout limits assertions like `toHaveText`, not actions (Lecture 18.1).",
+        "Correct. The test runner sets no default action or navigation timeout, so an action waits until the 30-second test timeout runs out. The lecture gave one click 1 second on purpose to show the action clock (Lecture 18.1).",
+        "There is no default action timeout in the test runner (Lecture 18.1).",
+        "The test timeout still applies; `globalTimeout` has no default and covers the whole run, not one action (Lecture 18.1)."
+      ],
+      "source": "course/lessons/18-01-the-timeout-map/notes.md"
+    },
+    {
+      "lecture": "18.2",
+      "question": "A test calls `test.setTimeout(2_000)` and then an assertion with `{ timeout: 10_000 }` waits for \"Report status: Ready\", which takes about 4.5 seconds. What error do you get?",
+      "answers": [
+        "`Timeout: 10000ms` from the assertion.",
+        "None: the assertion's own 10 seconds win.",
+        "`TimeoutError: locator.click: Timeout 2000ms exceeded.`",
+        "`Test timeout of 2000ms exceeded.`, with the assertion still waiting inside it."
+      ],
+      "correct": 3,
+      "explanations": [
+        "The assertion was allowed 10 seconds, but the test's 2 seconds ran out first (Lecture 18.2).",
+        "The test timeout covers everything in the test, so the smaller test budget wins (Lecture 18.2).",
+        "There is no click here; this is an assertion inside a test with a 2-second budget (Lecture 18.2).",
+        "Correct. The real output: \"Test timeout of 2000ms exceeded.\" followed by the `toHaveText` call log \"with timeout 10000ms\" (Lecture 18.2)."
+      ],
+      "source": "course/lessons/18-02-test-settimeout-test-slow-and-timeouts-for-hooks-and-fixtures/notes.md"
+    },
+    {
+      "lecture": "18.2",
+      "question": "One known-slow test needs more time. What does `test.slow()` do?",
+      "answers": [
+        "It triples the test's timeout.",
+        "It doubles the expect timeout for that test only.",
+        "It retries the test once if it fails.",
+        "It sets the timeout to 60 seconds."
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `test.slow()` triples the timeout. Give time only where it is needed; config-wide `timeout` is the last resort (Lecture 18.2).",
+        "It changes the test timeout, not the expect timeout (Lecture 18.2).",
+        "Retries are a separate setting (Lecture 18.2).",
+        "A fixed value is what `test.setTimeout(60_000)` does; `test.slow()` multiplies (Lecture 18.2)."
+      ],
+      "source": "course/lessons/18-02-test-settimeout-test-slow-and-timeouts-for-hooks-and-fixtures/notes.md"
+    },
+    {
+      "lecture": "18.3",
+      "question": "Five tests in one file, one worker, `retries: 1`. Test three fails on its first attempt. What happens next?",
+      "answers": [
+        "Test three is retried at once in the same process, then four and five run.",
+        "Four and five run first, then test three is retried at the end.",
+        "The worker is discarded; a new process starts, runs `beforeAll` again, retries test three, then runs four and five.",
+        "The run stops, because one worker cannot continue after a failure."
+      ],
+      "correct": 2,
+      "explanations": [
+        "The log showed a new pid after the failure: the failed process is not reused (Lecture 18.3).",
+        "With the default strategy the new worker starts with the failed test (Lecture 18.3).",
+        "Correct. On any failure the worker is discarded with its browser; the new worker runs `beforeAll` again and starts with the failed test, then four and five (Lecture 18.3).",
+        "The run continues in a new worker; nothing stops (Lecture 18.3)."
+      ],
+      "source": "course/lessons/18-03-retries-and-the-worker-restart-model/notes.md"
+    },
+    {
+      "lecture": "18.4",
+      "question": "A test fails its first attempt and passes on the retry. How is it reported, and what is the exit code of the run?",
+      "answers": [
+        "\"passed\", exit code 0.",
+        "\"flaky\", exit code 0: a flaky test does not fail the run.",
+        "\"failed\", exit code 1.",
+        "\"flaky\", exit code 1."
+      ],
+      "correct": 1,
+      "explanations": [
+        "A test that needed a retry is not plain \"passed\" (Lecture 18.4).",
+        "Correct. Failed first, passed on retry is \"flaky\"; the real run said \"1 flaky\" and exited with code 0 (Lecture 18.4).",
+        "\"failed\" means it failed every attempt (Lecture 18.4).",
+        "Exit code 1 for a flaky run needs `--fail-on-flaky-tests`; by default it is 0 (Lecture 18.4)."
+      ],
+      "source": "course/lessons/18-04-passed-flaky-failed-reading-retry-results/notes.md"
+    },
+    {
+      "lecture": "18.5",
+      "question": "`retries` is a list: `{ count: 1 }` for any failure and `{ count: 3, condition: /503 Service Unavailable/ }`. A test fails with a 503. How many retries can it get?",
+      "answers": [
+        "1: the first rule in the list wins.",
+        "4: the counts of matching rules are added.",
+        "0: a list replaces the plain number and needs `retryStrategy`.",
+        "3: the largest count among the rules that match applies."
+      ],
+      "correct": 3,
+      "explanations": [
+        "Order in the list does not decide; the largest matching count does (Lecture 18.5).",
+        "Counts are not added (Lecture 18.5).",
+        "The list works on its own; `retryStrategy` only decides when retries run (Lecture 18.5).",
+        "Correct. The largest `count` among the matching rules applies: the 503 test got up to three retries, the planted bug only one (Lecture 18.5)."
+      ],
+      "source": "course/lessons/18-05-retrystrategy-and-conditional-retry-rules/notes.md"
+    },
+    {
+      "lecture": "18.6",
+      "question": "On CI you want a run to fail when any test needed a retry to pass, even though every test passed in the end. What do you use?",
+      "answers": [
+        "`--fail-on-flaky-tests`, or `failOnFlakyTests: !!process.env.CI` in the config.",
+        "`--retries=0`",
+        "`--last-failed`",
+        "`--repeat-each=20`"
+      ],
+      "correct": 0,
+      "explanations": [
+        "Correct. `--fail-on-flaky-tests` makes a run with a flaky test exit with an error; the real run with one flaky test and 4 passed exited with code 1 (Lecture 18.6).",
+        "No retries means a flaky failure simply fails; it does not report flakiness (Lecture 18.6).",
+        "`--last-failed` reruns only what failed last time (Lecture 18.6).",
+        "`--repeat-each` reproduces a flaky test and gives a baseline; it does not change how flaky results are judged (Lecture 18.6)."
+      ],
+      "source": "course/lessons/18-06-fail-on-flaky-tests-and-repeat-each/notes.md"
+    },
+    {
+      "lecture": "18.7",
+      "question": "A test places an order and then asks the API for the order count. It passes on your laptop but fails on CI. Orderly's delay switch makes it fail every time. What is the fix the lecture proves?",
+      "answers": [
+        "Add `page.waitForTimeout(2000)` before the API call.",
+        "Raise the expect timeout to 30 seconds.",
+        "Wait with a web-first assertion for the heading \"Order ORD-1041\", then ask the API.",
+        "Add `retries: 2` so CI passes."
+      ],
+      "correct": 2,
+      "explanations": [
+        "A fixed sleep only moves the race; the method names the cause and waits for the real event (Lecture 18.7).",
+        "The failing check is a plain API read made too early; no assertion timeout changes that (Lecture 18.7).",
+        "Correct. The cause: the test checks before the user-visible confirmation. Waiting for the heading fixed it; the fixed test passed in both projects with `--repeat-each` (Lecture 18.7).",
+        "Retries hide the race instead of removing it; the method ends with proof, not with retries (Lecture 18.7)."
+      ],
+      "source": "course/lessons/18-07-a-method-for-finding-the-root-cause-of-a-flaky-test/notes.md"
+    }
+  ]
+}
