@@ -41,7 +41,7 @@ test.describe('customers table', () => {
   test('sorting by name sets aria-sort', async ({ page }) => {
     const header = page.getByRole('columnheader', { name: 'Name' });
     await header.getByRole('button').click();
-    await expect(header).toHaveAttribute('aria-sort', /ascending/);
+    await expect(header).toHaveAttribute('aria-sort', 'descending');
   });
 
   test('the status filter keeps only leads', async ({ page }) => {

@@ -40,7 +40,7 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: blob-report-${{ matrix.shardIndex }}
-          path: course/lessons/37-04-*/blob-report
+          path: course/lessons/37-04-the-blob-reporter-and-merge-reports/blob-report
           retention-days: 1
 
   merge-reports:
