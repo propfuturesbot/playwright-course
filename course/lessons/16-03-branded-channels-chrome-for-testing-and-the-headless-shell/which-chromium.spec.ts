@@ -15,8 +15,10 @@ test('which Chromium runs this test', async ({
   console.log(`${testInfo.project.name}: ${browser.version()}`);
   console.log(`  brands: ${brands.join(', ')}`);
 
-  const shell = testInfo.project.name === 'shell';
-  // Only the headless shell calls itself HeadlessChrome.
+  // Every project without channel 'chromium' (the root config's
+  // chromium project too) runs the headless shell, and only the
+  // headless shell calls itself HeadlessChrome.
+  const shell = testInfo.project.name !== 'new-headless';
   expect(brands.includes('HeadlessChrome')).toBe(shell);
   await expect(
     page.getByRole('heading', { name: 'Sign in' }),

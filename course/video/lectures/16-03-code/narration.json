@@ -10,7 +10,7 @@
   },
   {
    "id": "c03",
-   "text": "The test opens Orderly's sign-in page, logs the browser version, and logs the brands the browser reports to the page. It expects the HeadlessChrome brand in the shell project, and only there."
+   "text": "The test opens Orderly's sign-in page, logs the browser version, and logs the brands the browser reports to the page. It expects the HeadlessChrome brand in the shell project, and not in new headless."
   },
   {
    "id": "c04",

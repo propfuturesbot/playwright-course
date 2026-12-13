@@ -57,7 +57,7 @@
    ],
    "method": {
     "signature": "test('which Chromium runs this test', async ({ page, browser }, testInfo) => { ... })",
-    "text": "which-chromium.spec.ts logs browser.version() and the brands from navigator.userAgentData, and expects HeadlessChrome only in the shell project."
+    "text": "which-chromium.spec.ts logs browser.version() and the brands from navigator.userAgentData, and expects HeadlessChrome in every project except new-headless."
    }
   },
   {
