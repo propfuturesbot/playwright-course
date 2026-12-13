@@ -130,11 +130,14 @@ class Job:
             shutil.rmtree(REPO / "app" / "web" / "dist", ignore_errors=True)
         # qrun.sh pulls before this runs, so `changed` can miss a new lock file: compare the lock file with a stamp
         # written after the last npm ci instead.
-        for sub in ("", "course/video"):
+        # app/ too: Orderly's own dependencies change with its features (ws, 2026-12-13), and its web app is rebuilt.
+        for sub in ("", "app", "course/video"):
             lock, stamp = REPO / sub / "package-lock.json", REPO / sub / "node_modules" / ".course-lock-sha"
             if lock.exists() and (not stamp.exists() or stamp.read_text().strip() != sha(lock)):
                 self.log(f"{sub or 'repo root'}: package-lock.json is not what node_modules was installed from: npm ci")
                 run(["npm", "ci", "--no-audit", "--no-fund"], cwd=REPO / sub)
+                if sub == "app":
+                    shutil.rmtree(REPO / "app" / "web" / "dist", ignore_errors=True)
                 stamp.write_text(sha(lock) + "\n")
         self.log(f"repo at {new[:10]}{' (dirty)' if git('status', '--porcelain', '--untracked-files=no') else ''}")
 
