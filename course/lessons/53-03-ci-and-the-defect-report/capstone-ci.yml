@@ -1,0 +1,37 @@
+# Lesson 53.3: the capstone suite (53.2) in CI against both builds.
+# The normal job must pass. The buggy job is expected to find
+# defects: continue-on-error keeps the run green while its own
+# job shows red. Both jobs upload their HTML report and traces.
+name: "Lesson 53.3: capstone on both builds"
+on:
+  workflow_dispatch:
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        build: [normal, buggy]
+    continue-on-error: ${{ matrix.build == 'buggy' }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install and build Orderly
+        run: npm ci --prefix app && npm run build --prefix app
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run the capstone suite
+        working-directory: course/lessons/53-02-build-your-suite-against-the-buggy-build
+        run: npx playwright test -c capstone.config.ts --project=${{ matrix.build }}
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: report-${{ matrix.build }}
+          path: |
+            course/lessons/53-02-build-your-suite-against-the-buggy-build/playwright-report/
+            course/lessons/53-02-build-your-suite-against-the-buggy-build/test-results/
+          retention-days: 30

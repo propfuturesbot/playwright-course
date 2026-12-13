@@ -1,0 +1,34 @@
+# Lesson 51.5: the night run that an agent triages. The suite runs
+# against Orderly's buggy build with a trace for every test; the
+# report and the traces are uploaded even when tests fail.
+# Runs only when started by hand. No secrets needed.
+name: "Lesson 51.5: night run on the buggy build"
+on:
+  workflow_dispatch:
+jobs:
+  night-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install and build Orderly
+        run: npm ci --prefix app && npm run build --prefix app
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run the suite on the buggy build
+        working-directory: course/lessons/51-05-agent-run-triage-of-a-red-ci-run-from-traces
+        run: npx playwright test -c triage.config.ts
+        env:
+          TRIAGE_DEMO: '1'
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: night-run
+          path: |
+            course/lessons/51-05-agent-run-triage-of-a-red-ci-run-from-traces/playwright-report/
+            course/lessons/51-05-agent-run-triage-of-a-red-ci-run-from-traces/test-results/
+          retention-days: 30
