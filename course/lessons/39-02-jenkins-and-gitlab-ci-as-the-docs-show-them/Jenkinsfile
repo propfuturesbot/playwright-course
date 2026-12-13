@@ -1,0 +1,15 @@
+// The docs' Jenkins pipeline, with the image pinned to 1.66.0
+// and the two extra lines Orderly needs (its own npm ci and
+// build, because webServer starts it from the app folder).
+pipeline {
+   agent { docker { image 'mcr.microsoft.com/playwright:v1.66.0-noble' } }
+   stages {
+      stage('e2e-tests') {
+         steps {
+            sh 'npm ci'
+            sh 'npm ci --prefix app && npm run build --prefix app'
+            sh 'npx playwright test'
+         }
+      }
+   }
+}

@@ -1,0 +1,45 @@
+# The docs' Azure Pipelines file ("Uploading playwright-report
+# folder with Azure Pipelines"), pointed at this lesson's config.
+# Paths are relative to the lesson folder, because the reporters
+# write next to the config file.
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  lesson: course/lessons/39-03-azure-pipelines-as-the-docs-show-it
+
+steps:
+- task: UseNode@1
+  inputs:
+    version: '22'
+  displayName: 'Install Node.js'
+
+- script: npm ci
+  displayName: 'npm ci'
+- script: npm ci --prefix app && npm run build --prefix app
+  displayName: 'Install and build Orderly'
+- script: npx playwright install --with-deps chromium
+  displayName: 'Install Playwright browsers'
+- script: npx playwright test -c $(lesson)/azure.config.ts
+  displayName: 'Run Playwright tests'
+  env:
+    CI: 'true'
+- task: PublishTestResults@2
+  displayName: 'Publish test results'
+  inputs:
+    searchFolder: '$(lesson)/test-results'
+    testResultsFormat: 'JUnit'
+    testResultsFiles: 'e2e-junit-results.xml'
+    mergeTestResults: true
+    failTaskOnFailedTests: true
+    testRunTitle: 'Orderly end-to-end tests'
+  condition: succeededOrFailed()
+- task: PublishPipelineArtifact@1
+  inputs:
+    targetPath: $(lesson)/playwright-report
+    artifact: playwright-report
+    publishLocation: 'pipeline'
+  condition: succeededOrFailed()

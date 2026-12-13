@@ -1,0 +1,13 @@
+# The docs' GitLab CI job with sharding by `parallel`, the image
+# pinned to 1.66.0, plus Orderly's own install and build.
+stages:
+  - test
+
+tests:
+  stage: test
+  image: mcr.microsoft.com/playwright:v1.66.0-noble
+  parallel: 2
+  script:
+    - npm ci
+    - npm ci --prefix app && npm run build --prefix app
+    - npx playwright test --shard=$CI_NODE_INDEX/$CI_NODE_TOTAL
