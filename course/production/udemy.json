@@ -672,7 +672,11 @@
    "id": 60061423
   },
   "16.7": {
-   "id": 60061425
+   "id": 60061425,
+   "sha256": "c071216f4e851227d539312690f0aadfbc0ac4ecb064ee551a3f2b236d0b67a2",
+   "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/16-07-code, EC2 worker --cs (s3://course-video-830749667050/lectures/16-07/); recorded with the lesson's own config",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "16.8": {
    "id": 60061427
