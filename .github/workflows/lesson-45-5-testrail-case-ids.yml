@@ -42,8 +42,8 @@ jobs:
       - name: Upload the results to TestRail
         if: ${{ !cancelled() }}
         env:
-          TR_CLI_HOST: ${{ vars.TESTRAIL_HOST }}
-          TR_CLI_USERNAME: ${{ vars.TESTRAIL_USERNAME }}
+          TR_CLI_HOST: ${{ secrets.TESTRAIL_HOST }}
+          TR_CLI_USERNAME: ${{ secrets.TESTRAIL_USERNAME }}
           TR_CLI_PROJECT: ${{ vars.TESTRAIL_PROJECT }}
           TR_CLI_KEY: ${{ secrets.TESTRAIL_API_KEY }}
           TRCLI_NO_MIGRATION_NOTICE: 1
