@@ -47,6 +47,22 @@ describe('buggy build switch', () => {
     assert.ok(statuses.some((s: string) => s !== 'placed'));
   });
 
+  test('moving a task: lands where asked on the normal build, elsewhere on the buggy one', async () => {
+    const move = (headers?: Record<string, string>) =>
+      ws.manager('POST', '/api/tasks/reorder', { json: { id: 'tsk_001', column: 'done', position: 0 }, headers });
+    const first = (items: { id: string; column: string }[]) => items.find((t) => t.column === 'done')?.id;
+    assert.equal(first((await move()).body.items), 'tsk_001');
+    assert.notEqual(first((await move(BUGGY)).body.items), 'tsk_001');
+  });
+
+  test('sales report: the same totals on both builds only when the switch is off', async () => {
+    const sales = (headers?: Record<string, string>) => ws.viewer('GET', '/api/reports/sales', { headers });
+    const normal = (await sales()).body.totals;
+    const buggy = (await sales(BUGGY)).body.totals;
+    assert.ok(normal.orders > 0);
+    assert.notEqual(buggy.revenue, normal.revenue);
+  });
+
   test('?build=buggy on a page load sets the cookie, ?build=normal clears it', async () => {
     const on = await ctx.app.request('/login?build=buggy');
     assert.match(on.headers.get('set-cookie') ?? '', /orderly_build=buggy/);

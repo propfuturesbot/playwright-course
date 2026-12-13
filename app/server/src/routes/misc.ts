@@ -1,5 +1,6 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { createRoute, z } from '@hono/zod-openapi';
+import { isBuggy } from '../build.ts';
 import { VERSION, seedClockMs } from '../config.ts';
 import { type Db, type Param, all, get, makeId, nextCounter, run, transaction } from '../db.ts';
 import { invalid, notFound } from '../errors.ts';
@@ -139,7 +140,7 @@ export function registerMisc(app: App, { db, config }: Deps): void {
         const task = findTask(db, ws, id);
         const idsIn = (col: string) => listTasks(db, ws).filter((t) => t.column === col && t.id !== id).map((t) => t.id);
         const target = idsIn(column);
-        target.splice(Math.min(position, target.length), 0, id);
+        target.splice(Math.min(isBuggy(c) ? position + 1 : position, target.length), 0, id);
         if (task.column !== column) renumber(db, ws, task.column, idsIn(task.column));
         renumber(db, ws, column, target);
         return listTasks(db, ws);
@@ -193,7 +194,7 @@ export function registerMisc(app: App, { db, config }: Deps): void {
       const rows = new Map<string, { category: string; orderIds: Set<string>; units: number; revenue: number }>();
       for (const category of new Set(categories.values())) rows.set(category, { category, orderIds: new Set(), units: 0, revenue: 0 });
       const orders = all<{ id: string; lines: string }>(
-        db, `SELECT id, lines FROM orders WHERE workspace_id = ? AND status IN ('placed', 'paid', 'shipped')`, ws,
+        db, `SELECT id, lines FROM orders WHERE workspace_id = ? AND status IN (${isBuggy(c) ? `'placed', 'paid'` : `'placed', 'paid', 'shipped'`})`, ws,
       );
       for (const order of orders) {
         for (const line of JSON.parse(order.lines) as OrderLine[]) {
