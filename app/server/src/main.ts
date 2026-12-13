@@ -1,6 +1,8 @@
+import type { Server } from 'node:http';
 import { serve } from '@hono/node-server';
 import { createApp } from './app.ts';
 import { loadConfig } from './config.ts';
+import { attachLiveFeed } from './live.ts';
 
 const config = loadConfig();
 const { app, db } = await createApp(config);
@@ -28,11 +30,17 @@ const servers = hosts.map((hostname, i) => {
   });
   return server;
 });
+// The live order feed (WebSocket) shares the port with the HTTP server.
+const feeds = servers.map((server) => attachLiveFeed(server as Server, db, config));
 
 let stopping = false;
 function stop(): void {
   if (stopping) return;
   stopping = true;
+  for (const feed of feeds) {
+    for (const client of feed.clients) client.terminate();
+    feed.close();
+  }
   let open = servers.length;
   for (const server of servers) {
     server.close(() => {

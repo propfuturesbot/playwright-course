@@ -2,12 +2,14 @@ import { createRoute } from '@hono/zod-openapi';
 import type { Context } from 'hono';
 import { deleteCookie, setCookie } from 'hono/cookie';
 import { SESSION_COOKIE, SESSION_TTL_MS } from '../config.ts';
+import { createChallenge, deleteChallenge, failChallenge, findChallenge } from '../challenges.ts';
 import { type Db, get, run } from '../db.ts';
 import { ApiError } from '../errors.ts';
 import { type App, type AppEnv, type Auth, type Deps, type Role, body, errors, json, requireAuth, secured } from '../http.ts';
-import { AuthResultSchema, LoginSchema, MeSchema, OkSchema, SignupSchema } from '../schemas.ts';
+import { AuthResultSchema, LoginSchema, MeSchema, OkSchema, SecondFactorSchema, SignupSchema, TotpLoginSchema } from '../schemas.ts';
 import { createWorkspace, generatedUsers, newWorkspaceId } from '../seed.ts';
 import { hashPassword, hashToken, newToken, verifyPassword } from '../security.ts';
+import { verifyTotp } from '../totp.ts';
 
 interface UserRow {
   workspace_id: string; id: string; name: string; email: string; password_hash: string; role: Role; locked: number;
@@ -52,7 +54,7 @@ export function findAuth(db: Db, token: string): Auth | null {
   };
 }
 
-function signIn(c: Context<AppEnv>, db: Db, workspaceId: string, userId: string) {
+export function signIn(c: Context<AppEnv>, db: Db, workspaceId: string, userId: string) {
   const token = createSession(db, workspaceId, userId);
   const auth = findAuth(db, token);
   if (!auth) throw new Error('session was not stored');
@@ -109,8 +111,15 @@ export function registerAuth(app: App, { db, config }: Deps): void {
     createRoute({
       method: 'post', path: '/api/auth/login', tags,
       summary: 'Sign in with email and password',
+      description:
+        'A user with a second factor (the demo user `totp@orderly.test`) gets 202 with a `challenge` instead of a ' +
+        'session: send it with the current 6-digit code to `POST /api/auth/login/totp`.',
       request: { body: body(LoginSchema) },
-      responses: { 200: json(AuthResultSchema, 'Signed in; the session cookie is set'), ...errors(401, 422, 423) },
+      responses: {
+        200: json(AuthResultSchema, 'Signed in; the session cookie is set'),
+        202: json(SecondFactorSchema, 'Password correct; a TOTP code is needed. No session yet'),
+        ...errors(401, 422, 423),
+      },
     }),
     async (c) => {
       const { email, password } = c.req.valid('json');
@@ -119,7 +128,39 @@ export function registerAuth(app: App, { db, config }: Deps): void {
       const ok = await verifyPassword(password, user?.password_hash ?? (await dummyHash));
       if (!user || !ok) throw new ApiError(401, 'invalid_credentials', 'Wrong email or password.');
       if (user.locked === 1) throw new ApiError(423, 'account_locked', 'This account is locked. Ask an admin to unlock it.');
+      if (get(db, 'SELECT 1 AS x FROM totp_secrets WHERE workspace_id = ? AND user_id = ?', user.workspace_id, user.id)) {
+        const challenge = createChallenge(db, 'totp', { workspaceId: user.workspace_id, userId: user.id });
+        return c.json({ secondFactor: 'totp' as const, challenge }, 202);
+      }
       return c.json(signIn(c, db, user.workspace_id, user.id), 200);
+    },
+  );
+
+  app.openapi(
+    createRoute({
+      method: 'post', path: '/api/auth/login/totp', tags,
+      summary: 'Finish a sign-in with the 6-digit TOTP code',
+      description:
+        'Second step after `POST /api/auth/login` answered 202. The code is RFC 6238 (SHA-1, 6 digits, 30 seconds); ' +
+        'the step before and after the current one are accepted too. After 5 wrong codes the challenge is gone.',
+      request: { body: body(TotpLoginSchema) },
+      responses: { 200: json(AuthResultSchema, 'Signed in; the session cookie is set'), ...errors(401, 422) },
+    }),
+    (c) => {
+      const { challenge, code } = c.req.valid('json');
+      const row = findChallenge(db, challenge, 'totp');
+      if (!row || !row.workspace_id || !row.user_id) {
+        throw new ApiError(401, 'challenge_expired', 'This sign-in has expired. Sign in again.');
+      }
+      const secret = get<{ secret: string }>(
+        db, 'SELECT secret FROM totp_secrets WHERE workspace_id = ? AND user_id = ?', row.workspace_id, row.user_id,
+      )?.secret;
+      if (!secret || !verifyTotp(secret, code)) {
+        if (failChallenge(db, row.token_hash) >= 5) deleteChallenge(db, row.token_hash);
+        throw new ApiError(401, 'invalid_code', 'Wrong code.');
+      }
+      deleteChallenge(db, row.token_hash);
+      return c.json(signIn(c, db, row.workspace_id, row.user_id), 200);
     },
   );
 

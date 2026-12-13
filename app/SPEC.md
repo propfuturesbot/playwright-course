@@ -146,12 +146,30 @@ Auth guard: any app route without a session redirects to `/login?next=<path>`. P
    each interactive element has a role and an accessible name.
 6. `app/README.md` documents how to run it, the public test credentials, the test endpoints and the switches.
 
+## Built: second factor, passkeys, live feed, service worker, GraphQL
+
+Added for course lectures 20.7, 21.8, 25.1, 25.3, 28.7 and 29.4. All of it is additive and off the main flows:
+no existing route, label, accessible name, test id or seed row changed (the sign-in page looks the same until a
+TOTP user has typed a correct password). API shapes are in `/api/docs`.
+
+| Feature | How it is reached | Contract |
+|---|---|---|
+| TOTP second factor | Demo user `totp@orderly.test` / `orderly123` (admin of "Demo Company", added to existing databases too). Test secret, public: `ORDERLYTOTPDEMOSECRETFORTESTS234` (base32) | RFC 6238: HMAC-SHA-1, 6 digits, 30 s, one step of drift either way. `POST /api/auth/login` answers **202** `{ secondFactor: "totp", challenge }` and sets no cookie; `POST /api/auth/login/totp` `{ challenge, code }` signs in (200, same shape as login), 401 `invalid_code` ("Wrong code."), 401 `challenge_expired` after 5 minutes, after use, or after 5 wrong codes. `/login` then shows "Authentication code" and a "Verify" button; error "Wrong code. Try again." (`role="alert"`) |
+| Passkeys (WebAuthn) | `/account/passkeys` (signed in): "Add a passkey" button, optional "Passkey name (optional)" field, table "Your passkeys" with "Remove <name>" buttons. `/login/passkey` (public): "Use a passkey" button | `GET /api/passkeys`, `POST /api/passkeys/register/options`, `POST /api/passkeys/register`, `DELETE /api/passkeys/:id`, `POST /api/auth/passkey/options`, `POST /api/auth/passkey`. Relying party id = the host name the app is opened on (`localhost`), origin = the app's origin, discoverable credentials (no email needed), attestation `none`, user verification preferred. After a passkey sign-in the page stores `{ email, name, at }` in IndexedDB (`orderly-device`, store `device`, key `last-passkey`) and shows "Last passkey sign-in on this device: <email>" (`data-testid="last-passkey"`): the one thing Orderly keeps in IndexedDB |
+| Live order feed (WebSocket) | `/playground/live` "Live orders" (signed in) | `ws://<host>/api/live/orders`, session cookie or `?token=`; 401 without. Client sends `{"type":"subscribe","channel":"orders"}` (and `{"type":"unsubscribe"}`); server answers `{"type":"subscribed","channel":"orders"}`, then every `ORDERLY_LIVE_INTERVAL_MS` (2000) `{"type":"order","order":{number,customer,total,status,placedAt}}`. Orders are simulated from the workspace's customers, never stored, numbers never repeat (`ORD-9001` up). Page: status "Feed: Connecting... / Live / Paused / Disconnected" (`role="status"`, name "Feed status"), "Pause feed" / "Resume feed", list "Live order feed" newest first ("ORD-9001", customer, total), "N orders received", empty text "Waiting for orders..." |
+| Service worker page | `/offline/` "Offline catalog" (public, static, outside the SPA; linked from the Playground) | Worker `/offline/sw.js`, scope `/offline/`. Install caches `/offline/`, `/offline/offline.js`, `/offline/offline.css`; activate claims open pages. Network first for `/offline/*` and `GET /api/store/products`; on network failure the cached copy, with header `x-orderly-source: cache`. Page texts: "Service worker: active" (`role="status"`), "Catalog loaded from the network." or "You are offline. Showing the saved catalog.", table "Catalog" (8 products by name), "Network: online / offline" |
+| GraphQL endpoint | `POST /api/graphql` `{ query, variables?, operationName? }`, cookie or bearer; SDL at `GET /api/graphql/schema` | Queries `me`, `workspace`, `customers(q, status, tier, page, pageSize)`, `customer(id)` (with `orders`), `products(q, category)`, `stats`; mutation `updateCustomerStatus(id, status)` (manager or admin). Invalid query or resolver error: **200** with `errors` (resolver errors carry `extensions.code`: `FORBIDDEN`, `NOT_FOUND`, `BAD_USER_INPUT`). No session: 401, body not a GraphQL request: 400, both as `{ errors: [...] }` |
+| GraphQL page | `/playground/graphql` "GraphQL directory" (signed in) | Three named operations on load: `Viewer`, `DirectoryStats`, `Customers` (and `Customers` again on "Search"). Texts: "Signed in as <name> (<Role>) in <workspace>" (`data-testid="gql-viewer"`), "<n> customers (<n> active), <n> open orders, <n> products" (`data-testid="gql-stats"`), "<n> customers found", table "Directory customers", empty state "No customers found.", errors in `role="alert"` |
+
+Packages added (pinned): `ws` (WebSocket server), `graphql` (graphql-js), `@simplewebauthn/server` and
+`@simplewebauthn/browser` (WebAuthn). TOTP uses `node:crypto` only.
+
 ## Later slices (design for them, do not build yet)
 
-WebSocket order feed and SSE notifications, GraphQL endpoint, i18n (English, German, one right-to-left language),
+SSE notifications, i18n (English, German, one right-to-left language),
 responsive layout with a hamburger menu, visual gallery with `?bug=n` switches, clean and broken accessibility pages,
-service worker page, cookie banner and A/B cookie, geolocation "nearest warehouse", session expiry dialog,
-TOTP second factor, in-app mailbox for forgot-password, audit log page, Dockerfile and optional hosted deployment.
+cookie banner and A/B cookie, geolocation "nearest warehouse", session expiry dialog,
+in-app mailbox for forgot-password, audit log page, Dockerfile and optional hosted deployment.
 
 Built ahead of its slice: the buggy build (`?build=buggy` or the `x-orderly-build: buggy` header; `server/src/build.ts`,
 `server/test/build.test.ts`, README "The buggy build"). Off by default; routes, labels and test ids unchanged.

@@ -3,6 +3,10 @@
 
 import type {
   Attachment,
+  GraphqlResult,
+  Passkey,
+  PasskeyOptions,
+  SecondFactor,
   BulkResult,
   Customer,
   CustomerInput,
@@ -168,8 +172,25 @@ export interface WithEtag<T> {
 export const api = {
   // Auth
   me: () => request<Session>('GET', '/api/me', { quiet401: true, noFailSwitch: true }),
+  /** A user with a second factor gets `{ secondFactor, challenge }` instead of a session (status 202). */
   login: (email: string, password: string) =>
-    request<Session>('POST', '/api/auth/login', { body: { email, password }, quiet401: true }),
+    request<Session | SecondFactor>('POST', '/api/auth/login', { body: { email, password }, quiet401: true }),
+  loginTotp: (challenge: string, code: string) =>
+    request<Session>('POST', '/api/auth/login/totp', { body: { challenge, code }, quiet401: true }),
+
+  // Passkeys (WebAuthn)
+  passkeys: () => request<{ items: Passkey[]; total: number }>('GET', '/api/passkeys'),
+  passkeyRegisterOptions: () => request<PasskeyOptions>('POST', '/api/passkeys/register/options'),
+  passkeyRegister: (challengeId: string, response: unknown, name?: string) =>
+    request<Passkey>('POST', '/api/passkeys/register', { body: { challengeId, response, name } }),
+  passkeyRemove: (id: string) => request<void>('DELETE', `/api/passkeys/${encodeURIComponent(id)}`),
+  passkeyLoginOptions: () => request<PasskeyOptions>('POST', '/api/auth/passkey/options', { quiet401: true }),
+  passkeyLogin: (challengeId: string, response: unknown) =>
+    request<Session>('POST', '/api/auth/passkey', { body: { challengeId, response }, quiet401: true }),
+
+  /** One GraphQL operation. Resolves with `data` and `errors` as the server sent them (status 200). */
+  graphql: <T>(operationName: string, query: string, variables?: Record<string, unknown>) =>
+    request<GraphqlResult<T>>('POST', '/api/graphql', { body: { operationName, query, variables } }),
   signup: (input: { name: string; email: string; password: string; workspaceName: string }) =>
     request<Session>('POST', '/api/auth/signup', { body: input, quiet401: true }),
   logout: () => request<void>('POST', '/api/auth/logout', { quiet401: true }),

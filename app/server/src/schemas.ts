@@ -70,6 +70,23 @@ export const LoginSchema = z
   })
   .openapi('Login');
 
+export const SecondFactorSchema = z
+  .object({
+    secondFactor: z.literal('totp'),
+    challenge: z.string().openapi({ description: 'Send it back with the code to POST /api/auth/login/totp. Valid for 5 minutes.' }),
+  })
+  .openapi('SecondFactorRequired');
+export const TotpLoginSchema = z
+  .object({
+    challenge: z.string({ error: 'Challenge is required.' }).min(1, 'Challenge is required.').max(200),
+    code: z
+      .string({ error: 'Code is required.' })
+      .trim()
+      .regex(/^\d{6}$/, 'Enter the 6-digit code.')
+      .openapi({ example: '123456' }),
+  })
+  .openapi('TotpLogin');
+
 export const SignupSchema = z
   .object({
     name: requiredText('Name', 100),

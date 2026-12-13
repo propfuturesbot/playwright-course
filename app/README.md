@@ -47,6 +47,12 @@ The default workspace "Demo Company" is created on first start. These credential
 | `manager@orderly.test` | `orderly123` | manager: can create and edit, cannot delete customers |
 | `viewer@orderly.test` | `orderly123` | viewer: can only read |
 | `locked@orderly.test` | `orderly123` | locked: sign-in answers 423 |
+| `totp@orderly.test` | `orderly123` | admin with a second factor: after the password, a 6-digit TOTP code |
+
+The TOTP user's secret is public test data: `ORDERLYTOTPDEMOSECRETFORTESTS234` (base32; SHA-1, 6 digits,
+30 seconds, the defaults of every authenticator app). Add it to an authenticator app to sign in by hand, or compute
+the code in a test. The API side: `POST /api/auth/login` answers 202 with `{ "secondFactor": "totp", "challenge" }`,
+then `POST /api/auth/login/totp` with `{ "challenge", "code" }` signs in.
 
 ## Ports and addresses
 
@@ -73,6 +79,7 @@ other machines. Set `HOST=0.0.0.0` to change that, for example inside a containe
 | `ORDERLY_TEST_API` | on | `0` turns off the test endpoints and the delay and fault switches |
 | `ORDERLY_REPORT_DELAY_MS` | `3000` | How long `GET /api/reports/sales` takes |
 | `ORDERLY_REPORT_READY_MS` | `4000` | How long `GET /api/reports/status` says `running` |
+| `ORDERLY_LIVE_INTERVAL_MS` | `2000` | How often the live order feed sends a made-up order |
 
 The database lives in `.data/`, which is ignored by git. Delete that folder to start from scratch.
 
@@ -113,6 +120,23 @@ The default workspace keeps the dates of the day it was first started; `POST /ap
 curl -s -X POST http://localhost:4100/api/test/workspaces
 ```
 
+## Passkeys, live feed, offline page and GraphQL
+
+| Where | What |
+|---|---|
+| `/account/passkeys` | Signed in: "Add a passkey" registers a WebAuthn passkey for the current user (relying party id: the host name, `localhost`) |
+| `/login/passkey` | "Use a passkey": sign in with a registered passkey, no email or password. Remembers the last account in IndexedDB |
+| `/playground/live` | "Live orders": a WebSocket feed at `ws://localhost:4100/api/live/orders` (session cookie or `?token=`). Send `{"type":"subscribe","channel":"orders"}`; a made-up order arrives every 2 seconds (`ORDERLY_LIVE_INTERVAL_MS`) |
+| `/offline/` | "Offline catalog": a static page whose service worker (`/offline/sw.js`, scope `/offline/`) caches the page and the catalog, so a reload works offline. Cached answers carry `x-orderly-source: cache` |
+| `POST /api/graphql` | GraphQL over the same data. Body `{ "query", "variables", "operationName" }`. An invalid query answers **200** with `errors`. The schema: `GET /api/graphql/schema` |
+| `/playground/graphql` | "GraphQL directory": reads through GraphQL with the operations `Viewer`, `DirectoryStats` and `Customers` |
+
+```sh
+curl -s -X POST http://localhost:4100/api/graphql \
+  -H "Authorization: Bearer <token>" -H "Content-Type: application/json" \
+  -d '{"query":"{ customers(pageSize: 2) { total items { name } } }"}'
+```
+
 ## Delay and fault switches
 
 Two request headers change how any `/api` call behaves. They work only while the test API is on.
@@ -151,7 +175,7 @@ The defects are not listed: finding them is the exercise. Every route, label and
 
 | Folder | Content |
 |---|---|
-| `server/` | API, database and seed (TypeScript, Hono, zod, `node:sqlite`); tests in `server/test/` |
+| `server/` | API, database and seed (TypeScript, Hono, zod, `node:sqlite`, `ws`, `graphql`, `@simplewebauthn/server`); tests in `server/test/` |
 | `web/` | The single-page app (React, Vite), built to `web/dist` |
 | `scripts/` | Node scripts behind the root npm scripts (no shell syntax) |
 | `.data/` | The database file (created on first start, ignored by git) |

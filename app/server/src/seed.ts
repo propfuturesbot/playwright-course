@@ -1,4 +1,4 @@
-import { DEMO_WORKSPACE_ID, SEED_PASSWORD, seedClockMs } from './config.ts';
+import { DEMO_WORKSPACE_ID, SEED_PASSWORD, TOTP_DEMO_EMAIL, TOTP_DEMO_SECRET, TOTP_DEMO_USER_ID, seedClockMs } from './config.ts';
 import { type Db, DATA_TABLES, get, makeId, run, transaction } from './db.ts';
 import { hashPassword, randomSuffix } from './security.ts';
 
@@ -282,19 +282,44 @@ export function newWorkspaceId(db: Db): { id: string; suffix: string } {
 
 /** Creates the default "Demo Company" workspace on first start. */
 export async function ensureDemoWorkspace(db: Db, seedDate: string | undefined): Promise<void> {
-  if (get(db, 'SELECT 1 AS x FROM workspaces WHERE id = ?', DEMO_WORKSPACE_ID)) return;
-  await createWorkspace(db, DEMO_WORKSPACE_ID, 'Demo Company', [
-    { name: 'Morgan Admin', email: 'admin@orderly.test', password: SEED_PASSWORD, role: 'admin' },
-    { name: 'Riley Manager', email: 'manager@orderly.test', password: SEED_PASSWORD, role: 'manager' },
-    { name: 'Casey Viewer', email: 'viewer@orderly.test', password: SEED_PASSWORD, role: 'viewer' },
-    { name: 'Jordan Locked', email: 'locked@orderly.test', password: SEED_PASSWORD, role: 'viewer', locked: true },
-  ], seedDate);
+  if (!get(db, 'SELECT 1 AS x FROM workspaces WHERE id = ?', DEMO_WORKSPACE_ID)) {
+    await createWorkspace(db, DEMO_WORKSPACE_ID, 'Demo Company', [
+      { name: 'Morgan Admin', email: 'admin@orderly.test', password: SEED_PASSWORD, role: 'admin' },
+      { name: 'Riley Manager', email: 'manager@orderly.test', password: SEED_PASSWORD, role: 'manager' },
+      { name: 'Casey Viewer', email: 'viewer@orderly.test', password: SEED_PASSWORD, role: 'viewer' },
+      { name: 'Jordan Locked', email: 'locked@orderly.test', password: SEED_PASSWORD, role: 'viewer', locked: true },
+    ], seedDate);
+  }
+  await ensureTotpDemoUser(db);
+}
+
+/**
+ * The demo user with a second factor (TOTP). Added on its own, so a database created before the
+ * user existed gets it too. Its secret is public test data, documented in the README.
+ */
+async function ensureTotpDemoUser(db: Db): Promise<void> {
+  if (get(db, 'SELECT 1 AS x FROM users WHERE email = ?', TOTP_DEMO_EMAIL)) return;
+  const hash = await hashPassword(SEED_PASSWORD);
+  transaction(db, () => {
+    run(
+      db,
+      'INSERT INTO users (workspace_id, id, name, email, password_hash, role, locked) VALUES (?, ?, ?, ?, ?, ?, 0)',
+      DEMO_WORKSPACE_ID, TOTP_DEMO_USER_ID, 'Avery Secure', TOTP_DEMO_EMAIL, hash, 'admin',
+    );
+    run(
+      db, 'INSERT INTO totp_secrets (workspace_id, user_id, secret) VALUES (?, ?, ?)',
+      DEMO_WORKSPACE_ID, TOTP_DEMO_USER_ID, TOTP_DEMO_SECRET,
+    );
+  });
 }
 
 export function deleteWorkspace(db: Db, workspaceId: string): void {
   transaction(db, () => {
     clearWorkspaceData(db, workspaceId);
     run(db, 'DELETE FROM sessions WHERE workspace_id = ?', workspaceId);
+    run(db, 'DELETE FROM passkeys WHERE workspace_id = ?', workspaceId);
+    run(db, 'DELETE FROM totp_secrets WHERE workspace_id = ?', workspaceId);
+    run(db, 'DELETE FROM challenges WHERE workspace_id = ?', workspaceId);
     run(db, 'DELETE FROM users WHERE workspace_id = ?', workspaceId);
     run(db, 'DELETE FROM workspaces WHERE id = ?', workspaceId);
   });

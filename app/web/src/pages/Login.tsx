@@ -92,8 +92,42 @@ export function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Second step for a user with a TOTP second factor: the server's challenge and the typed code.
+  const [challenge, setChallenge] = useState<string | null>(null);
+  const [code, setCode] = useState('');
 
   if (session) return <Navigate to={next} replace />;
+
+  const onSubmitCode = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!challenge) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await api.loginTotp(challenge, code.trim());
+      setSession({ user: result.user, workspace: result.workspace });
+      navigate(next, { replace: true });
+    } catch (caught) {
+      if (caught instanceof ApiError && caught.code === 'challenge_expired') {
+        setChallenge(null);
+        setPassword('');
+        setError('This sign-in has expired. Sign in again.');
+      } else if (caught instanceof ApiError && caught.status === 401) {
+        setError('Wrong code. Try again.');
+      } else {
+        setError(errorMessage(caught));
+      }
+      setCode('');
+      setBusy(false);
+    }
+  };
+
+  const startOver = () => {
+    setChallenge(null);
+    setCode('');
+    setPassword('');
+    setError(null);
+  };
 
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -101,6 +135,11 @@ export function LoginPage() {
     setError(null);
     try {
       const result = await api.login(email.trim(), password);
+      if ('secondFactor' in result) {
+        setChallenge(result.challenge);
+        setBusy(false);
+        return;
+      }
       setSession({ user: result.user, workspace: result.workspace });
       navigate(next, { replace: true });
     } catch (caught) {
@@ -119,6 +158,49 @@ export function LoginPage() {
     <AuthLayout>
       <div className="auth-card">
         <h1>Sign in</h1>
+        {challenge ? (
+          <>
+            <p className="auth-intro">
+              Your account has two-step verification. Enter the 6-digit code from your authenticator app.
+            </p>
+            <form onSubmit={onSubmitCode} noValidate>
+              {error ? (
+                <p className="notice notice-error" role="alert" id="login-error">
+                  {error}
+                </p>
+              ) : null}
+              <div className="field">
+                <label htmlFor="login-code">Authentication code</label>
+                <input
+                  id="login-code"
+                  name="code"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  autoFocus
+                  value={code}
+                  aria-describedby={error ? 'login-error' : undefined}
+                  onChange={(event) => setCode(event.target.value.replace(/\D/g, ''))}
+                />
+              </div>
+              <button
+                type="submit"
+                className="button button-primary button-wide auth-submit"
+                disabled={busy || code.length !== 6}
+              >
+                Verify
+              </button>
+            </form>
+            <p className="auth-switch">
+              Not you?{' '}
+              <button type="button" className="link-button" onClick={startOver}>
+                Use another account
+              </button>
+            </p>
+          </>
+        ) : (
+          <>
         <p className="auth-intro">Staff sign in to the back office: customers, orders and tasks.</p>
         <form onSubmit={onSubmit} noValidate>
           {error ? (
@@ -161,6 +243,8 @@ export function LoginPage() {
         <p className="auth-switch">
           New here? <Link to="/signup">Create a workspace</Link>
         </p>
+          </>
+        )}
       </div>
 
       <section className="auth-card demo-credentials" aria-labelledby="demo-title">

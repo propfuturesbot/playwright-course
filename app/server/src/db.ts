@@ -127,6 +127,33 @@ CREATE TABLE IF NOT EXISTS audit (
   status INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS audit_workspace ON audit (workspace_id);
+CREATE TABLE IF NOT EXISTS totp_secrets (
+  workspace_id TEXT NOT NULL,
+  user_id TEXT NOT NULL,
+  secret TEXT NOT NULL,
+  PRIMARY KEY (workspace_id, user_id)
+);
+CREATE TABLE IF NOT EXISTS challenges (
+  token_hash TEXT PRIMARY KEY,
+  kind TEXT NOT NULL,
+  workspace_id TEXT,
+  user_id TEXT,
+  challenge TEXT,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  expires_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS passkeys (
+  id TEXT PRIMARY KEY,
+  workspace_id TEXT NOT NULL,
+  user_id TEXT NOT NULL,
+  name TEXT NOT NULL,
+  public_key BLOB NOT NULL,
+  counter INTEGER NOT NULL,
+  transports TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  last_used_at TEXT
+);
+CREATE INDEX IF NOT EXISTS passkeys_user ON passkeys (workspace_id, user_id);
 `;
 
 /** Tables whose rows belong to a workspace and are rebuilt by the seed. */

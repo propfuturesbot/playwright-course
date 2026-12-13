@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offline catalog · Orderly</title>
+    <link rel="stylesheet" href="/offline/offline.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <a href="/" class="brand">Orderly</a>
+      <p id="network" class="pill" role="status">Network: online</p>
+    </header>
+    <main id="main">
+      <h1>Offline catalog</h1>
+      <p class="intro">
+        This page has a service worker. It saves the page and the catalog the first time you open it, so a reload
+        still works when the network is gone.
+      </p>
+      <p id="sw-status" role="status">Service worker: starting...</p>
+      <p id="source" class="source">Loading the catalog...</p>
+      <table>
+        <caption>Catalog</caption>
+        <thead>
+          <tr>
+            <th scope="col">Product</th>
+            <th scope="col">Category</th>
+            <th scope="col" class="numeric">Price</th>
+          </tr>
+        </thead>
+        <tbody id="products"></tbody>
+      </table>
+      <p><a href="/playground">Back to the Playground</a></p>
+    </main>
+    <script src="/offline/offline.js"></script>
+  </body>
+</html>

@@ -21,6 +21,31 @@ export interface Session {
   workspace: Workspace;
 }
 
+/** Answer of POST /api/auth/login for a user with a TOTP second factor. */
+export interface SecondFactor {
+  secondFactor: 'totp';
+  challenge: string;
+}
+
+export interface Passkey {
+  id: string;
+  name: string;
+  createdAt: string;
+  lastUsedAt: string | null;
+}
+
+/** WebAuthn options in their JSON form, plus the id of the server-side challenge. */
+export interface PasskeyOptions {
+  challengeId: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  options: any;
+}
+
+export interface GraphqlResult<T> {
+  data?: T | null;
+  errors?: { message: string; extensions?: { code?: string } }[];
+}
+
 export type CustomerStatus = 'active' | 'inactive' | 'lead';
 export type CustomerTier = 'standard' | 'gold' | 'platinum';
 

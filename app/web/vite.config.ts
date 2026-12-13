@@ -16,7 +16,7 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     proxy: {
-      '/api': server,
+      '/api': { target: server, ws: true },
       '/frames': server,
     },
   },

@@ -2160,3 +2160,38 @@ input[readonly] {
 .key-search-results li {
   padding: 2px 0;
 }
+
+/* A button that looks like a link (for example "Use another account" on the sign-in code step). */
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary-text);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+.link-button:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Live orders (WebSocket feed) */
+.live-state {
+  margin: 0;
+  font-weight: 650;
+}
+.live-feed {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.live-feed li {
+  display: grid;
+  grid-template-columns: 110px 1fr 110px;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border);
+}

@@ -24,6 +24,16 @@ export const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 export const SEED_PASSWORD = 'orderly123';
 export const DEMO_WORKSPACE_ID = 'ws_demo';
 
+/**
+ * The demo user with a TOTP second factor (RFC 6238: SHA-1, 6 digits, 30-second steps).
+ * The secret is public test data, printed in the README, so tests can compute the same code an authenticator app shows.
+ */
+export const TOTP_DEMO_EMAIL = 'totp@orderly.test';
+export const TOTP_DEMO_USER_ID = 'usr_005';
+export const TOTP_DEMO_SECRET = 'ORDERLYTOTPDEMOSECRETFORTESTS234';
+/** How long a half-finished sign-in (TOTP step) or a passkey challenge stays valid. */
+export const CHALLENGE_TTL_MS = 5 * 60 * 1000;
+
 export const MAX_JSON_BYTES = 100 * 1024;
 export const MAX_FILE_BYTES = 2 * 1024 * 1024;
 export const MAX_FILES = 5;
@@ -44,6 +54,8 @@ export interface Config {
   webPublic: string | undefined;
   reportDelayMs: number;
   reportReadyMs: number;
+  /** How often the live order feed (WebSocket) sends a simulated order. */
+  liveIntervalMs: number;
 }
 
 function intEnv(env: NodeJS.ProcessEnv, name: string, fallback: number, min: number, max: number): number {
@@ -80,5 +92,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     webPublic: path.join(APP_ROOT, 'web', 'public'),
     reportDelayMs: intEnv(env, 'ORDERLY_REPORT_DELAY_MS', 3000, 0, 60000),
     reportReadyMs: intEnv(env, 'ORDERLY_REPORT_READY_MS', 4000, 0, 60000),
+    liveIntervalMs: intEnv(env, 'ORDERLY_LIVE_INTERVAL_MS', 2000, 100, 60000),
   };
 }

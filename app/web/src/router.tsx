@@ -7,6 +7,8 @@ import { CustomerEditPage, CustomerNewPage } from './pages/CustomerForm';
 import { CustomersPage } from './pages/Customers';
 import { DashboardPage } from './pages/Dashboard';
 import { LoginPage } from './pages/Login';
+import { PasskeyLoginPage } from './pages/PasskeyLogin';
+import { PasskeysPage } from './pages/account/Passkeys';
 import { OrderDetailPage, OrderNewPage } from './pages/OrderForm';
 import { OrdersPage } from './pages/Orders';
 import { SignupPage } from './pages/Signup';
@@ -15,8 +17,10 @@ import { BrokenPage } from './pages/playground/Broken';
 import { DialogsPage } from './pages/playground/Dialogs';
 import { DownloadsPage } from './pages/playground/Downloads';
 import { FramesPage } from './pages/playground/Frames';
+import { GraphqlPage } from './pages/playground/Graphql';
 import { PlaygroundIndexPage } from './pages/playground/Index';
 import { InputsPage } from './pages/playground/Inputs';
+import { LivePage } from './pages/playground/Live';
 import { LocatorsPage } from './pages/playground/Locators';
 import { MousePage } from './pages/playground/Mouse';
 import { ShadowPage } from './pages/playground/Shadow';
@@ -65,6 +69,7 @@ export const router = createBrowserRouter([
     ],
   },
   { path: '/login', element: <LoginPage /> },
+  { path: '/login/passkey', element: <PasskeyLoginPage /> },
   { path: '/signup', element: <SignupPage /> },
   {
     element: <Shell />,
@@ -94,6 +99,9 @@ export const router = createBrowserRouter([
           { path: '/playground/mouse', element: <MousePage /> },
           { path: '/playground/downloads', element: <DownloadsPage /> },
           { path: '/playground/broken', element: <BrokenPage /> },
+          { path: '/playground/live', element: <LivePage /> },
+          { path: '/playground/graphql', element: <GraphqlPage /> },
+          { path: '/account/passkeys', element: <PasskeysPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],
       },

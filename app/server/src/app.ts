@@ -12,8 +12,10 @@ import { type Fields, ApiError, errorBody } from './errors.ts';
 import type { App, AppEnv, Deps } from './http.ts';
 import { findAuth, registerAuth } from './routes/auth.ts';
 import { registerCustomers } from './routes/customers.ts';
+import { registerGraphql } from './routes/graphql.ts';
 import { registerMisc } from './routes/misc.ts';
 import { registerOrders } from './routes/orders.ts';
+import { registerPasskeys } from './routes/passkeys.ts';
 import { registerStore } from './routes/store.ts';
 import { registerTesting } from './routes/testing.ts';
 import { ensureDemoWorkspace } from './seed.ts';
@@ -120,6 +122,8 @@ export async function createApp(config: Config): Promise<Orderly> {
   registerCustomers(app, deps);
   registerOrders(app, deps);
   registerStore(app, deps);
+  registerPasskeys(app, deps);
+  registerGraphql(app, deps);
   if (config.testApi) registerTesting(app, deps);
 
   app.openAPIRegistry.registerComponent('securitySchemes', 'bearerAuth', {
@@ -146,7 +150,7 @@ export async function createApp(config: Config): Promise<Orderly> {
     servers: [{ url: '/', description: 'This server' }],
     tags: [
       { name: 'System' }, { name: 'Auth' }, { name: 'Customers' }, { name: 'Attachments' }, { name: 'Products' },
-      { name: 'Orders' }, { name: 'Store' }, { name: 'Tasks' }, { name: 'Reports' }, { name: 'Widgets' }, { name: 'Users' },
+      { name: 'Orders' }, { name: 'Store' }, { name: 'Tasks' }, { name: 'Reports' }, { name: 'Widgets' }, { name: 'Users' }, { name: 'GraphQL' },
       ...(config.testApi ? [{ name: 'Test support' }] : []),
     ],
   });
