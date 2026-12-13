@@ -22,13 +22,16 @@ export class CustomersTable {
     return this.table.getByRole('columnheader', { name });
   }
 
-  // Click a header's sort button and wait until the header shows the
-  // new order, so a second click reads the new state, not the old one.
+  // Click a header's sort button and wait until the header shows
+  // the new order, so a second click reads the new state.
   async sortBy(name: string): Promise<void> {
     const header = this.header(name);
     const before = await header.getAttribute('aria-sort');
     await header.getByRole('button', { name }).click();
-    await expect(header).not.toHaveAttribute('aria-sort', before ?? '');
+    await expect(header).not.toHaveAttribute(
+      'aria-sort',
+      before ?? '',
+    );
   }
 
   row(name: string): Locator {
