@@ -2066,13 +2066,21 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "48.6": {
-   "id": 60061921
+   "id": 60061921,
+   "sha256": "59130cf7de575ce7f179f4ca74e2d0fb8ac0d5887ade9693c1549aa54e0de780",
+   "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + EC2 worker --cs (s3://course-video-830749667050/lectures/48-06/); bulk upload 2026-12-13",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "49.1": {
    "id": 60061923
   },
   "49.2": {
-   "id": 60061925
+   "id": 60061925,
+   "sha256": "6eeb5ca73ddec13a5bc558db8d2fe69bfc131553df8887203e1d3b290052578b",
+   "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + EC2 worker --cs (s3://course-video-830749667050/lectures/49-02/); bulk upload 2026-12-13",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "49.3": {
    "id": 60061927,
@@ -2106,7 +2114,11 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "50.1": {
-   "id": 60061937
+   "id": 60061937,
+   "sha256": "45244bd26f7d5e0eff707e6d40ca4f45ec4fd8cf5246322a987c067ec2a617c2",
+   "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + EC2 worker --cs (s3://course-video-830749667050/lectures/50-01/); bulk upload 2026-12-13",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "50.2": {
    "id": 60061939,
@@ -2146,7 +2158,11 @@
    "id": 60061951
   },
   "50.9": {
-   "id": 60061953
+   "id": 60061953,
+   "sha256": "5ec477a0d574b30ca18b712c0c46897d44ce0bfdeac367803bef6af6867dd44f",
+   "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + EC2 worker --cs (s3://course-video-830749667050/lectures/50-09/); bulk upload 2026-12-13",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "51.1": {
    "id": 60061955
@@ -2172,7 +2188,11 @@
    "id": 60061963
   },
   "51.6": {
-   "id": 60061965
+   "id": 60061965,
+   "sha256": "1bb794e7cfd322dd10af0f32e27dd298ec4a0590a46ad63182a243046cec9c31",
+   "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + EC2 worker --cs (s3://course-video-830749667050/lectures/51-06/); bulk upload 2026-12-13",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "51.7": {
    "id": 60061967
@@ -2210,7 +2230,11 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "53.1": {
-   "id": 60061979
+   "id": 60061979,
+   "sha256": "07076f002ad9de53cd877a4fb1f590aa6d7ac65c786f15ff34c3a5506161595b",
+   "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + EC2 worker --cs (s3://course-video-830749667050/lectures/53-01/); bulk upload 2026-12-13",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "53.2": {
    "id": 60061981
@@ -2229,7 +2253,11 @@
    "id": 60061987
   },
   "54.1": {
-   "id": 60061989
+   "id": 60061989,
+   "sha256": "1581b5174f41dd54ce07f9d019dc8bcf41d6cb61bd6d9c383592d97cf7c8245a",
+   "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + EC2 worker --cs (s3://course-video-830749667050/lectures/54-01/); bulk upload 2026-12-13",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "54.2": {
    "id": 60061991,
@@ -2248,7 +2276,11 @@
    "redo": "code walk added 2026-12-13, replace Udemy video"
   },
   "54.4": {
-   "id": 60061995
+   "id": 60061995,
+   "sha256": "4a3e457982528b6f0adaab3e51944d1c40a953375e758dc3dcb2dde8eb556068",
+   "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + EC2 worker --cs (s3://course-video-830749667050/lectures/54-04/); bulk upload 2026-12-13",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "54.5": {
    "id": 60061997,
