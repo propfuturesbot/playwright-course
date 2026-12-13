@@ -10,7 +10,7 @@
   "pass": {
    "video": "lectures/13-05/run/run.mp4",
    "terminal": "lectures/13-05/run/run-terminal.txt",
-   "cmd": "npx playwright test"
+   "cmd": "npx playwright test -c course/lessons/13-05-webserver-let-the-run-start-orderly/webserver.config.ts"
   }
  },
  "steps": [
@@ -153,5 +153,11 @@
    "kind": "outro",
    "next": "Environment variables and CLI flags"
   }
- ]
+ ],
+ "record": {
+  "config": "course/lessons/13-05-webserver-let-the-run-start-orderly/webserver.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/13-05-webserver-let-the-run-start-orderly/webserver.config.ts",
+  "expect_fail": false
+ }
 }

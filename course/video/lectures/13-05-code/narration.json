@@ -30,7 +30,7 @@
   },
   {
    "id": "c08",
-   "text": "Orderly's own log lines come first, each with the Orderly prefix, including the line the wait was watching for. Then both tests pass: health says ok, and the sign-in page opens on the captured address. One catch: if Orderly was already running, it's reused, there's no log line to read, so that second test skips."
+   "text": "Here, Orderly was already running, so the run reused it. That's why there are no Orderly log lines. The health test passes. And the second test skips: no log line was read, so the wait group never became an environment variable. Start from a free port, and you'd see Orderly's own lines first, with the Orderly prefix, and both tests passing."
   },
   {
    "id": "c09",
