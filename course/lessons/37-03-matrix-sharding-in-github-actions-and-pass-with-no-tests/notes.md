@@ -69,3 +69,12 @@ makes it exit 0.
   on a branch to record it. Not run here.
 - Open: artifact uploads come in 37.4; this workflow has none, so the unique-name rule is only said, and shown
   in 37.4.
+
+## Real run on GitHub (2026-12-13)
+
+Copied to `.github/workflows/lesson-37-3-shards.yml` (manual trigger only, no schedule). Real run: https://github.com/propfuturesbot/playwright-course/actions/runs/49127013539
+(success). Four jobs `playwright-tests (1, 4)` to `(4, 4)`, 34 s to 49 s each; the test steps: shard 1 `3 passed
+(2.2s)`, shard 2 `3 passed (3.7s)`, shard 3 `2 passed (5.6s)`, shard 4 `2 passed (1.9s)` with the `fixme` skipped.
+The gh output is kept in `ci-run.txt`. The first attempt (run 49126751472) went red: one shard's `install --with-deps`
+got a 403 from an apt repository on the runner, and the aria-sort test failed (fixed, see 37.2). The "No tests found"
+run is local (the capture runs it); it is not run on Actions. Recorded by `course/video/captures/37-03/`.

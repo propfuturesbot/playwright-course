@@ -1,0 +1,79 @@
+{
+ "lecture": "37-06",
+ "title": "Measuring: the Speedboard and the perfetto reporter",
+ "file": "speed.config.ts",
+ "code_from": "course/lessons/37-06-measuring-the-speedboard-and-the-perfetto-reporter/speed.config.ts",
+ "voice": "lectures/37-06-code/voice",
+ "narration": "lectures/37-06-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "37-06/"
+  ],
+  "cmd": "cd course/lessons/37-06-measuring-the-speedboard-and-the-perfetto-reporter && PLAYWRIGHT_PERFETTO_OUTPUT_DIR=test-results npx playwright test -c speed.config.ts --add-reporter=perfetto"
+ },
+ "runs": {
+  "run": {
+   "video": "lectures/37-06/run/run.mp4",
+   "terminal": "lectures/37-06/run/run-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 7,
+     "text": "Speedboard tab sorts tests by duration",
+     "note": "slowest first"
+    },
+    {
+     "line": 10,
+     "text": "['html', { outputFolder: './playwright-report' }]",
+     "note": "the HTML report"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "run",
+   "beat": "report"
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "run",
+   "beat": "speedboard",
+   "continue": true
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "run",
+   "beat": "perfetto",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "remember",
+   "heading": "Measure before tuning",
+   "points": [
+    "Speedboard: tests sorted by duration",
+    "Perfetto: one lane per worker",
+    "Add reporter adds, reporter replaces",
+    "The slowest test sets the floor"
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "outro",
+   "next": "Publishing the merged report to GitHub Pages"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's the file mode config. The suite folder has four spec files: one long customers table file with six tests, and three small ones. There's no fully parallel line, so this is the default, and in the default mode shards get whole files."
+  },
+  {
+   "id": "c02",
+   "text": "Let's run it. Four times, shard one of four up to four of four, with the list flag, so nothing actually runs and we just see the split. Shard one gets the whole customers table file, all six tests. Shard two gets nothing at all. Shard three gets the dashboard and orders files, and shard four the tasks file."
+  },
+  {
+   "id": "c03",
+   "text": "Now the second config. It spreads the file mode config and adds one line: fully parallel, true. Same tests, same servers. Only the dealing changes."
+  },
+  {
+   "id": "c04",
+   "text": "Same four list runs with that config. Now the customers table file is split: three tests in shard one, three in shard two. Shard three gets two tests, shard four lists three. One of those three is the fix me test in the tasks file. It's skipped statically, so it doesn't count, and shard four really carries two tests of work. The docs say it plainly: with fully parallel, Playwright balances single tests; without it, whole files."
+  },
+  {
+   "id": "c05",
+   "text": "So, remember. Shard two of four means the second of four slices. By default whole files go to a shard, so one big file makes one slow shard. Fully parallel deals single tests evenly. And statically skipped tests aren't counted."
+  },
+  {
+   "id": "c06",
+   "text": "Next up, the same four shards as four parallel jobs in GitHub Actions. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

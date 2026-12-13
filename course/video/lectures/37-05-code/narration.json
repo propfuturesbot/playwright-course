@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "How many workers should a CI runner use? To measure it we use a matrix again, but over worker counts: one, two and four. Each job gets its own fresh runner."
+  },
+  {
+   "id": "c02",
+   "text": "Same setup steps as before, and the test step passes the workers flag, which overrides the config."
+  },
+  {
+   "id": "c03",
+   "text": "The config behind it. Workers is one on CI and undefined everywhere else, which means half the machine's CPU cores. That's the docs' advice: one worker on CI for stability, and shard when you need more."
+  },
+  {
+   "id": "c04",
+   "text": "The real run. Workers one took fifty-eight seconds, workers two forty-five, workers four thirty-five. But look at the tests themselves in the log: eight seconds with one worker, seven with two, six and a half with four. Diminishing returns. Most of each job is setup: installing, building Orderly and the browser."
+  },
+  {
+   "id": "c05",
+   "text": "The usage page adds up run time per job. Two minutes eighteen for the three runners together."
+  },
+  {
+   "id": "c06",
+   "text": "Now the four shards from lecture thirty seven point three. Each shard's tests took two to six seconds, but every shard pays the setup again. Total run time: two minutes fifty, for a suite that ran in thirty-five seconds on one runner with four workers. Sharding cuts the wait, not the machine time. Four taxis, four fares."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. One worker on CI, half the cores locally. More workers give diminishing returns. Every shard pays the setup again. And wall time is the slowest job, while machine time is the sum."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, finding where the time really goes. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

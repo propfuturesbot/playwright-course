@@ -1,0 +1,114 @@
+{
+ "lecture": "37-07",
+ "title": "Publishing the merged report to GitHub Pages",
+ "file": "pages.yml",
+ "code_from": "course/lessons/37-07-publishing-the-merged-report-to-github-pages/pages.yml",
+ "voice": "lectures/37-07-code/voice",
+ "narration": "lectures/37-07-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "37-07/"
+  ],
+  "cmd": "gh run view 49127021529 --job 151121380853"
+ },
+ "runs": {
+  "ci": {
+   "video": "lectures/37-07/run/run.mp4",
+   "terminal": "lectures/37-07/run/ci-terminal.txt",
+   "url": "github.com/propfuturesbot/playwright-course/actions/runs/49127021529"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 46,
+   "showLines": 73,
+   "marks": [
+    {
+     "line": 68,
+     "text": "mv course/lessons/37-07-*/playwright-report site",
+     "note": "a short folder"
+    },
+    {
+     "line": 69,
+     "text": "actions/configure-pages@v5",
+     "note": "GitHub reads the settings"
+    },
+    {
+     "line": 70,
+     "text": "actions/upload-pages-artifact@v4",
+     "note": "the site artifact"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 73,
+   "showLines": 87,
+   "marks": [
+    {
+     "line": 80,
+     "text": "pages: write",
+     "note": "may publish"
+    },
+    {
+     "line": 81,
+     "text": "id-token: write",
+     "note": "proves who it is"
+    },
+    {
+     "line": 83,
+     "text": "name: github-pages",
+     "note": "the Pages environment"
+    },
+    {
+     "line": 84,
+     "text": "steps.deployment.outputs.page_url",
+     "note": "the link"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "ci",
+   "beat": "error",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "ci",
+   "beat": "docs",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "A link, not a zip",
+   "points": [
+    "Merge, then upload the site as a Pages artifact",
+    "Deploy needs pages write and id token write",
+    "Set the Pages source to GitHub Actions first",
+    "A public report is public: watch for secrets"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: sharding and parallel runs"
+  }
+ ]
+}

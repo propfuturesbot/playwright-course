@@ -1,0 +1,41 @@
+gh run view 49127016094 --job 151121443680 | grep -v Node.js
+
+✓ main Lesson 37.4: blob reports and merge-reports · 49127016094
+Triggered via workflow_dispatch about 5 minutes ago
+
+✓ merge-reports in 14s (ID 151121443680)
+  ✓ Set up job
+  ✓ Run actions/checkout@v6
+  ✓ Run actions/setup-node@v6
+  ✓ Install dependencies
+  ✓ Download the blob reports
+  ✓ Merge into one HTML report
+  ✓ Run actions/upload-artifact@v5
+  ✓ Post Run actions/setup-node@v6
+  ✓ Post Run actions/checkout@v6
+  ✓ Complete job
+
+ANNOTATIONS
+merge-reports: .github#2
+
+-   1 skipped
+  10 passed (24.6s)
+merge-reports: .github#16
+
+
+To see the full job log, try: gh run view --log --job=151121443680
+View this run on GitHub: https://github.com/propfuturesbot/playwright-course/actions/runs/49127016094
+
+$ gh run view 49127016094 --log --job 151121443680 | grep -A10 'merging reports from' | awk -F'	' '{sub(/^[^ ]+ /, "", $3); print $3}'
+merging reports from /home/runner/work/playwright-course/playwright-course/all-blob-reports
+extracting: all-blob-reports/report-1.zip
+extracting: all-blob-reports/report-2.zip
+extracting: all-blob-reports/report-3.zip
+extracting: all-blob-reports/report-4.zip
+merging events
+processing test events
+building final report
+##[notice]  1 skipped
+  10 passed (24.6s)
+finished building report
+

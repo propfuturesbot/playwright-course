@@ -76,3 +76,15 @@ lesson folder. That is why `github` sits in `merge.config.ts` and the command ha
 - Open: whether `actions/upload-artifact` accepts the glob in `path: course/lessons/37-04-*/blob-report` (it
   is documented to take glob patterns; not run here). If not, spell the folder out.
 - Open: the real Actions run: shard jobs, merge job log, downloaded report with tests from every shard.
+
+## Real run on GitHub (2026-12-13)
+
+Copied to `.github/workflows/lesson-37-4-merge-reports.yml` (manual trigger only). First run https://github.com/propfuturesbot/playwright-course/actions/runs/49126753768 failed in
+merge-reports with `Error: No report files found in .../all-blob-reports`: with the glob `course/lessons/37-04-*/blob-report`
+the upload kept the folder path inside the artifact, so the zips landed in subfolders. Resolved the Open point: the
+path is now spelled out (`course/lessons/37-04-the-blob-reporter-and-merge-reports/blob-report`). Real run after the
+fix: https://github.com/propfuturesbot/playwright-course/actions/runs/49127016094 (success): four shard jobs, merge-reports extracting report-1.zip to report-4.zip, the `github`
+reporter's notice "1 skipped / 10 passed (24.6s)", artifacts blob-report-1..4 and html-report--attempt-1. gh output in
+`ci-run.txt`. The local merge in the capture (`course/video/captures/37-04/`) uses `--reporter=blob` with
+`PLAYWRIGHT_BLOB_OUTPUT_DIR=blob-report` instead of `CI=1`, because with `CI=1` the config's webServer would not reuse
+the Orderly already running on the recording machine.

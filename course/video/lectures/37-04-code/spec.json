@@ -1,0 +1,131 @@
+{
+ "lecture": "37-04",
+ "title": "The blob reporter and merge-reports",
+ "file": "shards-and-merge.yml",
+ "code_from": "course/lessons/37-04-the-blob-reporter-and-merge-reports/shards-and-merge.yml",
+ "voice": "lectures/37-04-code/voice",
+ "narration": "lectures/37-04-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "37-04/"
+  ],
+  "cmd": "gh run view 49127016094 --job 151121443680"
+ },
+ "runs": {
+  "ci": {
+   "video": "lectures/37-04/run/run.mp4",
+   "terminal": "lectures/37-04/run/ci-terminal.txt",
+   "url": "github.com/propfuturesbot/playwright-course/actions/runs/49127016094"
+  },
+  "merge": {
+   "video": "lectures/37-04/run/run.mp4",
+   "terminal": "lectures/37-04/run/merge-terminal.txt"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 10,
+     "text": "blob.config.ts",
+     "note": "blob on CI"
+    },
+    {
+     "line": 18,
+     "text": "shardIndex: [1, 2, 3, 4]",
+     "note": "four shard jobs"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 37,
+   "showLines": 44,
+   "marks": [
+    {
+     "line": 41,
+     "text": "name: blob-report-${{ matrix.shardIndex }}",
+     "note": "a unique name each"
+    },
+    {
+     "line": 42,
+     "text": "37-04-the-blob-reporter-and-merge-reports/blob-report",
+     "note": "spelled out, no glob"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 44,
+   "showLines": 70,
+   "marks": [
+    {
+     "line": 47,
+     "text": "needs: [playwright-tests]",
+     "note": "waits for the shards"
+    },
+    {
+     "line": 60,
+     "text": "pattern: blob-report-*",
+     "note": "all four blobs"
+    },
+    {
+     "line": 61,
+     "text": "merge-multiple: true",
+     "note": "into one folder"
+    },
+    {
+     "line": 64,
+     "text": "merge-reports -c $MERGE_CONFIG",
+     "note": "one report"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "ci",
+   "beat": "summary",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "merge",
+   "beat": "report"
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "One report from many shards",
+   "points": [
+    "Each shard writes a blob, not HTML",
+    "Unique artifact name per shard",
+    "The merge job downloads all and runs merge-reports",
+    "The github reporter goes in the merge, once"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Workers, runner size and cost"
+  }
+ ]
+}

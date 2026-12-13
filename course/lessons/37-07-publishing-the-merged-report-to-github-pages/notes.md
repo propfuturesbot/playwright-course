@@ -48,3 +48,16 @@ None.
   and traces (36.7). Say it on camera.
 - Open: the outline wants a trace opening from the published report. `blob.config.ts` (37.4) records no
   traces, so the report has none; recording needs a run with `--trace on` (a `test` CLI option) on the shards.
+
+## Real run on GitHub (2026-12-13)
+
+Copied to `.github/workflows/lesson-37-7-pages.yml` (manual trigger only). Real run: https://github.com/propfuturesbot/playwright-course/actions/runs/49127021529 (failure). The four
+shards and the merge passed; `actions/configure-pages@v5` stopped with "Get Pages site failed. Please verify that the
+repository has Pages enabled and configured to build using GitHub Actions ...", so upload-pages-artifact was skipped
+and deploy failed with "No artifacts named "github-pages" were found". This repository's Pages source is not set
+(`GET /repos/.../pages` is 404); enabling it is a repository settings change left to the owner. After the owner sets
+Settings > Pages > Source to "GitHub Actions", re-run the workflow and re-record for the published link. Also seen:
+`deploy` has `if: ${{ !cancelled() }}`, so it starts even when merge-reports failed. GitHub's docs page
+(using-custom-workflows-with-github-pages) says Pages is available in public repositories with GitHub Free, and that
+custom workflows must first be enabled for the repository. gh output in `ci-run.txt`; recorded by
+`course/video/captures/37-07/`.

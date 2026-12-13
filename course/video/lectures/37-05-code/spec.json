@@ -1,0 +1,107 @@
+{
+ "lecture": "37-05",
+ "title": "Workers, runner size and cost",
+ "file": "workers.yml",
+ "code_from": "course/lessons/37-05-workers-runner-size-and-cost/workers.yml",
+ "voice": "lectures/37-05-code/voice",
+ "narration": "lectures/37-05-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "37-05/"
+  ],
+  "cmd": "gh run view 49127018452"
+ },
+ "runs": {
+  "ci": {
+   "video": "lectures/37-05/run/run.mp4",
+   "terminal": "lectures/37-05/run/ci-terminal.txt",
+   "url": "github.com/propfuturesbot/playwright-course/actions/runs/49127018452"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 17,
+     "text": "workers: [1, 2, 4]",
+     "note": "one job per count"
+    },
+    {
+     "line": 18,
+     "text": "name: workers ${{ matrix.workers }}",
+     "note": "named by count"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 19,
+   "showLines": 36,
+   "marks": [
+    {
+     "line": 36,
+     "text": "--workers=${{ matrix.workers }} --reporter=dot",
+     "note": "overrides the config"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 36,
+   "focus": [
+    35,
+    36
+   ],
+   "method": {
+    "signature": "workers: process.env.CI ? 1 : undefined",
+    "text": "workers.config.ts: one worker on CI, half the CPU cores on a laptop."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "ci",
+   "beat": "workers"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "ci",
+   "beat": "usage",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "ci",
+   "beat": "shards",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Workers and cost",
+   "points": [
+    "One worker on CI, half the cores locally",
+    "More workers: diminishing returns",
+    "Every shard pays the setup again",
+    "Wall time is the slowest job; machine time is the sum"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Measuring: the Speedboard and the perfetto reporter"
+  }
+ ]
+}

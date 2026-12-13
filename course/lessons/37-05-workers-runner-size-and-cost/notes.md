@@ -50,3 +50,12 @@ None.
 - Open: all timings are from a laptop. The outline wants real Actions durations (one runner at 1, 2, 4
   workers, then 4 shards) and the billed minutes; record them on recording day and add the rows to
   `timings.md`. Re-check GitHub's per-minute rates and how billing rounds job minutes on that day.
+
+## Real runs on GitHub (2026-12-13)
+
+`workers.yml` (copied to `.github/workflows/lesson-37-5-workers.yml`) runs the suite on three fresh `ubuntu-latest`
+runners at 1, 2 and 4 workers: https://github.com/propfuturesbot/playwright-course/actions/runs/49127018452 (success). Job times 58 s, 45 s, 35 s; the test step itself `10 passed
+(8.0s)`, `(7.0s)`, `(6.5s)`; the run's Usage page: 2m 18s run time in total. The four one-worker shards of 37.3
+(https://github.com/propfuturesbot/playwright-course/actions/runs/49127013539): job times 49 s, 40 s, 47 s, 34 s, test steps 2.2 s to 5.6 s, Usage 2m 50s in total. gh output in
+`ci-run.txt`; rows added to `timings.md`. (The first workers run, 49126756098, failed on the aria-sort test; see 37.2.)
+Recorded by `course/video/captures/37-05/` (run page, Usage page, the 37.3 run's Usage page).

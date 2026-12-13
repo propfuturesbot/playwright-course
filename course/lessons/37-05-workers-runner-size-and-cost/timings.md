@@ -16,5 +16,14 @@ The four shard rows were run one after another on the same laptop;
 on CI they run at the same time on four runners, so the wall time is the
 slowest shard and the machine time is the sum.
 
-To fill in on recording day from real Actions runs: the same four rows
-on `ubuntu-latest`, with each job's billed minutes.
+Real Actions runs on 2026-12-13, `ubuntu-latest`, one worker count per runner
+(run 49127018452) and the four shards of lecture 37.3 (run 49127013539).
+"Job" is the whole job, setup included; "Tests" is the test step's own summary.
+
+| Setup | Job time | Tests | Run time (Usage page) |
+|---|---|---|---|
+| 1 runner, `--workers=1` | 58 s | 8.0 s | |
+| 1 runner, `--workers=2` | 45 s | 7.0 s | |
+| 1 runner, `--workers=4` | 35 s | 6.5 s | |
+| (the three runners above together) | | | 2m 18s |
+| 4 shards, 1 worker each | 49 s / 40 s / 47 s / 34 s | 2.2 / 3.7 / 5.6 / 1.9 s | 2m 50s |

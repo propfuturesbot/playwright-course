@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The workflow from last time, with a second config. The shard jobs run blob config, and on CI that config uses the blob reporter instead of HTML. A blob is a zip of the raw results, made to be merged."
+  },
+  {
+   "id": "c02",
+   "text": "Each shard uploads its blob report as an artifact, named with its shard index, so the four names are unique. One thing we learned on the real run: the first version had a wildcard in this path. The upload kept the folders, the merge found no report files, and the job failed. Spelling the folder out fixed it."
+  },
+  {
+   "id": "c03",
+   "text": "Then the merge job. It needs the shard jobs and runs even if one failed. It downloads every blob report artifact into one folder, runs merge reports with the merge config, and uploads the one HTML report. The merge config adds the github reporter here, once, instead of in every shard."
+  },
+  {
+   "id": "c04",
+   "text": "The real run on GitHub: four shard jobs, then merge reports, all green."
+  },
+  {
+   "id": "c05",
+   "text": "And in the merge job's log: extracting report one to four, merging events, building the final report. The github reporter's notice is on the summary page: ten passed, one skipped. Below, the four blob artifacts and the HTML report."
+  },
+  {
+   "id": "c06",
+   "text": "The same merge on this machine. Four shards with the blob reporter, each zip copied into one folder, like the upload step. Then merge reports, and show report. One report, with tests from every shard: the customers table, the dashboard, orders and tasks."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Each shard writes a blob, not HTML. Every shard's artifact needs a unique name. The merge job downloads them all and runs merge reports. And the github reporter goes in the merge, once."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, what all these runners really cost. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

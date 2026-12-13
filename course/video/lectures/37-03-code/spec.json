@@ -1,0 +1,108 @@
+{
+ "lecture": "37-03",
+ "title": "Matrix sharding in GitHub Actions, and --pass-with-no-tests",
+ "file": "shards.yml",
+ "code_from": "course/lessons/37-03-matrix-sharding-in-github-actions-and-pass-with-no-tests/shards.yml",
+ "voice": "lectures/37-03-code/voice",
+ "narration": "lectures/37-03-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "37-03/"
+  ],
+  "cmd": "gh run view 49127013539"
+ },
+ "runs": {
+  "ci": {
+   "video": "lectures/37-03/run/run.mp4",
+   "terminal": "lectures/37-03/run/ci-terminal.txt",
+   "url": "github.com/propfuturesbot/playwright-course/actions/runs/49127013539"
+  },
+  "notests": {
+   "video": "lectures/37-03/run/run.mp4",
+   "terminal": "lectures/37-03/run/notests-terminal.txt",
+   "url": "playwright.dev/docs/test-cli"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 15,
+     "text": "fail-fast: false",
+     "note": "other shards keep running"
+    },
+    {
+     "line": 17,
+     "text": "shardIndex: [1, 2, 3, 4]",
+     "note": "four copies"
+    },
+    {
+     "line": 18,
+     "text": "shardTotal: [4]",
+     "note": "out of four"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 19,
+   "showLines": 36,
+   "marks": [
+    {
+     "line": 33,
+     "text": "Run shard ${{ matrix.shardIndex }}",
+     "note": "each job its number"
+    },
+    {
+     "line": 36,
+     "text": "--shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}",
+     "note": "shard from the matrix"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "ci",
+   "beat": "jobs",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "notests",
+   "beat": "notes"
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Matrix sharding",
+   "points": [
+    "One job definition, four jobs from the matrix",
+    "Fail fast false: see every red shard",
+    "Shard flag built from the matrix values",
+    "No tests found fails a sharded run, unless pass with no tests"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "The blob reporter and merge-reports"
+  }
+ ]
+}

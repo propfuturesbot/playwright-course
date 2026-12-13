@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The config has two reporters: list for the terminal and html. The HTML report has a Speedboard tab that sorts tests by duration. There's no perfetto here. We add it from the command line."
+  },
+  {
+   "id": "c02",
+   "text": "Let's run it with add reporter perfetto. Add reporter puts perfetto on top of the configured reporters. Plain reporter would replace them. The environment variable keeps the perfetto file in the lesson's test results folder. Ten passed, one skipped. Then show report."
+  },
+  {
+   "id": "c03",
+   "text": "Click the stopwatch: the Speedboard. Slowest first. The sales report test is on top by far. It waits about three seconds for the report on purpose. Everything else is much shorter."
+  },
+  {
+   "id": "c04",
+   "text": "Now the perfetto file, opened in the Perfetto UI. One lane per worker, each test a slice with its hooks and fixtures nested inside. Scroll down and there's the long lane: the sales report test, almost all of it one expect waiting for the table."
+  },
+  {
+   "id": "c05",
+   "text": "So, remember. The Speedboard sorts tests by duration. Perfetto shows one lane per worker. Add reporter adds, reporter replaces. And the slowest test sets the floor for any split."
+  },
+  {
+   "id": "c06",
+   "text": "Next up, giving the team a link to the report. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

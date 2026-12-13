@@ -98,3 +98,13 @@ None. (The empty shard 2 in file mode is the surprise of the lecture, and it is 
 - Resolved: `fully-parallel.config.ts` spreads the file config (`...byFile`) instead of passing two configs to
   `defineConfig`, because merging configs is not described in the research file.
 - Open: the browser shot of the customers table and the docs page "balancing shards" part (recording).
+
+## Real CI finding (2026-12-13)
+
+The first GitHub runs of 37.3 to 37.5 failed `sorting by name sets aria-sort`: Received "descending". The
+customers table starts sorted by Name ascending, so one click on the header sorts descending; locally the old
+`/ascending/` assertion passed only because it could match the state before the click re-rendered. The test now
+expects `'descending'` (same line, so the `--list` output above is unchanged).
+
+Recorded for the walk by `course/video/captures/37-02/capture.spec.ts`: the docs' Balancing Shards part, the signed-in
+customers table, and the real `--list` output of both configs.

@@ -59,3 +59,10 @@ None.
   Perfetto UI (ui.perfetto.dev), at recording.
 - Open: the outline's "long fixture setup repeated in every worker" is not in this suite (it has no worker
   fixture); show the dashboard test instead, or point at a lecture whose suite has one.
+
+## Recording (2026-12-13)
+
+`course/video/captures/37-06/capture.spec.ts` runs the command above from the lesson folder, opens the report's
+Speedboard (the stopwatch button, title "Speedboard") with the sales report test on top, then loads the real
+`perfetto.json` into https://ui.perfetto.dev (Open trace file) and scrolls to the lane with the long sales-report slice.
+The number of lanes depends on the machine's cores.

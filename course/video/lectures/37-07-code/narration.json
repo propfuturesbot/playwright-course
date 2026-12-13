@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Same shards as before, so let's start at the merge job. It merges the blobs with the pages merge config, moves the report into a short folder called site, then GitHub's own Pages actions: configure pages, and upload pages artifact with that folder. This part is GitHub's recipe, not Playwright's."
+  },
+  {
+   "id": "c02",
+   "text": "Then a deploy job. It needs extra permissions: pages write to publish, and id token write. It runs in the github pages environment, and the environment's URL is the page URL the deploy step outputs. That's the link the team gets."
+  },
+  {
+   "id": "c03",
+   "text": "Here's the real run. The four shards passed. Merge reports and deploy are red."
+  },
+  {
+   "id": "c04",
+   "text": "The reason is in the annotations: Get Pages site failed. Please verify that the repository has Pages enabled and configured to build using GitHub Actions. On this repository Pages isn't switched on yet, so configure pages stops, and deploy finds no github pages artifact to publish."
+  },
+  {
+   "id": "c05",
+   "text": "GitHub's docs say the same. Pages is available for public repositories on the free plan. And to use custom workflows, you must first enable them for your repository, in its Pages settings, with GitHub Actions as the source. A one-time switch. And remember: on a public repository, the published report is public too."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Merge, then upload the report folder as a Pages artifact. The deploy job needs pages write and id token write. Set the repository's Pages source to GitHub Actions first. And a public report is public, so watch for secrets."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the interview corner on sharding and parallel runs. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

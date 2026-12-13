@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The nightly workflow. One job, playwright tests, with a strategy block. The matrix has shard index one to four and shard total four, so GitHub makes four copies of this job. Fail fast false keeps the other shards running when one goes red, so you see every failure in one run."
+  },
+  {
+   "id": "c02",
+   "text": "The steps are the same as our normal workflow: check out, set up Node, install, build Orderly, install Chromium. The last step passes the shard flag, built from the two matrix values. The config is the section's suite with fully parallel on and one worker on CI."
+  },
+  {
+   "id": "c03",
+   "text": "We copied this file into the workflows folder with a manual trigger and ran it on GitHub. Here's the real run. One matrix, four jobs completed, all green."
+  },
+  {
+   "id": "c04",
+   "text": "Four jobs side by side, one per shard, each between thirty-four and forty-nine seconds. Open shard three: the same steps, and its own Run shard three step. In the log, each shard ran its own slice of the suite, two or three tests, in a few seconds."
+  },
+  {
+   "id": "c05",
+   "text": "Now the change from version one sixty-five. A sharded run whose filter matches no test at all. We grep for a release blocker tag that nobody has. The run fails with No tests found and exit code one. Add pass with no tests, and the same run exits with code zero."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. One job definition becomes four jobs from the matrix. Fail fast false lets you see every red shard. The shard flag is built from the matrix values. And a sharded run with no matching tests fails, unless you pass pass with no tests."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, turning four shard results into one report. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
