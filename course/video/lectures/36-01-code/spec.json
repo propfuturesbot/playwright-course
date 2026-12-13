@@ -78,27 +78,27 @@
   {
    "kind": "type",
    "typeFrom": 28,
-   "showLines": 58,
+   "showLines": 54,
    "marks": [
     {
-     "line": 34,
-     "text": "['remote', 'get-url', 'origin']",
-     "note": "which repo, at run time"
+     "line": 40,
+     "text": "'actions-runs.json'",
+     "note": "saved with gh api"
     },
     {
      "line": 42,
-     "text": "ci.yml/runs?status=completed",
-     "note": "real finished runs"
+     "text": "saved.fetched",
+     "note": "the date it was saved"
     },
     {
-     "line": 51,
-     "text": "job.runner_name",
+     "line": 47,
+     "text": "run.runner_name",
      "note": "which machine ran it"
     },
     {
-     "line": 57,
+     "line": 53,
      "text": "not.toBe(runners[1])",
-     "note": "a different one each time"
+     "note": "a fresh runner each time"
     }
    ],
    "cps": 30,

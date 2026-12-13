@@ -14,7 +14,7 @@
   },
   {
    "id": "c04",
-   "text": "The second test looks at real runs. It needs the internet, so it's tagged external. It reads the repository's owner and name from the git remote at run time, so no account name is written in the code. Then it asks GitHub's public API for the latest completed runs of ci dot yml, and for each of the last two, the job's runner name, its label and its first step. It expects the label ubuntu-latest, and two different runners."
+   "text": "The second test looks at real runs of that workflow. GitHub's API answered with the last two completed runs of ci dot yml, and we saved that answer with gh api, its date included, so the recording needs no network. For each run, the test prints its runner name, its label and its first step. It expects the label ubuntu-latest, and two different runners."
   },
   {
    "id": "c05",
@@ -22,7 +22,7 @@
   },
   {
    "id": "c06",
-   "text": "Both pass. The first test printed the recipe: checkout, setup-node, install dependencies, install and build Orderly, test its API, install Chromium, the checks, the Playwright tests, and the report upload. The second printed two real runs. Both ran on ubuntu-latest, each on a different GitHub Actions runner, and each job started with Set up job. A fresh machine every time."
+   "text": "Both pass. The first test printed the recipe: checkout, setup-node, install dependencies, install and build Orderly, test its API, install Chromium, the checks, the Playwright tests, and the report upload. The second printed the date of the saved answer and two real runs. Both ran on ubuntu-latest, each on a different GitHub Actions runner, and each job started with Set up job. A fresh machine every time."
   },
   {
    "id": "c07",

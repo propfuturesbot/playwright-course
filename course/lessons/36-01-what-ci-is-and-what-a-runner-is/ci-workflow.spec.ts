@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { execFileSync } from 'node:child_process';
+import path from 'node:path';
 import fs from 'node:fs';
 import { parse } from 'yaml';
 
@@ -27,32 +27,28 @@ test('the job asks for a fresh ubuntu-latest runner', () => {
   steps.forEach((s) => console.log(`- ${s.name ?? s.uses}`));
 });
 
-test('each real run got its own runner @external', async ({
-  request,
-}) => {
-  // owner/name from this clone's remote: no name in the code.
-  const repo = execFileSync('git', ['remote', 'get-url', 'origin'])
-    .toString()
-    .trim()
-    .replace(/^.*github\.com[:/]/, '')
-    .replace(/\.git$/, '');
-  const api = `https://api.github.com/repos/${repo}`;
-  const { workflow_runs: runs } = await (
-    await request.get(
-      `${api}/actions/workflows/ci.yml/runs?status=completed`,
-    )
-  ).json();
+type Run = {
+  id: number;
+  labels: string[];
+  runner_name: string;
+  first_step: string;
+};
+
+test('each real run got its own runner', () => {
+  // GitHub's real answer for the last two completed ci.yml runs,
+  // saved with gh api on the date inside it (see notes.md).
+  const file = path.join(__dirname, 'actions-runs.json');
+  const saved = JSON.parse(fs.readFileSync(file, 'utf8'));
+  console.log(`saved from GitHub's API on ${saved.fetched}`);
 
   const runners: string[] = [];
-  for (const run of runs.slice(0, 2)) {
-    const { jobs } = await (await request.get(run.jobs_url)).json();
-    const job = jobs[0];
+  for (const run of saved.runs as Run[]) {
     console.log(
-      `run ${run.id}: ${job.labels}, ${job.runner_name}, ` +
-        `first step "${job.steps[0].name}"`,
+      `run ${run.id}: ${run.labels}, ${run.runner_name}, ` +
+        `first step "${run.first_step}"`,
     );
-    expect(job.labels).toEqual(['ubuntu-latest']);
-    runners.push(job.runner_name);
+    expect(run.labels).toEqual(['ubuntu-latest']);
+    runners.push(run.runner_name);
   }
   expect(runners[0]).not.toBe(runners[1]);
 });
