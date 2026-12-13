@@ -1,0 +1,11 @@
+Running 4 tests using 1 worker
+  ✘  1 [buggy] › night-run.spec.ts:6:1 › an order total counts every unit (122ms)
+  ✘  2 [buggy] › night-run.spec.ts:19:1 › a viewer cannot delete a customer (114ms)
+  ✓  3 [buggy] › night-run.spec.ts:33:1 › the orders page lists orders (454ms)
+  ✘  4 [buggy] › night-run.spec.ts:44:1 › saving a customer confirms it (5.5s)
+    Expected: 1350
+    Received: 450
+    Expected: 403
+    Received: 200
+  3 failed
+  1 passed (8.6s)

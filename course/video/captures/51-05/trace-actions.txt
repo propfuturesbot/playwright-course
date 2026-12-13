@@ -1,0 +1,31 @@
+npx playwright trace actions
+     # Time       Action                                                  Duration
+  ──── ─────────  ─────────────────────────────────────────────────────── ────────
+    1. 0:00.000  Before Hooks                                                45ms
+    2. 0:00.001    Fixture "context"                                          5ms
+    3. 0:00.001      Create context                                           2ms
+    4. 0:00.006    Fixture "page"                                            36ms
+    5. 0:00.007      Create page                                             35ms
+    6. 0:00.042    Fixture "request"                                          3ms
+    7. 0:00.042      Create request context                                   1ms
+    8. 0:00.046  POST                                                        63ms
+                 /api/test/workspaces
+    9. 0:00.111  POST                                                        49ms
+                 /api/auth/login
+   10. 0:00.160  Navigate                                                    93ms
+                 /customers/new
+   11. 0:00.255  Fill "Rui Tanaka"                                           51ms
+                 getByLabel('Name')
+   12. 0:00.307  Fill "rui.tanaka@example.test"                              14ms
+                 getByLabel('Email')
+   13. 0:00.321  Click                                                       53ms
+                 getByRole('button', { name: 'Save' })
+   14. 0:00.374  Expect "toContainText"                                      5.0s  ✗
+                 getByRole('status', { name: 'Notifications' })
+   15. 0:05.386  After Hooks                                                118ms
+   16. 0:05.386    Fixture "request"                                         28ms
+   17. 0:05.414    Fixture "page"                                             0ms
+   18. 0:05.414    Fixture "context"                                         84ms
+   19. 0:05.488      Close context                                           10ms
+   20. 0:05.503  Attach "error-context"                                       0ms
+   21. 0:05.504  Worker Cleanup                                             108ms

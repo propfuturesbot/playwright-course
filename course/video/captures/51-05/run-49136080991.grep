@@ -1,0 +1,1 @@
+^Running [0-9]|^  [✓✘-] +[0-9]|^    (Expected|Received):|^  [0-9]+ (failed|passed|skipped)|passed \(

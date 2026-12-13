@@ -1,0 +1,114 @@
+{
+ "lecture": "53-02",
+ "title": "Build: your suite against the buggy build",
+ "file": "order-total.spec.ts",
+ "code_from": "course/lessons/53-02-build-your-suite-against-the-buggy-build/order-total.spec.ts",
+ "voice": "lectures/53-02-code/voice",
+ "narration": "lectures/53-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/53-02/run/run.mp4",
+   "terminal": "lectures/53-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "record": {
+  "config": "course/lessons/53-02-build-your-suite-against-the-buggy-build/capstone.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/53-02-build-your-suite-against-the-buggy-build/capstone.config.ts",
+  "expect_fail": true
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 6,
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    5,
+    6
+   ],
+   "method": {
+    "signature": "    {\n      name: 'buggy',\n      use: {\n        ...devices['Desktop Chrome'],\n        extraHTTPHeaders: { 'x-orderly-build': 'buggy' },\n      },\n    },\n  ],",
+    "text": "capstone.config.ts: the buggy project; the normal one has no header."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 6,
+   "showLines": 26,
+   "cps": 40,
+   "marks": [
+    {
+     "line": 11,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    },
+    {
+     "line": 23,
+     "text": "fill('3')",
+     "note": "three units"
+    },
+    {
+     "line": 25,
+     "text": "toHaveText('$13.50')",
+     "note": "the form's total"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 26,
+   "showLines": 51,
+   "cps": 40,
+   "marks": [
+    {
+     "line": 29,
+     "text": "name: 'Place order?'",
+     "note": "confirm the dialog"
+    },
+    {
+     "line": 36,
+     "text": "await expect(total).toHaveText('$13.50');",
+     "note": "the saved total"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "One suite, two builds",
+   "points": [
+    "A project per build, only config differs",
+    "extraHTTPHeaders selects the buggy build",
+    "Test what the customer pays",
+    "Dig before you file: app or test?"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "CI and the defect report"
+  }
+ ]
+}

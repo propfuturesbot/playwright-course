@@ -1,0 +1,103 @@
+{
+ "lecture": "51-07",
+ "title": "Cost and speed, measured on real sessions",
+ "file": "figures.spec.ts",
+ "code_from": "course/lessons/51-07-cost-and-speed-measured-on-real-sessions/figures.spec.ts",
+ "voice": "lectures/51-07-code/voice",
+ "narration": "lectures/51-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/51-07/run/run.mp4",
+   "terminal": "lectures/51-07/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 6,
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 6,
+   "focus": [
+    5,
+    6
+   ],
+   "method": {
+    "signature": "| Session | Way | Turns | Seconds | Tokens in | Tokens out | USD |\n|---|---|---|---|---|---|---|\n| s1-triage | files and trace text | 22 | 47.6 | 543551 | 5492 | 0.199 |\n| s2-mcp | Playwright MCP | 7 | 12.9 | 219463 | 581 | 0.089 |\n| s3-cli | playwright-cli | 6 | 11.2 | 195398 | 673 | 0.081 |\n| s4-cli | playwright-cli | 7 | 19.4 | 239707 | 768 | 0.091 |",
+    "text": "FIGURES.md: the table, from sessions/*.json."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 6,
+   "showLines": 31,
+   "cps": 60,
+   "marks": [
+    {
+     "line": 20,
+     "text": "readFileSync(here('FIGURES.md')",
+     "note": "the table"
+    },
+    {
+     "line": 29,
+     "text": "expect(fs.existsSync(log))",
+     "note": "a log for every row"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 31,
+   "showLines": 47,
+   "cps": 60,
+   "marks": [
+    {
+     "line": 39,
+     "text": "s.cache_read_input_tokens",
+     "note": "tokens in, all kinds"
+    },
+    {
+     "line": 44,
+     "text": "toBeCloseTo(s.total_cost_usd, 3)",
+     "note": "the cost"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Measured, not guessed",
+   "points": [
+    "Log every session before quoting it",
+    "Turns, seconds, tokens, cost from the JSON",
+    "A test keeps the table honest",
+    "One task is not a benchmark"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Interview corner: AI under guardrails"
+  }
+ ]
+}

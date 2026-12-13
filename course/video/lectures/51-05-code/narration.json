@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A red run landed overnight: the suite against Orderly's buggy build, in GitHub Actions. Its log: three failed, one passed. The report and a trace of every test were uploaded as an artifact, and we downloaded them."
+  },
+  {
+   "id": "c02",
+   "text": "The agent can't open the trace viewer, so it reads the traces as text. Trace open, then actions: the save click, then the expect on the notifications region, failed after five seconds. And trace errors: the call log shows the toast said Customer saved twelve times while the test waited for Customer created."
+  },
+  {
+   "id": "c03",
+   "text": "Then one prompt to Claude Code, in a copy of the repo with our handbook and the triage failure skill. Read the errors and the traces, classify each failure as app bug, test bug, flaky or environment, with confidence and evidence, and one next step. Don't edit tests, and write one note. This is the note it wrote, unchanged."
+  },
+  {
+   "id": "c04",
+   "text": "First, a summary table. The order total and the viewer delete: app bugs, high confidence. Saving a customer: a test bug. And the orders page didn't fail at all."
+  },
+  {
+   "id": "c05",
+   "text": "Each failure gets its evidence. The total came back four fifty for three units, so the API ignores the quantity. The viewer's delete answered two hundred, where it should be four oh three: broken access control. And because it couldn't re-run anything here, it names the command that would prove it isn't flaky: repeat each, five times."
+  },
+  {
+   "id": "c06",
+   "text": "For the stale test: the toast held Customer saved in twelve polls, the save answered two oh one, so the app is fine and the wording in the test is old. Not a timeout problem, so don't raise the timeout. And the next step is left to a person: decide which text is right. A triage nurse sorts and writes a note; the doctor still decides."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Evidence first: the error, the trace, the requests. Then a class, with confidence. Repeat each proves flaky or not. And the agent's note is a draft for a person, not a verdict."
+  },
+  {
+   "id": "c08",
+   "text": "Next, where a human must decide. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

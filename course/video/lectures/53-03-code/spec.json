@@ -1,0 +1,106 @@
+{
+ "lecture": "53-03",
+ "title": "CI and the defect report",
+ "file": "defect-report.md",
+ "code_from": "course/lessons/53-03-ci-and-the-defect-report/defect-report.md",
+ "voice": "lectures/53-03-code/voice",
+ "narration": "lectures/53-03-code/narration.json",
+ "shots": [],
+ "language": "markdown",
+ "runs": {
+  "ci": {
+   "video": "lectures/53-03/run/run.mp4",
+   "terminal": "lectures/53-03/run/ci-terminal.txt",
+   "cmd": "gh run view 49136083947 --log",
+   "url": "github.com/propfuturesbot/playwright-course/actions"
+  }
+ },
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "53-03/"
+  ],
+  "cmd": "gh run view 49136083947 --log"
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "method",
+   "showLines": 0,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "  suite:\n    runs-on: ubuntu-latest\n    strategy:\n      fail-fast: false\n      matrix:\n        build: [normal, buggy]\n    continue-on-error: ${{ matrix.build == 'buggy' }}",
+    "text": "capstone-ci.yml: one job per build; the buggy job may fail."
+   }
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run"
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "ci",
+   "beat": "job"
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 9,
+   "cps": 50,
+   "marks": [
+    {
+     "line": 1,
+     "text": "run 49136083947",
+     "note": "the real run"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 9,
+   "showLines": 25,
+   "cps": 60,
+   "marks": [
+    {
+     "line": 9,
+     "text": "blocker",
+     "note": "how serious"
+    },
+    {
+     "line": 14,
+     "text": "**Steps:**",
+     "note": "anyone can follow"
+    },
+    {
+     "line": 20,
+     "text": "Total $4.50",
+     "note": "what happens"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "CI and the report",
+   "points": [
+    "One job per build, the buggy one may fail",
+    "Upload the report and traces from both",
+    "Steps, expected, actual, evidence",
+    "Link the run that found it"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Presenting it on your CV and GitHub"
+  }
+ ]
+}

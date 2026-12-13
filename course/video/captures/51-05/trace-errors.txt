@@ -1,0 +1,21 @@
+npx playwright trace errors
+
+  ✗ Error
+    at night-run.spec.ts:55:5
+
+    Error: expect(locator).toContainText(expected) failed
+    
+    Locator: getByRole('status', { name: 'Notifications' })
+    Expected substring: "Customer created"
+    Received string:    ""
+    Timeout: 5000ms
+    
+    Call log:
+      - Expect "toContainText" getByRole('status', { name: 'Notifications' }) with timeout 5000ms
+      - waiting for getByRole('status', { name: 'Notifications' })
+        12 × locator resolved to <div role="status" aria-live="polite" class="toast-region" aria-label="Notifications">…</div>
+           - unexpected value "Customer saved"
+        2 × locator resolved to <div role="status" aria-live="polite" class="toast-region" aria-label="Notifications"></div>
+          - unexpected value ""
+    
+

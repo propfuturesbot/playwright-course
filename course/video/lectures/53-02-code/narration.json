@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly shipped a buggy release, and nobody hands over the defect list. The suite must not change to target it; that's what projects are for. And this is one new test from the plan: orders are high risk, and the total is what the customer pays."
+  },
+  {
+   "id": "c02",
+   "text": "The config has two projects. Normal, and buggy, which only adds one extra HTTP header: x orderly build, buggy. It goes with every page request and with the request fixture, so the whole test runs on the buggy build."
+  },
+  {
+   "id": "c03",
+   "text": "The test signs in on a fresh workspace and opens a new order. Customer Avery Abbot, product Notebook A5 at four fifty, quantity three. The form's own total must say thirteen fifty."
+  },
+  {
+   "id": "c04",
+   "text": "Place the order, confirm the dialog, and the order page must keep the same total, thirteen fifty. The second test saves a new customer, to show that most of the app still works."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Normal: both pass. Buggy: the customer test passes, and the order total fails. Expected thirteen fifty, received four fifty, the price of one unit. A metal detector beep isn't treasure until you dig: the call log saw four fifty on all fourteen polls, so it isn't timing, and the form itself showed thirteen fifty. The saved order is wrong. That's a real defect, not a test mistake."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. One project per build, and only the config differs. An extra HTTP header selects the buggy build. Test what the customer pays. And dig before you file: is it the app, or the test?"
+  },
+  {
+   "id": "c08",
+   "text": "Next, cI and the defect report. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

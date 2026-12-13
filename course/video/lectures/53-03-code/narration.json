@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A suite that only runs on your laptop proves little. This workflow runs the capstone suite in GitHub Actions, once per build, as a matrix: normal and buggy. The buggy job is expected to find defects, so continue on error keeps the run green while that job shows red. Both jobs upload their HTML report and traces."
+  },
+  {
+   "id": "c02",
+   "text": "Here's the real run: green overall. Suite normal passed, suite buggy is red."
+  },
+  {
+   "id": "c03",
+   "text": "The buggy job's log: the order total failed, expected thirteen fifty, received four fifty. The customer test passed."
+  },
+  {
+   "id": "c04",
+   "text": "And a screenshot of a red terminal is the useless version of a report. This is the report a developer can act on, written from that run. One defect found."
+  },
+  {
+   "id": "c05",
+   "text": "Severity: blocker, because customers would be charged the wrong amount. Where, and which test found it, with the run link. Steps a person can follow, the expected total, the actual one, four fifty, and the evidence: the artifact with the report and the trace. A home inspector's report: room by room, with a photo. And a small test in this folder checks the report itself: every defect has every field, numbered steps and a run link."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. One job per build, and the buggy one may fail without failing the run. Upload the report and traces from both. Every defect gets steps, expected, actual and evidence. And link the run that found it."
+  },
+  {
+   "id": "c07",
+   "text": "Next, presenting it on your CV and GitHub. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

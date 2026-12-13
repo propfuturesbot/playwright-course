@@ -29,7 +29,7 @@ Real results on 2026-12-13:
 
 - Run 49135887661 failed as planned but uploaded nothing: the report and traces were written next to the repository
   root, not the lesson folder. Fixed with `outputDir` and the html reporter's `outputFolder` in `triage.config.ts`.
-- Run 49136080991 (failure, by design): `3 failed`, `1 passed (8.4s)`. Artifact `night-run`, 1.6 MB.
+- Run 49136080991 (failure, by design): `3 failed`, `1 passed (8.6s)`. Artifact `night-run`, 1.6 MB.
 - The agent session (Claude Code 2.1.332, `claude -p`, model `claude-sonnet-5-5`, in a scratch clone with the
   course handbook from 50.2 and the `triage-failure` skill from 50.5; tools: read, write, `npx playwright trace`;
   session `009b89e2-0c7c-41ba-800e-0362a470843b`, 22 turns, 47.6 s, 0.199 USD) wrote `triage-note.md`, copied

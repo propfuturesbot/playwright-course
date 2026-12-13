@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Management asks what the AI teammates cost. A taxi meter: you only drive sensibly once you can see it running. Our rule: no figure before its session is logged. We ran four short sessions with Claude Code, each with print mode and JSON output, which ends with the turns, the time, the tokens and the cost."
+  },
+  {
+   "id": "c02",
+   "text": "Here's the table. The triage of the night run: twenty-two turns, forty-eight seconds, about twenty cents. Then one short task done twice: sign in as the viewer and read the dashboard. Through Playwright MCP: seven turns, nine cents. Through playwright CLI: the first try found Orderly down and stopped, eight cents spent for nothing. Again with Orderly up: seven turns, nine cents. On this one task, the two cost about the same, and most input tokens were cache reads. One task isn't a benchmark."
+  },
+  {
+   "id": "c03",
+   "text": "This test keeps the table honest. It reads every row that starts with a session id, and the first test checks that each one has its log file in the sessions folder."
+  },
+  {
+   "id": "c04",
+   "text": "The second compares every figure with its log: turns, seconds, tokens in, which adds input, cache creation and cache reads, tokens out, and the cost. Change a number by hand, and it fails. The habits that keep the meter low: read text, not pictures; name the nearest test; one feature per session; let scripts do the checking; and don't have the agent look at passing runs."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Both pass. Every figure in the table matches the session that produced it."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Log the session before you quote a number. Take turns, time, tokens and cost from the JSON it prints. Let a test keep the table honest. And one task isn't a benchmark."
+  },
+  {
+   "id": "c08",
+   "text": "Next, interview corner: AI under guardrails. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

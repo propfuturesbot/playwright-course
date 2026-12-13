@@ -1,0 +1,136 @@
+{
+ "lecture": "51-05",
+ "title": "Agent-run triage of a red CI run, from traces",
+ "file": "triage-note.md",
+ "code_from": "course/lessons/51-05-agent-run-triage-of-a-red-ci-run-from-traces/triage-note.md",
+ "voice": "lectures/51-05-code/voice",
+ "narration": "lectures/51-05-code/narration.json",
+ "shots": [],
+ "language": "markdown",
+ "runs": {
+  "ci": {
+   "video": "lectures/51-05/run/run.mp4",
+   "terminal": "lectures/51-05/run/ci-terminal.txt",
+   "cmd": "gh run view 49136080991 --log",
+   "url": "github.com/propfuturesbot/playwright-course/actions"
+  },
+  "trace": {
+   "video": "lectures/51-05/run/run.mp4",
+   "terminal": "lectures/51-05/run/trace-terminal.txt",
+   "cmd": "npx playwright trace open",
+   "url": "github.com/propfuturesbot/playwright-course/actions"
+  }
+ },
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "51-05/"
+  ],
+  "cmd": "gh run view 49136080991 --log"
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run"
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "trace",
+   "beat": "job"
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 0,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "// Stale on purpose (TRIAGE_DEMO=1 in the night run only): written\n// when the toast still said \"Customer created\".\ntest('saving a customer confirms it', async ({ page, request }) => {\n  test.skip(!process.env.TRIAGE_DEMO, 'the stale test of the demo');",
+    "text": "night-run.spec.ts: the stale test runs only in the night run (TRIAGE_DEMO=1)."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 19,
+   "cps": 60,
+   "marks": [
+    {
+     "line": 11,
+     "text": "app bug | high",
+     "note": "a real defect"
+    },
+    {
+     "line": 13,
+     "text": "test bug | high",
+     "note": "the stale test"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 19,
+   "showLines": 50,
+   "cps": 90,
+   "marks": [
+    {
+     "line": 23,
+     "text": "received 450",
+     "note": "one unit, not three"
+    },
+    {
+     "line": 41,
+     "text": "answered 200",
+     "note": "should be 403"
+    },
+    {
+     "line": 49,
+     "text": "--repeat-each=5",
+     "note": "how to prove it"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "type",
+   "typeFrom": 50,
+   "showLines": 93,
+   "cps": 90,
+   "marks": [
+    {
+     "line": 54,
+     "text": "\"Customer saved\" in 12 polls",
+     "note": "the evidence"
+    },
+    {
+     "line": 63,
+     "text": "Do not raise",
+     "note": "not a timeout"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Agent triage",
+   "points": [
+    "Evidence first: error, trace, requests",
+    "Classify: app, test, flaky, environment",
+    "--repeat-each proves flaky or not",
+    "The note is a draft for a person"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Where a human must decide"
+  }
+ ]
+}
