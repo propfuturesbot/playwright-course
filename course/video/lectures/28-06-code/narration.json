@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The mobile team's tests and ours share Orderly, so every test builds fresh data and cleans up after itself. First, the builder. Build customer fills a valid customer with Faker: a name, an email on the example dot test domain so it never reaches a real inbox, a phone, a company, a country, and the standard tier. Overrides replace only the fields a test cares about. It's a cookie cutter: same shape every time, and you choose the topping."
+  },
+  {
+   "id": "c02",
+   "text": "Then two fixtures. Workspace is worker scoped: each worker creates its own fresh Orderly workspace, and when the worker is done, deletes it. That's the broad clean-up. Orderly's test reset endpoint is the other broad option: it puts a workspace back to its seed."
+  },
+  {
+   "id": "c03",
+   "text": "New customer is per test. It builds a customer, posts it to the customers API, and remembers the id. After use, it deletes exactly the customers this test created. That's the narrow clean-up."
+  },
+  {
+   "id": "c04",
+   "text": "Now the tests. The first creates a built customer, signs in, searches the customers table for the name, and the row is there. The second overrides one field, tier gold. Only that changes: the email still comes from the builder."
+  },
+  {
+   "id": "c05",
+   "text": "The third seeds Faker with twenty twenty-six, builds a customer, seeds again, builds again, and the two are equal. That's how you get repeatable values. The last test checks that the workspace still has sixty customers, the seeded count, because whatever ran before it cleaned up."
+  },
+  {
+   "id": "c06",
+   "text": "And the config runs everything fully parallel, on four workers, so shared data would collide here if anything did."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "Four tests on four workers, all passing. No collisions, and the seed count is still sixty."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. A builder gives you valid data, with overrides for what matters. Seed Faker when you need the same values. Delete what each test created. And one workspace per worker keeps parallel workers apart."
+  },
+  {
+   "id": "c10",
+   "text": "Next, GraphQL requests. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

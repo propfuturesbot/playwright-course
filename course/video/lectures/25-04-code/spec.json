@@ -1,0 +1,140 @@
+{
+ "lecture": "25-04",
+ "title": "Component testing with the stories model",
+ "file": "combobox.spec.ts",
+ "code_from": "course/lessons/25-04-component-testing-with-the-stories-model/combobox.spec.ts",
+ "voice": "lectures/25-04-code/voice",
+ "narration": "lectures/25-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/25-04/run/run.mp4",
+   "terminal": "lectures/25-04/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/25-04-component-testing-with-the-stories-model/components.config.ts --project=components"
+  }
+ },
+ "record": {
+  "config": "course/lessons/25-04-component-testing-with-the-stories-model/components.config.ts",
+  "args": [
+   "--project=components"
+  ],
+  "cmd": "npx playwright test -c course/lessons/25-04-component-testing-with-the-stories-model/components.config.ts --project=components",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "method",
+   "showLines": 2,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "Combobox.story.tsx: export const Countries = ({ error }: { error?: string }) => { const [value, setValue] = useState(''); ... }",
+    "text": "The story: the country combobox alone, its state, and a hidden input with the chosen code."
+   }
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 2,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "playwright/gallery/main.tsx: window.mount = async ({ story, props }) => { ... root.render(<Story {...props} />) }",
+    "text": "The gallery page finds every story file and renders the one the test asks for."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 2,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "components.config.ts: { name: 'components', use: { baseURL: gallery, serviceWorkers: 'block', reuseContext: true } }",
+    "text": "A components project whose baseURL is the gallery, served by Orderly's own dev server."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 18,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 5,
+     "text": "mount('Combobox/Countries')",
+     "note": "mount a story by id"
+    },
+    {
+     "line": 10,
+     "text": "fill('ger')",
+     "note": "type to filter"
+    },
+    {
+     "line": 17,
+     "text": "toHaveValue('DE')",
+     "note": "the recorded value"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 18,
+   "showLines": 54,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 31,
+     "text": "press('Enter')",
+     "note": "keyboard only"
+    },
+    {
+     "line": 48,
+     "text": "component.update(",
+     "note": "new props"
+    },
+    {
+     "line": 52,
+     "text": "toHaveValue('France')",
+     "note": "state survives"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "The stories model",
+   "points": [
+    "A story is one scenario of one component",
+    "The gallery page renders stories by id",
+    "mount opens the gallery and renders a story",
+    "update changes props and keeps state"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Library mode: Playwright without the test runner"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "lecture": "28-04",
+ "title": "Schema validation with Zod or ajv",
+ "file": "customer-contract.spec.ts",
+ "code_from": "course/lessons/28-04-schema-validation-with-zod-or-ajv/customer-contract.spec.ts",
+ "voice": "lectures/28-04-code/voice",
+ "narration": "lectures/28-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/28-04/run/run.mp4",
+   "terminal": "lectures/28-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "method",
+   "showLines": 4,
+   "focus": [
+    3,
+    3
+   ],
+   "method": {
+    "signature": "customer-schema.ts: export const Customer = z.object({ id: z.string(), email: z.email(), status: z.enum([...]), createdAt: z.iso.datetime(), version: z.int(), ... })",
+    "text": "Orderly's Customer, written by hand from the OpenAPI document; every field required."
+   }
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 21,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 9,
+     "text": "toMatchSchema",
+     "note": "our own matcher"
+    },
+    {
+     "line": 10,
+     "text": "safeParse",
+     "note": "check, don't throw"
+    },
+    {
+     "line": 17,
+     "text": "z.prettifyError",
+     "note": "names the wrong field"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 21,
+   "showLines": 46,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 30,
+     "text": "const body: unknown",
+     "note": "unknown until checked"
+    },
+    {
+     "line": 31,
+     "text": "toMatchSchema(Customer)",
+     "note": "the whole body"
+    },
+    {
+     "line": 44,
+     "text": "toMatchSchema(CustomerList)",
+     "note": "a page of customers"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 46,
+   "showLines": 61,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 56,
+     "text": "emailAddress: email",
+     "note": "a renamed field"
+    },
+    {
+     "line": 60,
+     "text": "toEqual(['email'])",
+     "note": "the path"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "edit": [
+    "  const result = Customer.safeParse(renamed);\n",
+    "  expect(renamed).toMatchSchema(Customer);\n  const result = Customer.safeParse(renamed);\n"
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "edit",
+   "edit": [
+    "  expect(renamed).toMatchSchema(Customer);\n  const result = Customer.safeParse(renamed);\n",
+    "  const result = Customer.safeParse(renamed);\n"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Schema validation",
+   "points": [
+    "A schema checks every field in one assertion",
+    "TypeScript types are gone at run time",
+    "A custom matcher keeps tests short",
+    "The error names the path of the wrong field"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Pagination, sorting and filtering"
+  }
+ ]
+}

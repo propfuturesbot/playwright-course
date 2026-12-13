@@ -1,0 +1,113 @@
+{
+ "lecture": "24-02",
+ "title": "Your first scan with @axe-core/playwright",
+ "file": "axe-scan.spec.ts",
+ "code_from": "course/lessons/24-02-your-first-scan-with-axe-core-playwright/axe-scan.spec.ts",
+ "voice": "lectures/24-02-code/voice",
+ "narration": "lectures/24-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/24-02/run/run.mp4",
+   "terminal": "lectures/24-02/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/24-02-your-first-scan-with-axe-core-playwright/axe.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/24-02-your-first-scan-with-axe-core-playwright/axe.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/24-02-your-first-scan-with-axe-core-playwright/axe.config.ts",
+  "expect_fail": true
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 21,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 2,
+     "text": "'@axe-core/playwright'",
+     "note": "the Axe package"
+    },
+    {
+     "line": 16,
+     "text": "toBeVisible()",
+     "note": "wait for the page"
+    },
+    {
+     "line": 18,
+     "text": "new AxeBuilder({ page }).analyze()",
+     "note": "scan it"
+    },
+    {
+     "line": 20,
+     "text": "toEqual([])",
+     "note": "no violations"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 21,
+   "showLines": 35,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 23,
+     "text": "real problem",
+     "note": "fails for a reason"
+    },
+    {
+     "line": 32,
+     "text": "analyze()",
+     "note": "the same scan"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 35,
+   "showLines": 49,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 45,
+     "text": "withTags(",
+     "note": "WCAG A and AA only"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Your first accessibility scan",
+   "points": [
+    "Playwright has no built-in accessibility engine",
+    "Wait for the page, then analyze",
+    "Expect the violations list to be empty",
+    "withTags limits the scan to WCAG rules"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Scoping, known issues and an accessibility fixture"
+  }
+ ]
+}

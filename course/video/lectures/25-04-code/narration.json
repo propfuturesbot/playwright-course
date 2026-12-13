@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The country combobox breaks in many small ways, so we test it alone, on a workbench, instead of through the whole shop. First, the story. It sits next to the component, and each named export is one scenario. Countries renders Orderly's combobox with the country list. The story owns the state, and it writes the chosen code into a hidden input, so the test can read it."
+  },
+  {
+   "id": "c02",
+   "text": "Second, the gallery: one page, served by Orderly's own Vite dev server. It finds every story file, and its mount function renders the story the test asks for into the root element. It reuses the same root each time, so an update keeps the component's state."
+  },
+  {
+   "id": "c03",
+   "text": "Third, the config. A project called components, with the base URL at the gallery page. Service workers blocked, so the app's own worker can't answer instead of your routes. And reuse context, one browser context per worker, which makes component suites much faster. The web server starts the dev server."
+  },
+  {
+   "id": "c04",
+   "text": "Now the test. It's a normal Playwright test, and mount comes built in. Mount Combobox slash Countries, and you get a locator for the root. Type g e r, and the options should be exactly Germany and Nigeria. Click Germany, and the hidden input says D E."
+  },
+  {
+   "id": "c05",
+   "text": "The second test uses the keyboard: arrow down opens the list, arrow down again moves one, Enter picks Australia. The third picks France, then calls component update with an error message. New props, same component: the error shows, and the input still says France."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run the components project."
+  },
+  {
+   "id": "c07",
+   "text": "Three tests, all passing, each one mounting the story on the gallery page."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. A story is one scenario of one component. The gallery page renders stories by id, on your own dev server. Mount opens the gallery and renders a story. And update changes the props while the state stays."
+  },
+  {
+   "id": "c09",
+   "text": "Next, library mode: Playwright without the test runner. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

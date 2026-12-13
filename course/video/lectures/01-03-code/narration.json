@@ -1,0 +1,56 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A customer says checkout broke last week, and nobody knows why. This test is how we'd catch it. It gets a fresh workspace of its own, signs in as its admin, and opens the new order form."
+  },
+  {
+   "id": "c02",
+   "text": "Then it does what a person does. It picks the customer Avery Abbot, chooses Notebook A5 at four fifty, sets the quantity to three, clicks Place order, and confirms in the Place order dialog."
+  },
+  {
+   "id": "c03",
+   "text": "First it waits for the saved order's own page, the heading Order ORD. That line matters: our first version skipped it, read the form's own total, and passed while checkout was broken. Then the check: three notebooks at four fifty, so the saved order must say thirteen fifty."
+  },
+  {
+   "id": "c04",
+   "text": "The CI config has the same two lines as the repository's config. Retries: on CI, a failed test runs up to two more times. And trace on first retry: the first try records nothing, the first retry records a full trace. The docs recommend traces, not videos or screenshots, for debugging on CI."
+  },
+  {
+   "id": "c05",
+   "text": "This config points the tests at Orderly's buggy build, the same app with planted defects. And its web server block means Playwright starts Orderly by itself before the tests. The workflow that runs it only starts by hand."
+  },
+  {
+   "id": "c06",
+   "text": "Here's the real run on GitHub Actions. Failure, process completed with exit code one. And it still has an artifact: the playwright report."
+  },
+  {
+   "id": "c07",
+   "text": "The job's steps: the test step failed, and the upload step ran anyway, because it's set to run unless the run was cancelled. In the log, the test failed, then retry one, then retry two. Expected thirteen fifty, received four fifty. And retry one has a trace attached."
+  },
+  {
+   "id": "c08",
+   "text": "We download that artifact and open it with show report. One failed test. The error: expected thirteen fifty, received four fifty."
+  },
+  {
+   "id": "c09",
+   "text": "Retry number one is the attempt with the trace. Let's view it."
+  },
+  {
+   "id": "c10",
+   "text": "This is the trace: every action of the test, with a snapshot of the page at each one. Here's the click on Place order, and here's the failed check. In the network tab, the post to orders, and its response: quantity three, unit price four fifty, line total four fifty. That's the price of one notebook, not three. The server saved the wrong total, and that's the answer nobody had last week."
+  },
+  {
+   "id": "c11",
+   "text": "The trace viewer page in the docs says it: go back and forward through each action and see what happened. Like a flight recorder. Nobody watches it on a good flight, and everybody needs it after a bad one."
+  },
+  {
+   "id": "c12",
+   "text": "So, remember. CI runs your tests on every change, not just on one laptop. Retry on CI and record a trace on the first retry. Upload the report even when the tests fail. And the trace shows what the app really did."
+  },
+  {
+   "id": "c13",
+   "text": "Next, an AI agent writes a test under our rules. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

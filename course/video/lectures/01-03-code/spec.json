@@ -1,0 +1,175 @@
+{
+ "lecture": "01-03",
+ "title": "Preview: the CI run and the trace",
+ "file": "checkout.spec.ts",
+ "code_from": "course/lessons/01-03-preview-the-ci-run-and-the-trace/checkout.spec.ts",
+ "voice": "lectures/01-03-code/voice",
+ "narration": "lectures/01-03-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "01-03/"
+  ],
+  "cmd": "gh run view 49148466583 --log"
+ },
+ "runs": {
+  "ci": {
+   "video": "lectures/01-03/run/run.mp4",
+   "terminal": "lectures/01-03/run/ci-terminal.txt",
+   "cmd": "gh run view 49148466583 --log",
+   "url": "github.com/propfuturesbot/playwright-course/actions"
+  },
+  "report": {
+   "video": "lectures/01-03/run/run.mp4",
+   "terminal": "lectures/01-03/run/report-terminal.txt",
+   "cmd": "npx playwright show-report course/video/captures/01-03/playwright-report.zip"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 13,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 5,
+     "text": "checkout broke last week",
+     "note": "the customer's complaint"
+    },
+    {
+     "line": 11,
+     "text": "createWorkspace(request)",
+     "note": "a fresh workspace"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 13,
+   "showLines": 29,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 18,
+     "text": "'Avery Abbot'",
+     "note": "the customer"
+    },
+    {
+     "line": 23,
+     "text": "fill('3')",
+     "note": "three notebooks"
+    },
+    {
+     "line": 28,
+     "text": "name: 'Place order' }",
+     "note": "confirm in the dialog"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 29,
+   "showLines": 39,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 33,
+     "text": "/^Order ORD-/",
+     "note": "the saved order"
+    },
+    {
+     "line": 37,
+     "text": "'$13.50'",
+     "note": "three times 4.50"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 39,
+   "focus": [
+    36,
+    38
+   ],
+   "method": {
+    "signature": "ci.config.ts: retries: process.env.CI ? 2 : 0 · trace: 'on-first-retry'",
+    "text": "On CI a failed test runs twice more, and the first retry records a trace."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 39,
+   "focus": [
+    36,
+    38
+   ],
+   "method": {
+    "signature": "ci.config.ts: extraHTTPHeaders: { 'x-orderly-build': 'buggy' } · webServer: { command: 'npm start', cwd: '../../../app' }",
+    "text": "The tests run against Orderly's buggy build, and Playwright starts Orderly itself."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "ci",
+   "beat": "job",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "report",
+   "beat": "report"
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "report",
+   "beat": "retry",
+   "continue": true
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "report",
+   "beat": "trace",
+   "continue": true
+  },
+  {
+   "id": "c11",
+   "kind": "run",
+   "run": "report",
+   "beat": "docs",
+   "continue": true
+  },
+  {
+   "id": "c12",
+   "kind": "remember",
+   "heading": "The CI run and the trace",
+   "points": [
+    "CI runs the tests on every change, not one laptop",
+    "Retries on CI, a trace on the first retry",
+    "Upload the report even when tests fail",
+    "The trace shows what the app really did"
+   ]
+  },
+  {
+   "id": "c13",
+   "kind": "outro",
+   "next": "An AI agent writes a test under our rules"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "lecture": "28-06",
+ "title": "Test data builders with Faker, and cleanup",
+ "file": "customers.spec.ts",
+ "code_from": "course/lessons/28-06-test-data-builders-with-faker-and-cleanup/customers.spec.ts",
+ "voice": "lectures/28-06-code/voice",
+ "narration": "lectures/28-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/28-06/run/run.mp4",
+   "terminal": "lectures/28-06/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/28-06-test-data-builders-with-faker-and-cleanup/parallel.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/28-06-test-data-builders-with-faker-and-cleanup/parallel.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/28-06-test-data-builders-with-faker-and-cleanup/parallel.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "method",
+   "showLines": 4,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "customer-builder.ts: buildCustomer(overrides = {}) => ({ name: faker.person.fullName(), email: faker.internet.email({ provider: 'example.test' }), ..., tier: 'standard', ...overrides })",
+    "text": "A valid customer every time; overrides replace only the fields given."
+   }
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 4,
+   "focus": [
+    2,
+    2
+   ],
+   "method": {
+    "signature": "data-test.ts: workspace: [async ({ playwright }, use, workerInfo) => { ... createWorkspace(api) ... api.delete('/api/test/workspace') }, { scope: 'worker' }]",
+    "text": "One fresh workspace per worker, deleted when the worker is done."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 4,
+   "focus": [
+    2,
+    2
+   ],
+   "method": {
+    "signature": "data-test.ts: newCustomer: async ({ request, workspace }, use) => { ... request.post('/api/customers', ...) ... request.delete(`/api/customers/${id}`) }",
+    "text": "Creates customers for one test, then deletes exactly those."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 28,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 11,
+     "text": "newCustomer()",
+     "note": "built and created"
+    },
+    {
+     "line": 17,
+     "text": "customer.name",
+     "note": "it's in the table"
+    },
+    {
+     "line": 24,
+     "text": "{ tier: 'gold' }",
+     "note": "one override"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "type",
+   "typeFrom": 28,
+   "showLines": 49,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 31,
+     "text": "faker.seed(2026)",
+     "note": "repeatable values"
+    },
+    {
+     "line": 36,
+     "text": "toEqual(first)",
+     "note": "the same customer"
+    },
+    {
+     "line": 48,
+     "text": "toBe(60)",
+     "note": "back to the seed"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "method",
+   "showLines": 49,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "parallel.config.ts: fullyParallel: true, workers: 4",
+    "text": "Every test in parallel on four workers."
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Builders and cleanup",
+   "points": [
+    "A builder gives valid data with overrides",
+    "Seed Faker when you need the same values",
+    "Delete what each test created",
+    "One workspace per worker keeps workers apart"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "GraphQL requests"
+  }
+ ]
+}

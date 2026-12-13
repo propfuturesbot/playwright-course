@@ -1,0 +1,130 @@
+{
+ "lecture": "24-03",
+ "title": "Scoping, known issues and an accessibility fixture",
+ "file": "scoped-scan.spec.ts",
+ "code_from": "course/lessons/24-03-scoping-known-issues-and-an-accessibility-fixture/scoped-scan.spec.ts",
+ "voice": "lectures/24-03-code/voice",
+ "narration": "lectures/24-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/24-03/run/run.mp4",
+   "terminal": "lectures/24-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "method",
+   "showLines": 4,
+   "focus": [
+    2,
+    2
+   ],
+   "method": {
+    "signature": "axe-test.ts: makeAxeBuilder: () => new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])",
+    "text": "A fixture: one Axe setup, the same WCAG tags, for every test."
+   }
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 33,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 2,
+     "text": "'./axe-test'",
+     "note": "our fixture"
+    },
+    {
+     "line": 24,
+     "text": "'Place order?'",
+     "note": "the dialog is open"
+    },
+    {
+     "line": 29,
+     "text": ".include('dialog')",
+     "note": "only the dialog"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 33,
+   "showLines": 68,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 36,
+     "text": "every other element is still checked",
+     "note": "one tagged pipe"
+    },
+    {
+     "line": 47,
+     "text": ".exclude('.store-cart')",
+     "note": "skip one element"
+    },
+    {
+     "line": 64,
+     "text": "disableRules",
+     "note": "switch off one rule"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 68,
+   "showLines": 97,
+   "cps": 30,
+   "marks": [
+    {
+     "line": 70,
+     "text": "a new violation changes this",
+     "note": "the fingerprint"
+    },
+    {
+     "line": 91,
+     "text": "testInfo.attach",
+     "note": "full results in the report"
+    },
+    {
+     "line": 96,
+     "text": "toMatchSnapshot('shop-a11y.json')",
+     "note": "compare with the snapshot"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Scoping and known issues",
+   "points": [
+    "include and exclude scope the scan",
+    "disableRules turns one rule off everywhere",
+    "Snapshot a fingerprint, not the whole list",
+    "Share the Axe setup through a fixture"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Interview corner: accessibility testing"
+  }
+ ]
+}

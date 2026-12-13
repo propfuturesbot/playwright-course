@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Playwright has no accessibility engine of its own. The docs point to Axe, so the scan comes from the axe core playwright package. Here's the first test. It signs in to a fresh workspace and opens the dashboard. Then it waits for the Dashboard heading, because analyze scans the page exactly as it is at that moment. New AxeBuilder with the page, analyze, and we expect the violations list to be empty. Think of a building inspector walking through with a checklist."
+  },
+  {
+   "id": "c02",
+   "text": "The second test does the same on Orderly's shop. And the comment tells you: the storefront has a real problem, so this test fails, and that's the point."
+  },
+  {
+   "id": "c03",
+   "text": "The third one scans the sign-in page, but with tags: WCAG two A and double A, and two point one A and double A. Only the rules with those tags run. A full scan of this page also reports a best-practice rule about landmarks, which isn't a WCAG rule, so the tagged scan leaves it out."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "The dashboard passes, the sign-in page passes, and the shop fails. The list tells you exactly why: rule label content name mismatch, impact serious. Elements must have their visible text as part of their accessible name. The target is the cart link, whose label says Cart, zero items, without its visible text. Red for the right reason."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Playwright has no built-in accessibility engine, so you add Axe. Wait for the page state, then analyze. Expect the violations to be empty. And with tags limits the scan to the WCAG rules you care about."
+  },
+  {
+   "id": "c07",
+   "text": "Next, scoping, known issues and an accessibility fixture. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

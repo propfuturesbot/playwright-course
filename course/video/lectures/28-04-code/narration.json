@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The mobile app crashes if one field is renamed, so we check every Orderly response against the contract. Here's the contract: the Customer schema, written by hand with zod from the Customer schema in Orderly's OpenAPI document. Every field is required there too. An email, a status from three values, a date-time, a whole number for the version. Like a customs form: every box present, and filled with the right kind of thing."
+  },
+  {
+   "id": "c02",
+   "text": "In the test file we extend expect with our own matcher, to match schema. It runs safe parse, which reports instead of throwing. If the body doesn't match, the message is zod's prettify error, which names the path of every wrong field."
+  },
+  {
+   "id": "c03",
+   "text": "The first test gets customer two. The body is typed unknown, and that's honest: a TypeScript type is erased at run time, so it proves nothing about the real response. One assertion checks the whole body against Customer. The second test checks a whole page of customers against Customer List: the items, the page, the page size and the total."
+  },
+  {
+   "id": "c04",
+   "text": "The third test plays the contract break. It takes the real customer and renames email to email address, which is what the mobile app would get. Safe parse fails, and the first issue's path is email."
+  },
+  {
+   "id": "c05",
+   "text": "Let's see the message itself. Add our matcher on the renamed copy. Run that, and it fails with: invalid input, expected string, received undefined, at email. The path of the wrong field."
+  },
+  {
+   "id": "c06",
+   "text": "Put it back."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "Three tests, all passing: the customer matches the contract, the whole first page matches, and the renamed field is caught with its path."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. A schema checks every field in one assertion, not just the three you thought of. TypeScript types are gone at run time. A custom matcher keeps the tests short. And on failure, the error names the path of the wrong field."
+  },
+  {
+   "id": "c10",
+   "text": "Next, pagination, sorting and filtering. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

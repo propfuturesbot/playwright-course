@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Every test here gets its Axe builder from a fixture, make Axe builder, in axe test dot ts. It returns a new AxeBuilder for the page with the WCAG tags already set, so every test scans with the same rules."
+  },
+  {
+   "id": "c02",
+   "text": "The tests import test and expect from that fixture file. The first one fills Orderly's order form and clicks Place order, so the Place order dialog is open. Then include dialog: only the dialog is scanned, nothing else on the page."
+  },
+  {
+   "id": "c03",
+   "text": "Now the known issue from the last lecture: the shop's cart link. We can't fix it this sprint, but switching off the scan would hide every new problem. So we tag that one pipe, like a note saying known leak, plumber booked, and leave the alarm on. Exclude skips just that element, and everything else is still checked. Disable rules is the other tool: it switches off one rule, label content name mismatch, for the whole page. Exclude is narrower."
+  },
+  {
+   "id": "c04",
+   "text": "The docs call snapshotting the whole violations array fragile. So this helper keeps only a fingerprint: each rule id and its targets. The last test attaches the full results to the report with test info attach, then compares the fingerprint with a snapshot. Today that's one rule on the cart link. A new violation changes the fingerprint, and the test fails."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Four tests, all passing: the open dialog, the shop without the cart link, the shop with one rule switched off, and the fingerprint matching its snapshot."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Include and exclude scope the scan to part of the page. Disable rules turns one rule off everywhere, so use it sparingly. Snapshot a fingerprint, not the whole violations list. And share the Axe setup through a fixture."
+  },
+  {
+   "id": "c08",
+   "text": "Next, the interview corner on accessibility testing. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
