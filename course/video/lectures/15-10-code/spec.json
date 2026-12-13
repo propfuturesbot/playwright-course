@@ -1,0 +1,131 @@
+{
+ "lecture": "15-10",
+ "title": "Interview corner: Fixtures",
+ "file": "fixture-scopes.spec.ts",
+ "code_from": "course/lessons/15-10-interview-corner-fixtures/fixture-scopes.spec.ts",
+ "voice": "lectures/15-10-code/voice",
+ "narration": "lectures/15-10-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/15-10/run/run.mp4",
+   "terminal": "lectures/15-10/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 9,
+     "text": "base.extend<",
+     "note": "one extend, two generics"
+    },
+    {
+     "line": 11,
+     "text": "{ shop: Shop }",
+     "note": "worker fixtures second"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 14,
+     "text": "workerInfo",
+     "note": "the worker running it"
+    },
+    {
+     "line": 24,
+     "text": "await use({ name, admin: users.admin })",
+     "note": "hands the shop over"
+    },
+    {
+     "line": 30,
+     "text": "{ scope: 'worker' }",
+     "note": "once per worker"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 31,
+   "showLines": 47,
+   "marks": [
+    {
+     "line": 33,
+     "text": "{ page, shop }",
+     "note": "depends on shop"
+    },
+    {
+     "line": 37,
+     "text": "await use(page)",
+     "note": "the test runs here"
+    },
+    {
+     "line": 46,
+     "text": "{ auto: true }",
+     "note": "nobody has to ask"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 47,
+   "showLines": 64,
+   "marks": [
+    {
+     "line": 49,
+     "text": "{ customersPage }",
+     "note": "asked for by name"
+    },
+    {
+     "line": 63,
+     "text": "toHaveText(shop.name)",
+     "note": "the worker's shop name"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Fixtures in one breath",
+   "points": [
+    "Setup, use, teardown in one function",
+    "Test scope: fresh for every test",
+    "Worker scope: once per worker",
+    "Auto: runs even if nobody asks"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "What a project is"
+  }
+ ]
+}

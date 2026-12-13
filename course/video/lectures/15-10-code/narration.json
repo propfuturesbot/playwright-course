@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "An interviewer asks: what is a fixture? Here's the answer as one real file against Orderly. It imports test as base, signIn from our shared folder, and the TestUser type. A Shop is a name and an admin. Then base dot extend with two generics: the first lists test fixtures, customersPage and log; the second lists worker fixtures, shop."
+  },
+  {
+   "id": "c02",
+   "text": "First, worker scope. The shop fixture asks for playwright, which lives as long as the worker, and makes its own API context. It names the shop after the worker's index and creates a fresh Orderly workspace with that name. Everything before use is setup. Use hands the value to the tests and waits while they run. Everything after use is teardown: delete the workspace, dispose the context. Scope worker makes that happen once per worker. That's the answer for anything expensive, like an account or a workspace."
+  },
+  {
+   "id": "c03",
+   "text": "Second, test scope. customersPage asks for page and shop, signs in as the shop's admin, opens the customers page, and hands that page to the test. Every test gets a fresh one. Third, automatic. log asks for nothing and is never asked for, but auto true runs it for every test. It prints the test's title before and after. That's your logging or diagnostics for every test."
+  },
+  {
+   "id": "c04",
+   "text": "Two tests. The first asks for customersPage and expects the Customers table. The second asks for customersPage and shop, and expects the header to show the shop's name. And sharing a signed-in page object across fifty spec files? Put the fixture in one module, and every file imports test from there."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Read the log top to bottom. The automatic log fixture starts first. Then shop is set up, once. Then customersPage, the test body, and customersPage's teardown, around each test. The second test doesn't set up shop again: same worker, same shop. And shop's teardown comes last, after both tests, when the worker shuts down."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. A fixture is setup, use and teardown in one function, and use hands the value to the test. Test scope is fresh for every test. Worker scope is once per worker. And auto runs for every test, even if nobody asks."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, what a project is. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

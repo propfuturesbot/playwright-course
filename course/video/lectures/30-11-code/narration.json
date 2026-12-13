@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The incident only happens on CI machines, so let's stretch the same map until the browser and the shards live somewhere else. Here's a plain Orderly test. The comment says the important part: the same test runs with a local browser or a remote one, and only the config decides where the browser lives."
+  },
+  {
+   "id": "c02",
+   "text": "The test signs in as the viewer, opens the customers page, and then asks the browser itself what platform it's on, and prints it. So the run shows where the browser really lives. Then it expects the Customers table, as usual."
+  },
+  {
+   "id": "c03",
+   "text": "Next to it, remote dot config dot t s moves exactly one box. Its connect options point at a Playwright server running in the official Playwright container. Expose network with loopback lets that remote browser reach Orderly on our localhost. Without it, the container's localhost is the container itself, and the sign-in call is refused. Run that way, the test prints Linux from the container. Connect over CDP also exists, but the docs call it significantly lower fidelity than the Playwright protocol. The container needs Docker, so here we run the other half of the picture: the same folder with the repo's own config, a local browser, and dash dash shard equals one slash two."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Running one test using one worker, shard one of two. The folder has two tests, customers and orders, and this machine got only its share: the customers test. Shard two of two would run orders on another machine. Each shard writes a blob report, and merge reports joins them into one HTML report."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Connect options move only the browser, the runner stays put. Expose network loopback lets it reach your localhost. Dash dash shard runs one share of the suite. And merge reports joins the shards' blob reports into one HTML report."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the interview corner: how Playwright works. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "How do you combine API and UI in one test? Here's the whole answer as one Orderly test. It asks for page and request. First, seed by API: a fresh workspace, then a POST to the customers endpoint with the admin's token creates Robin Vale. No forms, no clicks. The data the test needs is there in a moment, and it's ours alone."
+  },
+  {
+   "id": "c02",
+   "text": "How is an API login reused in the browser? signIn posts to the login endpoint with page dot request. Page dot request shares its cookies with the page, so the browser is signed in without ever seeing the login form."
+  },
+  {
+   "id": "c03",
+   "text": "Now act in the UI, as a user would. Open Robin's edit page, fill the Company textbox with Copperline Holdings, click Save, and wait for the Customer saved toast. This is the only part that needs a browser, so it's the only part that uses one."
+  },
+  {
+   "id": "c04",
+   "text": "Why verify a UI action through the API? Because the toast isn't proof. The server is. Page dot request reads the stored customer with the same session, expects an OK response, and expects the name and the new company."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "It passes. The browser only shows the edit page and the save. The seeding, the login and the final check all went through the API."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Seed by API, so data is fast and yours alone. Log in by API and reuse the cookie. Act in the UI only where the user really matters. And verify by API, because the server is the proof, not the toast."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, the whole picture: who takes part in a test run. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

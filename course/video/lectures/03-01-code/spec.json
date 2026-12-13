@@ -1,0 +1,96 @@
+{
+ "lecture": "03-01",
+ "title": "Node.js and VS Code on Mac and Windows",
+ "file": "node-version.spec.ts",
+ "code_from": "course/lessons/03-01-node-js-and-vs-code-on-mac-and-windows/node-version.spec.ts",
+ "voice": "lectures/03-01-code/voice",
+ "narration": "lectures/03-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/03-01/run/run.mp4",
+   "terminal": "lectures/03-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 4,
+   "marks": [
+    {
+     "line": 3,
+     "text": "same check inside the test suite",
+     "note": "inside the suite too"
+    },
+    {
+     "line": 4,
+     "text": "instead of somewhere strange later",
+     "note": "not somewhere strange later"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 4,
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 6,
+     "text": "process.versions.node",
+     "note": "the running Node.js"
+    },
+    {
+     "line": 7,
+     "text": "[22, 24, 26]",
+     "note": "the supported majors"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 8,
+   "focus": [
+    5,
+    8
+   ],
+   "method": {
+    "signature": "node check-node.mjs",
+    "text": "check-node.mjs is the same check as a plain Node.js script: it prints supported or NOT supported, before Playwright is even installed."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "A working machine first",
+   "points": [
+    "Node.js 22, 24 or 26",
+    "Windows 11 or WSL, macOS 14 or later",
+    "Check the version before installing Playwright",
+    "A test can guard the Node.js version"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "npm init playwright and every file it creates"
+  }
+ ]
+}

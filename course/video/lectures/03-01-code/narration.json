@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Before anything from Playwright, the machine needs a supported Node.js. Most setup problems come from an old one. Playwright supports the latest Node.js twenty-two, twenty-four or twenty-six, on Windows eleven or later, or WSL, and macOS fourteen or later. This file imports test and expect, and the comment says why it exists: the same check inside the test suite, so a CI machine with an old Node.js fails early, with a clear message."
+  },
+  {
+   "id": "c02",
+   "text": "One test, runs on a supported Node.js. It reads the version of the Node.js that's running the tests, and keeps only the major number, the part before the first dot. Then it expects the list twenty-two, twenty-four, twenty-six to contain that number. No browser, no page. Just the machine."
+  },
+  {
+   "id": "c03",
+   "text": "Next to it sits check-node dot m j s. It's a plain Node.js script, so you can run it on a brand new machine before Playwright is installed. It prints the version and the word supported. If the version isn't in the list, it says NOT supported, lists the versions to install, and exits with code one."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "One test, one pass. The Node.js running this suite is one of the supported versions. On a machine with an old Node.js, this is the first test to go red, instead of something strange failing later."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Playwright wants the latest Node.js twenty-two, twenty-four or twenty-six. Windows eleven or WSL, and macOS fourteen or later. Check the version before you install anything. And a tiny test can guard that version, so CI fails early."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, npm init playwright, and every file it creates. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

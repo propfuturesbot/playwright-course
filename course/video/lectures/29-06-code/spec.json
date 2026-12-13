@@ -1,0 +1,116 @@
+{
+ "lecture": "29-06",
+ "title": "Interview corner: UI and API together",
+ "file": "hybrid.spec.ts",
+ "code_from": "course/lessons/29-06-interview-corner-ui-and-api-together/hybrid.spec.ts",
+ "voice": "lectures/29-06-code/voice",
+ "narration": "lectures/29-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/29-06/run/run.mp4",
+   "terminal": "lectures/29-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 11,
+     "text": "createWorkspace(request)",
+     "note": "fresh workspace by API"
+    },
+    {
+     "line": 12,
+     "text": "request.post('/api/customers'",
+     "note": "seeded, no clicks"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 17,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 20,
+     "text": "signIn(page, admin)",
+     "note": "API login, browser cookie"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 20,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 27,
+     "text": "getByRole('button', { name: 'Save' })",
+     "note": "the real user path"
+    },
+    {
+     "line": 29,
+     "text": "Customer saved",
+     "note": "what the user sees"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 30,
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 33,
+     "text": "page.request.get(",
+     "note": "same session cookie"
+    },
+    {
+     "line": 39,
+     "text": "company: 'Copperline Holdings'",
+     "note": "what the server stored"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "UI and API together",
+   "points": [
+    "Seed by API: fast and isolated",
+    "Log in by API, reuse the cookie",
+    "Act in the UI only where it matters",
+    "Verify by API: the server is the proof"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "The whole picture: who takes part in a test run"
+  }
+ ]
+}
