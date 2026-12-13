@@ -40,11 +40,27 @@ def main() -> int:
         else:
             print("VERIFY FAIL port 4100 is held by another process (not a lesson run): stop it first")
             return 1
-        cmd = ["npx", "playwright", "test", str(rel), "--project=chromium", "--reporter=list"]
+        # A lesson with its own config (tests named *.test.ts, which the root config does not collect) is run
+        # with each of its *.config.ts files; a plain lesson with the root config on chromium.
+        configs = sorted(folder.glob("*.config.ts"))
+        own = configs and any(folder.glob("*.test.ts"))
+        runs = ([["npx", "playwright", "test", "-c", str(c.relative_to(REPO)), "--reporter=list"] for c in configs]
+                if own else [["npx", "playwright", "test", str(rel), "--project=chromium", "--reporter=list"]])
         if list_only:
-            cmd.append("--list")
-        r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, env={**__import__("os").environ, "FORCE_COLOR": "0"})
-    out = (r.stdout + r.stderr).replace(str(Path.home()), "~")
+            runs = [c + ["--list"] for c in runs]
+        out, code = "", 0
+        for cmd in runs:
+            r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True,
+                               env={**__import__("os").environ, "FORCE_COLOR": "0"})
+            out += "$ " + " ".join(cmd) + "\n" + r.stdout + r.stderr
+            code = code or r.returncode
+            for _ in range(30):  # let this run's Orderly exit before the next config starts one
+                if not port_busy():
+                    break
+                time.sleep(1)
+    out = out.replace(str(Path.home()), "~")
+    class _R: pass
+    r = _R(); r.returncode = code
     print(out[-6000:])
     if r.returncode != 0:
         print(f"VERIFY FAIL tests (exit {r.returncode})")
@@ -53,8 +69,10 @@ def main() -> int:
         print("VERIFY PASS (list only)")
         return 0
     lint = subprocess.run(["node", "course/tools/check-lessons.mjs"], cwd=REPO, capture_output=True, text=True)
-    mine = [l for l in (lint.stdout + lint.stderr).splitlines() if folder.name[:5] in l]
-    if lint.returncode != 0 and any(("error" in l.lower() or "✗" in l or "fail" in l.lower()) for l in mine):
+    # The checker prints each problem as "  x <path>:<line> ..." (check-lessons.mjs); keep this folder's.
+    mine = [l for l in (lint.stdout + lint.stderr).splitlines()
+            if l.lstrip().startswith("x ") and folder.name in l]
+    if mine:
         print("\n".join(mine[-20:]))
         print("VERIFY FAIL lesson checker")
         return 1

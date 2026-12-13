@@ -47,6 +47,21 @@ THE MACHINE
 - The ElevenLabs key is in the Keyframes folder's .env.local; {{WORKER}}/tej_voice.py reads it. Never print, copy or log it.
 - Codex's sandbox is off on this machine. Network access is available.
 
+THE OPENING AND THE CLOSING (owner rule, every lecture)
+- Part A opens on a title card in the course style (dark radial ground #1D2B36 to #0D1013, Inter, accent #3FC1B0: "LECTURE {{NUM}}", "{{TITLE}}", "Playwright Test Automation: Basics to Mastery") while the voice says: "Hey everyone, welcome back. In this lecture, we're <the two or three things this lecture really teaches>. Let's get into it." Name only what the lecture covers. Then the hook.
+- The very last spoken sentence of the film is exactly: "Thanks for watching, and I'll see you in the next one."
+- Say "Playwright's code generator", not "codegen", in narration (the voice mispronounces it).
+
+NO HALLUCINATION, NO INCORRECT CODE
+- Write claims.md: one row per factual sentence with the exact words, the source (a playwright.dev page, MDN, a command you ran such as `npx playwright <command> --help`, or what Orderly shows) and a short quote. A claim without a row is cut. When docs and the real CLI disagree, the CLI wins.
+- Never invent an API, option, flag, file name, error message or output. The code narration describes only code in the lesson file, in its order, with its own names; read the shared helpers it imports before describing them.
+- Before finishing, a fresh fact-checker subagent checks transcript.md and code-narration.json against claims.md and the lesson file; fix or cut every sentence it cannot match.
+
+SPEED (finish in about 20 minutes of work)
+- Capture only what the outline's "Real on screen" line lists; never launch cloud machines or other operating systems.
+- One fact-check pass and one visual review. Re-voice or re-capture only when a fact is wrong or text is unreadable, not for polish.
+- OCR is the 2-second pass with a short summary in REPORT.md; no per-frame adjudication files.
+
 REFERENCES FOR THE LOOK (open them before planning)
 - The full-visual examples in this folder and its taste.md.
 - The approved pilot, lecture 7.2: {{REPO}}/course/video/pilots/07-02/ (CODEX-PROMPT.md was its brief, REPORT.md its report). Its scene sources are not in the repo; match its approach: real captures redrawn, the request travelling through a moving architecture, a real DevTools close-up.
@@ -60,7 +75,7 @@ FORMAT (only for this lecture's own folder)
 RULES (binding)
 1. ZERO readable code or code-like text in any DRAWN or GENERATED scene (animations, diagrams, cards, captions): no braces, arrows, semicolons, dollar prompts, method calls or file names drawn by you. Labels are plain English. The lesson's code appears only in the code segment the tool renders. REAL captures are the exception and are shown exactly as they are: a real playwright.dev or MDN page, real DevTools, a real terminal or report keep every code sample, snippet and attribute they show. Never blur, mask, hide or redraw the code on a real documentation page or a real tool screen (blur only sign-ins, account names, emails and keys). Every stretch of a part that shows a real capture goes into real-captures.json (see DELIVERABLES). The worker OCRs the film every 2 seconds, skips the code segment and the stretches in real-captures.json, and fails the film on any other code-like text: braces, semicolons, "=>", "$ ", npx, npm, ".sh", const, await, import, "==", or a word followed by "(". So list every real capture, and only real captures.
 2. Facts only from real sources: the playwright.dev pages the outline names (and locators, other-locators, best-practices where relevant), MDN, and what the real Orderly app shows. Keep sources.md. Nothing from memory.
-3. Voice and tone: I sound like someone explaining to a colleague at their desk: contractions, short sentences, "here's the thing", every transition spoken ("now let's see it in DevTools"), the why behind each step. Never "in this lecture we will". The story beat from the outline opens the hook.
+3. Voice and tone: I sound like someone explaining to a colleague at their desk: contractions, short sentences, "here's the thing", every transition spoken ("now let's see it in DevTools"), the why behind each step. The story beat from the outline opens the hook, right after the opening (below). Never mention notes, the outline, the course team or how the video was made.
 4. Voice: ElevenLabs "Tej_voice" (voice id HRs5R8FwJBHvsw52nKMv), with exactly the settings of the owner's approved sound. Make EVERY clip of every part (A, D and the code segment) with `python3 {{WORKER}}/tej_voice.py --text-file <line.txt> --out <clip.mp3>`: it calls model eleven_multilingual_v2, output mp3_44100_192, stability 0.6, similarity_boost 0.8, style 0.0, speaker boost on, speed 0.95. Do not call ElevenLabs any other way and do not use the Keyframes voice scripts' own ElevenLabs settings (not eleven_v3). Plain text only: this model takes no emotion tags, so no [tags]. Use each clip exactly as it comes back: NO tempo change, atempo, time-stretch, speed-up or slow-down afterwards (the pilot's 0.82x slow-down is what made it sound wrong). Pacing comes only from the words and from silences placed between clips or sentences. Alignment: align.py times the clips by speech recognition (whisper.cpp). No other voice service. Never print, copy or log the key.
 5. No personal names, emails or local paths in the film. The Orderly demo account is fine.
 6. Do not use CourseSmith or any CourseSmith tool. No paid image or video generation; if you think one is needed, say why in the report instead.
