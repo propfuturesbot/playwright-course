@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Let's put real numbers on that desk. This test measures, in characters, three things that land in an agent's context. The first is the rule files. It points at the course handbook from lecture 50.2. The first test reads CLAUDE dot md and checks it pulls the handbook in with one line, at AGENTS dot md. Then it reads AGENTS dot md, prints its first line, and prints both files' length together."
+  },
+  {
+   "id": "c02",
+   "text": "The second test is the tools. It starts Playwright MCP, asks for its tool list, and prints how many tools there are and how long their schemas are. And it checks browser snapshot is one of them."
+  },
+  {
+   "id": "c03",
+   "text": "The tool list comes from a small helper in our shared folder. startMcp starts Playwright MCP, headless, and talks to it in JSON messages, one per line, the way an agent's client does."
+  },
+  {
+   "id": "c04",
+   "text": "The third test is one page read back as text. It signs in as Orderly's demo admin, opens the customers page, waits for the Customers table, then takes the body's accessibility snapshot, the same kind of tree a browser tool hands back. It prints the first six lines and the snapshot's length."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Everything passes, and here's the desk. The handbook is 2,576 characters, loaded every session. Playwright MCP brings 25 tools, and their schemas are 21,838 characters. And the customers page, read back as text, adds thousands of characters more, starting with the skip link and the banner. It all shares one limited context."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Rule files load every session, so keep them short. Every connected tool's schema sits in the context too. And every page the agent reads back costs space. That's why we choose what goes on the desk."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, what AI is good and bad at in testing. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

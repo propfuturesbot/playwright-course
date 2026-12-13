@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's check those limits against real files, not a sales page. This test reads two files from lecture 43.2's BrowserStack run: the GitHub workflow that ran it, and the browserstack dot yml with its platforms. A small minor helper takes the middle number of a version."
+  },
+  {
+   "id": "c02",
+   "text": "First test, the version lag. It reads the Playwright version installed here, from its package dot json, and the version the workflow pins for BrowserStack. It prints both and the gap. Then it checks the pin is older, and that the workflow installs it with no save, so our own package dot json stays on the newer version."
+  },
+  {
+   "id": "c03",
+   "text": "Second test, the meter. It finds each platform line in the yml, each browser name, and parallels per platform. It prints every platform with its browser, then platforms times parallels: the number of sessions that run at once. That's what you pay for."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Both pass. Locally we're on 1.66.0, and the BrowserStack run used 1.65.2: one minor version behind, pinned on purpose. The platforms are Windows with chrome, and OS X with playwright webkit, and with one parallel each, that's two sessions at once. That pinned run, run 49123450586 on GitHub Actions, passed two tests on those two platforms."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The grid trails the newest Playwright, so pin its version. Install the pin with no save, so your project stays current. And platforms times parallels is the meter."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, interview corner: cloud grids with BrowserStack. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

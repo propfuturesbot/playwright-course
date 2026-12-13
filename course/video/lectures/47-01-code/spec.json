@@ -1,0 +1,130 @@
+{
+ "lecture": "47-01",
+ "title": "What Playwright MCP is",
+ "file": "snapshot-cycle.spec.ts",
+ "code_from": "course/lessons/47-01-what-playwright-mcp-is/snapshot-cycle.spec.ts",
+ "voice": "lectures/47-01-code/voice",
+ "narration": "lectures/47-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/47-01/run/run.mp4",
+   "terminal": "lectures/47-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 8,
+     "text": "startMcp",
+     "note": "the server, over stdio"
+    },
+    {
+     "line": 10,
+     "text": "listTools()",
+     "note": "what the agent can do"
+    },
+    {
+     "line": 15,
+     "text": "browser_navigate",
+     "note": "step one: navigate"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    8,
+    8
+   ],
+   "method": {
+    "signature": "startMcp(args, cwd)",
+    "text": "Our small helper in the shared folder: it starts npx playwright mcp, headless, on Playwright's own Chromium, and sends JSON messages, one per line, the way an agent's client does."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 17,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 20,
+     "text": "browser_snapshot",
+     "note": "step two: read the page"
+    },
+    {
+     "line": 23,
+     "text": "textbox",
+     "note": "just the form lines"
+    },
+    {
+     "line": 27,
+     "text": "ref=(e",
+     "note": "the ref to act on"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 28,
+   "showLines": 52,
+   "marks": [
+    {
+     "line": 30,
+     "text": "browser_type",
+     "note": "step three: act by ref"
+    },
+    {
+     "line": 43,
+     "text": "browser_snapshot",
+     "note": "step four: read again"
+    },
+    {
+     "line": 50,
+     "text": "not.toContain('[disabled]')",
+     "note": "the page changed"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "The cycle",
+   "points": [
+    "Navigate to the page",
+    "Snapshot: roles, names and refs",
+    "Act on a ref, not a pixel",
+    "Snapshot again to see the change"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Installing Playwright MCP in VS Code and Claude Code"
+  }
+ ]
+}

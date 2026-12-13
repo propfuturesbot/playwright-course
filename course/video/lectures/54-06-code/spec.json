@@ -1,0 +1,112 @@
+{
+ "lecture": "54-06",
+ "title": "Question bank: CI, flaky tests and debugging",
+ "file": "answers.spec.ts",
+ "code_from": "course/lessons/54-06-question-bank-ci-flaky-tests-and-debugging/answers.spec.ts",
+ "voice": "lectures/54-06-code/voice",
+ "narration": "lectures/54-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/54-06/run/run.mp4",
+   "terminal": "lectures/54-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 27,
+   "marks": [
+    {
+     "line": 10,
+     "text": "parse(",
+     "note": "a real workflow file"
+    },
+    {
+     "line": 22,
+     "text": "!cancelled()",
+     "note": "report even on failure"
+    },
+    {
+     "line": 23,
+     "text": "includes('cache')",
+     "note": "no browser cache"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 27,
+   "showLines": 48,
+   "marks": [
+    {
+     "line": 31,
+     "text": "strategy.matrix",
+     "note": "the shard matrix"
+    },
+    {
+     "line": 37,
+     "text": "merge-reports",
+     "note": "one merged report"
+    },
+    {
+     "line": 46,
+     "text": "60 * 60 * 1000",
+     "note": "one hour for the run"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 48,
+   "showLines": 62,
+   "marks": [
+    {
+     "line": 51,
+     "text": "retries: 1",
+     "note": "one retry"
+    },
+    {
+     "line": 60,
+     "text": "red on the first attempt",
+     "note": "a stand-in flake"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "CI answers from real files",
+   "points": [
+    "Upload the report if not cancelled",
+    "Install browsers, don't cache them",
+    "globalTimeout, not timeout-minutes",
+    "Trace on first retry; flaky is reported"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Question bank: AI in testing"
+  }
+ ]
+}

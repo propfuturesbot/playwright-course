@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's watch that loop for real. Orderly has a waiting page, and one exercise on it is our spinner incident: a Loading overlay covers a button for two seconds. We sign in as the seeded admin and open slash playground slash waiting. The locators find the exercise box by its title, and the Send report button inside it. Remember, that's a description, resolved when we use it. Then we check the overlay is really there."
+  },
+  {
+   "id": "c02",
+   "text": "First, a click that gives up after half a second, so we can read why. We catch the timeout error and print it, call log and all. Then the real click, with the default timeout and no sleep. Playwright keeps checking and retrying until nothing covers the button. And we expect Report sent, so we know the click really landed."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "Here's the call log of the short click. It waits for the locator, and it resolves to the Send report button. Attempting click action: waiting for element to be visible, enabled and stable, and it is. Scrolling into view, done. Then the overlay div intercepts pointer events, so retrying click action, after short waits that grow each time. Half a second runs out and we get the timeout. The second click does the same loop, a little longer, until the overlay is gone, and the test passes."
+  },
+  {
+   "id": "c05",
+   "text": "So, remember. The locator resolves to exactly one element, fresh each time. Playwright checks visible, enabled and stable, then whether the element really receives the click. When something covers it, Playwright retries. Your test asks once, with no sleeps."
+  },
+  {
+   "id": "c06",
+   "text": "Next up, follow the request: one UI action, from a captured log. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

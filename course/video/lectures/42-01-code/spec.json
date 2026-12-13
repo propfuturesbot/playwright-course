@@ -1,0 +1,116 @@
+{
+ "lecture": "42-01",
+ "title": "What test observability is for",
+ "file": "history.spec.ts",
+ "code_from": "course/lessons/42-01-what-test-observability-is-for/history.spec.ts",
+ "voice": "lectures/42-01-code/voice",
+ "narration": "lectures/42-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/42-01/run/run.mp4",
+   "terminal": "lectures/42-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "kind": "method",
+   "showLines": 0,
+   "focus": [
+    1,
+    1
+   ],
+   "method": {
+    "signature": "test('the order list answers', ...)  // nightly-suite.ts",
+    "text": "Signs in, fetches the order list and expects 200. On night 7 it sends Orderly's fault switch header, so the real API answers 503 that night."
+   },
+   "id": "c01"
+  },
+  {
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 32,
+   "marks": [
+    {
+     "line": 9,
+     "text": "ok: boolean",
+     "note": "did this test pass?"
+    },
+    {
+     "line": 21,
+     "text": "night <= 10",
+     "note": "ten nights"
+    },
+    {
+     "line": 26,
+     "text": "NIGHT: String(night)",
+     "note": "which night it is"
+    },
+    {
+     "line": 28,
+     "text": "PLAYWRIGHT_JSON_OUTPUT_NAME: file",
+     "note": "one report per night"
+    }
+   ],
+   "cps": 30,
+   "id": "c02"
+  },
+  {
+   "kind": "type",
+   "typeFrom": 32,
+   "showLines": 58,
+   "marks": [
+    {
+     "line": 35,
+     "text": "reports[9].stats",
+     "note": "the latest report alone"
+    },
+    {
+     "line": 42,
+     "text": "new Map<string, number[]>()",
+     "note": "failed nights per test"
+    },
+    {
+     "line": 52,
+     "text": "failed ${nights.length} of 10 nights",
+     "note": "the history's answer"
+    },
+    {
+     "line": 57,
+     "text": "toEqual([7])",
+     "note": "night 7 only"
+    }
+   ],
+   "cps": 30,
+   "id": "c03"
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "id": "c04"
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "continue": true,
+   "id": "c05"
+  },
+  {
+   "kind": "remember",
+   "heading": "Reports vs history",
+   "points": [
+    "A report describes one run",
+    "Flaky questions need many runs, stored",
+    "Store results, then query them per test",
+    "A product runs that store for you"
+   ],
+   "id": "c06"
+  },
+  {
+   "kind": "outro",
+   "next": "Setup: dd-trace in agentless mode",
+   "id": "c07"
+  }
+ ]
+}

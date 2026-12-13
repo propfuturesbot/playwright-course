@@ -1,0 +1,156 @@
+{
+ "lecture": "35-04",
+ "title": "The code review checklist",
+ "file": "pull-request.spec.ts",
+ "code_from": "course/lessons/35-04-the-code-review-checklist/pull-request.spec.ts",
+ "voice": "lectures/35-04-code/voice",
+ "narration": "lectures/35-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/35-04/run/run.mp4",
+   "terminal": "lectures/35-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 9,
+     "text": "'customers test 1'",
+     "note": "says nothing"
+    },
+    {
+     "line": 14,
+     "text": "'ines@example.test'",
+     "note": "a literal email"
+    },
+    {
+     "line": 15,
+     "text": "customers.checkSaved()",
+     "note": "the check is hidden"
+    },
+    {
+     "line": 16,
+     "text": "toHaveURL(/customers/)",
+     "note": "true before saving too"
+    }
+   ],
+   "cps": 30,
+   "id": "c01"
+  },
+  {
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    15,
+    15
+   ],
+   "method": {
+    "signature": "async checkSaved(): Promise<void>",
+    "text": "customers-page.ts: an expect inside the page object, checking only that some heading is visible."
+   },
+   "id": "c02"
+  },
+  {
+   "kind": "type",
+   "typeFrom": 17,
+   "showLines": 31,
+   "marks": [
+    {
+     "line": 20,
+     "text": "'an admin adds a customer and sees its page'",
+     "note": "names the behaviour"
+    },
+    {
+     "line": 27,
+     "text": "buildCustomer()",
+     "note": "fresh data every run"
+    },
+    {
+     "line": 30,
+     "text": "toBeVisible()",
+     "note": "the assertion is here"
+    }
+   ],
+   "cps": 30,
+   "id": "c03"
+  },
+  {
+   "kind": "method",
+   "showLines": 31,
+   "focus": [
+    27,
+    27
+   ],
+   "method": {
+    "signature": "buildCustomer(): { name, email }",
+    "text": "customer-builder.ts: a new name and email on every call, from the time and a counter."
+   },
+   "id": "c04"
+  },
+  {
+   "kind": "type",
+   "typeFrom": 31,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 35,
+     "text": "new ESLint().lintFiles([__filename])",
+     "note": "lint this very file"
+    },
+    {
+     "line": 41,
+     "text": "toBe(0)",
+     "note": "nothing to report"
+    }
+   ],
+   "cps": 30,
+   "id": "c05"
+  },
+  {
+   "kind": "method",
+   "showLines": 42,
+   "focus": [
+    9,
+    9
+   ],
+   "method": {
+    "signature": "review-checklist.md",
+    "text": "Eight questions: a behaviour name, the right check, assertions in tests, built data, user-facing locators, no sleeps, independent tests, and agent-written tests get the same list."
+   },
+   "id": "c06"
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "id": "c07"
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "continue": true,
+   "id": "c08"
+  },
+  {
+   "kind": "remember",
+   "heading": "Review what tools can't",
+   "points": [
+    "Lint and the runner check form, not meaning",
+    "Names say what behaviour is checked",
+    "Assertions in tests, data from builders",
+    "Agent-written tests get the same checklist"
+   ],
+   "id": "c09"
+  },
+  {
+   "kind": "outro",
+   "next": "Docs in the repo",
+   "id": "c10"
+  }
+ ]
+}

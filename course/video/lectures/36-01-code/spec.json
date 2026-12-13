@@ -1,0 +1,135 @@
+{
+ "lecture": "36-01",
+ "title": "What CI is and what a runner is",
+ "file": "ci-workflow.spec.ts",
+ "code_from": "course/lessons/36-01-what-ci-is-and-what-a-runner-is/ci-workflow.spec.ts",
+ "voice": "lectures/36-01-code/voice",
+ "narration": "lectures/36-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/36-01/run/run.mp4",
+   "terminal": "lectures/36-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 4,
+     "text": "parse",
+     "note": "YAML to plain data"
+    },
+    {
+     "line": 10,
+     "text": "'.github/workflows/ci.yml'",
+     "note": "the repo's real workflow"
+    }
+   ],
+   "cps": 30,
+   "id": "c01"
+  },
+  {
+   "kind": "method",
+   "showLines": 12,
+   "focus": [
+    10,
+    10
+   ],
+   "method": {
+    "signature": "  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v6\n      - uses: actions/setup-node@v6\n      ...\n        run: npm ci\n      ...\n        run: npx playwright install --with-deps chromium\n      ...\n        run: npx playwright test",
+    "text": "ci.yml, lines cut where you see dots: one job on a fresh ubuntu-latest runner, and the steps that fill the empty machine."
+   },
+   "id": "c02"
+  },
+  {
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 18,
+     "text": "toBe('ubuntu-latest')",
+     "note": "a fresh hosted machine"
+    },
+    {
+     "line": 20,
+     "text": "'actions/checkout@v6'",
+     "note": "first, get the code"
+    },
+    {
+     "line": 24,
+     "text": "'npx playwright install --with-deps chromium'",
+     "note": "browsers aren't there yet"
+    },
+    {
+     "line": 27,
+     "text": "console.log",
+     "note": "print the recipe"
+    }
+   ],
+   "cps": 30,
+   "id": "c03"
+  },
+  {
+   "kind": "type",
+   "typeFrom": 28,
+   "showLines": 58,
+   "marks": [
+    {
+     "line": 34,
+     "text": "['remote', 'get-url', 'origin']",
+     "note": "which repo, at run time"
+    },
+    {
+     "line": 42,
+     "text": "ci.yml/runs?status=completed",
+     "note": "real finished runs"
+    },
+    {
+     "line": 51,
+     "text": "job.runner_name",
+     "note": "which machine ran it"
+    },
+    {
+     "line": 57,
+     "text": "not.toBe(runners[1])",
+     "note": "a different one each time"
+    }
+   ],
+   "cps": 30,
+   "id": "c04"
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "id": "c05"
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "continue": true,
+   "id": "c06"
+  },
+  {
+   "kind": "remember",
+   "heading": "CI and runners",
+   "points": [
+    "CI runs the same suite on a clean machine",
+    "runs-on picks the runner: ubuntu-latest",
+    "The job brings code, packages and browsers",
+    "Each run gets its own fresh runner"
+   ],
+   "id": "c07"
+  },
+  {
+   "kind": "outro",
+   "next": "Workflow anatomy",
+   "id": "c08"
+  }
+ ]
+}

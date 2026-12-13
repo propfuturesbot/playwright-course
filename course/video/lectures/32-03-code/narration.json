@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's turn that direction into something a script can check. This is an ESLint config, just for this folder. At the top, one pattern: any file ending in dot spec, that's a test file. And its message: nothing imports a test, move shared code down."
+  },
+  {
+   "id": "c02",
+   "text": "The first block teaches ESLint to read TypeScript. The second covers flows and data. For them, ESLint's built-in rule, no restricted imports, refuses that test pattern. They may import pages and builders, just never a test."
+  },
+  {
+   "id": "c03",
+   "text": "The third block is one layer lower: pages. They can't import a test either, and they can't import a flow. Pages sit below flows, so importing one would point uphill."
+  },
+  {
+   "id": "c04",
+   "text": "The folder has a small framework that follows the rule: a spec that calls a flow, a flow that uses a page object and a data builder. And one file that breaks it. Reuse a test dot ts is a teammate's shortcut: a flow that imports a value straight from the add customer spec. A test file in this folder lints both flows with this config, through ESLint's Node API."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "The flow test adds a customer through the flow, page object and builder, and passes. Then the lint: add customer dot ts, zero errors. And the shortcut: line 2, the add customer spec import is restricted, nothing imports a test, move shared code down. The test asserts exactly that, so it passes."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Imports flow downhill: tests import flows, flows import pages and data. Nothing imports a test file. Pages never import a flow. And once the rule is written down as lint, nobody has to remember it."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, what goes wrong in real frameworks. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

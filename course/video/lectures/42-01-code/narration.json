@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Let's build the smallest possible version of test history, from plain JSON reports. First, the nightly suite it runs: two API tests against Orderly. The health check, and the order list. The order list test signs in and expects a 200. But when the night number ends in seven, it sends Orderly's fault switch header, x-orderly-fail 503, so the real API answers 503. That's our stand-in for a test that fails once in ten runs."
+  },
+  {
+   "id": "c02",
+   "text": "Now the test that collects the history. A Report type keeps only what we need: the pass and fail counts, and for every test its title and whether it was ok. Then a loop over ten nights. Each night starts a separate Playwright run of the nightly config, with NIGHT set to that night's number, and the JSON reporter writing to its own file. All ten reports are kept side by side."
+  },
+  {
+   "id": "c03",
+   "text": "First question: what does one report tell you? We print the counts from the last night only. Then the history: for every test, a list of the nights it failed, built across all ten reports. We print one line per test, and expect the latest report to be clean while the order list test failed on night seven only."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Here's the difference. The night ten report says two passed, zero failed. Looking at that, everything's fine. The history says the health check failed zero of ten nights, and the order list failed one of ten, on night seven. No single report shows that pattern. The stored history does."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. A report describes one run. Questions like which test is flaky need many runs, stored. You can keep those results and query them per test yourself, like we just did. A test observability product keeps and queries that history for you."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, setup: dd-trace in agentless mode on GitHub Actions. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

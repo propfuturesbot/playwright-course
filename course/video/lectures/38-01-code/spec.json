@@ -1,0 +1,131 @@
+{
+ "lecture": "38-01",
+ "title": "The triage method: app bug, test bug, flaky, environment",
+ "file": "four-red.red.ts",
+ "code_from": "course/lessons/38-01-the-triage-method-app-bug-test-bug-flaky-environment/four-red.red.ts",
+ "voice": "lectures/38-01-code/voice",
+ "narration": "lectures/38-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/38-01/run/run.mp4",
+   "terminal": "lectures/38-01/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/38-01-the-triage-method-app-bug-test-bug-flaky-environment/triage.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/38-01-the-triage-method-app-bug-test-bug-flaky-environment/triage.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/38-01-the-triage-method-app-bug-test-bug-flaky-environment/triage.config.ts",
+  "expect_fail": true
+ },
+ "steps": [
+  {
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 26,
+   "marks": [
+    {
+     "line": 6,
+     "text": "signedIn",
+     "note": "a fresh signed-in workspace"
+    },
+    {
+     "line": 19,
+     "text": "'x-orderly-fail': '500'",
+     "note": "the planted defect"
+    },
+    {
+     "line": 25,
+     "text": "toBe(200)",
+     "note": "what the app owes us"
+    }
+   ],
+   "cps": 30,
+   "id": "c01"
+  },
+  {
+   "kind": "type",
+   "typeFrom": 26,
+   "showLines": 35,
+   "marks": [
+    {
+     "line": 28,
+     "text": "Export CSV is a button, not a link",
+     "note": "the test's mistake"
+    },
+    {
+     "line": 33,
+     "text": "getByRole('link', { name: 'Export CSV' })",
+     "note": "the wrong role"
+    }
+   ],
+   "cps": 30,
+   "id": "c02"
+  },
+  {
+   "kind": "type",
+   "typeFrom": 35,
+   "showLines": 54,
+   "marks": [
+    {
+     "line": 39,
+     "text": "retries: 1",
+     "note": "one retry, this block only"
+    },
+    {
+     "line": 44,
+     "text": "test.info().retry",
+     "note": "loses on the first try"
+    },
+    {
+     "line": 51,
+     "text": "'http://localhost:4199/api/health'",
+     "note": "nothing runs here"
+    }
+   ],
+   "cps": 30,
+   "id": "c03"
+  },
+  {
+   "kind": "method",
+   "showLines": 54,
+   "focus": [
+    7,
+    7
+   ],
+   "method": {
+    "signature": "triage.config.ts: testMatch '*.red.ts', retries: 0",
+    "text": "Only this config runs the red file, on one worker against Orderly on 4100, so the course's normal run stays green."
+   },
+   "id": "c04"
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "id": "c05"
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "continue": true,
+   "id": "c06"
+  },
+  {
+   "kind": "remember",
+   "heading": "Name the bucket first",
+   "points": [
+    "App bug: the app answers wrong, every time",
+    "Test bug: the test's assumption is wrong",
+    "Flaky: fails, then passes on retry",
+    "Environment: fails before the app is reached"
+   ],
+   "id": "c07"
+  },
+  {
+   "kind": "outro",
+   "next": "Downloading and reading a CI trace",
+   "id": "c08"
+  }
+ ]
+}

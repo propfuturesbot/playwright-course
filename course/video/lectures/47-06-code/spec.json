@@ -1,0 +1,117 @@
+{
+ "lecture": "47-06",
+ "title": "Security notes: browser_run_code_unsafe and what is not a boundary",
+ "file": "not-a-boundary.spec.ts",
+ "code_from": "course/lessons/47-06-security-notes-browser-run-code-unsafe-and-what-is-not-a-boundary/not-a-boundary.spec.ts",
+ "voice": "lectures/47-06-code/voice",
+ "narration": "lectures/47-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/47-06/run/run.mp4",
+   "terminal": "lectures/47-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 13,
+     "text": "browser_run_code_unsafe",
+     "note": "the dangerous one"
+    },
+    {
+     "line": 16,
+     "text": "RCE-equivalent",
+     "note": "its own words"
+    },
+    {
+     "line": 22,
+     "text": "mcp__playwright__browser_run_code_unsafe",
+     "note": "denied by name"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 25,
+   "showLines": 51,
+   "marks": [
+    {
+     "line": 29,
+     "text": "--allowed-origins",
+     "note": "Orderly only"
+    },
+    {
+     "line": 40,
+     "text": "ERR_BLOCKED_BY_CLIENT",
+     "note": "the other site refused"
+    },
+    {
+     "line": 46,
+     "text": "does not\\* serve as a",
+     "note": "the help says why"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 51,
+   "showLines": 77,
+   "marks": [
+    {
+     "line": 58,
+     "text": "--secrets",
+     "note": "a dotenv file"
+    },
+    {
+     "line": 66,
+     "text": "ORDERLY_PASSWORD",
+     "note": "the agent types a name"
+    },
+    {
+     "line": 74,
+     "text": "<secret>ORDERLY_PASSWORD</secret>",
+     "note": "the value stays hidden"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Not a boundary",
+   "points": [
+    "Deny the unsafe code tool by name",
+    "Allowed origins guide, they don't lock",
+    "Secrets: the agent sees a name",
+    "Safety is what you let it reach"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Exploring Orderly with an agent"
+  }
+ ]
+}

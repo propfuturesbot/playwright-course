@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's build that entrance for real. This file is the one place that knows what a run needs. The Env type is what everyone else gets: a base URL, an API token, and an environment name that's either local or staging. Source is anything shaped like the environment, so we can pass process dot env, or a test's own object."
+  },
+  {
+   "id": "c02",
+   "text": "loadEnv collects problems instead of stopping at the first one. ORDERLY BASE URL must parse as a URL. ORDERLY API TOKEN must be set. ORDERLY ENV defaults to local, and must be local or staging. If everything checks out, it returns the typed object. Otherwise it throws one error, Bad environment, that lists the problems. Notice it names the variables and never prints a value, so a secret can't leak into a log."
+  },
+  {
+   "id": "c03",
+   "text": "env dot ts is two lines: it calls loadEnv with process dot env, once, and exports the result. Nothing else in the framework reads the environment. And the example env file lists the three names, with no real values."
+  },
+  {
+   "id": "c04",
+   "text": "The Playwright config imports env and uses it: the base URL, and an Authorization header with the token. It never looks at process dot env itself. Its one test calls api slash me."
+  },
+  {
+   "id": "c05",
+   "text": "And the spec proves it. First it calls loadEnv with a bad environment and expects all three problems in one message. Then it starts that config in a child process: once without the token, and once with all three variables set, using a fresh workspace's admin token."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "Three passes. The schema named all three bad variables. The run without the token exited with code 1 at start-up, and the message is exactly, Bad environment, ORDERLY API TOKEN is missing. No test ran, no minute ten. And with everything set, exit 0, one passed."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. One module reads the environment. It checks every value once, at start-up. It names the variable, never the secret. And the config imports the typed object, not process dot env."
+  },
+  {
+   "id": "c09",
+   "text": "Next up, a base API client. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

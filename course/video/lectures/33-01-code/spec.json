@@ -1,0 +1,137 @@
+{
+ "lecture": "33-01",
+ "title": "Typed env and config with validation",
+ "file": "env-schema.ts",
+ "code_from": "course/lessons/33-01-typed-env-and-config-with-validation/env-schema.ts",
+ "voice": "lectures/33-01-code/voice",
+ "narration": "lectures/33-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/33-01/run/run.mp4",
+   "terminal": "lectures/33-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 2,
+     "text": "export type Env",
+     "note": "the typed object"
+    },
+    {
+     "line": 5,
+     "text": "'local' | 'staging'",
+     "note": "two environments"
+    },
+    {
+     "line": 8,
+     "text": "type Source",
+     "note": "anything env-shaped"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 12,
+   "showLines": 34,
+   "marks": [
+    {
+     "line": 14,
+     "text": "export function loadEnv",
+     "note": "the one check"
+    },
+    {
+     "line": 20,
+     "text": "URL.canParse(baseURL)",
+     "note": "must be a URL"
+    },
+    {
+     "line": 23,
+     "text": "apiToken === ''",
+     "note": "must be set"
+    },
+    {
+     "line": 33,
+     "text": "Bad environment",
+     "note": "names, never values"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 34,
+   "focus": [
+    32,
+    33
+   ],
+   "method": {
+    "signature": "export const env = loadEnv(process.env);",
+    "text": "env.ts reads process.env once, at start-up. Every other file imports env; .env.example lists the three names with no values."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 34,
+   "focus": [
+    29,
+    33
+   ],
+   "method": {
+    "signature": "baseURL: env.baseURL,",
+    "text": "env.config.ts never touches process.env: it puts the checked base URL and the bearer token into use."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 34,
+   "focus": [
+    14,
+    18
+   ],
+   "method": {
+    "signature": "spawnSync('npx', ['playwright', 'test', '-c', config])",
+    "text": "typed-env.spec.ts calls loadEnv with bad values, then starts env.config.ts in a child process, without the token and with all three set."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "One checked entrance",
+   "points": [
+    "One module reads the environment",
+    "Check every value once, at start-up",
+    "Name the variable, never the secret",
+    "The config imports the typed object"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "A base API client"
+  }
+ ]
+}

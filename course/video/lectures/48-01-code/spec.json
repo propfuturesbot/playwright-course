@@ -1,0 +1,117 @@
+{
+ "lecture": "48-01",
+ "title": "Why the docs point coding agents at playwright-cli and skills",
+ "file": "what-lands-in-context.spec.ts",
+ "code_from": "course/lessons/48-01-why-the-docs-point-coding-agents-at-playwright-cli-and-skills/what-lands-in-context.spec.ts",
+ "voice": "lectures/48-01-code/voice",
+ "narration": "lectures/48-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/48-01/run/run.mp4",
+   "terminal": "lectures/48-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 7,
+     "text": "@playwright/test/cli",
+     "note": "the playwright command"
+    },
+    {
+     "line": 12,
+     "text": "listTools()",
+     "note": "every MCP schema"
+    },
+    {
+     "line": 13,
+     "text": "JSON.stringify(tools).length",
+     "note": "measured in characters"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 17,
+   "showLines": 36,
+   "marks": [
+    {
+     "line": 24,
+     "text": "'cli', '-s=lesson'",
+     "note": "the built-in CLI"
+    },
+    {
+     "line": 28,
+     "text": "status.length",
+     "note": "what the agent reads"
+    },
+    {
+     "line": 31,
+     "text": "\\.yml",
+     "note": "a link to a file"
+    },
+    {
+     "line": 33,
+     "text": "file.length",
+     "note": "the snapshot, not printed"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 36,
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 41,
+     "text": "SKILL.md",
+     "note": "the skill file"
+    },
+    {
+     "line": 44,
+     "text": "text.length",
+     "note": "read when needed"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "CLI and skills",
+   "points": [
+    "MCP: every tool schema, every session",
+    "CLI: a short status and a file link",
+    "Snapshots wait in a file",
+    "The skill is read when needed"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Installing the CLI and its skills"
+  }
+ ]
+}

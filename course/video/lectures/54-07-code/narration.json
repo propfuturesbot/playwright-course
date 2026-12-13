@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's back those answers with real files and a real page. A small read helper opens files from the course's own lessons. The first test opens Orderly's login page and takes an aria snapshot of the main area, the same kind of role and name tree Playwright MCP sends an agent. It logs the first nine lines, then matches the Email and Password textboxes and the Sign in button. No pixels involved. Then it reads the vision MCP file from lecture forty-seven point three: vision mode is a capability you switch on, with caps vision."
+  },
+  {
+   "id": "c02",
+   "text": "Second, the healer's risk. This reads the healer card that init agents wrote, finds the line about fixme, and logs it. Third, the handbook. CLAUDE dot md imports AGENTS dot md, so there's one text. The handbook names npm run check, and it stays under two hundred lines."
+  },
+  {
+   "id": "c03",
+   "text": "Fourth, what a person still decides. It reads the permissions from lecture fifty-two point three, logs the first denied rule, and checks that the merge tool is denied."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All four pass. First, the tree: main, a level one heading, Sign in, the paragraph, the Email and Password textboxes, and the Sign in button, disabled for now. That's what the agent reads. Then the healer's own instruction: if the error persists and it's confident the test is correct, mark the test as fixme. That skip can hide a real bug, so a person reads every healer change. The handbook is sixty-one lines. And the first denied rule is the merge tool."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Agents read a role tree, not pixels. Vision mode is opt-in. The healer can skip a test, so review what it does. And keep the handbook short, while a person merges."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, live-coding practice and how to talk about your framework. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

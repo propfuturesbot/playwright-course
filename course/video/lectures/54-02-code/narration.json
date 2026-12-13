@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's back those answers with real code. One spec, four tests, each one a group of questions, all on Orderly, and every test signs in as the admin first. The first test is locator order and strict mode. It finds the customers table by its role and name, then its rows. Clicking all the rows at once makes no sense, so Playwright refuses with a strict mode violation. The test catches that error and logs its first line. The fix isn't dot first, which just picks one and hides the problem. It's a narrower locator: filter the rows to the one with Avery Abbot, and expect exactly one."
+  },
+  {
+   "id": "c02",
+   "text": "Second, actionability. On the waiting playground, an overlay covers the Send report button for two seconds. A trial click runs the checks without clicking, with a half-second timeout, while the overlay is still up. It fails, and we log the line that says why. Then a normal click, and no sleep: Playwright keeps checking until the overlay is gone, then clicks, and the test expects Report sent."
+  },
+  {
+   "id": "c03",
+   "text": "Third, assertions. Show a brief toast, then a web-first assertion: the Notifications status should contain Copied to clipboard. It retries until that's true. Then the two tools people mix up. expect dot poll retries one value: here, the status code of the health endpoint, until it's two hundred. toPass retries a whole block of code, assertions and all, until the block passes."
+  },
+  {
+   "id": "c04",
+   "text": "Fourth, visible only, shadow DOM, and aria snapshots. On the locators playground, Apply coupon matches two elements, and one is hidden. Add dot visible, and only one is left. On the web components page, Add to count sits inside an open shadow root, and getByRole finds it with nothing special. Reveal code sits in a closed shadow root, so it's found zero times. That's the limit. And an aria snapshot checks the customers page for its level one heading: structure, not pixels."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "All four pass. Up top, the strict mode violation: the customers rows resolved to eleven elements, so the click never happened. Then the trial click's log: the cover overlay, Loading, intercepts pointer events. That's the actionability check, in Playwright's own words, and the real click a moment later waited it out."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Start with role, then narrow with filter. A strict mode error means fix the locator. Actions and assertions wait for you, so you don't sleep. And poll retries a value, while toPass retries a block."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, the question bank on the runner, fixtures and parallelism. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

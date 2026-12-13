@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's make four red tests, one for each bucket, and read what each failure really says. A small helper, signedIn, makes a fresh workspace and signs in as its admin. Test one is the app bug. We plant a defect with Orderly's own fault switch: every customers API call gets the header x-orderly-fail, 500. Then the test opens the customers page and expects the list call to answer 200, because that's what a working app owes us."
+  },
+  {
+   "id": "c02",
+   "text": "Test two is a test bug. The test assumes Export CSV is a link and expects it to be visible. On Orderly, it's a button."
+  },
+  {
+   "id": "c03",
+   "text": "Test three is flaky on purpose. Its block gets one retry, and the test only passes when it's on that retry, so the first try always loses. Test four is the environment. It asks for the health check on port 4199, where nothing is running: as if the app never started."
+  },
+  {
+   "id": "c04",
+   "text": "And triage dot config runs only this red file, on one worker, against Orderly on port 4100. The normal course run never picks it up."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Red, as planned: three failed, one flaky. Read each one before touching anything. The customers table: expected 200, received 500. The app answered wrong, so that's for the developer. Export the customers: the link locator found no element. The app is fine, the test's assumption is wrong. The dashboard: first try loses, then the retry passed, so the report calls it flaky. And the health check: connection refused on port 4199. No app code ran at all. That's environment, for whoever owns the pipeline."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. An app bug fails because the app answers wrong. A test bug fails because the test assumed something false. Flaky fails, then passes on retry. And an environment failure happens before the app is even reached. Name the bucket first, then decide who acts."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, downloading and reading a CI trace. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

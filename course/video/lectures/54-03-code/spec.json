@@ -1,0 +1,117 @@
+{
+ "lecture": "54-03",
+ "title": "Question bank: runner, fixtures and parallelism",
+ "file": "answers.spec.ts",
+ "code_from": "course/lessons/54-03-question-bank-runner-fixtures-and-parallelism/answers.spec.ts",
+ "voice": "lectures/54-03-code/voice",
+ "narration": "lectures/54-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/54-03/run/run.mp4",
+   "terminal": "lectures/54-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 30,
+   "marks": [
+    {
+     "line": 11,
+     "text": "{ users: WorkspaceUsers }",
+     "note": "worker fixtures second"
+    },
+    {
+     "line": 20,
+     "text": "await use(await createWorkspace(api))",
+     "note": "hands the users over"
+    },
+    {
+     "line": 23,
+     "text": "{ scope: 'worker' }",
+     "note": "once per worker"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 30,
+   "showLines": 51,
+   "marks": [
+    {
+     "line": 33,
+     "text": "tag: '@smoke'",
+     "note": "what grep selects"
+    },
+    {
+     "line": 44,
+     "text": "retries: 1",
+     "note": "one retry here"
+    },
+    {
+     "line": 49,
+     "text": "fails once, passes on retry",
+     "note": "red on purpose"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 51,
+   "showLines": 65,
+   "marks": [
+    {
+     "line": 54,
+     "text": "test.slow()",
+     "note": "triples the timeout"
+    },
+    {
+     "line": 60,
+     "text": "config.webServer",
+     "note": "the repo's own config"
+    },
+    {
+     "line": 63,
+     "text": "config.use?.trace",
+     "note": "trace mode"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Runner answers, proven",
+   "points": [
+    "Worker scope once, test scope every test",
+    "A failure ends its worker",
+    "Failed, then passed on retry: flaky",
+    "Slow triples the timeout"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Question bank: API testing"
+  }
+ ]
+}

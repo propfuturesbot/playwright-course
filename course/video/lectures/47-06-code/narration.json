@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Let's check each of those notes against the real server. Three tests, each starting Playwright MCP with different flags. The first starts it with no flags and looks for browser run code unsafe in the tool list. It prints that tool's own description and checks it says RCE equivalent. No flag turns it off, so the team's settings file denies it by name, mcp, playwright, browser run code unsafe, and the test checks that rule is there."
+  },
+  {
+   "id": "c02",
+   "text": "Second, allowed origins, set to Orderly only. The test opens Orderly's sign-in page, then tries example dot com, and prints the answer. Orderly must open; example dot com must be blocked. Then it reads the server's own help text and counts how often it says the origin lists do not serve as a security boundary."
+  },
+  {
+   "id": "c03",
+   "text": "Third, secrets. The test writes Orderly's public demo password into a dotenv file and starts the server with secrets pointing at it. The agent finds the Password textbox's ref and types the name, ORDERLY PASSWORD, never the value. Then it reads the field back with browser evaluate. The checks: the answer shows the secret's name in secret tags, and never the password itself."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass. The unsafe tool describes itself: it executes arbitrary JavaScript in the Playwright server process and is RCE equivalent. With allowed origins, example dot com fails with err blocked by client, and the help says twice that this does not serve as a security boundary. And with secrets, the server filled the field from an environment variable, and reading it back shows only the name. Useful conveniences, but none of them is a lock."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The unsafe code tool is on by default, so deny it in your agent's settings. Allowed origins guide the browser, but they're not a boundary. Secrets keep the value out of the answers. And the safety comes from what you let the agent reach."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, exploring Orderly with an agent. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

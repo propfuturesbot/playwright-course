@@ -1,0 +1,132 @@
+{
+ "lecture": "32-04",
+ "title": "Page objects, component objects, tasks and helper functions: honest trade-offs",
+ "file": "four-shapes.spec.ts",
+ "code_from": "course/lessons/32-04-page-objects-component-objects-tasks-and-helper-functions-honest-trade-offs/four-shapes.spec.ts",
+ "voice": "lectures/32-04-code/voice",
+ "narration": "lectures/32-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/32-04/run/run.mp4",
+   "terminal": "lectures/32-04/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 7,
+     "text": "Avery Calloway",
+     "note": "one task, one customer"
+    },
+    {
+     "line": 10,
+     "text": "async function findRow",
+     "note": "1: a plain function"
+    },
+    {
+     "line": 16,
+     "text": "class CustomersTable",
+     "note": "2: just the table"
+    },
+    {
+     "line": 20,
+     "text": "this.root.getByRole('row')",
+     "note": "from its own root"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 22,
+   "showLines": 45,
+   "marks": [
+    {
+     "line": 25,
+     "text": "class CustomersPage",
+     "note": "3: one page"
+    },
+    {
+     "line": 29,
+     "text": "new CustomersTable(",
+     "note": "built from a component"
+    },
+    {
+     "line": 38,
+     "text": "const FindCustomer",
+     "note": "4: a named task"
+    },
+    {
+     "line": 40,
+     "text": "performAs",
+     "note": "run it with a page"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 45,
+   "showLines": 71,
+   "marks": [
+    {
+     "line": 50,
+     "text": "page.goto('/customers')",
+     "note": "same start for all"
+    },
+    {
+     "line": 54,
+     "text": "findRow(page, NAME)",
+     "note": "the helper"
+    },
+    {
+     "line": 63,
+     "text": "customers.table.row(NAME)",
+     "note": "page plus component"
+    },
+    {
+     "line": 68,
+     "text": "task.performAs(page)",
+     "note": "the task"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Pick the lightest shape",
+   "points": [
+    "Helper function: cheap until it's copied",
+    "Component object: one table, many pages",
+    "Page object: a page built from components",
+    "Task: named steps, pays off at scale"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "What goes wrong in real frameworks"
+  }
+ ]
+}

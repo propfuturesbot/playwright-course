@@ -1,0 +1,120 @@
+{
+ "lecture": "46-02",
+ "title": "Context, rule files, tools and MCP in one picture",
+ "file": "on-the-desk.spec.ts",
+ "code_from": "course/lessons/46-02-context-rule-files-tools-and-mcp-in-one-picture/on-the-desk.spec.ts",
+ "voice": "lectures/46-02-code/voice",
+ "narration": "lectures/46-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/46-02/run/run.mp4",
+   "terminal": "lectures/46-02/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 9,
+     "text": "50-02-writing-the-",
+     "note": "the course handbook"
+    },
+    {
+     "line": 16,
+     "text": "@AGENTS.md",
+     "note": "one line pulls it in"
+    },
+    {
+     "line": 20,
+     "text": "claude.length + agents.length",
+     "note": "rules, in characters"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 21,
+   "showLines": 32,
+   "marks": [
+    {
+     "line": 24,
+     "text": "startMcp",
+     "note": "Playwright MCP, started"
+    },
+    {
+     "line": 27,
+     "text": "JSON.stringify(tools).length",
+     "note": "every tool schema"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 32,
+   "focus": [
+    24,
+    24
+   ],
+   "method": {
+    "signature": "startMcp(args, cwd)",
+    "text": "Our small helper in the shared folder: it starts npx playwright mcp, headless, and talks to it in JSON messages, one per line, the way an agent's client does."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "typeFrom": 32,
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 39,
+     "text": "page.goto('/customers')",
+     "note": "the customers page"
+    },
+    {
+     "line": 43,
+     "text": "ariaSnapshot()",
+     "note": "the page as text"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "What sits on the desk",
+   "points": [
+    "Rule files: loaded every session",
+    "Tool schemas: there for every server",
+    "Each page snapshot adds more",
+    "Choose what goes on the desk"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "What AI is good and bad at in testing"
+  }
+ ]
+}

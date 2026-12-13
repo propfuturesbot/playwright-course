@@ -1,0 +1,112 @@
+{
+ "lecture": "43-05",
+ "title": "Limits, version lag and cost",
+ "file": "version-pin.spec.ts",
+ "code_from": "course/lessons/43-05-limits-version-lag-and-cost/version-pin.spec.ts",
+ "voice": "lectures/43-05-code/voice",
+ "narration": "lectures/43-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/43-05/run/run.mp4",
+   "terminal": "lectures/43-05/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 8,
+     "text": "lesson-43-2-browserstack.yml",
+     "note": "the real workflow"
+    },
+    {
+     "line": 10,
+     "text": "43-02-the-sdk",
+     "note": "the real platforms file"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 13,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 17,
+     "text": ".version",
+     "note": "what we run locally"
+    },
+    {
+     "line": 18,
+     "text": "@playwright\\/test@",
+     "note": "what the grid gets"
+    },
+    {
+     "line": 24,
+     "text": "--no-save",
+     "note": "package.json untouched"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 25,
+   "showLines": 37,
+   "marks": [
+    {
+     "line": 28,
+     "text": "- os:",
+     "note": "one line per platform"
+    },
+    {
+     "line": 31,
+     "text": "parallelsPerPlatform",
+     "note": "sessions per platform"
+    },
+    {
+     "line": 34,
+     "text": "platforms.length * parallels",
+     "note": "what the meter counts"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "Before you sign",
+   "points": [
+    "The grid trails the newest Playwright",
+    "Pin the remote version on purpose",
+    "Install the pin with no save",
+    "Platforms times parallels: the meter"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: cloud grids with BrowserStack"
+  }
+ ]
+}

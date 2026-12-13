@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "That's the policy in words. Now let's write it down where a test can check it. Two files sit next to this spec. mcp dot json gives GitHub's server a tool allowlist in one header. settings dot json is a Claude Code permissions block, with allow, ask and deny lists. The spec reads both files with a small read helper, and pulls out mcpServers and permissions."
+  },
+  {
+   "id": "c02",
+   "text": "First test: the GitHub tools. It splits the header into a list and logs how many there are. Reading files, issues and pull requests is on it, and so are creating a branch, pushing files and opening a pull request. Merge pull request isn't, and neither is issue write, the tool that creates, updates and closes issues. So the agent can't merge, can't close a ticket, and can't flood the board. Second test: the deny list. Merging, through the MCP tool or through gh pr merge, pushing to main, and gh secret are all denied. Those stay with people."
+  },
+  {
+   "id": "c03",
+   "text": "Third: the ask list. Pushing files, opening a pull request, and every Jira tool ask a person first. The agent prepares the work, and a person says yes. And fourth: no token in either file. The GitHub token is the placeholder, GITHUB PAT, taken from your shell, and nothing in the files looks like a real GitHub token."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Four passed. The log shows seven GitHub tools, the five denied rules, starting with the merge tool, and the three that ask a person first. The policy is narrow, it's checked on every run, and it holds no secret."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Reading is the default, with a short tool list. Pushes and pull requests ask a person first. Merging, main and the secrets are denied. And tokens live in your shell, never in a file."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the interview corner on agents with Jira and GitHub. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

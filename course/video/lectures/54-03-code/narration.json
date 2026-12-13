@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's back those answers with one real file. It extends test with two fixtures. users is worker scoped: it logs its worker's index, creates a fresh Orderly workspace through the API, and hands the users over with use. Everything after use is teardown, and that's logged too. adminPage is test scoped: a fresh page, signed in as that workspace's admin, for every test that asks for it."
+  },
+  {
+   "id": "c02",
+   "text": "The first test carries the smoke tag, and logs its worker and its tags. Tags are what grep selects on. It opens the customers page and expects the table. Then a describe block with retries set to one. Its test asks for users, logs the attempt and the worker, and fails on purpose on its first attempt. That's how we'll see what a failure does to a worker."
+  },
+  {
+   "id": "c03",
+   "text": "test dot slow marks a test as slow; this one logs its timeout. And the last test imports the repo's own Playwright config and logs three answers: fullyParallel, the URL webServer waits for before the tests start, and the trace mode."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Read the log top to bottom. users is set up once, in worker zero, and the first test runs there with the smoke tag. Then attempt zero fails in worker zero, and right after it, worker zero tears its workspace down. A failure ends the worker. A new worker, number one, sets users up again, and the retry passes there. That's why worker fixtures and beforeAll run again after a failure. Then the slow test's timeout: ninety thousand milliseconds, three times thirty seconds. fullyParallel is true, webServer waits for the health URL, and trace is on first retry. The summary: one flaky, three passed."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. A worker fixture runs once per worker, a test fixture for every test. A failure ends its worker, and the next one starts fresh. Failed, then passed on retry, is flaky. And slow triples the timeout."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the question bank on API testing. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

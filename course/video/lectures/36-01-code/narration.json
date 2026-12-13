@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's look at the course repo's real CI, from a test. The workflow is a YAML file, so we parse it with the yaml package and read it as plain data. The file is dot github, workflows, ci dot yml."
+  },
+  {
+   "id": "c02",
+   "text": "Here's the shape of it. One job called test. runs-on asks GitHub for a fresh ubuntu-latest runner. Then the steps: check out the code, set up Node, npm ci, install Chromium with its system dependencies, and run the tests."
+  },
+  {
+   "id": "c03",
+   "text": "The first test checks exactly that. runs-on is ubuntu-latest. And because that machine starts with none of our project on it, the job has to bring everything: checkout comes first, then setup-node, npm ci, the Playwright browser install, and finally npx playwright test. It also prints every step's name, so we can see the whole recipe."
+  },
+  {
+   "id": "c04",
+   "text": "The second test looks at real runs. It needs the internet, so it's tagged external. It reads the repository's owner and name from the git remote at run time, so no account name is written in the code. Then it asks GitHub's public API for the latest completed runs of ci dot yml, and for each of the last two, the job's runner name, its label and its first step. It expects the label ubuntu-latest, and two different runners."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Both pass. The first test printed the recipe: checkout, setup-node, install dependencies, install and build Orderly, test its API, install Chromium, the checks, the Playwright tests, and the report upload. The second printed two real runs. Both ran on ubuntu-latest, each on a different GitHub Actions runner, and each job started with Set up job. A fresh machine every time."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. CI runs the same suite on a clean machine for every change. runs-on picks the runner, here ubuntu-latest. The job has to bring the code, the packages and the browsers itself. And every run gets its own fresh runner."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, workflow anatomy: the official workflow, line by line. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

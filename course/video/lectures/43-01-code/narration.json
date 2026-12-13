@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "So that's the why. Now let's see the gap for ourselves, on Orderly. This file asks Playwright to pretend to be a phone. test dot use spreads devices Pixel 7 into every test here. The first test opens the sign-in page and reads two things from the browser: the user agent the page is told, and how many touch points it reports. It prints the viewport, the user agent and the touch points, then checks the viewport is 412 pixels wide, the user agent says Android, and the Sign in heading is still visible."
+  },
+  {
+   "id": "c02",
+   "text": "The second test asks what didn't change. It opens the same page and reads navigator dot platform, which names the machine the browser runs on. Then it prints the engine's name and version straight from the browser object, and checks the engine is chromium. That's Playwright's own Chromium, told to look like a phone."
+  },
+  {
+   "id": "c03",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c04",
+   "text": "It passes, and the log tells the story. The viewport is 412 wide, the user agent says Android 14 on a Pixel 7, and there's one touch point. But underneath, the engine is chromium, Playwright's bundled build, and the platform is the machine running the test, not a phone. That's emulation: great for layout, not a real Android device. A real device, its own browser and its own hardware, is what a cloud grid rents you."
+  },
+  {
+   "id": "c05",
+   "text": "So, remember. Emulation sets the viewport, the user agent and touch. The engine is still Playwright's own Chromium. The platform is still your machine. And a real phone is the case a grid is for."
+  },
+  {
+   "id": "c06",
+   "text": "Next up, the SDK and browserstack.yml. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

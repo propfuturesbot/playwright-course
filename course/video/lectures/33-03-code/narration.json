@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's see that in real code. Three names from Orderly's document: Customer, CustomerList and CustomerCreate. The first test fetches the document from slash api slash openapi dot json, runs generateTypes on it, and expects the result to be exactly the api-types file we committed. If the API changed and nobody regenerated, this goes red."
+  },
+  {
+   "id": "c02",
+   "text": "generateTypes is a tiny generator we wrote for this lesson. It walks each schema's properties: strings, numbers, booleans, enums become unions of their values, and any field that isn't required gets a question mark."
+  },
+  {
+   "id": "c03",
+   "text": "The second test is the client at work. It creates a fresh workspace, opens a request context with the admin's bearer token, and wraps it in a CustomersClient. Create takes a CustomerCreate, so a typo in a field name won't compile. Then findByName looks the customer up, and the test, not the client, checks it's the same id."
+  },
+  {
+   "id": "c04",
+   "text": "The client has three methods: list, create and findByName. Each one sends the request and returns the body as a generated type. No expect in there: assertions stay in the tests."
+  },
+  {
+   "id": "c05",
+   "text": "The third test plays the backend teammate. It takes the live document and renames name to fullName in the Customer schema. It regenerates the types into a drift folder, next to a copy of our client, and runs tsc on that copy. findByName still reads c dot name, so the type check should fail, and the test expects exactly that message."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "Three passed. The types are in sync with the live document. The client created a customer, and Orderly answered with its id and status active. And the renamed field? tsc says property name does not exist on type Customer. That's contract drift, caught by the compiler before a single test of the client ran."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Generate your types from the OpenAPI document. Give each resource its own client, and keep assertions out of it. Check that the committed types still match the document. And a renamed field then fails the type check, not a test a week later."
+  },
+  {
+   "id": "c09",
+   "text": "Next up, component objects, part one: the table and the form. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

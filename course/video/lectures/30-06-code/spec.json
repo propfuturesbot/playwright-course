@@ -1,0 +1,103 @@
+{
+ "lecture": "30-06",
+ "title": "What happens on page.click()",
+ "file": "covered-click.spec.ts",
+ "code_from": "course/lessons/30-06-what-happens-on-page-click/covered-click.spec.ts",
+ "voice": "lectures/30-06-code/voice",
+ "narration": "lectures/30-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/30-06/run/run.mp4",
+   "terminal": "lectures/30-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 9,
+     "text": "/playground/waiting",
+     "note": "Orderly's waiting page"
+    },
+    {
+     "line": 16,
+     "text": "getByRole('region'",
+     "note": "the exercise box"
+    },
+    {
+     "line": 19,
+     "text": "getByRole('button'",
+     "note": "a description, not an element"
+    },
+    {
+     "line": 22,
+     "text": "cover-overlay",
+     "note": "Loading covers it"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 22,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 26,
+     "text": "click({ timeout: 500 })",
+     "note": "give up early"
+    },
+    {
+     "line": 28,
+     "text": "console.log(String(error))",
+     "note": "print the call log"
+    },
+    {
+     "line": 31,
+     "text": "await send.click()",
+     "note": "no sleep needed"
+    },
+    {
+     "line": 32,
+     "text": "Report sent",
+     "note": "it really landed"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "remember",
+   "heading": "One click, step by step",
+   "points": [
+    "The locator resolves to one element",
+    "Visible, enabled and stable, checked",
+    "Covered? Playwright retries the click",
+    "Your test asks once: no sleeps"
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "outro",
+   "next": "Follow the request: one UI action, from a captured log"
+  }
+ ]
+}

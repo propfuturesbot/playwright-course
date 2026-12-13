@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Let's measure what each tool actually hands the model. This test runs Playwright's own command from node modules, and opens Orderly's sign-in page. The first test starts Playwright MCP, lists its tools, and prints how many there are and how many characters their schemas take. An MCP client gives the model those schemas every session."
+  },
+  {
+   "id": "c02",
+   "text": "The second test uses the CLI that's built into Playwright: playwright cli, with a session named lesson. It opens the sign-in page on Playwright's Chromium and prints what comes back, plus its length. The snapshot isn't in that text: there's a link to a yml file. The test follows the link, reads the file, prints its size, checks the Email textbox is in it, and closes the session."
+  },
+  {
+   "id": "c03",
+   "text": "The third test is the skill: the SKILL dot md for playwright cli that ships inside Playwright. It prints the header, the name and the description, and the file's length."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass, and the numbers explain the docs. MCP: 25 tool schemas, 21,838 characters. The CLI's answer to open: the code it ran, the page URL and title, and a link, under 300 characters. The snapshot, 3,603 characters, waits in a file until the agent wants it. And the skill is 16,873 characters, read when the agent needs the commands. A manual on the shelf, opened at the right page."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. MCP gives the model every tool schema, every session. The CLI prints a short status and a link to the snapshot file. The skill teaches the commands when needed. That's why the docs point coding agents at the CLI and skills."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, installing the CLI and its skills. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

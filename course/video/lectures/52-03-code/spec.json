@@ -1,0 +1,112 @@
+{
+ "lecture": "52-03",
+ "title": "Guardrails, permissions and what stays human",
+ "file": "policy.spec.ts",
+ "code_from": "course/lessons/52-03-guardrails-permissions-and-what-stays-human/policy.spec.ts",
+ "voice": "lectures/52-03-code/voice",
+ "narration": "lectures/52-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/52-03/run/run.mp4",
+   "terminal": "lectures/52-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 6,
+     "text": "const read",
+     "note": "reads both files"
+    },
+    {
+     "line": 9,
+     "text": "permissions",
+     "note": "allow, ask and deny"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 34,
+   "marks": [
+    {
+     "line": 13,
+     "text": "X-MCP-Tools",
+     "note": "one header, seven tools"
+    },
+    {
+     "line": 18,
+     "text": "not.toContain(tool)",
+     "note": "no merge, no close"
+    },
+    {
+     "line": 28,
+     "text": "Bash(gh pr merge:*)",
+     "note": "merging stays human"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 34,
+   "showLines": 50,
+   "marks": [
+    {
+     "line": 36,
+     "text": "permissions.ask",
+     "note": "a person says yes"
+    },
+    {
+     "line": 41,
+     "text": "'mcp__atlassian'",
+     "note": "every Jira tool"
+    },
+    {
+     "line": 49,
+     "text": "not.toMatch",
+     "note": "no real token"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "What stays human",
+   "points": [
+    "Read by default, a short tool list",
+    "Pushes and pull requests ask first",
+    "Merging, main and secrets: denied",
+    "Tokens in your shell, never in files"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Interview corner: agents with Jira and GitHub"
+  }
+ ]
+}

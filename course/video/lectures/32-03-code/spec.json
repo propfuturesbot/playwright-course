@@ -1,0 +1,130 @@
+{
+ "lecture": "32-03",
+ "title": "Dependency direction: who may import whom",
+ "file": "import-rule.eslint.config.mjs",
+ "code_from": "course/lessons/32-03-dependency-direction-who-may-import-whom/import-rule.eslint.config.mjs",
+ "voice": "lectures/32-03-code/voice",
+ "narration": "lectures/32-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/32-03/run/run.mp4",
+   "terminal": "lectures/32-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 3,
+     "text": "defineConfig",
+     "note": "an ESLint config"
+    },
+    {
+     "line": 7,
+     "text": "'**/*.spec'",
+     "note": "any test file"
+    },
+    {
+     "line": 8,
+     "text": "Nothing imports a test",
+     "note": "the message you'll see"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 10,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 14,
+     "text": "tseslint.parser",
+     "note": "read TypeScript"
+    },
+    {
+     "line": 18,
+     "text": "'**/flows/**/*.ts'",
+     "note": "flows and data"
+    },
+    {
+     "line": 20,
+     "text": "'no-restricted-imports'",
+     "note": "ESLint's own rule"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 22,
+   "showLines": 41,
+   "marks": [
+    {
+     "line": 25,
+     "text": "'**/pages/**/*.ts'",
+     "note": "one layer lower"
+    },
+    {
+     "line": 33,
+     "text": "'**/flows/**'",
+     "note": "never import up"
+    },
+    {
+     "line": 34,
+     "text": "Pages sit below flows",
+     "note": "the reason, in words"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 41,
+   "focus": [
+    17,
+    21
+   ],
+   "method": {
+    "signature": "import { saved } from '../add-customer.spec';",
+    "text": "flows/reuse-a-test.ts is a new teammate's shortcut: a flow that reuses a value from a test file."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Imports flow downhill",
+   "points": [
+    "Tests import flows, flows import pages and data",
+    "Nothing imports a test file",
+    "Pages never import a flow",
+    "Write the rule down as lint"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "What goes wrong in real frameworks"
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "lecture": "54-07",
+ "title": "Question bank: AI in testing",
+ "file": "answers.spec.ts",
+ "code_from": "course/lessons/54-07-question-bank-ai-in-testing/answers.spec.ts",
+ "voice": "lectures/54-07-code/voice",
+ "narration": "lectures/54-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/54-07/run/run.mp4",
+   "terminal": "lectures/54-07/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 13,
+     "text": "ariaSnapshot()",
+     "note": "the tree an agent reads"
+    },
+    {
+     "line": 16,
+     "text": "toMatchAriaSnapshot",
+     "note": "roles and names"
+    },
+    {
+     "line": 24,
+     "text": "--caps=vision",
+     "note": "vision is opt-in"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 25,
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 30,
+     "text": "includes('fixme')",
+     "note": "the healer's skip rule"
+    },
+    {
+     "line": 43,
+     "text": "'@AGENTS.md'",
+     "note": "one handbook text"
+    },
+    {
+     "line": 45,
+     "text": "toBeLessThan(200)",
+     "note": "kept short"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "typeFrom": 46,
+   "showLines": 56,
+   "marks": [
+    {
+     "line": 51,
+     "text": "deny[0]",
+     "note": "the first denied rule"
+    },
+    {
+     "line": 54,
+     "text": "mcp__github__merge_pull_request",
+     "note": "a person merges"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c06",
+   "kind": "remember",
+   "heading": "AI answers you can show",
+   "points": [
+    "Agents read a role tree, not pixels",
+    "Vision mode is opt-in",
+    "The healer can skip: review it",
+    "Short handbook; a person merges"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "outro",
+   "next": "Live-coding practice"
+  }
+ ]
+}

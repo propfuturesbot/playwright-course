@@ -1,0 +1,93 @@
+{
+ "lecture": "43-01",
+ "title": "Why a cloud grid at all",
+ "file": "emulated-phone.spec.ts",
+ "code_from": "course/lessons/43-01-why-a-cloud-grid-at-all/emulated-phone.spec.ts",
+ "voice": "lectures/43-01-code/voice",
+ "narration": "lectures/43-01-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/43-01/run/run.mp4",
+   "terminal": "lectures/43-01/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 20,
+   "marks": [
+    {
+     "line": 5,
+     "text": "devices['Pixel 7']",
+     "note": "a phone, emulated"
+    },
+    {
+     "line": 9,
+     "text": "navigator.userAgent",
+     "note": "what the page is told"
+    },
+    {
+     "line": 15,
+     "text": "toBe(412)",
+     "note": "phone-sized viewport"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 20,
+   "showLines": 32,
+   "marks": [
+    {
+     "line": 24,
+     "text": "navigator.platform",
+     "note": "the machine underneath"
+    },
+    {
+     "line": 27,
+     "text": "browser.browserType().name()",
+     "note": "which engine really runs"
+    },
+    {
+     "line": 28,
+     "text": "browser.version()",
+     "note": "the bundled build"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c05",
+   "kind": "remember",
+   "heading": "Emulated is not real",
+   "points": [
+    "Emulation: viewport, user agent, touch",
+    "The engine is still bundled Chromium",
+    "The platform is still your machine",
+    "Real phones: rent them from a grid"
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "outro",
+   "next": "The SDK and browserstack.yml"
+  }
+ ]
+}

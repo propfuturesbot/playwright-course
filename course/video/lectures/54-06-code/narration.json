@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's check those answers against this repo's real files. A small helper parses a workflow file with the yaml package, and we import the repo's Playwright config too. The first test reads ci dot yml. It finds the upload step and logs its condition, and logs the job's timeout minutes. The upload must run if not cancelled, so a failed run still uploads its report. No step may use a cache: browsers aren't cached, they're installed with their dependencies on every run."
+  },
+  {
+   "id": "c02",
+   "text": "Second, sharding. The lesson thirty-seven point four workflow has a matrix of shards, and a merge job that needs them, runs if not cancelled, and calls merge reports. Third, the config: it logs the global timeout, the trace mode, and the retries and workers this run gets."
+  },
+  {
+   "id": "c03",
+   "text": "Fourth, a flaky test. The describe block allows one retry. The test opens the login page and checks the Sign in button, but fails on purpose on its first attempt, a stand-in for a timing flake."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "Here's what the files say. The upload runs if not cancelled. Job timeout minutes: none, because the global timeout in the config ends a stuck run, and the report is still written. Four shards, and the merge job needs the shard jobs. The global timeout is one hour, in milliseconds. Trace is on first retry. Retries zero and default workers here, because the config only sets those on CI. Then attempt zero fails, attempt one passes, and the summary says one flaky. The run stays green, so flaky tests need their own policy."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. Upload the report if the run wasn't cancelled. Install browsers, don't cache them. Use the global timeout, not timeout minutes. And trace on first retry, while flaky tests show up in the summary."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, the question bank on AI in testing. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

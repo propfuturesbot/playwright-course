@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now the same job, in all four shapes, in one real file. The job: on Orderly's customers page, find Avery Calloway's row. Shape one is a helper function. findRow takes the page and a name, fills the Search customers box, and returns the row with that name. It's cheap, until three pages each have their own copy. Shape two is a component object. CustomersTable gets a root locator, the table, and every locator starts from that root, so it works wherever that table appears."
+  },
+  {
+   "id": "c02",
+   "text": "Shape three is a page object. CustomersPage owns the search box, and builds its table from the component, instead of locating rows itself. Shape four is a task, Screenplay style. FindCustomer returns a named step with a performAs function. It uses the page object inside, and hands back the row. More structure, more to learn."
+  },
+  {
+   "id": "c03",
+   "text": "Every test starts the same way: a fresh workspace, sign in as its admin, and open slash customers. Test one calls the helper, and expects the row to mention Granite Peak Tools. Test two searches through the page object and checks the row through its table component. Test three performs the task, prints the task's name, and checks the same company."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three find the same row. The task test prints its name: performed, find Avery Calloway. Same result, four amounts of structure. The question is which one keeps change cheap for your team."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. A helper function is cheap, until it's copied. A component object covers one piece, like this table, wherever it appears. A page object is a page built from components. And a task names each step, which pays off at serious scale."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, what goes wrong in real frameworks. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

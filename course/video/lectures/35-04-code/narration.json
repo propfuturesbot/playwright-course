@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's put a real pull request in front of the checklist. Here's the test as it was submitted. It's called customers test 1, which tells a reviewer nothing. It signs in to a fresh workspace and adds a customer with a literal email address. Then it calls checkSaved on the page object, and expects the URL to contain customers. That's true on the new-customer page too, before Save has done anything."
+  },
+  {
+   "id": "c02",
+   "text": "And here's checkSaved. The real assertion is hidden inside the page object, and it only checks that some heading is visible."
+  },
+  {
+   "id": "c03",
+   "text": "Now the reviewed version. The name says the behaviour: an admin adds a customer and sees its page. The data comes from buildCustomer, and the assertion sits in the test, where a reader can see it: the heading with that customer's name is visible."
+  },
+  {
+   "id": "c04",
+   "text": "buildCustomer gives a new name and email on every call, so no two runs share data."
+  },
+  {
+   "id": "c05",
+   "text": "And the third test asks the tools what they think. It runs ESLint on this very file, prints the error and warning counts, and expects zero."
+  },
+  {
+   "id": "c06",
+   "text": "This is the checklist the reviewer works through. Eight questions, and every one is about meaning, not syntax."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "All three pass. The submitted test is green, the reviewed test is green, and ESLint reports zero errors and zero warnings for both. The tools can't tell them apart. Only a person with the checklist sees the vague name, the literal email, and the assertion hiding in the page object."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Lint and the runner check form, not meaning. A test's name should say what behaviour it checks. Assertions belong in tests, and data comes from builders. And tests written by an agent get exactly the same checklist."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, docs in the repo: architecture, best practices and adopting. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

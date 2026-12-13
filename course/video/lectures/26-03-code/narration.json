@@ -1,0 +1,32 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's see both schemes on Orderly, in one real file. First, the UI. Each test gets a fresh workspace with its own users. We open the login page, fill in the admin's email and password, click Sign in, and land on the dashboard. Then we ask the browser context for its cookies and find orderly underscore session. We expect it to be HttpOnly, so page scripts can't read it. And page dot request shares the browser's cookies, so a call to api slash me works with no header at all. That's the wristband."
+  },
+  {
+   "id": "c02",
+   "text": "Second, the API. The request fixture has no cookie. Asking for the customers list with no credentials, we expect 401. The same call with an Authorization header, Bearer and the admin's token, we expect 200. That's the ticket you show at every gate."
+  },
+  {
+   "id": "c03",
+   "text": "Third, a valid ticket isn't permission. The viewer's token is real, but creating a customer with it should come back 403, forbidden."
+  },
+  {
+   "id": "c04",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c05",
+   "text": "All three pass. The log shows the cookie, orderly underscore session, with httpOnly true. No token, 401. The admin's token, 200. And the viewer creating a customer, 403."
+  },
+  {
+   "id": "c06",
+   "text": "So, remember. The UI signs in with an HttpOnly session cookie. The API takes a bearer token in the Authorization header. 401 means it doesn't know who you are. 403 means it knows, and the answer is no."
+  },
+  {
+   "id": "c07",
+   "text": "Next up, reading Orderly's OpenAPI page. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

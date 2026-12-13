@@ -1,0 +1,143 @@
+{
+ "lecture": "33-03",
+ "title": "Resource clients typed from OpenAPI",
+ "file": "typed-clients.spec.ts",
+ "code_from": "course/lessons/33-03-resource-clients-typed-from-openapi/typed-clients.spec.ts",
+ "voice": "lectures/33-03-code/voice",
+ "narration": "lectures/33-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/33-03/run/run.mp4",
+   "terminal": "lectures/33-03/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 7,
+     "text": "generateTypes",
+     "note": "our small generator"
+    },
+    {
+     "line": 15,
+     "text": "'/api/openapi.json'",
+     "note": "Orderly's own document"
+    },
+    {
+     "line": 19,
+     "text": "fs.readFileSync(typesFile, 'utf8')",
+     "note": "the committed types"
+    }
+   ],
+   "cps": 30,
+   "id": "c01"
+  },
+  {
+   "kind": "method",
+   "showLines": 21,
+   "focus": [
+    17,
+    17
+   ],
+   "method": {
+    "signature": "generateTypes(doc, names): string",
+    "text": "generate-types.ts turns each schema into a TypeScript type: enums become unions, fields that aren't required get a question mark."
+   },
+   "id": "c02"
+  },
+  {
+   "kind": "type",
+   "typeFrom": 21,
+   "showLines": 46,
+   "marks": [
+    {
+     "line": 35,
+     "text": "new CustomersClient(api)",
+     "note": "one client per resource"
+    },
+    {
+     "line": 37,
+     "text": "customers.create({",
+     "note": "a typed request"
+    },
+    {
+     "line": 43,
+     "text": "toBe(created.id)",
+     "note": "the test asserts"
+    }
+   ],
+   "cps": 30,
+   "id": "c03"
+  },
+  {
+   "kind": "method",
+   "showLines": 46,
+   "focus": [
+    41,
+    41
+   ],
+   "method": {
+    "signature": "list(search) · create(data) · findByName(name)",
+    "text": "customers-client.ts sends the request and returns the typed body. It never asserts."
+   },
+   "id": "c04"
+  },
+  {
+   "kind": "type",
+   "typeFrom": 46,
+   "showLines": 94,
+   "marks": [
+    {
+     "line": 57,
+     "text": "props.fullName = props.name",
+     "note": "the backend renames a field"
+    },
+    {
+     "line": 77,
+     "text": "'tsc', '--ignoreConfig', '--noEmit', '--strict',",
+     "note": "the type check"
+    },
+    {
+     "line": 92,
+     "text": "Property 'name' does not exist",
+     "note": "the error we expect"
+    }
+   ],
+   "cps": 30,
+   "id": "c05"
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "id": "c06"
+  },
+  {
+   "kind": "run",
+   "run": "pass",
+   "continue": true,
+   "id": "c07"
+  },
+  {
+   "kind": "remember",
+   "heading": "Types from the spec",
+   "points": [
+    "Generate types from the OpenAPI document",
+    "One client per resource, no assertions",
+    "Check the types still match the document",
+    "A renamed field fails tsc, before any test"
+   ],
+   "id": "c08"
+  },
+  {
+   "kind": "outro",
+   "next": "Component objects 1: table and form",
+   "id": "c09"
+  }
+ ]
+}

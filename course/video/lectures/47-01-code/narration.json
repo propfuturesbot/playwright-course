@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Now let's be the agent ourselves, with plain calls from a test. The test starts a Playwright MCP server and asks for its tool list, then prints how many tools there are and their names. Then step one of the cycle: browser navigate, to Orderly's sign-in page."
+  },
+  {
+   "id": "c02",
+   "text": "Those calls go through a small helper in our shared folder. startMcp starts Playwright MCP, headless, on Playwright's own Chromium, and sends JSON messages, one per line, the way an agent's client does."
+  },
+  {
+   "id": "c03",
+   "text": "Step two: browser snapshot. The answer is text: the page as a tree of roles and names, each with a ref. We print only the heading, the textboxes and the sign-in button. And this little ref function pulls the ref for a given name out of that text."
+  },
+  {
+   "id": "c04",
+   "text": "Step three: interact by ref, not by pixel position. Browser type puts the email into the Email textbox's ref, and the password into the Password one. The server answers with the Playwright code it ran, so we print the fill line. Step four: snapshot again, find the sign-in button, and print it. The checks: before typing, the button was disabled; after, it isn't."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "It passes. The server lists 25 tools, from browser close to browser wait for. The snapshot shows the heading Sign in, a textbox Email, a textbox Password and the button Sign in, disabled, each with its ref. Typing by ref ran a real Playwright fill on the Email textbox. And the second snapshot shows the same button, with the same ref, no longer disabled. Navigate, snapshot, act by ref, snapshot again. No screenshots, no pixel positions."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Playwright MCP is a server that lets an agent drive a real browser. It reads the page as a text tree of roles, names and refs. It acts on refs, not pixels. And it reads the page again to see what changed."
+  },
+  {
+   "id": "c08",
+   "text": "Next up, installing Playwright MCP in VS Code and Claude Code. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
