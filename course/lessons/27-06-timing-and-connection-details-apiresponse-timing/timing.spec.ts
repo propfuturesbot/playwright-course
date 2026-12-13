@@ -16,8 +16,8 @@ test('where the time went', async ({ request }, testInfo) => {
     contentType: 'application/json',
   });
 
-  // The server waited: the first byte came late.
-  expect(slowTiming.responseStart).toBeGreaterThanOrEqual(1500);
+  const slowStart = Math.ceil(slowTiming.responseStart);
+  expect(slowStart).toBeGreaterThanOrEqual(1500);
   expect(fastTiming.responseStart).toBeLessThan(1500);
 });
 

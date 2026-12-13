@@ -4,7 +4,11 @@ import type { Page } from '@playwright/test';
 // The receipt lives in this tab's session storage.
 async function buyANotebook(page: Page) {
   await page.goto('/shop/OFF-001');
-  await page.getByRole('button', { name: 'Add to cart' }).click();
+  // The product's own button, not the related products' ones.
+  await page
+    .getByRole('region', { name: 'Notebook A5' })
+    .getByRole('button', { name: 'Add to cart' })
+    .click();
   await page.goto('/checkout');
   await page.getByLabel('Full name').fill('Ada Tester');
   await page

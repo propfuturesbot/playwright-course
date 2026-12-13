@@ -51,3 +51,5 @@ None.
 - Open: Orderly stores nothing in IndexedDB, so `indexedDB: true` can only be named, not shown working.
 - Open: the outline says a "preference" in session storage; the real thing Orderly keeps there is the order
   receipt. Narrate it as the receipt.
+- Resolved (2026-12-13): the product page now lists related products, each with its own "Add to cart"; the
+  test clicks the button inside the product's region "Notebook A5".

@@ -62,7 +62,7 @@ test('ask the page afterwards with page.requests()', async ({
 }) => {
   await page.goto('/customers');
   await expect(
-    page.getByRole('table', { name: 'Customers' }),
+    page.getByText(/^Showing 1 to 10 of \d+ customers$/),
   ).toBeVisible();
 
   const requests = await page.requests();

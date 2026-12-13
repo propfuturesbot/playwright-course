@@ -79,12 +79,12 @@ test('offline: the customer list cannot load', async ({
     .getByRole('navigation', { name: 'Main' })
     .getByRole('link', { name: 'Customers' })
     .click();
-  await expect(page.getByRole('alert')).toContainText(
-    'Customers failed to load',
-  );
-
+  const failed = page.getByRole('alert').filter({
+    hasText: 'Customers failed to load',
+  });
+  await expect(failed).toBeVisible();
   await context.setOffline(false);
-  await page.getByRole('button', { name: 'Try again' }).click();
+  await failed.getByRole('button', { name: 'Try again' }).click();
   await expect(
     page.getByRole('heading', { name: 'Customers' }),
   ).toBeVisible();

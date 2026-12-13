@@ -10,7 +10,7 @@
   },
   {
    "id": "c03",
-   "text": "The third test asks the page afterwards. It opens customers, waits for the table, then calls page dot requests, and checks that the API paths include slash api slash customers."
+   "text": "The third test asks the page afterwards. It opens customers, waits until the table says showing one to ten, so the rows have loaded, then calls page dot requests, and checks that the API paths include slash api slash customers."
   },
   {
    "id": "c04",

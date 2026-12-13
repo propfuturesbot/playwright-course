@@ -57,3 +57,5 @@ None.
   page shows "Network request: Failed: no answer from the server".
 - Open: `page.requests()` returns a limited number of recent requests; the exact limit was not checked. Do not
   state a number on camera.
+- Resolved (2026-12-13): the Customers table shows before its rows are fetched, so the third test waits for
+  "Showing 1 to 10 of ... customers" before it calls `page.requests()` (15 runs passed).

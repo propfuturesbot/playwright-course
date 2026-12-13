@@ -42,3 +42,5 @@ None.
 - Resolved: `x-orderly-delay: <ms>` delays the answer (app/README.md "Delay and fault switches").
 - Resolved: `testInfo.attach(name, { body, contentType })` via research/01-playwright-docs.md (TestInfo).
 - Open: the DevTools Timing tab and the report attachment are recorded by a person.
+- Resolved (2026-12-13): `responseStart` is fractional and once came in at 1499.9 ms for the 1500 ms delay;
+  the test rounds it up before comparing (20 runs passed).

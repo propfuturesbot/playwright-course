@@ -42,3 +42,5 @@ None.
 - Open: whether a headed or UI mode run also answers `denied` for notifications. Check before filming in UI mode.
 - Open: the planned nearest-warehouse page and offline banner. When built, assert their UI instead of
   `navigator.geolocation` read by `page.evaluate`.
+- Resolved (2026-12-13): Orderly's dashboard can show its own "Dashboard numbers failed to load" alert while
+  offline, so the test filters the alert by its text and clicks that alert's "Try again" (15 runs passed).
