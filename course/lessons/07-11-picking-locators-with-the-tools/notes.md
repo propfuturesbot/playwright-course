@@ -8,7 +8,8 @@
 
 Two locators as the generator picked them on the customers page, and what we do with them. "Export CSV" comes back as
 `getByRole('button', { name: 'Export CSV' })` and is kept. A click on the company cell "Copperline Works" comes back
-as `getByRole('cell', { name: 'Copperline Works' }).first()`: two rows have that company, and `first()` hides it.
+as `getByText('Copperline Works').first()` in UI mode and codegen (`page.pickLocator()` gave
+`getByRole('cell', { name: 'Copperline Works' }).first()` on 2026-12-10): two rows have that company, and `first()` hides it.
 The edited version names the row with `filter({ hasText })`.
 
 ## Commands on camera
@@ -33,7 +34,8 @@ None.
   `getByRole('cell', { name: 'blake.birch@example.test' })`.
 - Resolved: the generator "prioritizes role, text and test id locators" and the tip "generate a locator, then edit
   it" are from the codegen and locators guides (`research/01-playwright-docs.md`).
-- Open: codegen's 'Pick Locator' button, UI mode's locator picker and VS Code's `Pick locator` were not opened (they
-  need a person at the screen). Before filming, check that each gives the same two locators as `pickLocator()` did;
-  if not, update the comments in `picked.spec.ts` from the tool on screen.
-- Open: codegen starts at `/login`; sign in with the public demo account on camera.
+- Resolved (2026-12-13, worker capture on Linux): UI mode's Pick locator and codegen's Pick Locator give
+  `getByRole('button', { name: 'Export CSV' })` and, for the cell, `getByText('Copperline Works').first()` (not the
+  `getByRole('cell', …)` form `pickLocator()` gave). `picked.spec.ts` now quotes the tools. VS Code's `Pick locator`
+  was not recorded.
+- Resolved: codegen starts at `/login`; the capture signs in with the public demo account on camera.
