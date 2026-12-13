@@ -2,8 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 // Two projects put every case ID into the XML twice.
 // includeProjectInTestName makes the two entries tell apart:
-// "[chromium] [C1] ...", "[firefox] [C1] ...". trcli still
-// finds [C1] (it skips "[chromium]": not C plus digits).
+// "[chromium] [C49] ...", "[firefox] [C49] ...". trcli still
+// finds [C49] (it skips "[chromium]": not C plus digits).
 export default defineConfig({
   testDir: '.',
   reporter: [
