@@ -6,15 +6,15 @@
   },
   {
    "id": "c02",
-   "text": "Dash dash debug equals cli. The test pauses at the start, and prints the command an agent runs to attach to it. Release 1.59 added these agent tools."
+   "text": "Dash dash debug equals cli. The test pauses at the start, and prints the command an agent runs to attach to it. The 1.59 release notes call this the CLI debugger for agents."
   },
   {
    "id": "c03",
-   "text": "Now run it with trace on. It fails. npx playwright trace open extracts the trace and prints its summary, and trace actions lists every step, with the failed expect marked."
+   "text": "Now run it with trace on. It fails. npx playwright trace open extracts the trace and prints its summary, and trace actions lists every step, with the failed expect marked. That's the CLI trace analysis from the same release."
   },
   {
    "id": "c04",
-   "text": "Trace errors prints the error. Trace snapshot, with that action's number and phase after, prints the page as text, and the ORD-1033 row says overdue, not due in three days: today wasn't pinned. Then close cleans up."
+   "text": "Trace errors prints the error. Trace snapshot, with that action's number and phase after, prints the page as text: the orders table, where the due cells say overdue by hundreds of days. Nothing says due in three days, because today wasn't pinned. Then close cleans up."
   },
   {
    "id": "c05",

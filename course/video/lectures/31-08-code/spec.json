@@ -22,17 +22,17 @@
   "trace": {
    "video": "lectures/31-08/run/run.mp4",
    "terminal": "lectures/31-08/run/trace-terminal.txt",
-   "url": "playwright.dev/docs/test-cli"
+   "url": "playwright.dev/docs/release-notes"
   },
   "errors": {
    "video": "lectures/31-08/run/run.mp4",
    "terminal": "lectures/31-08/run/errors-terminal.txt",
-   "url": "playwright.dev/docs/test-cli"
+   "url": "playwright.dev/docs/release-notes"
   },
   "fixed": {
    "video": "lectures/31-08/run/run.mp4",
    "terminal": "lectures/31-08/run/fixed-terminal.txt",
-   "url": "playwright.dev/docs/release-notes"
+   "url": "playwright.dev/docs/test-cli"
   }
  },
  "steps": [

@@ -34,16 +34,16 @@ test('31.8 a trace read with text tools', async ({ page }) => {
   const notes = 'https://playwright.dev/docs/release-notes';
 
   await d.beat('notes-159', 14, async () => {
-    await d.docs(notes, /^Version 1\.59/, 4);
+    await d.docs(notes, /^Version 1\.59/, 2);
+    await d.docs(notes, /CLI debugger for agents/, 4);
   });
   await d.beat('cli', 12, async () => {
-    await d.docs('https://playwright.dev/docs/test-cli', /^Run Tests/, 2);
-    await d.pointText(page.locator('article'), '--debug', 3);
+    await d.docs(notes, /CLI trace analysis for agents/, 4);
   });
   await d.beat('trace-cli', 12, async () => {
-    await d.docs('https://playwright.dev/docs/test-cli', /^Trace Viewer/, 4);
+    await d.scroll(240, 4); // the rest of the trace analysis section
   });
   await d.beat('fixed', 8, async () => {
-    await d.docs(notes, /^Version 1\.59/, 3);
+    await d.docs('https://playwright.dev/docs/test-cli', /^Run Tests/, 3);
   });
 });

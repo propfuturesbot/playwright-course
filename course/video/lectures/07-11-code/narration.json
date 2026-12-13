@@ -18,7 +18,7 @@
   },
   {
    "id": "c05",
-   "text": "Pick again, this time Copperline Works in Blake Birch's row. The Locator box shows what the tool chose for that cell."
+   "text": "The picker stays on. Click Copperline Works in Blake Birch's row, and UI mode suggests getByText Copperline Works, dot first. Dot first: two places have that text, and it quietly takes one of them."
   },
   {
    "id": "c06",
