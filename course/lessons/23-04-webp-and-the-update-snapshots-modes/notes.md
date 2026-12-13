@@ -50,3 +50,11 @@ Real output (step 4 above): `126634 pixels (ratio 0.95 of all image pixels) are 
 - Open: `all` left the files' modification times unchanged when the image was identical; check whether that is
   intended before saying "all rewrites every file".
 - Open (outline VERIFY): the "Blink" expected/actual mode in the HTML report and Trace Viewer was not checked.
+
+## Linux baselines
+
+The `-linux` files in `sign-in.spec.ts-snapshots/` (the repo config's default location, used by CI) were written on
+2026-12-13 in `mcr.microsoft.com/playwright:v1.66.0-noble` (the repo's own `node_modules`, one `chromium` project
+with Desktop Chrome) against a fresh Orderly (in-memory database, seed date 2026-01-15) with
+`--update-snapshots=missing`; a second run in the same image passed against them.
+The capture (`course/video/captures/23-04`) sets these Linux files aside for its own runs, so the recording still starts with no baseline for the worker's platform, and restores them afterwards.

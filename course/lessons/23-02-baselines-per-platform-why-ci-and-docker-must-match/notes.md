@@ -52,3 +52,10 @@ The Mac baseline used on Linux (do not commit): copy `baselines/sign-in-chromium
   config's `webServer` then reuses that server (`reuseExistingServer: true`, `url` built from `ORDERLY_URL`).
 - Open: on a Linux CI machine `host.docker.internal` may need `--add-host`; not checked.
 - Open: the gallery page is not built; the sign-in page stands in.
+
+## Linux baselines
+
+The `-linux` files in `sign-in.spec.ts-snapshots/` (the repo config's default location, used by CI) were written on
+2026-12-13 in `mcr.microsoft.com/playwright:v1.66.0-noble` (the repo's own `node_modules`, one `chromium` project
+with Desktop Chrome) against a fresh Orderly (in-memory database, seed date 2026-01-15) with
+`--update-snapshots=missing`; a second run in the same image passed against them.

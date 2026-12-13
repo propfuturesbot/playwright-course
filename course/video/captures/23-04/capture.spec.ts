@@ -1,6 +1,6 @@
 // 23.4 WebP and the --update-snapshots modes: every mode run for real with the lesson's config, the baseline files
 // listed after each, and the real WebP baselines opened in the browser. Baselines this capture writes (for this
-// machine's platform) are removed afterwards; committed baselines are never touched.
+// machine's platform) are removed afterwards; committed ones for this platform are set aside and restored.
 import { test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,12 +13,21 @@ const SNAPS = path.join(REPO, L, 'sign-in.spec.ts-snapshots');
 const RUN = `npx playwright test -c ${L}/webp.config.ts`;
 const LS = `ls ${L}/sign-in.spec.ts-snapshots`;
 const DARK = ["test('the demo accounts', async ({ page }) => {\n", "test('the demo accounts', async ({ page }) => {\n  await page.getByRole('radio', { name: 'Dark theme' }).check();\n"] as const;
-const committed = new Set(fs.readdirSync(SNAPS));
+// The repo commits Linux baselines for CI. The lecture starts with none for this machine's platform, so the capture
+// sets this platform's committed baselines aside for its runs and puts them back afterwards.
+const PLATFORM = `-${process.platform}.`;
+const aside = new Map<string, Buffer>();
+let committed = new Set<string>();
 const mine = () => fs.readdirSync(SNAPS).filter((f) => !committed.has(f));
 let light = '';
 let dark = '';
 
 test.beforeAll(async () => {
+  for (const f of fs.readdirSync(SNAPS).filter((f) => f.includes(PLATFORM))) {
+    aside.set(f, fs.readFileSync(path.join(SNAPS, f)));
+    fs.rmSync(path.join(SNAPS, f));
+  }
+  committed = new Set(fs.readdirSync(SNAPS));
   if (mine().length) throw new Error('uncommitted baselines already in ' + SNAPS + ': ' + mine().join(', '));
   terminal(ID, 'default', sh(RUN).text, sh(RUN).text, sh(LS).text);
   const signIn = mine().find((f) => f.startsWith('sign-in-'))!;
@@ -38,6 +47,7 @@ test.beforeAll(async () => {
 
 test.afterAll(() => {
   for (const f of fs.readdirSync(SNAPS)) if (!committed.has(f)) fs.rmSync(path.join(SNAPS, f));
+  for (const [f, bytes] of aside) fs.writeFileSync(path.join(SNAPS, f), bytes);
 });
 
 test('23.4 update modes', async ({ page }) => {
