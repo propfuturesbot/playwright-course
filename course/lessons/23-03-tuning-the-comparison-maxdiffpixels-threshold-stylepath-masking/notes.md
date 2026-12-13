@@ -48,3 +48,10 @@ Real output on 2026-12-12:
   a locator matching many cells works (real run).
 - Resolved: `.due` is the class of the due label span in `app/web/src/pages/Orders.tsx`.
 - Open: `maskColor` and the other mask companions are not shown.
+
+## Linux baselines
+
+The `-linux` files were written on 2026-12-13 in `mcr.microsoft.com/playwright:v1.66.0-noble` (the repo's own
+`node_modules`, one `chromium` project with Desktop Chrome) against a fresh Orderly (in-memory database, seed date
+2026-01-15) with `--update-snapshots=missing`; a second run in the same image passed against them. They are for
+the recorded run on the Linux video worker.

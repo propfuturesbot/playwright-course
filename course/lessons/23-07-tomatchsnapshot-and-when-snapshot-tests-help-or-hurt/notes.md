@@ -46,3 +46,10 @@ analogy. The file was deleted after the run.
   page); the first CSV line is `id,name,email,phone,company,country,status,tier,createdAt`.
 - Open: the outline's "flaky dashboard snapshot that fails daily" was not reproduced. "Revenue this month" and
   "Tasks due" depend on the real date, so a snapshot taken after the stats load would change with the date; not run.
+
+## Linux baselines
+
+The `-linux` files were written on 2026-12-13 in `mcr.microsoft.com/playwright:v1.66.0-noble` (the repo's own
+`node_modules`, one `chromium` project with Desktop Chrome) against a fresh Orderly (in-memory database, seed date
+2026-01-15) with `--update-snapshots=missing`; a second run in the same image passed against them. They are for
+the recorded run on the Linux video worker.

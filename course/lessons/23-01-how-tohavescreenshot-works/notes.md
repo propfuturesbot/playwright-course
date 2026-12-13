@@ -57,3 +57,10 @@ The call log shows "disabled all CSS animations", "waiting for fonts to load..."
   platform) from the real run.
 - Open: the baselines are macOS (`-darwin`). A Linux CI run needs its own (see 23.2).
 - Open: replace the planted style with the gallery's `?bug=1` once that page exists.
+
+## Linux baselines
+
+The `-linux` files were written on 2026-12-13 in `mcr.microsoft.com/playwright:v1.66.0-noble` (the repo's own
+`node_modules`, one `chromium` project with Desktop Chrome) against a fresh Orderly (in-memory database, seed date
+2026-01-15) with `--update-snapshots=missing`; a second run in the same image passed against them. They are for
+the recorded run on the Linux video worker.
