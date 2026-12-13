@@ -1,0 +1,38 @@
+# Lesson 39.3: NOT an Azure Pipelines run. The steps of the lesson's
+# azure-pipelines.yml, run by hand on GitHub Actions: Node 22, npm ci,
+# Orderly, Chromium, the tests with CI set. Azure's two publish tasks
+# become artifact uploads here, also on failure, so the JUnit file the
+# Tests tab would read and the HTML report can both be downloaded.
+name: "Lesson 39.3: the Azure Pipelines steps"
+on:
+  workflow_dispatch:
+env:
+  LESSON: course/lessons/39-03-azure-pipelines-as-the-docs-show-it
+jobs:
+  azure-steps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Install and build Orderly
+        run: npm ci --prefix app && npm run build --prefix app
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Run Playwright tests
+        run: npx playwright test -c $LESSON/azure.config.ts
+        env:
+          CI: 'true'
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: e2e-junit-results
+          path: ${{ env.LESSON }}/test-results/e2e-junit-results.xml
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: ${{ env.LESSON }}/playwright-report/
+          retention-days: 30

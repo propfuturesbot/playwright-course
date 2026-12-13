@@ -1,0 +1,40 @@
+# Lesson 39.2: NOT a Jenkins or GitLab run. The steps of the lesson's
+# Jenkinsfile and .gitlab-ci.yml, run by hand on GitHub Actions in the
+# same pinned image, to show what those pipelines execute:
+#   jenkins-steps: the Jenkinsfile's three sh lines
+#   gitlab-tests:  the GitLab job's script, twice, with CI_NODE_INDEX and
+#                  CI_NODE_TOTAL set the way GitLab's `parallel: 2` sets them
+# Limited to the lesson's folder (the real files run the whole suite).
+name: "Lesson 39.2: Jenkins and GitLab steps in the Playwright image"
+on:
+  workflow_dispatch:
+env:
+  LESSON: course/lessons/39-02-jenkins-and-gitlab-ci-as-the-docs-show-them
+jobs:
+  jenkins-steps:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@v6
+      - run: npm ci
+      - run: npm ci --prefix app && npm run build --prefix app
+      - run: npx playwright test $LESSON
+  gitlab-tests:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [1, 2]
+    env:
+      CI_NODE_INDEX: ${{ matrix.index }}
+      CI_NODE_TOTAL: 2
+    steps:
+      - uses: actions/checkout@v6
+      - run: npm ci
+      - run: npm ci --prefix app && npm run build --prefix app
+      - run: npx playwright test $LESSON --shard=$CI_NODE_INDEX/$CI_NODE_TOTAL

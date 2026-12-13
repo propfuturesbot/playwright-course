@@ -1,0 +1,26 @@
+# Lesson 39.1: run-in-docker.sh, unchanged, on a GitHub runner, run by
+# hand. The runner has Docker, so the script pulls the pinned image
+# and runs the lesson's tests inside it with --init and --ipc=host.
+# One step the laptop did not need: Orderly's web app is built first
+# (on the laptop it was already built).
+name: "Lesson 39.1: the tests inside the Playwright image"
+on:
+  workflow_dispatch:
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Build Orderly's web app
+        run: npm ci --prefix app && npm run build --prefix app
+      - name: Run the lesson's tests in the Playwright image
+        run: sh ./course/lessons/39-01-the-playwright-image-what-is-inside-the-recommended-flags-a-local-run/run-in-docker.sh
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-docker
+          path: playwright-report/docker/
+          retention-days: 30
