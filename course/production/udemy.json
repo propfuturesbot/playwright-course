@@ -570,7 +570,11 @@
    "owner_review": "pending"
   },
   "13.1": {
-   "id": 60061365
+   "id": 60061365,
+   "sha256": "feee327060f66f667664cedae8dcc37773be8083b2e5dade75d69a2d0da58788",
+   "made_with": "CourseSmith/Gemini explanation + code walk lectures/13-01-code, EC2 worker --cs (s3://course-video-830749667050/lectures/13-01/)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "13.2": {
    "id": 60061367
