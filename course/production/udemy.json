@@ -717,7 +717,11 @@
    "uploaded": "udemy 2026-12-13 (processing)"
   },
   "17.2": {
-   "id": 60061431
+   "id": 60061431,
+   "sha256": "3e56d125f3f1270763888d4995544f21e129734d3b2c452c88f90ca988cd4e4b",
+   "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + code walk lectures/17-02-code, EC2 worker --cs (s3://course-video-830749667050/lectures/17-02/); concept: whole film from CourseSmith; TODO redo the sketch at about 10 s (gibberish labels)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "17.3": {
    "id": 60061433,
