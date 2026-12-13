@@ -1,0 +1,11 @@
+Running 4 tests using 2 workers
+  ✓  1 [chromium] › course/lessons/45-05-mapping-tests-to-testrail-case-ids/case-ids.spec.ts:7:1 › [C49] the sign-in page of Orderly (295ms)
+  ✓  3 [chromium] › course/lessons/45-05-mapping-tests-to-testrail-case-ids/case-ids.spec.ts:14:1 › [C48] a seeded user signs in (423ms)
+  ✓  2 [firefox] › course/lessons/45-05-mapping-tests-to-testrail-case-ids/case-ids.spec.ts:7:1 › [C49] the sign-in page of Orderly (1.3s)
+  ✓  4 [firefox] › course/lessons/45-05-mapping-tests-to-testrail-case-ids/case-ids.spec.ts:14:1 › [C48] a seeded user signs in (676ms)
+  4 passed (4.5s)
+trcli $FLAGS parse_junit --case-matcher $MATCHER --title "Case IDs (wrong) 2" -f course/lessons/45-05-mapping-tests-to-testrail-case-ids/test-results/junit.xml
+Processed 2 test cases in section case-ids.spec.ts.
+Processed 2 test cases in section case-ids.spec.ts.
+Found 4 test cases not matching any TestRail case.
+Error: Section duplicates detected in course/lessons/45-05-mapping-tests-to-testrail-case-ids/test-results/junit.xml. This will result to failure to upload all cases.

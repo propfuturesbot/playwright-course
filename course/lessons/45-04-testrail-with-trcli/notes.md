@@ -4,8 +4,7 @@
 - **Code:** `testrail.config.ts`, `orderly.spec.ts`, `testrail.yml`, `.github/workflows/lesson-45-4-testrail.yml`
 - **Playwright:** 1.66.0
 
-Written 2026-12-13 now that a TestRail trial exists (no free plan; 30-day trial). Not yet run: needs the settings
-below.
+Written 2026-12-13 now that a TestRail trial exists (no free plan; 30-day trial).
 
 ## What it demonstrates
 
@@ -37,7 +36,22 @@ pip install trcli==1.16.1
 trcli -y parse_junit --title "Playwright run" -f course/lessons/45-04-testrail-with-trcli/test-results/junit.xml
 ```
 
-Real result (upload step output, the new run in TestRail): TODO, blocked by TestRail sign-in. Runs on 2026-12-13:
+Real result on 2026-12-13, GitHub run 49158745088 (success), after TestRail's outage ended. Test step: `2 passed
+(1.8s)`. Upload step (trcli 1.16.1, `-y`):
+
+```text
+trcli -y parse_junit --title "Playwright run 4" -f course/lessons/45-04-testrail-with-trcli/test-results/junit.xml
+Processed 2 test cases in section orderly.spec.ts.
+Found 2 test cases not matching any TestRail case.
+Adding test cases: 2/2, Done.
+Creating test run. Test run: ***/index.php?/runs/view/13
+Submitted 2 test results in 4.6 secs.
+```
+
+In TestRail (project Orderly): run R13 "Playwright run 4", 2 passed (T105 "a seeded user signs in", T106 "the
+sign-in page of Orderly"); the new cases are C48 "a seeded user signs in" and C49 "the sign-in page of Orderly" in
+section `orderly.spec.ts`, with `Automation ID` `orderly.spec.ts.<title>`. Stills (account name blurred) are in
+`course/video/captures/45-04/`. Earlier runs on 2026-12-13:
 
 - Run 49123455511: tests passed, trcli parsed the file ("Processed 2 test cases in section orderly.spec.ts"), then
   `Error detected while checking a project: 'Authentication failed: invalid or missing user/password or session

@@ -1,0 +1,106 @@
+{
+ "lecture": "45-04",
+ "title": "TestRail with trcli",
+ "file": "testrail.config.ts",
+ "code_from": "course/lessons/45-04-testrail-with-trcli/testrail.config.ts",
+ "voice": "lectures/45-04-code/voice",
+ "narration": "lectures/45-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "ci": {
+   "video": "lectures/45-04/run/run.mp4",
+   "terminal": "lectures/45-04/run/ci-terminal.txt",
+   "cmd": "gh run view 49158745088 --log",
+   "url": "github.com/propfuturesbot/playwright-course/actions"
+  },
+  "dash": {
+   "video": "lectures/45-04/run/run.mp4",
+   "terminal": "lectures/45-04/run/ci-terminal.txt",
+   "cmd": "gh run view 49158745088 --log",
+   "url": "testrail.io"
+  }
+ },
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "45-04/"
+  ],
+  "cmd": "gh run view 49158745088 --log"
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 9,
+   "marks": [
+    {
+     "line": 8,
+     "text": "['junit', { outputFile: 'test-results/junit.xml' }]",
+     "note": "the file for trcli"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 9,
+   "showLines": 24,
+   "cps": 40
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 24,
+   "focus": [
+    6,
+    9
+   ],
+   "method": {
+    "signature": "      # -y: create the cases on the first upload (code-first,\n      # matched by automation_id). Runs after failures too.\n      - name: Upload the results to TestRail\n        if: ${{ !cancelled() }}\n        env:\n          TR_CLI_HOST: ${{ secrets.TESTRAIL_HOST }}\n          TR_CLI_USERNAME: ${{ secrets.TESTRAIL_USERNAME }}\n          TR_CLI_PROJECT: ${{ vars.TESTRAIL_PROJECT }}\n          TR_CLI_KEY: ${{ secrets.TESTRAIL_API_KEY }}\n          TRCLI_NO_MIGRATION_NOTICE: 1\n        run: >-\n          trcli -y parse_junit\n          --title \"Playwright run ${{ github.run_number }}\"\n          -f course/lessons/45-04-testrail-with-trcli/test-results/junit.xml",
+    "text": "testrail.yml: the upload step; trcli reads its settings from TR_CLI_* variables."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "ci",
+   "beat": "job"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "dash",
+   "beat": "testrail"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "dash",
+   "beat": "cases"
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "TestRail with trcli",
+   "points": [
+    "Playwright writes JUnit; trcli uploads it",
+    "TR_CLI_* variables keep the key off the command line",
+    "-y creates missing cases and the run",
+    "Upload even after failures"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Mapping tests to TestRail case IDs"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+Running 4 tests using 2 workers
+  ✓  2 [chromium] › course/lessons/45-05-mapping-tests-to-testrail-case-ids/case-ids.spec.ts:7:1 › [C49] the sign-in page of Orderly (243ms)
+  ✓  3 [chromium] › course/lessons/45-05-mapping-tests-to-testrail-case-ids/case-ids.spec.ts:14:1 › [C48] a seeded user signs in (336ms)
+  ✓  1 [firefox] › course/lessons/45-05-mapping-tests-to-testrail-case-ids/case-ids.spec.ts:7:1 › [C49] the sign-in page of Orderly (897ms)
+  ✓  4 [firefox] › course/lessons/45-05-mapping-tests-to-testrail-case-ids/case-ids.spec.ts:14:1 › [C48] a seeded user signs in (540ms)
+  4 passed (3.8s)
+trcli $FLAGS parse_junit --case-matcher $MATCHER --title "Case IDs (right) 1" -f course/lessons/45-05-mapping-tests-to-testrail-case-ids/test-results/junit.xml
+Processed 2 test cases in section case-ids.spec.ts.
+Processed 2 test cases in section case-ids.spec.ts.
+Creating test run. Test run: ***/index.php?/runs/view/14
+Submitted 4 test results in 1.9 secs.

@@ -1,0 +1,10 @@
+Running 2 tests using 1 worker
+  ✓  1 [chromium] › course/lessons/45-04-testrail-with-trcli/orderly.spec.ts:5:1 › the sign-in page of Orderly (258ms)
+  ✓  2 [chromium] › course/lessons/45-04-testrail-with-trcli/orderly.spec.ts:12:1 › a seeded user signs in (303ms)
+  2 passed (1.8s)
+trcli -y parse_junit --title "Playwright run 4" -f course/lessons/45-04-testrail-with-trcli/test-results/junit.xml
+Processed 2 test cases in section orderly.spec.ts.
+Found 2 test cases not matching any TestRail case.
+Adding test cases: 2/2, Done.
+Creating test run. Test run: ***/index.php?/runs/view/13
+Submitted 2 test results in 4.6 secs.

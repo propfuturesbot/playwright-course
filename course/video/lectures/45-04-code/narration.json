@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's QA team keeps its test cases in TestRail, and management wants the automated results there too. The official path is trcli, TestRail's own command line tool. It reads a JUnit file after the run, so TestRail stays out of the test process. In the config, that's the only TestRail line: a JUnit reporter writing test results, junit dot xml."
+  },
+  {
+   "id": "c02",
+   "text": "The rest is an ordinary Orderly config: one Chromium project, and the web server that starts Orderly."
+  },
+  {
+   "id": "c03",
+   "text": "And the upload step of the workflow, which runs even after failures. Host, user, project and key come in as TR CLI variables, so the key is never on the command line. Then trcli, dash y, parse junit, with a run title. Dash y is the code-first mode: on the first upload, trcli creates the cases itself."
+  },
+  {
+   "id": "c04",
+   "text": "Here's the real run on GitHub, after TestRail's outage ended: green."
+  },
+  {
+   "id": "c05",
+   "text": "The log: two tests passed. Then trcli processed two test cases, found two not matching any TestRail case, added both, created test run thirteen, and submitted two results."
+  },
+  {
+   "id": "c06",
+   "text": "In TestRail: run thirteen, Playwright run four, two passed: a seeded user signs in, and the sign-in page of Orderly."
+  },
+  {
+   "id": "c07",
+   "text": "And the two cases trcli created in the Orderly project: C forty-eight and C forty-nine, in a section named after the spec file. Their IDs are what the next lecture puts into the test titles."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Playwright writes a JUnit file, and trcli uploads it. TR CLI variables keep the key off the command line. Dash y creates the missing cases and the run. And upload even after failures."
+  },
+  {
+   "id": "c09",
+   "text": "Next, mapping tests to TestRail case IDs. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

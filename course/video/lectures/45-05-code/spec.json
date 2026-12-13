@@ -1,0 +1,126 @@
+{
+ "lecture": "45-05",
+ "title": "Mapping tests to TestRail case IDs",
+ "file": "case-ids.spec.ts",
+ "code_from": "course/lessons/45-05-mapping-tests-to-testrail-case-ids/case-ids.spec.ts",
+ "voice": "lectures/45-05-code/voice",
+ "narration": "lectures/45-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "ci": {
+   "video": "lectures/45-05/run/run.mp4",
+   "terminal": "lectures/45-05/run/ci-terminal.txt",
+   "cmd": "gh run view 49159029288 --log",
+   "url": "github.com/propfuturesbot/playwright-course/actions"
+  },
+  "dash": {
+   "video": "lectures/45-05/run/run.mp4",
+   "terminal": "lectures/45-05/run/ci-terminal.txt",
+   "cmd": "gh run view 49159029288 --log",
+   "url": "testrail.io"
+  }
+ },
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "45-05/"
+  ],
+  "cmd": "gh run view 49159029288 --log"
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "typeFrom": 0,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 7,
+     "text": "[C49]",
+     "note": "the TestRail case ID"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "typeFrom": 13,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 14,
+     "text": "[C48]",
+     "note": "the second case"
+    }
+   ],
+   "cps": 30
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 22,
+   "focus": [
+    7,
+    7
+   ],
+   "method": {
+    "signature": "    ['junit', {\n      outputFile: 'test-results/junit.xml',\n      includeProjectInTestName: true,\n    }],\n\n  projects: [\n    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },\n    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },\n  ],",
+    "text": "case-ids.config.ts: two browsers, so every case ID is in the XML twice."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 22,
+   "focus": [
+    7,
+    7
+   ],
+   "method": {
+    "signature": "          FLAGS: ${{ inputs.mode == 'right' && '-n' || '-y' }}\n          MATCHER: ${{ inputs.mode == 'right' && 'name' || 'auto' }}\n        run: >-\n          trcli $FLAGS parse_junit\n          --case-matcher $MATCHER\n          --title \"Case IDs (${{ inputs.mode }}) ${{ github.run_number }}\"\n          -f course/lessons/45-05-mapping-tests-to-testrail-case-ids/test-results/junit.xml",
+    "text": "testrail-case-ids.yml: mode right uses -n and the name matcher; mode wrong uses -y and auto."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "ci",
+   "beat": "run"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "dash",
+   "beat": "testrail"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "dash",
+   "beat": "results"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "ci",
+   "beat": "wrong"
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Case IDs in titles",
+   "points": [
+    "[C<number>] in the title, read by --case-matcher name",
+    "-n never creates cases",
+    "Same ID twice: one test, two results",
+    "Without IDs, trcli stopped on duplicates"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Keeping test management in sync without depending on it"
+  }
+ ]
+}

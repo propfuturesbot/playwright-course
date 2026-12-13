@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Matching by name breaks as soon as someone renames a test. The fix is to put the case ID in the title. Here it's in square brackets: C forty-nine, the sign-in page of Orderly. That's the case trcli created in the last lecture."
+  },
+  {
+   "id": "c02",
+   "text": "And C forty-eight, a seeded user signs in. The tests themselves don't change."
+  },
+  {
+   "id": "c03",
+   "text": "The config runs two projects, Chromium and Firefox, so every case ID lands in the JUnit file twice. Include project in test name keeps the two entries apart, and trcli still finds the C number."
+  },
+  {
+   "id": "c04",
+   "text": "The workflow has a mode input. Right: dash n, never create cases, with the name matcher, which reads the C number from the title. Wrong: dash y with the automatic matcher, as if there were no IDs."
+  },
+  {
+   "id": "c05",
+   "text": "Here's the real run in mode right: green. Four tests passed, two browsers each. trcli processed the cases, created test run fourteen, and submitted four results, without creating a single case."
+  },
+  {
+   "id": "c06",
+   "text": "In TestRail: run fourteen, case IDs right, with two tests, both passed."
+  },
+  {
+   "id": "c07",
+   "text": "Open one test: two results, one per browser. The same case ID twice in one upload gives one test with two results."
+  },
+  {
+   "id": "c08",
+   "text": "And mode wrong: the tests passed, but trcli found four test cases not matching any TestRail case, and stopped with: section duplicates detected. Without the IDs, it can't tell the two browsers' copies apart, so nothing was uploaded."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Put the case ID in the title, and use the name matcher. Dash n never creates cases. The same ID twice gives one test with two results. And without the IDs, trcli stopped on duplicate sections."
+  },
+  {
+   "id": "c10",
+   "text": "Next, keeping test management in sync without depending on it. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
