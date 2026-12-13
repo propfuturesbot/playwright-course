@@ -51,3 +51,5 @@ The whole file is the deliberate failure: every test fails on purpose, as shown 
   switch is in app/web/src/api/client.ts.
 - Open: the report-status element appears only after the first delayed API answer, so with a much larger delay
   the expect error says "element(s) not found" instead of "Running"; keep 2000 ms.
+- Resolved: this folder fails on purpose, so the root `playwright.config.ts` lists it in `testIgnore`; the
+  plain `npx playwright test` run (and CI) skips it. Run it with the command above.

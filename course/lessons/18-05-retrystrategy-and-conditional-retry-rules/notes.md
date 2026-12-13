@@ -53,3 +53,5 @@ The run itself is the failure the lecture shows: the planted bug test fails afte
   (node_modules/playwright/types/test.d.ts) and https://playwright.dev/docs/api/class-testconfig.
 - Resolved: Orderly's `x-orderly-fail` switch (app/server/CONTRACT-NOTES.md, "Switches").
 - Open: none.
+- Resolved: this folder fails on purpose, so the root `playwright.config.ts` lists it in `testIgnore`; the
+  plain `npx playwright test` run (and CI) skips it. Run it with the command above.

@@ -9,7 +9,13 @@ export default defineConfig({
     '**/tests/**/*.spec.ts',
     '**/course/lessons/**/*.spec.ts',
   ],
-  testIgnore: '**/app/**',
+  testIgnore: [
+    '**/app/**',
+    // Lessons whose point is a failing run. Their recorded run uses
+    // the lesson's own command (see notes.md); the main run skips them.
+    '**/course/lessons/18-01-the-timeout-map/**',
+    '**/course/lessons/18-05-retrystrategy-and-conditional-retry-rules/**',
+  ],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
