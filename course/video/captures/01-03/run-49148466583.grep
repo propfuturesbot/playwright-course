@@ -1,0 +1,1 @@
+lines from "Running 1 test" up to the "Retry #2" header (blank lines dropped); then Retry #2 header plus its Error/Locator/Expected/Received lines; then the "1 failed" summary

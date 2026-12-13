@@ -1,0 +1,57 @@
+Running 1 test using 1 worker
+  ✘  1 [chromium] › course/lessons/01-03-preview-the-ci-run-and-the-trace/checkout.spec.ts:7:1 › a placed order keeps the total of its lines (5.5s)
+  ✘  2 [chromium] › course/lessons/01-03-preview-the-ci-run-and-the-trace/checkout.spec.ts:7:1 › a placed order keeps the total of its lines (retry #1) (5.7s)
+  ✘  3 [chromium] › course/lessons/01-03-preview-the-ci-run-and-the-trace/checkout.spec.ts:7:1 › a placed order keeps the total of its lines (retry #2) (5.5s)
+  1) [chromium] › course/lessons/01-03-preview-the-ci-run-and-the-trace/checkout.spec.ts:7:1 › a placed order keeps the total of its lines 
+    Error: expect(locator).toHaveText(expected) failed
+    Locator:  getByTestId('order-total')
+    Expected: "$13.50"
+    Received: "$4.50"
+    Timeout:  5000ms
+    Call log:
+      - Expect "toHaveText" getByTestId('order-total') with timeout 5000ms
+      - waiting for getByTestId('order-total')
+        14 × locator resolved to <dd data-testid="order-total">$4.50</dd>
+           - unexpected value "$4.50"
+      34 |   ).toBeVisible();
+      35 |   // Three notebooks at $4.50: the saved order must say $13.50.
+    > 36 |   await expect(page.getByTestId('order-total')).toHaveText(
+         |                                                 ^
+      37 |     '$13.50',
+      38 |   );
+      39 | });
+        at /home/runner/work/playwright-course/playwright-course/course/lessons/01-03-preview-the-ci-run-and-the-trace/checkout.spec.ts:36:49
+    Error Context: course/lessons/01-03-preview-the-ci-run-and-the-trace/test-results/checkout-a-placed-order-keeps-the-total-of-its-lines-chromium/error-context.md
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+    Error: expect(locator).toHaveText(expected) failed
+    Locator:  getByTestId('order-total')
+    Expected: "$13.50"
+    Received: "$4.50"
+    Timeout:  5000ms
+    Call log:
+      - Expect "toHaveText" getByTestId('order-total') with timeout 5000ms
+      - waiting for getByTestId('order-total')
+        14 × locator resolved to <dd data-testid="order-total">$4.50</dd>
+           - unexpected value "$4.50"
+      34 |   ).toBeVisible();
+      35 |   // Three notebooks at $4.50: the saved order must say $13.50.
+    > 36 |   await expect(page.getByTestId('order-total')).toHaveText(
+         |                                                 ^
+      37 |     '$13.50',
+      38 |   );
+      39 | });
+        at /home/runner/work/playwright-course/playwright-course/course/lessons/01-03-preview-the-ci-run-and-the-trace/checkout.spec.ts:36:49
+    Error Context: course/lessons/01-03-preview-the-ci-run-and-the-trace/test-results/checkout-a-placed-order-keeps-the-total-of-its-lines-chromium-retry1/error-context.md
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    course/lessons/01-03-preview-the-ci-run-and-the-trace/test-results/checkout-a-placed-order-keeps-the-total-of-its-lines-chromium-retry1/trace.zip
+    Usage:
+        npx playwright show-trace course/lessons/01-03-preview-the-ci-run-and-the-trace/test-results/checkout-a-placed-order-keeps-the-total-of-its-lines-chromium-retry1/trace.zip
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+    Error: expect(locator).toHaveText(expected) failed
+    Locator:  getByTestId('order-total')
+    Expected: "$13.50"
+    Received: "$4.50"
+
+  1 failed
+    [chromium] › course/lessons/01-03-preview-the-ci-run-and-the-trace/checkout.spec.ts:7:1 › a placed order keeps the total of its lines 
