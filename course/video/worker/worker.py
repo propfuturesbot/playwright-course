@@ -312,7 +312,7 @@ class Job:
         fade = (",afade=t=in:d=0.2" if start else "") + fade
         run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.3f}", "-i", str(cs / "explain.mp4"), *trim,
              "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30"
-             + (",fade=t=in:st=0:d=0.6" if start else ""),
+             + (",fade=t=in:st=0:d=0.8" if start else ""),
              "-af", "aresample=48000,aformat=channel_layouts=stereo" + fade,
              "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
              "-movflags", "+faststart", str(self.out / "part-a.mp4")])
