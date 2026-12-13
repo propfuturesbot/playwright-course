@@ -1,0 +1,122 @@
+{
+ "lecture": "04-06",
+ "title": "Classes, and the 1.65 useDefineForClassFields change",
+ "file": "login-page.ts",
+ "code_from": "course/lessons/04-06-classes-and-the-1-65-usedefineforclassfields-change/login-page.ts",
+ "voice": "lectures/04-06-code/voice",
+ "narration": "lectures/04-06-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/04-06/run/run.mp4",
+   "terminal": "lectures/04-06/run/run-terminal.txt",
+   "cmd": "npx playwright test"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 10,
+   "marks": [
+    {
+     "line": 5,
+     "text": "export class LoginPage",
+     "note": "a page object class"
+    },
+    {
+     "line": 7,
+     "text": "readonly email: Locator",
+     "note": "declared, not assigned"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 10,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 12,
+     "text": "this.page = page",
+     "note": "page arrives first"
+    },
+    {
+     "line": 13,
+     "text": "page.getByLabel('Email')",
+     "note": "then the locators"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 19,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 24,
+     "text": "async signIn",
+     "note": "one action, three steps"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "edit",
+   "edit": [
+    "  readonly page: Page;\n  readonly email: Locator;\n  readonly password: Locator;\n  readonly signInButton: Locator;\n\n  constructor(page: Page) {\n    this.page = page;\n    this.email = page.getByLabel('Email');\n    this.password = page.getByLabel('Password');\n    this.signInButton = page.getByRole('button', {\n      name: 'Sign in',\n    });\n  }",
+    "  readonly email = this.page.getByLabel('Email');\n  readonly password = this.page.getByLabel('Password');\n  readonly signInButton = this.page.getByRole('button', {\n    name: 'Sign in',\n  });\n\n  constructor(private readonly page: Page) {}"
+   ],
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 6,
+     "text": "this.page.getByLabel('Email')",
+     "note": "runs before the constructor"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "edit",
+   "edit": [
+    "  readonly email = this.page.getByLabel('Email');\n  readonly password = this.page.getByLabel('Password');\n  readonly signInButton = this.page.getByRole('button', {\n    name: 'Sign in',\n  });\n\n  constructor(private readonly page: Page) {}",
+    "  readonly page: Page;\n  readonly email: Locator;\n  readonly password: Locator;\n  readonly signInButton: Locator;\n\n  constructor(page: Page) {\n    this.page = page;\n    this.email = page.getByLabel('Email');\n    this.password = page.getByLabel('Password');\n    this.signInButton = page.getByRole('button', {\n      name: 'Sign in',\n    });\n  }"
+   ],
+   "showLines": 29
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Classes and class fields",
+   "points": [
+    "A class bundles locators and actions",
+    "Declare fields, assign them in the constructor",
+    "Since 1.65, field initializers run before the constructor body",
+    "The legacy tsconfig switch changes the whole project"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Interfaces, types and generics"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's a tiny page object for Orderly's sign-in page. It's a class called LoginPage, and at the top it declares its fields: the page, the email box, the password box, and the sign-in button. Declared, but not given values yet."
+  },
+  {
+   "id": "c02",
+   "text": "The values come in the constructor. First the page is stored, and only then are the locators built from it: the field labelled Email, the one labelled Password, and the Sign in button."
+  },
+  {
+   "id": "c03",
+   "text": "Then two actions. Go to opens the login page. Sign in fills the email and the password, and clicks the button."
+  },
+  {
+   "id": "c04",
+   "text": "Now, many tutorials show a shorter form, with the locators set right on the fields, reading this dot page from the constructor's parameter. Since Playwright 1.65, class fields follow the TypeScript option use define for class fields, and it's on for an ES2022 target like ours. Field initializers then run before the constructor body, while page is still undefined, so the test throws: cannot read properties of undefined. TypeScript's own check warns too: page is used before its initialization."
+  },
+  {
+   "id": "c05",
+   "text": "So keep the longer form: declare, then assign in the constructor. Switching the option off in a tsconfig makes the short form work again, but it brings back the old class rules for the whole project, so we won't."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run the test that uses it."
+  },
+  {
+   "id": "c07",
+   "text": "It opens the sign-in page, fills in the email and password, and clicks Sign in. The Dashboard heading shows, and the test passes."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. A class bundles a page's locators and actions. Declare the fields, and assign them in the constructor. Since 1.65, field initializers run before the constructor body. And the legacy tsconfig switch changes the whole project."
+  },
+  {
+   "id": "c09",
+   "text": "Next up, interfaces, types and generics. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}
