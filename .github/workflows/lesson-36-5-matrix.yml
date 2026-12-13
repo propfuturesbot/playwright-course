@@ -1,0 +1,37 @@
+# Lesson 36.5, matrix.yml: two jobs, one per browser. With the
+# github reporter here, one failure would be annotated twice, so
+# these jobs use list. As course/lessons/36-05-*/matrix.yml,
+# except: it starts only by hand, and the input "red" applies the
+# lesson's deliberate failure.
+name: "Lesson 36.5: matrix with the list reporter"
+on:
+  workflow_dispatch:
+    inputs:
+      red:
+        description: Apply the lesson's deliberate failure
+        type: boolean
+        default: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [ chromium, webkit ]
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/setup-node@v6
+      with:
+        node-version: lts/*
+    - run: npm ci
+    - run: npm ci
+      working-directory: app
+    - run: npx playwright install --with-deps
+    - name: The deliberate failure
+      if: ${{ inputs.red }}
+      run: sed -i "s/'Wrong email or password.',/'Wrong password.',/" course/lessons/36-05-*/login.spec.ts
+    - name: Run Playwright tests
+      run: >-
+        npx playwright test
+        -c course/lessons/36-05-*/github.config.ts
+        --project=${{ matrix.project }} --reporter=list

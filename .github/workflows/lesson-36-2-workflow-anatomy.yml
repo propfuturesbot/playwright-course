@@ -1,0 +1,32 @@
+# Lesson 36.2: the workflow `npm init playwright` generates, as in
+# course/lessons/36-02-*/playwright.yml (copied from
+# https://playwright.dev/docs/ci-intro, plus Orderly's install).
+# Differences, so the main CI is not disturbed: it starts only by
+# hand (the lesson file runs on push and pull_request), and the
+# test step runs this lesson's folder instead of the whole repo.
+name: "Lesson 36.2: the official workflow"
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/setup-node@v6
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Orderly
+      working-directory: app
+      run: npm ci
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+    - name: Run Playwright tests
+      run: npx playwright test course/lessons/36-02-workflow-anatomy-the-official-workflow-line-by-line --project=chromium
+    - uses: actions/upload-artifact@v5
+      if: ${{ !cancelled() }}
+      with:
+        name: playwright-report
+        path: playwright-report/
+        retention-days: 30

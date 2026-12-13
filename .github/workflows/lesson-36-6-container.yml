@@ -1,0 +1,28 @@
+# Lesson 36.6: the container job from https://playwright.dev/docs/ci.
+# The image already holds the browsers and their system
+# libraries, so there is no "playwright install" step.
+# Its tag must match @playwright/test in package.json: 1.66.0.
+# As course/lessons/36-06-*/playwright.yml, except: it starts only
+# by hand, and it runs this lesson's folder.
+name: "Lesson 36.6: container job"
+on:
+  workflow_dispatch:
+jobs:
+  playwright:
+    name: 'Playwright Tests'
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Orderly
+        working-directory: app
+        run: npm ci
+      - name: Run your tests
+        run: npx playwright test course/lessons/36-06-container-jobs-the-pinned-playwright-image-and-why-not-to-cache-browsers --project=chromium

@@ -1,0 +1,33 @@
+# Lesson 36.8, pr-smoke.yml: only the @smoke tests, a fast answer.
+# As course/lessons/36-08-*/pr-smoke.yml, except: pull requests
+# start it only when they touch the lesson's folder (so other
+# pull requests are not disturbed), and it can be started by hand.
+name: "Lesson 36.8: PR smoke"
+on:
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - 'course/lessons/36-08-*/**'
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/setup-node@v6
+      with:
+        node-version: lts/*
+    - run: npm ci
+    - run: npm ci
+      working-directory: app
+    - run: npx playwright install --with-deps chromium
+    - name: Smoke tests
+      run: >-
+        npx playwright test --grep @smoke
+        -c course/lessons/36-08-*/timeouts.config.ts
+    - uses: actions/upload-artifact@v5
+      if: ${{ !cancelled() }}
+      with:
+        name: smoke-report
+        path: course/lessons/36-08-*/playwright-report/
+        retention-days: 30

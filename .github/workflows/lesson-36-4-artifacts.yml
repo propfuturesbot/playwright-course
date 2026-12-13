@@ -1,0 +1,44 @@
+# Lesson 36.4: the upload step from https://playwright.dev/docs/ci-intro.
+# The runner is deleted when the job ends: whatever is not
+# uploaded here is gone. As course/lessons/36-04-*/playwright.yml,
+# except: it starts only by hand, it runs the lesson's
+# artifacts.config.ts (retries on CI, trace on the first retry),
+# whose report folder sits in the lesson folder, and the input
+# "red" applies the lesson's deliberate failure (61 customers
+# instead of 60) so the run fails, retries and records a trace.
+name: "Lesson 36.4: artifacts"
+on:
+  workflow_dispatch:
+    inputs:
+      red:
+        description: Apply the lesson's deliberate failure
+        type: boolean
+        default: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/setup-node@v6
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Orderly
+      working-directory: app
+      run: npm ci
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps chromium
+    - name: The deliberate failure
+      if: ${{ inputs.red }}
+      run: sed -i "s/of 60 customers/of 61 customers/" course/lessons/36-04-*/customers-table.spec.ts
+    - name: Run Playwright tests
+      run: npx playwright test -c course/lessons/36-04-artifacts-getting-the-report-and-traces-out-of-the-runner/artifacts.config.ts
+    # A plain step is skipped when an earlier step failed, so
+    # without this condition a red run would upload nothing.
+    - uses: actions/upload-artifact@v5
+      if: ${{ !cancelled() }}
+      with:
+        name: playwright-report
+        path: course/lessons/36-04-artifacts-getting-the-report-and-traces-out-of-the-runner/playwright-report/
+        retention-days: 30

@@ -1,0 +1,25 @@
+# Lesson 36.3: no "start the app" step and no sleep. webServer in
+# the config starts Orderly, waits for /api/health, and stops it.
+# As course/lessons/36-03-*/playwright.yml, except: it starts only
+# by hand, and it runs the lesson's webserver.config.ts (whose
+# stdout: 'pipe' prints Orderly's start-up lines in the log).
+name: "Lesson 36.3: Orderly started by webServer"
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+    - uses: actions/setup-node@v6
+      with:
+        node-version: lts/*
+    - name: Install dependencies
+      run: npm ci
+    - name: Install Orderly
+      working-directory: app
+      run: npm ci
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps chromium
+    - name: Run Playwright tests
+      run: npx playwright test -c course/lessons/36-03-starting-orderly-in-ci-with-webserver/webserver.config.ts
