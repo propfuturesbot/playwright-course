@@ -1,0 +1,19 @@
+{
+ "session_id": "009b89e2-0c7c-41ba-800e-0362a470843b",
+ "date": "2026-12-13",
+ "model": "claude-sonnet-5-5",
+ "task": "Triage the red night run (51.5)",
+ "way": "files and trace text",
+ "command": "claude -p \"<prompt>\" --output-format json --model sonnet --setting-sources project --strict-mcp-config --no-session-persistence --allowedTools Read Glob Grep Write Skill \"Bash(npx playwright trace:*)\" \"Bash(ls:*)\" --max-budget-usd 2",
+ "prompt": "Last night's run of the suite against Orderly's buggy build is red: GitHub Actions run 49136080991, workflow \"Lesson 51.5: night run on the buggy build\". Its HTML report and the traces of every test are in night-run/ (night-run/test-results/<test>/trace.zip).\n\nTriage it with the triage-failure skill. For each failed test: read the error, then read its trace as text with `npx playwright trace` (open, actions, errors, and the requests if they help), then classify it as app bug, test bug, flaky or environment, with your confidence and the evidence, and one next step. Group failures that share one cause. You cannot re-run the tests here: say which command would prove or disprove flakiness instead.\n\nDo not edit any test. Write one note to triage/night-run.md, lines of 68 characters or fewer, then reply with a three-line summary.",
+ "num_turns": 22,
+ "duration_ms": 47592,
+ "duration_api_ms": 40166,
+ "total_cost_usd": 0.19885679999999997,
+ "input_tokens": 26,
+ "cache_creation_input_tokens": 22957,
+ "cache_read_input_tokens": 520568,
+ "output_tokens": 5492,
+ "is_error": false,
+ "result": "I wrote the note to `triage/night-run.md`. All lines are 68 characters or fewer, and I edited no test. Three tests failed, with separate causes:\n- **App bugs (high confidence):** \"an order total counts every unit\" returned 450 instead of 1350, so the API ignores quantity. \"a viewer cannot delete a customer\" got 200 instead of 403, so the viewer permission check is missing.\n- **Test bug (high):** \"saving a customer confirms it\" expects the toast \"Customer created\", but the app shows \"Customer saved\". The save returned 201, so only the wording differs.\n- **Not a failure (medium):** \"the orders page lists orders\" has no error in its trace. I couldn't read its status in the HTML report, so please confirm it there. Re-running isn't possible here. To prove or disprove flakiness, run `npx playwright test night-run.spec.ts -g \"<title>\" --repeat-each=5` for each test. Identical failures every time mean it isn't flaky."
+}

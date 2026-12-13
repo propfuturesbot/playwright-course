@@ -57,3 +57,8 @@ otherwise.
 | Firefox and WebKit projects | browsers not installed on the verifying machine; only listed with `--list` |
 | UI mode, codegen, Pick Locator, `npx playwright show-report` | interactive; they need a person at the screen |
 | Any command on Windows | no Windows machine was used |
+| 2026-12-13 | Orderly buggy build (`x-orderly-build: buggy` / `?build=buggy`), off by default | `npm test` in `app/` | 86 pass, 0 fail (4 new in `server/test/build.test.ts`) |
+| 2026-12-13 | 53.2 capstone suite, both builds | `npx playwright test -c course/lessons/53-02-build-your-suite-against-the-buggy-build/capstone.config.ts` | 1 failed (`[buggy]` order total: expected "$13.50", received "$4.50"), 3 passed |
+| 2026-12-13 | 51.5 night run on the buggy build in GitHub Actions | `gh workflow run lesson-51-5-night-run.yml` | run 49136080991: 3 failed, 1 passed (by design); artifact `night-run` (report and traces). Earlier run 49135887661 uploaded nothing (fixed `outputDir`) |
+| 2026-12-13 | 53.3 capstone on both builds in GitHub Actions | `gh workflow run lesson-53-3-capstone.yml` | run 49136083947: success; normal job 2 passed, buggy job 1 failed (continue-on-error); artifacts `report-normal`, `report-buggy`. Earlier run 49135890260 had empty artifacts |
+| 2026-12-13 | Agent sessions for 51.5 and 51.7 (Claude Code 2.1.332, `claude -p --output-format json`, model claude-sonnet-5-5, scratch clone) | see `course/lessons/51-07-cost-and-speed-measured-on-real-sessions/sessions/` | s1-triage 009b89e2 (22 turns, 47.6 s, 0.199 USD); s2-mcp 4ffd6c6d (7, 12.9 s, 0.089); s3-cli fa0ae455 (Orderly was down; 6, 11.2 s, 0.081); s4-cli c4460372 (7, 19.4 s, 0.091) |

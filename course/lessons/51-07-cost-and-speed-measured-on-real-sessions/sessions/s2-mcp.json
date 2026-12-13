@@ -1,0 +1,19 @@
+{
+ "session_id": "4ffd6c6d-7483-4f71-8950-e09e9342fdb1",
+ "date": "2026-12-13",
+ "model": "claude-sonnet-5-5",
+ "task": "Sign in, read the dashboard",
+ "way": "Playwright MCP",
+ "command": "claude -p \"<prompt>\" --output-format json --model sonnet --setting-sources project --strict-mcp-config --no-session-persistence --mcp-config mcp-headless.json --allowedTools mcp__playwright --max-budget-usd 1",
+ "prompt": "Open http://localhost:4100/login, sign in as viewer@orderly.test with the password orderly123, then tell me the main heading of the page you land on and the labels of the four stat cards on it. Use only the browser tools you were given. Answer in at most five lines.",
+ "num_turns": 7,
+ "duration_ms": 12948,
+ "duration_api_ms": 7320,
+ "total_cost_usd": 0.0888726,
+ "input_tokens": 12,
+ "cache_creation_input_tokens": 15665,
+ "cache_read_input_tokens": 203786,
+ "output_tokens": 581,
+ "is_error": false,
+ "result": "I signed in as viewer@orderly.test. I'm on the dashboard now, and the snapshot has what you asked for.\n\n- Landed on: http://localhost:4100/dashboard\n- Main heading (h1): **Dashboard**\n- Stat card labels, from the \"Key numbers\" region: **Customers**, **Open orders**, **Revenue this month**, **Tasks due**\n- Their values were 63, 17, $4.50 and 6."
+}

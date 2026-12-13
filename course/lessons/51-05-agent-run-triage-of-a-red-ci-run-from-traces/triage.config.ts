@@ -9,7 +9,7 @@ export default defineConfig({
   outputDir: './test-results',
   reporter: [
     ['list'],
-    ['html', { open: 'never', outputFolder: './playwright-report' }],
+    ['html', { open: 'never', outputFolder: 'playwright-report' }],
   ],
   use: {
     baseURL: 'http://localhost:4100',

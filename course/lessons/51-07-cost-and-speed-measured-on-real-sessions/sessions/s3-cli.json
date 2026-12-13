@@ -1,0 +1,19 @@
+{
+ "session_id": "fa0ae455-8388-49ce-bd1d-ff36a666204a",
+ "date": "2026-12-13",
+ "model": "claude-sonnet-5-5",
+ "task": "Sign in, read the dashboard",
+ "way": "playwright-cli",
+ "command": "claude -p \"<prompt>\" --output-format json --model sonnet --setting-sources project --strict-mcp-config --no-session-persistence --allowedTools \"Bash(npx playwright cli:*)\" \"Bash(playwright-cli:*)\" \"Bash(npx playwright-cli:*)\" Skill --max-budget-usd 1",
+ "prompt": "Open http://localhost:4100/login, sign in as viewer@orderly.test with the password orderly123, then tell me the main heading of the page you land on and the labels of the four stat cards on it. Use only the browser tools you were given. Answer in at most five lines.",
+ "num_turns": 6,
+ "duration_ms": 11233,
+ "duration_api_ms": 7547,
+ "total_cost_usd": 0.080764,
+ "input_tokens": 10,
+ "cache_creation_input_tokens": 13968,
+ "cache_read_input_tokens": 181420,
+ "output_tokens": 673,
+ "is_error": false,
+ "result": "I couldn't sign in, so I have no heading or stat card labels to give you.\n\n- Nothing is serving http://localhost:4100. The browser got `ERR_CONNECTION_REFUSED` on `/login`.\n- `playwright-cli` isn't installed globally, so I ran it through `npx playwright cli`. It opened a browser and failed at the first navigation.\n- I closed the browser. You asked for browser tools only, so I didn't start the Orderly app myself.\n- If you start it, or tell me the command to start it, I'll run the sign-in and report back."
+}
