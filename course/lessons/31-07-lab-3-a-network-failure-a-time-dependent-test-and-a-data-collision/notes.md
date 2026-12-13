@@ -112,6 +112,6 @@ is stale (`app/server/src/routes/customers.ts`, `http.ts`).
   "Someone else changed this customer. ..." from `CustomerForm.tsx`.
 - Open: the 412 itself in the trace Network panel, and the 500 there, are captured at recording (the red runs
   above were not traced).
-- Open (deviation): the outline mentions Orderly's buggy build; it is not built. Every failure here is produced
-  by a test-side mistake against the real app. The outline says "two workers editing the same customer"; the real
+- Open (deviation): the outline mentions Orderly's buggy build; this lesson predates it (built 2026-12-13). Every failure
+  here is produced by a test-side mistake against the real app. The outline says "two workers editing the same customer"; the real
   red run shows Orderly's own conflict check catching it (412), not silently mixed data.

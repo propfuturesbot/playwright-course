@@ -4,9 +4,9 @@
 - **Code:** `switches.spec.ts`, `app/README.md`
 - **Playwright:** 1.66.0
 
-**Status: PARTLY READY.** The delay and fault switches exist and are tested here. The buggy build
-(`?build=buggy`) does not exist in Orderly yet, so the half of the lecture that shows it, and the "Section 1
-preview test failing for real against the buggy build", cannot be filmed.
+**Status: PARTLY READY.** The delay and fault switches exist and are tested here. Orderly now has the buggy build
+(`?build=buggy` or the `x-orderly-build: buggy` header, app/README.md "The buggy build", commit 2d25e78), added on 2026-12-13 after this lesson was written. The half of the lecture that shows it, and the "Section 1
+preview test failing for real against the buggy build", is not written here yet (see VERIFY).
 
 ## What it demonstrates
 
@@ -43,7 +43,8 @@ VERIFY PASS
 
 ## Deliberate failure
 
-None. (The planned real failure is the preview test against the buggy build, which does not exist yet.)
+None yet. (The planned real failure is the preview test against the buggy build; the build exists now, the
+lesson code for it does not. 1.3 already shows a preview test red on the buggy build.)
 
 ## VERIFY
 
@@ -53,9 +54,8 @@ None. (The planned real failure is the preview test against the buggy build, whi
   shows a non-`/api` page ignoring the fail header.
 - Resolved: with `orderly.fail` = 500 the customers page showed the alert "Customers failed to load: Forced
   failure: the x-orderly-fail header asked for status 500." and a "Try again" button (running app, 2026-12-12).
-- Open (blocks half the lecture): the buggy build. app/SPEC.md lists "the buggy build (`?build=buggy`)" under
-  "Later slices (design for them, do not build yet)"; `app/web/src` has no reference to it. Build it, then add the
+- Open (unblocked 2026-12-13): the buggy build now exists (`?build=buggy` or the `x-orderly-build: buggy` header, app/README.md "The buggy build", commit 2d25e78). Add the
   normal-versus-buggy page comparison and a real red run of the Section 1 preview tests
-  (`course/lessons/01-02-…`) against it.
+  (`course/lessons/01-02-…`) against it. The recorded lecture (walk narration) does not claim the build is missing.
 - Resolved: `npx eslint course/lessons/05-03-built-to-teach-the-buggy-build-delay-and-fault-switches` is clean.
 - TODO(recording): `/dashboard` under a delay with DevTools Network showing the slow call.

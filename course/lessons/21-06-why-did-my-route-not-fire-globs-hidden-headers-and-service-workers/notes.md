@@ -4,8 +4,8 @@
 - **Code:** `route-not-firing.spec.ts`
 - **Playwright:** 1.66.0
 
-PARTLY DONE (2026-12-12): the glob, RegExp and header parts are built and verified. The service-worker part is not:
-Orderly has no service worker page yet (see Open).
+PARTLY DONE (2026-12-12): the glob, RegExp and header parts are built and verified. The service-worker part is not
+in this spec: Orderly's service worker page (`/offline/`) was added on 2026-12-13, after it was written (see Open).
 
 ## What it demonstrates
 
@@ -42,7 +42,7 @@ None.
   do not say "the cookie is never there" on camera.
 - Resolved: from the running app: the customers page's first data call is
   `/api/customers?page=1&pageSize=10&sort=name&order=asc`; the session cookie is `orderly_session`.
-- Open (blocking for the service-worker part): Orderly has no service worker page (`app/SPEC.md` lists it under
-  later slices). Until it exists, `serviceWorkers: 'block'` and a mock "doing nothing" because a worker answers
-  first cannot be shown on Orderly.
+- Open (unblocked 2026-12-13): Orderly now has a service worker page, `/offline/` "Offline catalog" (worker
+  `/offline/sw.js`, app/SPEC.md "Built"; used in 25.1 and 25.4). `serviceWorkers: 'block'` and a mock "doing
+  nothing" because the worker answers first can now be shown on it; not added to this spec yet.
 - Open: Orderly has no HTTP redirect to show "redirects call the handler once".

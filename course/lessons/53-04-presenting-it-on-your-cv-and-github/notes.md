@@ -11,7 +11,7 @@ Added 2026-12-13 (owner rule: every lecture shows real code and a real run).
 `README.md` is the capstone repository's README in the order the lecture gives: what the app is, the layers as a
 Mermaid diagram (arrows point down only), how to run it, the pipeline badge, what the suite checks, a defects table
 and what you would do next. The defects table is left empty on purpose: it is filled from the learner's own buggy
-build run (no buggy build exists yet, see 53.2), so the course gives no numbers to copy. The badge URL has a `YOU`
+build run (see 53.2), so the course gives no numbers to copy. The badge URL has a `YOU`
 placeholder for the learner's GitHub name. `smoke.spec.ts` is the run the README points to: its three test titles
 match the "What the suite checks" list word for word (customers search in the UI, products by API, a viewer refused
 with 403), so a stranger can check the README against the terminal.

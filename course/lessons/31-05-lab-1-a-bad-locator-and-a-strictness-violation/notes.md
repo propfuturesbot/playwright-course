@@ -90,7 +90,7 @@ customer" fails in 164 ms, before any waiting:
   item "Edit". The new-customer page heading is "New customer".
 - Resolved: both red outputs are real runs on Playwright 1.66.0, pasted above.
 - Open (deviation from the outline): the outline places this lab on "Orderly's buggy build" (`?build=buggy`), where
-  a button label changes and a second matching button appears. The buggy build is a later slice of the app and is
-  not built (app/SPEC.md "Later slices"). The two failures here come from test-side mistakes against the real app
-  instead. Re-script the story ("the label changed", "a second button appeared") or build the buggy build first.
+  a button label changes and a second matching button appears. The buggy build exists since 2026-12-13
+  (app/README.md "The buggy build"), but its defects are not listed and were not checked for this story. The two
+  failures here come from test-side mistakes against the real app.
 - Open: Pick locator in the trace's After snapshot showing 0 and then 10 matches is to be captured at recording.

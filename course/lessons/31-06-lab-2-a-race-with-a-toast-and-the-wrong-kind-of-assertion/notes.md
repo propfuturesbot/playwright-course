@@ -86,5 +86,5 @@ then nothing.
 - Open: the outline says the too-early check "passes on a fast laptop and fails on CI". Here it failed 10 of 10 on
   the laptop, because the toast only appears after the API answers (measured: about 60 ms after the confirm click).
   Narrate it as "reads the page once, before the answer", not as a laptop/CI difference.
-- Open (deviation): the outline's toast race is not from Orderly's buggy build (not built); it comes from the
-  test-side mistakes above. The trace timeline showing the toast's short range is captured at recording.
+- Open (deviation): the outline's toast race is not from Orderly's buggy build (this lesson predates it, 2026-12-13);
+  it comes from the test-side mistakes above. The trace timeline showing the toast's short range is captured at recording.

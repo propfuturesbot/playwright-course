@@ -12,10 +12,9 @@ attaches with `playwright-cli attach`, runs to the failing line with `pause-at`,
 question it answers: is the app wrong, or the test? Here the test is wrong: it waits for "Customer created" while
 the app says "Customer saved", the request returned 201, and the console is empty.
 
-The outline's real example is a test failing against Orderly's buggy build (`?build=buggy`). **Orderly has no
-buggy build yet** (it is a later slice in `app/SPEC.md`; the string `buggy` is nowhere in `app/`). This lesson
-therefore shows the same commands on a failure where the test is stale. The app-is-wrong half waits for the buggy
-build (see VERIFY).
+The outline's real example is a test failing against Orderly's buggy build. This lesson was written before the
+buggy build existed (it exists since 2026-12-13, (`?build=buggy` or the `x-orderly-build: buggy` header, app/README.md "The buggy build", commit 2d25e78)), so it shows the same commands on a failure where the test
+is stale. The app-is-wrong half is not written yet (see VERIFY).
 
 ## Commands on camera
 
@@ -141,9 +140,9 @@ only means the toast had gone by the end of the timeout.
 - Resolved (outline VERIFY): `npx playwright trace --help` on 1.66.0 lists `open`, `close`, `actions`, `action`,
   `requests`, `request`, `console`, `errors`, `summary`, `snapshot`, `screenshot`, `attachments`, `attachment`,
   `install-skill`. `open`, `actions`, `errors`, `snapshot` and `close` were run above.
-- Open: **the buggy build.** The outline's real example (a test failing against `?build=buggy`, app or test?)
-  cannot be filmed until Orderly has it. Owner to decide: film this stale-test version now and add the buggy-build
-  case later, or wait.
+- Open: **the buggy build** now exists (2026-12-13). The outline's real example (a test failing against the
+  buggy build, app or test?) can be added; 38.8 run 4 and 53.2 have real buggy-build failures to reuse. Owner to
+  decide whether to add it.
 - Open: with `--debug=cli` the run summary also printed "1 error was not a part of any test, see above for
   details" with no other error in the output. Look again on the recording machine before narrating it.
 - Open: the live agent session (the agent attaching and reasoning). TODO(recording).

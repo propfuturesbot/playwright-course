@@ -13,8 +13,8 @@ customer's edit page, fills Company, clicks Save and waits for the "Customer sav
 (`page.request.get` reads the stored customer and expects the new company). The slow, click-heavy part of the
 test is only the part that needs a browser.
 
-Orderly has no GraphQL endpoint, so the outline's GraphQL question is answered from the docs only, not from this
-spec.
+This spec has no GraphQL code; the outline's GraphQL question is answered in words. Orderly's GraphQL endpoint
+(`POST /api/graphql`, added 2026-12-13) is tested in 28.7 and mocked by operation in 29.4.
 
 ## Commands on camera
 
@@ -45,4 +45,4 @@ None.
   `email` and the admin's Bearer token, `GET /api/customers/:id`; the edit page has the textbox "Company" and the
   button "Save", and the toast "Customer saved" sits in a `role="status"` region.
 - Resolved: the real run above (one test, passed).
-- Open: nothing for this spec. Orderly has no GraphQL, so no GraphQL code is shown.
+- Open: nothing for this spec. No GraphQL code is shown here; 28.7 and 29.4 have it.

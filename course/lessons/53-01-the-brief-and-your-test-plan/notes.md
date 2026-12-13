@@ -10,7 +10,7 @@ Added 2026-12-13 (owner rule: every lecture shows real code and a real run).
 
 `test-plan.md` is the one-page plan for Orderly: six rows (orders, roles, API contract, customers, products,
 tasks), each with the risk if it breaks, a priority (P1 to P3) and the layer that tests it; the first check for
-each P1 row; and what "done" means. It names no defect: the buggy build does not exist yet (see 53.2), and the plan
+each P1 row; and what "done" means. It names no defect: the buggy build's defects are unlisted on purpose (see 53.2), and the plan
 must not hint at one. `plan.spec.ts` holds the first three tests, one per P1 row. Each carries the `@p1` tag and a
 `plan` annotation with its row number, and an `afterEach` logs `row N: <title>`, so every result points back at the
 plan. Row 1 (orders, UI and API): an order created by API in a fresh workspace shows in the Orders table. Row 2
@@ -47,4 +47,4 @@ None.
 - Resolved: 403 for a viewer (`requireRole(c, 'manager')` on `POST /api/orders`) and the 422 message
   "Add at least one line." come from `app/server/src/routes/orders.ts` and `schemas.ts`, confirmed by the run.
 - Resolved: the plan names no planted defect (outline VERIFY for 53.1).
-- Open: when the buggy build exists, the plan stays the same; only 53.2 adds the project that targets it.
+- Resolved: the buggy build exists (2026-12-13); the plan stays the same, only 53.2 adds the project that targets it.

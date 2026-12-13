@@ -62,8 +62,8 @@ This is the input for the healer session; the expected healed diff is that one l
 - Resolved: labels from the running app: combobox "Customer" with option "Avery Abbot", combobox "Product" with
   "Notebook A5 ($4.50)", button "Place order", dialog "Place order?" with its own "Place order" button, heading
   "Order ORD-…" after saving.
-- Open (missing in Orderly, not faked): the second case, a planted defect in the buggy build (`?build=buggy`),
-  cannot be made. Orderly has no buggy build yet (no `buggy` anywhere in `app/`). That half of the lecture,
-  including the skipped (fixme) test in the HTML report, waits until the buggy build exists.
+- Open (unblocked 2026-12-13): the second case, a planted defect in the buggy build. The build now exists
+  (`?build=buggy` or the `x-orderly-build: buggy` header, app/README.md "The buggy build", commit 2d25e78); that half of the lecture, including the skipped (fixme) test in the HTML
+  report, is not written yet. (The 49 debug activity already runs the healed file on the buggy build.)
 - Open (outline VERIFY): the healer may fix, skip or stop; script all three outcomes as possible and narrate what
   the recorded session really did.

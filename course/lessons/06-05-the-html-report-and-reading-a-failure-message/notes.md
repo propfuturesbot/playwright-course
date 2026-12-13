@@ -65,8 +65,8 @@ can differ from run to run.
 
 - Resolved: the wording above is from a real run. `Timeout: 5000ms` is the `expect` timeout the docs give
   (5 seconds); the 30 second test timeout is from the docs and was not reached in this run.
-- Open: the outline wants a real failure from Orderly's buggy build (`?build=buggy`). That build is a later slice
-  of the app and does not exist yet, so the failure is a described edit for now. Replace it when the build lands.
+- Open: the outline wants a real failure from Orderly's buggy build. The build exists since 2026-12-13
+  (`?build=buggy` or the `x-orderly-build: buggy` header, app/README.md "The buggy build", commit 2d25e78); the failure here is still a described edit. Replace it with a buggy-build run if wanted.
 - Open: `npx playwright show-report` and the report's filters were not opened here (they need a person at the
   browser). The run did write `playwright-report/index.html`.
 - Open: to film the report opening by itself, the run needs `open: 'on-failure'`. The docs name the environment

@@ -124,7 +124,7 @@
         "Correct. The web app forwards the switch from localStorage; removing the key and pressing \"Try again\" brings the data back. (Lecture 5.3)",
         "The server keeps running; the switch makes one kind of call fail. (Lecture 5.3)",
         "No data is changed; the switch fakes a failure. (Lecture 5.3)",
-        "The notes for this lecture say the buggy build half is not ready; the delay and fault switches are what is tested. (Lecture 5.3)"
+        "The buggy build has planted defects in how features behave, but it does not make calls fail; this page fails because of the fail switch forwarded from localStorage. (Lecture 5.3)"
       ],
       "source": "course/lessons/05-03-built-to-teach-the-buggy-build-delay-and-fault-switches/notes.md"
     }

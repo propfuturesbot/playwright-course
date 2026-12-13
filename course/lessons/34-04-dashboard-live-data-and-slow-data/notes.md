@@ -12,7 +12,8 @@ status badge (`report-status`) polls until "Ready" after about 4 seconds. Retryi
 timeout cover the screen, and `expect.poll` polls `GET /api/reports/status` through `page.request` (same session,
 same report clock) until it says `ready`.
 
-The live order feed (WebSocket) half of the lecture is NOT built: Orderly has no WebSocket feed yet (see VERIFY).
+The live order feed (WebSocket) half of the lecture is NOT written yet. Orderly has the feed since 2026-12-13
+(`/playground/live`, `ws://…/api/live/orders`, app/SPEC.md "Built"; used in 21.8), see VERIFY.
 
 ## Commands on camera
 
@@ -49,6 +50,6 @@ None.
   (app/README.md), so the 10 second timeouts leave room. Names from the running app: region "Sales report",
   progressbar "Loading sales report", table "Sales by category", group "Customers" in region "Key numbers".
   The total row "$13,234.19" comes from a run with `ORDERLY_SEED_DATE=2026-01-15`.
-- Open, NOT DONE: the WebSocket part (`page.routeWebSocket`, the live order feed). Orderly has no WebSocket
-  endpoint; SPEC.md lists the "WebSocket order feed" under later slices and no route exists in
-  app/server/src/routes. The lecture cannot show a routed feed until the app has one.
+- Open, NOT DONE (unblocked 2026-12-13): the WebSocket part (`page.routeWebSocket`, the live order feed). Orderly
+  now has it: page `/playground/live` "Live orders", socket `/api/live/orders` (app/server/src/live.ts). 21.8's
+  `routeWebSocket` tests show the pattern; this dashboard spec does not use it yet.

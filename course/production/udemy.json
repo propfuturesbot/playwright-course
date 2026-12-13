@@ -1233,7 +1233,8 @@
    "sha256": "d2544a4fb16c351b460f34152426440e3de24508ea4873de3377ad2532710a39",
    "made_with": "CourseSmith/Gemini explanation (mixed sketch/MathMotion/MotionCraft) + EC2 worker --cs (s3://course-video-830749667050/lectures/25-08/); bulk upload 2026-12-13",
    "owner_review": "pending",
-   "uploaded": "udemy 2026-12-13 (processing)"
+   "uploaded": "udemy 2026-12-13 (processing)",
+   "redo": "stale claim fixed 2026-12-13, replace Udemy video"
   },
   "26.1": {
    "id": 60061561,

@@ -74,8 +74,9 @@ Each test restores its task in `finally`, so the board is back to 3 tasks in Don
 - Resolved: Orderly test ids `column-count-done` ("3 tasks"), seed tasks `tsk_001` (To do) and `tsk_004` (Doing),
   `POST /api/tasks/reorder { id, column, position }`, `POST /api/test/reset` keeps users and tokens valid
   (app/README.md, server routes).
-- Open: the outline's resource ("a workspace setting" and "the buggy-build switch") does not exist in Orderly: no
-  settings page, no buggy build. The shared demo task board and the demo reset stand in for them.
+- Open: the outline's resource ("a workspace setting" and "the buggy-build switch"): Orderly has no settings page,
+  and the buggy build (added 2026-12-13, app/README.md "The buggy build") is chosen per request by a header or a
+  cookie, so it is not a shared switch that needs a lock. The shared demo task board and the demo reset stand in.
 - Open: the list form `{ lock: ['a', 'b'] }` is not in the code (there is no second real shared resource); show it
   on the docs page.
 - Open: the docs note that in default and serial modes a lock declared on any test is held for the whole file.

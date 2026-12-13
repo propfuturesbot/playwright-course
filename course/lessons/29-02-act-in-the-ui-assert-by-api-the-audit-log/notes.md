@@ -22,8 +22,8 @@ Real result on 2026-12-12, `python3 course/tools/verify-lesson.py` (chromium, fr
 
 ## Deliberate failure
 
-None. The outline's "same check failing against the buggy build" is not possible: Orderly has no buggy build yet
-(`app/SPEC.md` lists `?build=buggy` under later slices).
+None. The outline's "same check failing against the buggy build" is not shown here. Orderly has had the buggy build
+since 2026-12-13 (`?build=buggy` or the `x-orderly-build: buggy` header, app/README.md "The buggy build", commit 2d25e78); this lesson was written before it.
 
 ## VERIFY
 
@@ -34,4 +34,5 @@ None. The outline's "same check failing against the buggy build" is not possible
   page (research/01, API testing).
 - Resolved: names from an accessibility snapshot of `/customers/cus_002/edit`: textbox "Company", button "Save";
   toast "Customer saved" in a `role="status"` region (app/SPEC.md).
-- Open: a buggy-build failure for this check, once the buggy build exists.
+- Open: a buggy-build failure for this check (the buggy build exists now; whether its planted defects touch the
+  audit log is not checked here).
