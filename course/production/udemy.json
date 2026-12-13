@@ -9,7 +9,11 @@
    "sha256": "ba64867a8268c502d4557e944b63025fe0fc6b3fbf2ebafc5c4932912f0c9b7e"
   },
   "1.2": {
-   "id": 60061171
+   "id": 60061171,
+   "sha256": "1daa2abf492d8d13619d713f1e679eb20d69036304cb5899d93e6576799ad6c0",
+   "made_with": "EC2 worker run 2026-12-13 (Codex + Keyframes full-visual + code walk), s3://course-video-830749667050/lectures/01-02/; re-encoded to constant 30 fps (worker format check had failed on avg fps 29.9x); OCR flag checked: caption word, not code",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "1.3": {
    "id": 60061173
@@ -75,13 +79,25 @@
    "id": 60061197
   },
   "3.3": {
-   "id": 60061199
+   "id": 60061199,
+   "sha256": "fbd09075c92c3f5638382ea2331d232863d64bd56357cf571e8ff9d13c7de607",
+   "made_with": "EC2 worker run 2026-12-13 (Codex + Keyframes full-visual + code walk), s3://course-video-830749667050/lectures/03-03/; re-encoded to constant 30 fps (worker format check had failed on avg fps 29.9x)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "3.4": {
-   "id": 60061201
+   "id": 60061201,
+   "sha256": "369256a3fd6c506185ba3aad06b5cf38537cd5c401cde191f67d993ffa055c81",
+   "made_with": "EC2 worker run 2026-12-13 (Codex + Keyframes full-visual + code walk), s3://course-video-830749667050/lectures/03-04/; re-encoded to constant 30 fps (worker format check had failed on avg fps 29.9x)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "3.5": {
-   "id": 60061203
+   "id": 60061203,
+   "sha256": "1740376674cb0b159e038ce0ee4c6445d09b87b6b247bc17bfe5be880076af7f",
+   "made_with": "EC2 worker run 2026-12-13 (Codex + Keyframes full-visual + code walk), s3://course-video-830749667050/lectures/03-05/; re-encoded to constant 30 fps (worker format check had failed on avg fps 29.9x)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "3.6": {
    "id": 60061205,
@@ -91,16 +107,32 @@
    "owner_review": "pending"
   },
   "4.1": {
-   "id": 60061207
+   "id": 60061207,
+   "sha256": "d6742fdfb7d70953743dafeb76494b417cda711059725e4cf18800077d14318e",
+   "made_with": "EC2 worker run 2026-12-13 (Codex + Keyframes full-visual + code walk), s3://course-video-830749667050/lectures/04-01/; re-encoded to constant 30 fps (worker format check had failed on avg fps 29.9x)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "4.2": {
-   "id": 60061209
+   "id": 60061209,
+   "sha256": "dc3e19cf5a174e700f6996994544c3895a206cd2755819567c7ee186c6e63c39",
+   "made_with": "EC2 worker run 2026-12-13 (Codex + Keyframes full-visual + code walk), s3://course-video-830749667050/lectures/04-02/; re-encoded to constant 30 fps (worker format check had failed on avg fps 29.9x)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "4.3": {
-   "id": 60061213
+   "id": 60061213,
+   "sha256": "32c3cb93352187d0f5d2640d15fd459ee7fcca7568c5e9e607d328c1da2059f5",
+   "made_with": "EC2 worker run 2026-12-13 (Codex + Keyframes full-visual + code walk), s3://course-video-830749667050/lectures/04-03/; re-encoded to constant 30 fps (worker format check had failed on avg fps 29.9x)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "4.4": {
-   "id": 60061215
+   "id": 60061215,
+   "sha256": "2c61012257b51b9a4c22a8f04fa74cf841d1b28e826099cb019362b1ddc75ffe",
+   "made_with": "EC2 worker run 2026-12-13 (Codex + Keyframes full-visual + code walk), s3://course-video-830749667050/lectures/04-04/; re-encoded to constant 30 fps (worker format check had failed on avg fps 29.9x)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "4.5": {
    "id": 60061217
@@ -112,7 +144,11 @@
    "id": 60061221
   },
   "4.8": {
-   "id": 60061223
+   "id": 60061223,
+   "sha256": "3905c34bfa7e3176dd40b2c2158e2610390b8cf0c95443defd0c1143223e7d20",
+   "made_with": "EC2 worker run 2026-12-13 (Codex + Keyframes full-visual + code walk), s3://course-video-830749667050/lectures/04-08/; re-encoded to constant 30 fps (worker format check had failed on avg fps 29.9x)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "4.9": {
    "id": 60061225,
@@ -122,7 +158,11 @@
    "owner_review": "pending"
   },
   "5.1": {
-   "id": 60061227
+   "id": 60061227,
+   "sha256": "c82c28888a0b49b107b44fe7b9b28532812d3d756dd41e047c471ae78b2852c7",
+   "made_with": "EC2 worker run 2026-12-13 (Codex + Keyframes full-visual + code walk), s3://course-video-830749667050/lectures/05-01/; re-encoded to constant 30 fps (worker format check had failed on avg fps 29.9x)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "5.2": {
    "id": 60061229
@@ -489,10 +529,18 @@
    "id": 60061355
   },
   "12.4": {
-   "id": 60061357
+   "id": 60061357,
+   "sha256": "d46faf79b022869b4363b76476fba861ec418d0419ed6ced3ee667bd24729116",
+   "made_with": "EC2 worker run 2026-12-13 (Codex + Keyframes full-visual + code walk), s3://course-video-830749667050/lectures/12-04/; re-encoded to constant 30 fps (worker format check had failed on avg fps 29.9x)",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "12.5": {
-   "id": 60061359
+   "id": 60061359,
+   "sha256": "c0fa793d24e15861393c4646aa5cabd2f543329539fd84da33b61b7b0518f53a",
+   "made_with": "EC2 worker run 2026-12-13 (Codex + Keyframes full-visual + code walk), s3://course-video-830749667050/lectures/12-05/; re-encoded to constant 30 fps (worker format check had failed on avg fps 29.9x); OCR flag checked: caption word, not code",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (processing)"
   },
   "12.6": {
    "id": 60061361,
