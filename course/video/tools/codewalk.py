@@ -22,6 +22,8 @@ Input: lectures/<id>-code/spec.json:
                     the whole browser recording at real size (never cropped) with the terminal below (VISUAL-PLAN 1b)
               step: {"kind": "step", "run": "<name>", "focus": [a, b], "at": <s into the recording>?, "freeze": true?,
                      "zoom": [...]?}  the IDE with the current line lit and the browser beside it, both fully visible
+              beat: "<name>" on a run/step whose recording is a tool-UI capture (captures/capture.config.ts): "at" = that
+                    beat's start second, read from capture-marks.json next to the run's video
               zoom: [{"at": <s into the step>, "rect": [x, y, w, h] in recording pixels, "hold": 2.5, "ease": 0.6}]
                     a camera move: full browser -> zoom in to rect -> hold -> back out to the full browser;
                     ease >= 0.6 s, hold >= 2.5 s, and on a fresh run step at >= 1.5 s (after the command has typed)
@@ -190,7 +192,7 @@ def build(lid: str, preview: bool) -> dict:
         sid = s["id"]
         if texts and sid not in texts:
             die(f"{sid}: no narration line with this id in {spec['narration']}")
-        st = {k: v for k, v in s.items() if k not in ("edit", "run", "continue", "cps", "say")}
+        st = {k: v for k, v in s.items() if k not in ("edit", "run", "continue", "cps", "say", "beat")}
         clip = voice / f"{sid}.mp3"
         if clip.exists():
             dst = pub / "voice" / clip.name
@@ -229,6 +231,14 @@ def build(lid: str, preview: bool) -> dict:
             if s["kind"] == "step" and s.get("marks"):
                 die(f"{sid}: a step shows the current line lit (focus), not marks: put marks on a type or explain step")
             shot = dict(r["shot"])
+            if "beat" in s:
+                # A tool-UI capture (course/video/captures) saves each beat's start second next to its run.mp4.
+                marks_file = VIDEO / Path(spec["runs"][s["run"]]["video"]).parent / "capture-marks.json"
+                marks = json.loads(marks_file.read_text()) if marks_file.exists() else {}
+                if s["beat"] in marks:
+                    s = dict(s, at=marks[s["beat"]])
+                elif not preview:
+                    die(f"{sid}: beat {s['beat']!r} is not in {marks_file.relative_to(VIDEO)}")
             if "at" in s:
                 start = round(s["at"] * FPS)
             else:

@@ -1,0 +1,119 @@
+{
+ "lecture": "31-04",
+ "title": "Opening a trace: the report, show-trace, trace.playwright.dev",
+ "file": "failed-run.spec.ts",
+ "code_from": "course/lessons/31-04-opening-a-trace-the-report-show-trace-trace-playwright-dev/failed-run.spec.ts",
+ "voice": "lectures/31-04-code/voice",
+ "narration": "lectures/31-04-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "31-04/"
+  ],
+  "cmd": "npx playwright show-report"
+ },
+ "runs": {
+  "report": {
+   "video": "lectures/31-04/run/run.mp4",
+   "terminal": "lectures/31-04/run/report-terminal.txt",
+   "cmd": "npx playwright test course/lessons/31-04-opening-a-trace-the-report-show-trace-trace-playwright-dev --project=chromium",
+   "url": "localhost:9323"
+  },
+  "trace": {
+   "video": "lectures/31-04/run/run.mp4",
+   "terminal": "lectures/31-04/run/trace-terminal.txt",
+   "cmd": "npx playwright show-trace",
+   "url": "localhost:9322"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 5,
+     "text": "trace: 'retain-on-failure'",
+     "note": "keeps a failed attempt's trace"
+    },
+    {
+     "line": 6,
+     "text": "retries: 1",
+     "note": "one retry"
+    },
+    {
+     "line": 13,
+     "text": "testInfo.retry === 0",
+     "note": "only the first attempt"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "report",
+   "beat": "blank"
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "report",
+   "continue": true,
+   "beat": "report"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "report",
+   "continue": true,
+   "beat": "test-page"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "report",
+   "continue": true,
+   "beat": "report-trace"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "trace",
+   "beat": "show-trace"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "trace",
+   "continue": true,
+   "beat": "tpd"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "trace",
+   "continue": true,
+   "beat": "sensitive"
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Three ways to open a trace",
+   "points": [
+    "The report: the trace icon",
+    "npx playwright show-trace on the zip",
+    "trace.playwright.dev opens it locally",
+    "A trace holds requests, bodies, passwords"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Lab 1: a bad locator and a strictness violation"
+  }
+ ]
+}

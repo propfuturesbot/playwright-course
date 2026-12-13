@@ -1,0 +1,134 @@
+{
+ "lecture": "06-05",
+ "title": "The HTML report and reading a failure message",
+ "file": "customers-page.spec.ts",
+ "code_from": "course/lessons/06-05-the-html-report-and-reading-a-failure-message/customers-page.spec.ts",
+ "voice": "lectures/06-05-code/voice",
+ "narration": "lectures/06-05-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "06-05/"
+  ],
+  "cmd": "npx playwright show-report"
+ },
+ "runs": {
+  "report": {
+   "video": "lectures/06-05/run/run.mp4",
+   "terminal": "lectures/06-05/run/report-terminal.txt",
+   "cmd": "npx playwright test course/lessons/06-05-the-html-report-and-reading-a-failure-message",
+   "url": "localhost:9323"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 18,
+   "marks": [
+    {
+     "line": 14,
+     "text": "page.getByText('Showing')",
+     "note": "the locator"
+    },
+    {
+     "line": 15,
+     "text": "toHaveText(",
+     "note": "the assertion"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "edit",
+   "showLines": 18,
+   "edit": [
+    "'Showing 1 to 10 of 60 customers',",
+    "'Showing 1 to 10 of 61 customers',"
+   ],
+   "marks": [
+    {
+     "line": 16,
+     "text": "61 customers",
+     "note": "a deliberate mistake"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "report",
+   "beat": "blank"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "report",
+   "continue": true,
+   "beat": "list"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "report",
+   "continue": true,
+   "beat": "filters"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "report",
+   "continue": true,
+   "beat": "open"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "report",
+   "continue": true,
+   "beat": "error"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "report",
+   "continue": true,
+   "beat": "where"
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "report",
+   "continue": true,
+   "beat": "steps"
+  },
+  {
+   "id": "c10",
+   "kind": "edit",
+   "showLines": 18,
+   "edit": [
+    "'Showing 1 to 10 of 61 customers',",
+    "'Showing 1 to 10 of 60 customers',"
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "remember",
+   "heading": "Reading a failure",
+   "points": [
+    "Which assertion, and which locator",
+    "Expected against Received",
+    "Timeout: how long it kept retrying",
+    "The line it points to, then the steps"
+   ]
+  },
+  {
+   "id": "c12",
+   "kind": "outro",
+   "next": "UI mode and codegen: first look"
+  }
+ ]
+}

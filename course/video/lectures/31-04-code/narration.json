@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "This test is set up the way a CI run leaves you a trace. Trace retain-on-failure keeps the trace of a failed attempt only, and the test gets one retry. On the first attempt, and only then, Orderly's fault switch makes the customers request fail, so that attempt fails and keeps its trace. The retry passes."
+  },
+  {
+   "id": "c02",
+   "text": "Run it. The first attempt fails, the retry passes, so the result is one flaky. Under the failure, the trace is listed as an attachment, with the exact show-trace command to open it. Then show-report serves the report."
+  },
+  {
+   "id": "c03",
+   "text": "In the report, the test is marked flaky, and its row already has a View Trace link."
+  },
+  {
+   "id": "c04",
+   "text": "Open the test. Two tabs: Run, the attempt that failed, and Retry number one, which passed. Under the failed run, there's a Traces section."
+  },
+  {
+   "id": "c05",
+   "text": "Click the trace icon, and the trace viewer opens right inside the report. Select the failing expect, and the Errors tab says why the attempt failed."
+  },
+  {
+   "id": "c06",
+   "text": "The second way: npx playwright show-trace with the path to the zip. Given a port, it serves the viewer at that address. Same trace, same failed expect."
+  },
+  {
+   "id": "c07",
+   "text": "The third way needs nothing installed: trace dot playwright dot dev. It says it opens your trace locally and sends it nowhere. Select file, choose the zip, and it loads."
+  },
+  {
+   "id": "c08",
+   "text": "Now look at what a trace holds. Network, the sign-in POST, Payload: the email and the password, in plain text. These are test accounts; real ones would leak. Share traces with care."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Open a trace from the report's trace icon, with npx playwright show-trace on the zip, or on trace dot playwright dot dev, which opens it in your browser. And a trace holds requests and their bodies, so treat it like a secret."
+  },
+  {
+   "id": "c10",
+   "text": "Next up, our first trace lab: a bad locator and a strictness violation. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

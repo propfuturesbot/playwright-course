@@ -1,0 +1,52 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Here's the customers test from before. It signs in, opens Customers, checks the heading, and then expects the text that starts with Showing to read: Showing 1 to 10 of 60 customers."
+  },
+  {
+   "id": "c02",
+   "text": "To get a real failure to read, I change sixty to sixty-one. The page still says sixty, so this assertion can't pass. This edit is just for this run."
+  },
+  {
+   "id": "c03",
+   "text": "Run the lesson folder. It fails, and the terminal already tells the whole story: the assertion, the locator, what was expected, what was received, the five second timeout, and the line. Then npx playwright show-report serves the report."
+  },
+  {
+   "id": "c04",
+   "text": "This is the HTML report. One test, and it failed. Along the top are the filters: All, Passed, Failed, Flaky and Skipped, each with its count."
+  },
+  {
+   "id": "c05",
+   "text": "Click Passed and the list is empty. Click Failed and our test is back. All shows everything again. With a big suite, Failed is where you start."
+  },
+  {
+   "id": "c06",
+   "text": "Open the failed test. Its page shows the file and line, the project, and how long it took."
+  },
+  {
+   "id": "c07",
+   "text": "Now read the error from the top, calmly. toHaveText failed. Locator: getByText Showing. Expected sixty-one, received sixty, and the report marks the digit that differs. Timeout, five thousand milliseconds: that's the expect timeout. It kept retrying for five seconds before giving up."
+  },
+  {
+   "id": "c08",
+   "text": "The call log shows what it did while it waited: again and again, the locator resolved to the row count paragraph, and each time the value was wrong. Then the code frame points at line fifteen, the expect, and the last line gives the file path."
+  },
+  {
+   "id": "c09",
+   "text": "Further down are the test steps. Every step is green except the toHaveText expect, and it took five seconds. That's the one that waited out its timeout."
+  },
+  {
+   "id": "c10",
+   "text": "Put sixty back, and the test passes again."
+  },
+  {
+   "id": "c11",
+   "text": "So, remember. Read a failure from the top: which assertion and which locator, expected against received, how long it retried, and the line it points to. The report shows the same thing, with filters and steps."
+  },
+  {
+   "id": "c12",
+   "text": "Next up, UI mode and codegen. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

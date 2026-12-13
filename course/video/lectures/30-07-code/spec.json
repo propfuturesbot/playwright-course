@@ -1,0 +1,94 @@
+{
+ "lecture": "30-07",
+ "title": "Follow the request: one UI action, from a captured log",
+ "file": "create-customer.spec.ts",
+ "code_from": "course/lessons/30-07-follow-the-request-one-ui-action-from-a-captured-log/create-customer.spec.ts",
+ "voice": "lectures/30-07-code/voice",
+ "narration": "lectures/30-07-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "30-07/"
+  ],
+  "cmd": "DEBUG=pw:api npx playwright test"
+ },
+ "runs": {
+  "api": {
+   "video": "lectures/30-07/run/run.mp4",
+   "terminal": "lectures/30-07/run/api-terminal.txt",
+   "cmd": "DEBUG=pw:api npx playwright test course/lessons/30-07-follow-the-request-one-ui-action-from-a-captured-log --project=chromium --reporter=list"
+  },
+  "trace": {
+   "video": "lectures/30-07/run/run.mp4",
+   "terminal": "lectures/30-07/run/trace-terminal.txt",
+   "cmd": "npx playwright test course/lessons/30-07-follow-the-request-one-ui-action-from-a-captured-log --project=chromium --trace on",
+   "url": "localhost:9322"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 16,
+     "text": "page.getByRole('button', { name: 'Save' }).click()",
+     "note": "the one click"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "run",
+   "run": "api",
+   "beat": "blank"
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "trace",
+   "beat": "viewer"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "trace",
+   "continue": true,
+   "beat": "click"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "trace",
+   "continue": true,
+   "beat": "log"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "trace",
+   "continue": true,
+   "beat": "call"
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Reading one click's log",
+   "points": [
+    "DEBUG=pw:api logs every API call",
+    "Started, waiting, resolved, actionability",
+    "Then scroll, click, navigations, succeeded",
+    "The trace's Log tab shows the same lines"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Follow the request: an API test, with no browser"
+  }
+ ]
+}

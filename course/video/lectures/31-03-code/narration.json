@@ -1,0 +1,17 @@
+{
+ "lines": [
+  {"id": "c01", "text": "This test is built to leave a trace with something in every panel. test dot use with trace on records a trace on every run of this file. That's for the lecture: on a real suite, on is performance heavy. It makes a fresh workspace, signs in, opens a new order, and picks a customer and a product."},
+  {"id": "c02", "text": "Then two named steps. In the first, Orderly's fault switch in local storage makes the save answer 500, and the test expects the error alert. In the second, the switch is removed, and the order is placed: ORD-1041. A failed API call inside a passing test."},
+  {"id": "c03", "text": "Run it. One test, passed. Then show-trace on its trace zip, with a port, serves the trace viewer at that address."},
+  {"id": "c04", "text": "This is the trace viewer. At the top, the test's file, line and title. Under it, the timeline with a film strip of screenshots, all on one clock, in milliseconds."},
+  {"id": "c05", "text": "On the left, the actions list: every call the test made, with its duration. Our two steps are groups. Open the first try, and its click on Place order and the confirm click are inside."},
+  {"id": "c06", "text": "Select the confirm click. The snapshot tabs: Before is the page just before the action. Action is the moment of it, with a red dot where the click landed. After is the page right after it. These are DOM snapshots, not just pictures."},
+  {"id": "c07", "text": "Below, the details of the selected action. Call: when it started, how long it took, and its parameters, including the locator. Log: everything Playwright did, waiting for the element, resolving it, the actionability checks, then the click. Source: the test file, with this line highlighted."},
+  {"id": "c08", "text": "Errors is empty: this test passed. Console has one entry, from the browser: failed to load resource, the server responded with a status of 500."},
+  {"id": "c09", "text": "Network lists every request, thirteen of them. Here's the POST to orders that answered 500, and right below, the one that answered 201. Click the failing one, and the details show the URL, the method, and the status: 500 Internal Server Error."},
+  {"id": "c10", "text": "Now double-click an action. The actions list narrows to that part of the run, and the panels follow it: Network shows one request, the failed POST, and Console has no entries in that range."},
+  {"id": "c11", "text": "Attachments is empty for this test. And Metadata, next to Actions, holds the run's facts: when it ran, the browser, the Playwright version, the viewport."},
+  {"id": "c12", "text": "So, remember. A trace puts every action on one clock, with your steps as groups. Each action has Before, Action and After snapshots, and Call, Log and Source tell you what happened. Console and Network hold the rest, and a double-click filters them to one action."},
+  {"id": "c13", "text": "Next up, the ways to open a trace. Thanks for watching, and I'll see you in the next one."}
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "lecture": "31-03",
+ "title": "Anatomy of a trace",
+ "file": "order-trace.spec.ts",
+ "code_from": "course/lessons/31-03-anatomy-of-a-trace/order-trace.spec.ts",
+ "voice": "lectures/31-03-code/voice",
+ "narration": "lectures/31-03-code/narration.json",
+ "shots": [],
+ "record": {
+  "config": "course/video/captures/capture.config.ts",
+  "args": [
+   "31-03/"
+  ],
+  "cmd": "npx playwright show-trace"
+ },
+ "runs": {
+  "trace": {
+   "video": "lectures/31-03/run/run.mp4",
+   "terminal": "lectures/31-03/run/trace-terminal.txt",
+   "cmd": "npx playwright test course/lessons/31-03-anatomy-of-a-trace --project=chromium",
+   "url": "localhost:9322"
+  }
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 7,
+     "text": "test.use({ trace: 'on' });",
+     "note": "a trace every run"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 28,
+   "showLines": 49,
+   "marks": [
+    {
+     "line": 32,
+     "text": "'orderly.fail', '500'",
+     "note": "Orderly's fault switch"
+    },
+    {
+     "line": 41,
+     "text": "'second try: the save works'",
+     "note": "the save that works"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "run",
+   "run": "trace",
+   "beat": "blank"
+  },
+  {
+   "id": "c04",
+   "kind": "run",
+   "run": "trace",
+   "continue": true,
+   "beat": "overview"
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "trace",
+   "continue": true,
+   "beat": "actions"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "trace",
+   "continue": true,
+   "beat": "snapshots"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "trace",
+   "continue": true,
+   "beat": "call-log-source"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "trace",
+   "continue": true,
+   "beat": "errors-console"
+  },
+  {
+   "id": "c09",
+   "kind": "run",
+   "run": "trace",
+   "continue": true,
+   "beat": "network"
+  },
+  {
+   "id": "c10",
+   "kind": "run",
+   "run": "trace",
+   "continue": true,
+   "beat": "double-click"
+  },
+  {
+   "id": "c11",
+   "kind": "run",
+   "run": "trace",
+   "continue": true,
+   "beat": "attachments-metadata"
+  },
+  {
+   "id": "c12",
+   "kind": "remember",
+   "heading": "Reading a trace",
+   "points": [
+    "Actions on one clock, steps as groups",
+    "Before, Action and After snapshots",
+    "Call, Log and Source for each action",
+    "Console and Network: double-click to filter"
+   ]
+  },
+  {
+   "id": "c13",
+   "kind": "outro",
+   "next": "Opening a trace: the report, show-trace, trace.playwright.dev"
+  }
+ ]
+}
