@@ -11,13 +11,13 @@
   "args": [
    "37-07/"
   ],
-  "cmd": "gh run view 49127021529 --job 151121380853"
+  "cmd": "gh run view 49140994963"
  },
  "runs": {
   "ci": {
    "video": "lectures/37-07/run/run.mp4",
    "terminal": "lectures/37-07/run/ci-terminal.txt",
-   "url": "github.com/propfuturesbot/playwright-course/actions/runs/49127021529"
+   "url": "github.com/propfuturesbot/playwright-course/actions/runs/49140994963"
   }
  },
  "steps": [
@@ -84,18 +84,25 @@
    "id": "c04",
    "kind": "run",
    "run": "ci",
-   "beat": "error",
+   "beat": "link",
    "continue": true
   },
   {
    "id": "c05",
    "kind": "run",
    "run": "ci",
-   "beat": "docs",
+   "beat": "live",
    "continue": true
   },
   {
    "id": "c06",
+   "kind": "run",
+   "run": "ci",
+   "beat": "docs",
+   "continue": true
+  },
+  {
+   "id": "c07",
    "kind": "remember",
    "heading": "A link, not a zip",
    "points": [
@@ -106,7 +113,7 @@
    ]
   },
   {
-   "id": "c07",
+   "id": "c08",
    "kind": "outro",
    "next": "Interview corner: sharding and parallel runs"
   }

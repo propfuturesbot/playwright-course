@@ -41,8 +41,8 @@ None.
   docs page shows these.
 - Resolved: the Playwright docs do not cover GitHub Pages (research/04 section 8); the shard and merge jobs
   follow https://playwright.dev/docs/test-sharding as in 37.4.
-- Open: a real run on GitHub: the repository's Pages source must be set to "GitHub Actions", then the run page
-  ends with the Pages link and the report opens from it. Not run here.
+- Resolved: a real run on GitHub with the Pages source set to "GitHub Actions": run 49140994963 (below); the run
+  page ends with the Pages link and the merged report opens from it.
 - Open: Pages on a private repository may need a paid plan (research/04: UNVERIFIED). Check before recording.
 - Open: a published report is public on a public repo; reports can contain secrets from logs, request bodies
   and traces (36.7). Say it on camera.
@@ -51,13 +51,19 @@ None.
 
 ## Real run on GitHub (2026-12-13)
 
-Copied to `.github/workflows/lesson-37-7-pages.yml` (manual trigger only). Real run: https://github.com/propfuturesbot/playwright-course/actions/runs/49127021529 (failure). The four
+Copied to `.github/workflows/lesson-37-7-pages.yml` (manual trigger only).
+
+Successful run, after the owner set Settings > Pages > Source to "GitHub Actions":
+https://github.com/propfuturesbot/playwright-course/actions/runs/49140994963 (success). Four shards (38-45 s), merge-reports
+(24 s) and deploy (11 s) passed; the deploy log says "Reported success!" and "Evaluated environment url:
+https://propfuturesbot.github.io/playwright-course/", which serves the merged HTML report (10 passed, 1 skipped).
+gh output in `ci-run.txt`; recorded by `course/video/captures/37-07/`.
+
+First run, before Pages was enabled: https://github.com/propfuturesbot/playwright-course/actions/runs/49127021529 (failure). The four
 shards and the merge passed; `actions/configure-pages@v5` stopped with "Get Pages site failed. Please verify that the
 repository has Pages enabled and configured to build using GitHub Actions ...", so upload-pages-artifact was skipped
 and deploy failed with "No artifacts named "github-pages" were found". This repository's Pages source is not set
-(`GET /repos/.../pages` is 404); enabling it is a repository settings change left to the owner. After the owner sets
-Settings > Pages > Source to "GitHub Actions", re-run the workflow and re-record for the published link. Also seen:
+(`GET /repos/.../pages` was 404 then). Also seen:
 `deploy` has `if: ${{ !cancelled() }}`, so it starts even when merge-reports failed. GitHub's docs page
 (using-custom-workflows-with-github-pages) says Pages is available in public repositories with GitHub Free, and that
-custom workflows must first be enabled for the repository. gh output in `ci-run.txt`; recorded by
-`course/video/captures/37-07/`.
+custom workflows must first be enabled for the repository.

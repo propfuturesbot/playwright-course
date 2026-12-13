@@ -10,22 +10,26 @@
   },
   {
    "id": "c03",
-   "text": "Here's the real run. The four shards passed. Merge reports and deploy are red."
+   "text": "Here's the real run. The four shards passed, merge reports passed, and deploy passed."
   },
   {
    "id": "c04",
-   "text": "The reason is in the annotations: Get Pages site failed. Please verify that the repository has Pages enabled and configured to build using GitHub Actions. On this repository Pages isn't switched on yet, so configure pages stops, and deploy finds no github pages artifact to publish."
+   "text": "And on the deploy job, the link: the github pages environment's URL, that the deploy step printed. Its log says reported success."
   },
   {
    "id": "c05",
-   "text": "GitHub's docs say the same. Pages is available for public repositories on the free plan. And to use custom workflows, you must first enable them for your repository, in its Pages settings, with GitHub Actions as the source. A one-time switch. And remember: on a public repository, the published report is public too."
+   "text": "Open it, and there's the merged HTML report, live on GitHub Pages. All four shards in one report: ten passed, one skipped. That's the link the team gets, instead of a zip."
   },
   {
    "id": "c06",
-   "text": "So, remember. Merge, then upload the report folder as a Pages artifact. The deploy job needs pages write and id token write. Set the repository's Pages source to GitHub Actions first. And a public report is public, so watch for secrets."
+   "text": "The one-time switch behind it is in GitHub's docs: to use custom workflows, you must first enable them for your repository, with GitHub Actions as the Pages source. And remember: on a public repository, the published report is public too."
   },
   {
    "id": "c07",
+   "text": "So, remember. Merge, then upload the report folder as a Pages artifact. The deploy job needs pages write and id token write. Set the repository's Pages source to GitHub Actions first. And a public report is public, so watch for secrets."
+  },
+  {
+   "id": "c08",
    "text": "Next up, the interview corner on sharding and parallel runs. Thanks for watching, and I'll see you in the next one."
   }
  ]

@@ -30,7 +30,7 @@
   },
   {
    "id": "c08",
-   "text": "GitHub Pages isn't switched on for the course repository, so we serve the published branch locally: the same files Pages would serve. The trend shows three runs."
+   "text": "The course repository's Pages site is published by GitHub Actions, from lesson 37.7's workflow, not from this branch. So we serve the gh pages branch locally: the same files Pages would serve from it. The trend shows three runs."
   },
   {
    "id": "c09",

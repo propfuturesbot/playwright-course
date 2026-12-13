@@ -1,7 +1,7 @@
 // 41.5 Publishing Allure from GitHub Actions: the docs' GitHub Pages recipe, the three real runs of the lesson
 // workflow (the first finds no gh-pages branch, later ones restore history.jsonl from it), the gh-pages branch on
-// GitHub, and the published report itself. GitHub Pages is not switched on for the course repository, so the
-// report is served locally from the gh-pages branch: the same files Pages would serve.
+// GitHub, and the published report itself. The course repository's Pages site is published by GitHub Actions
+// (37.7), not from the gh-pages branch, so the report is served locally from that branch: the files Pages would serve.
 import { test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';

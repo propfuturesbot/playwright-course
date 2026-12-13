@@ -25,10 +25,11 @@ only.
 After the third run, `git show origin/gh-pages:history.jsonl | wc -l` prints 3, and the published report's
 "Status dynamics" has three bars. `ci-run.txt` and `ci-log.txt` hold the real `gh run list` and restore-step logs.
 
-GitHub Pages is not switched on for the course repository (`gh api repos/<owner>/<repo>/pages`: 404), so there is
-no public link yet. The recording serves the `gh-pages` branch locally with `npx allure open`: the same files
-Pages would serve. Turning Pages on (source: the `gh-pages` branch) is an owner decision; note 37.7 deploys with
-`actions/deploy-pages`, which needs the source "GitHub Actions": the two cannot both be the Pages source.
+GitHub Pages is on for the course repository with the source "GitHub Actions" (2026-12-13), and it serves 37.7's
+Playwright report (`actions/deploy-pages`), not the `gh-pages` branch, so this lesson's Allure report has no public
+link there. The recording serves the `gh-pages` branch locally with `npx allure open`: the same files Pages would
+serve from the branch. A repository has one Pages source; serving this branch would need the source "Deploy from a
+branch", which would replace 37.7's site: the two cannot both be the Pages source.
 
 Recorded by `course/video/captures/41-05/capture.spec.ts` (the docs' GitHub Pages guide, the runs, the branch, the
 report, the allure-action page).
