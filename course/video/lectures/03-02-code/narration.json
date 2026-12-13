@@ -6,7 +6,7 @@
   },
   {
    "id": "c02",
-   "text": "On Linux it asks one more: install the operating system's dependencies, which needs sudo. The default is no. Then it installs Playwright Test and writes the files."
+   "text": "Then it installs Playwright Test and the Node types, writes the config, the workflow and the example test, and installs the browsers."
   },
   {
    "id": "c03",
@@ -22,11 +22,11 @@
   },
   {
    "id": "c06",
-   "text": "Here's the config it wrote. Tests live in the tests folder and run in parallel. On CI it forbids test dot only, retries twice and uses one worker. The reporter is html, and a trace is kept on the first retry."
+   "text": "The generated config is long, so this lesson keeps a copy of every file and checks what I say about them. The config: tests live in the tests folder, the reporter is html, a trace is kept on the first retry, CI retries twice, and there are three projects, chromium, firefox and webkit. And there's no headless line, so tests run headless, the default."
   },
   {
    "id": "c07",
-   "text": "Three projects, chromium, firefox and webkit. And no headless line, so tests run headless, the default."
+   "text": "package dot json has exactly two dev dependencies, Playwright Test and the Node types. And the workflow installs the browsers with their system dependencies, runs the tests, and keeps the report."
   },
   {
    "id": "c08",

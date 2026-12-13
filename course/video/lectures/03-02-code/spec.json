@@ -1,8 +1,8 @@
 {
  "lecture": "03-02",
  "title": "npm init playwright@latest and every file it creates",
- "file": "playwright.config.ts",
- "code_from": "course/lessons/03-02-npm-init-playwright-latest-and-every-file-it-creates/scaffold/playwright.config.ts.txt",
+ "file": "scaffold.spec.ts",
+ "code_from": "course/lessons/03-02-npm-init-playwright-latest-and-every-file-it-creates/scaffold.spec.ts",
  "voice": "lectures/03-02-code/voice",
  "narration": "lectures/03-02-code/narration.json",
  "shots": [],
@@ -59,32 +59,22 @@
    "kind": "type",
    "cps": 30,
    "typeFrom": 0,
-   "showLines": 33,
+   "showLines": 22,
    "marks": [
     {
-     "line": 15,
+     "line": 13,
      "text": "testDir: './tests'",
      "note": "where tests live"
     },
     {
-     "line": 17,
-     "text": "fullyParallel: true",
-     "note": "in parallel"
-    },
-    {
-     "line": 21,
+     "line": 16,
      "text": "retries: process.env.CI ? 2 : 0",
      "note": "retries only on CI"
     },
     {
-     "line": 25,
-     "text": "reporter: 'html'",
-     "note": "an HTML report"
-    },
-    {
-     "line": 32,
-     "text": "trace: 'on-first-retry'",
-     "note": "a trace when retried"
+     "line": 21,
+     "text": "not.toContain('headless')",
+     "note": "headless by default"
     }
    ]
   },
@@ -92,13 +82,13 @@
    "id": "c07",
    "kind": "type",
    "cps": 40,
-   "typeFrom": 33,
-   "showLines": 79,
+   "typeFrom": 22,
+   "showLines": 37,
    "marks": [
     {
-     "line": 38,
-     "text": "name: 'chromium'",
-     "note": "three browsers"
+     "line": 34,
+     "text": "npx playwright install --with-deps",
+     "note": "browsers on CI"
     }
    ]
   },
@@ -132,6 +122,5 @@
    "kind": "outro",
    "next": "Installing browsers: npx playwright install and --with-deps"
   }
- ],
- "language": "tsx"
+ ]
 }

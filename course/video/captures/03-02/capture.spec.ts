@@ -41,8 +41,8 @@ test('3.2 npm init playwright', async ({}, testInfo) => {
       scr.shot('prompt4');
     });
     await d.beat('installing', 10, async () => {
-      // On Linux one more question (install the OS dependencies, needs sudo): the default, no.
-      await scr.key('Return', 2);
+      // (No fifth question here: 1.66 asked only these four on the worker, 2026-12-13.)
+      await new Promise((r) => setTimeout(r, 2000));
       scr.shot('installing');
     });
     await until(() => fs.existsSync(`${DIR}/tests/example.spec.ts`) && !running('create-playwright'), 600);
