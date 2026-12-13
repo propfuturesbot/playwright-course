@@ -37,7 +37,17 @@ pip install trcli==1.16.1
 trcli -y parse_junit --title "Playwright run" -f course/lessons/45-04-testrail-with-trcli/test-results/junit.xml
 ```
 
-Real result (upload step output, the new run in TestRail): TODO: run once secrets are set.
+Real result (upload step output, the new run in TestRail): TODO, blocked by TestRail sign-in. Runs on 2026-12-13:
+
+- Run 49123455511: tests passed, trcli parsed the file ("Processed 2 test cases in section orderly.spec.ts"), then
+  `Error detected while checking a project: 'Authentication failed: invalid or missing user/password or session
+  cookie.'`
+- Run 49123872795, with the new "Check the TestRail settings" step: host starts with `https://`, no trailing slash,
+  no path; user name looks like an email, no spaces; key length 41, no spaces or newlines; a plain
+  `curl -u user:key .../index.php?/api/v2/get_projects` answered HTTP 401. So TestRail itself rejects the user/key
+  pair; the workflow passes them correctly (trcli sends `user:key` as Basic auth, checked locally against an echo
+  server). Owner to check: the key was saved (My Settings > API Keys > Add Key, then Save Settings), the user name
+  is the exact sign-in email of the key's owner, and the API is enabled.
 
 Local on 2026-12-13: `2 passed (947ms)`. `trcli --help` and `trcli parse_junit --help` (1.16.1) confirm `-h/--host`,
 `--project`, `-u/--username`, `-k/--key`, `-y`, `-n`, `parse_junit -f/--title/--case-matcher`. With the `TR_CLI_*`
