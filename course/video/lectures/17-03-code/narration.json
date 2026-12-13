@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "One big Orderly customers file runs as a slow queue. By default, test files run in parallel, but the tests inside one file run in order, in one worker. This spec has eight customer names."
+  },
+  {
+   "id": "c02",
+   "text": "Before all prints the worker index. And before each signs in as the admin."
+  },
+  {
+   "id": "c03",
+   "text": "Then one test per name. Each prints its name and its worker, opens the customers page, searches for the name, and expects it as a row header in the Customers table."
+  },
+  {
+   "id": "c04",
+   "text": "The config allows four workers and has two projects with the same tests. In order keeps the default. Fully parallel sets fully parallel to true, so single tests can go to any free worker."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run the fully parallel project."
+  },
+  {
+   "id": "c06",
+   "text": "Eight tests, using four workers. Before all prints four times, once in each worker, because every worker that runs a test from this file runs the file's before all for itself. And the names land in different workers. Run the in order project instead, and all eight run in worker zero, one after another."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Files run in parallel by default. Tests in one file run in order, in one worker. Fully parallel true spreads single tests over every worker. And before all runs in each worker that runs the file."
+  },
+  {
+   "id": "c08",
+   "text": "Next, describe configure modes. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "lecture": "40-04",
+ "title": "Writing a custom reporter with the Reporter API",
+ "file": "summary-reporter.ts",
+ "code_from": "course/lessons/40-04-writing-a-custom-reporter-with-the-reporter-api/summary-reporter.ts",
+ "voice": "lectures/40-04-code/voice",
+ "narration": "lectures/40-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/40-04/run/run.mp4",
+   "terminal": "lectures/40-04/run/run-terminal.txt",
+   "cmd": "REPORTER_DEMO=1 npx playwright test -c course/lessons/40-04-writing-a-custom-reporter-with-the-reporter-api/summary.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/40-04-writing-a-custom-reporter-with-the-reporter-api/summary.config.ts",
+  "args": [
+   "--reporter=dot,json,./course/lessons/40-04-writing-a-custom-reporter-with-the-reporter-api/summary-reporter.ts"
+  ],
+  "env": {
+   "REPORTER_DEMO": "1",
+   "PLAYWRIGHT_JSON_OUTPUT_FILE": "course/video/lectures/40-04/run/results.json"
+  },
+  "cmd": "REPORTER_DEMO=1 npx playwright test -c course/lessons/40-04-writing-a-custom-reporter-with-the-reporter-api/summary.config.ts",
+  "expect_fail": true
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 16,
+   "marks": [
+    {
+     "line": 2,
+     "text": "import type {",
+     "note": "types only"
+    },
+    {
+     "line": 13,
+     "text": "implements Reporter",
+     "note": "the Reporter interface"
+    },
+    {
+     "line": 15,
+     "text": "Map<TestCase, TestResult>",
+     "note": "latest attempt per test"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 16,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 18,
+     "text": "suite.allTests().length",
+     "note": "count the tests"
+    },
+    {
+     "line": 23,
+     "text": "this.last.set(test, result)",
+     "note": "a retry overwrites"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 25,
+   "showLines": 50,
+   "marks": [
+    {
+     "line": 32,
+     "text": "test.outcome()",
+     "note": "decided over all attempts"
+    },
+    {
+     "line": 39,
+     "text": "stripVTControlCharacters(",
+     "note": "remove colour codes"
+    },
+    {
+     "line": 42,
+     "text": "test.tags.join(' ')",
+     "note": "the test's tags"
+    },
+    {
+     "line": 44,
+     "text": "`${a.type}: ${a.description}`",
+     "note": "its annotations"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 50,
+   "showLines": 60,
+   "marks": [
+    {
+     "line": 51,
+     "text": "Orderly summary",
+     "note": "the team's own words"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 60,
+   "focus": [
+    9,
+    10
+   ],
+   "method": {
+    "signature": "['./summary-reporter.ts'],",
+    "text": "summary.config.ts adds the reporter by its file path, next to dot and html."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "method",
+   "showLines": 60,
+   "focus": [
+    36,
+    46
+   ],
+   "method": {
+    "signature": "test('open orders count', {",
+    "text": "results.spec.ts: with REPORTER_DEMO=1 this test fails on purpose (tag @dashboard, issue ORD-482) and tasks due count passes only on retry."
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "A custom reporter",
+   "points": [
+    "implements Reporter from @playwright/test/reporter",
+    "onTestEnd runs once per attempt",
+    "outcome() decides over all attempts",
+    "It watches results; it can't fail a test"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "A Slack notification from the custom reporter"
+  }
+ ]
+}

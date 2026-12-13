@@ -1,0 +1,155 @@
+{
+ "lecture": "38-04",
+ "title": "A flaky-test policy: --fail-on-flaky-tests, quarantine tags, conditional retries",
+ "file": "policy.config.ts",
+ "code_from": "course/lessons/38-04-a-flaky-test-policy-fail-on-flaky-tests-quarantine-tags-conditional-retries/policy.config.ts",
+ "voice": "lectures/38-04-code/voice",
+ "narration": "lectures/38-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/38-04/run/run.mp4",
+   "terminal": "lectures/38-04/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/38-04-a-flaky-test-policy-fail-on-flaky-tests-quarantine-tags-conditional-retries/policy.config.ts --project=gate"
+  }
+ },
+ "record": {
+  "config": "course/lessons/38-04-a-flaky-test-policy-fail-on-flaky-tests-quarantine-tags-conditional-retries/policy.config.ts",
+  "args": [
+   "--project=gate"
+  ],
+  "cmd": "npx playwright test -c course/lessons/38-04-a-flaky-test-policy-fail-on-flaky-tests-quarantine-tags-conditional-retries/policy.config.ts --project=gate",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 6,
+   "marks": [
+    {
+     "line": 5,
+     "text": "'**/*.flaky.ts'",
+     "note": "the flaky file too"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 6,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 8,
+     "text": "{ count: 1 }",
+     "note": "any failure: once"
+    },
+    {
+     "line": 10,
+     "text": "count: 3",
+     "note": "a crash: three times"
+    },
+    {
+     "line": 16,
+     "text": "failOnFlakyTests: !!process.env.CI",
+     "note": "flaky fails on CI"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 17,
+   "showLines": 28,
+   "marks": [
+    {
+     "line": 20,
+     "text": "trace: 'on-first-retry'",
+     "note": "a trace per retry"
+    },
+    {
+     "line": 25,
+     "text": "grepInvert: /@quarantine/",
+     "note": "quarantine left out"
+    },
+    {
+     "line": 27,
+     "text": "{ name: 'nightly' }",
+     "note": "everything, every night"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 28,
+   "showLines": 39,
+   "marks": [
+    {
+     "line": 37,
+     "text": "reuseExistingServer",
+     "note": "reuse a running Orderly"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 39,
+   "focus": [
+    24,
+    25
+   ],
+   "method": {
+    "signature": "tag: '@quarantine',",
+    "text": "courier.flaky.ts gives the courier only 2.5 s, and carries @quarantine and an issue annotation."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "method",
+   "showLines": 39,
+   "focus": [
+    24,
+    25
+   ],
+   "method": {
+    "signature": "test('the courier arrives', async ({ page }) => {",
+    "text": "courier.spec.ts is the fix: the default 5-second timeout, longer than the page can take, and no tag."
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "A flaky-test policy",
+   "points": [
+    "Retries collect a trace, not forgiveness",
+    "failOnFlakyTests fails the main branch",
+    "@quarantine: out of the gate, still nightly",
+    "Fix it, drop the tag, leave quarantine"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Passes locally, fails in CI: timing, data, parallelism"
+  }
+ ]
+}

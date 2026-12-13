@@ -1,0 +1,118 @@
+{
+ "lecture": "17-03",
+ "title": "Files in parallel, tests in order, and fullyParallel",
+ "file": "customers-table.spec.ts",
+ "code_from": "course/lessons/17-03-files-in-parallel-tests-in-order-and-fullyparallel/customers-table.spec.ts",
+ "voice": "lectures/17-03-code/voice",
+ "narration": "lectures/17-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/17-03/run/run.mp4",
+   "terminal": "lectures/17-03/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/17-03-files-in-parallel-tests-in-order-and-fullyparallel/in-order.config.ts --project=fully-parallel"
+  }
+ },
+ "record": {
+  "config": "course/lessons/17-03-files-in-parallel-tests-in-order-and-fullyparallel/in-order.config.ts",
+  "args": [
+   "--project=fully-parallel"
+  ],
+  "cmd": "npx playwright test -c course/lessons/17-03-files-in-parallel-tests-in-order-and-fullyparallel/in-order.config.ts --project=fully-parallel",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 13,
+   "marks": [
+    {
+     "line": 4,
+     "text": "const names",
+     "note": "eight customers"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 13,
+   "showLines": 25,
+   "marks": [
+    {
+     "line": 16,
+     "text": "test.beforeAll",
+     "note": "once per worker"
+    },
+    {
+     "line": 17,
+     "text": "testInfo.workerIndex",
+     "note": "which worker"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 25,
+   "showLines": 38,
+   "marks": [
+    {
+     "line": 27,
+     "text": "for (const name of names)",
+     "note": "one test per name"
+    },
+    {
+     "line": 35,
+     "text": "getByRole('rowheader', { name })",
+     "note": "the customer's row"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 38,
+   "focus": [
+    27,
+    29
+   ],
+   "method": {
+    "signature": "fullyParallel: true,",
+    "text": "in-order.config.ts allows 4 workers and has two projects; only fully-parallel sets fullyParallel: true."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Parallel by file, or by test",
+   "points": [
+    "Files run in parallel by default",
+    "Tests in one file run in order in one worker",
+    "fullyParallel: true spreads single tests",
+    "beforeAll runs in each worker that runs the file"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "test.describe.configure modes, and why serial is not recommended"
+  }
+ ]
+}

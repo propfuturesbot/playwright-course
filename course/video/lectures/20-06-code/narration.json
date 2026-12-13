@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's saved login file could impersonate a staff member. So the comment says it straight away: the file is kept out of git, because playwright slash dot auth is in the ignore file. The docs strongly discourage committing state files."
+  },
+  {
+   "id": "c02",
+   "text": "A setup project logs in once and saves the state. The chromium project runs the test files with that storage state, so everyone starts signed in, and it depends on setup."
+  },
+  {
+   "id": "c03",
+   "text": "And the web server block reuses a running Orderly."
+  },
+  {
+   "id": "c04",
+   "text": "But the login page test needs a signed-out browser. It opts out with test dot use and an empty storage state: no cookies, no origins. Then it opens the dashboard and expects to be sent to the sign-in page."
+  },
+  {
+   "id": "c05",
+   "text": "One more gap: storage state has no session storage in it. Orderly's store keeps a paid order's receipt there. So the session storage spec saves it with page dot evaluate, and puts it back in a new context with add init script, before any page script runs. And IndexedDB is only included when you pass indexed DB true."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "Three tests. Authenticate runs first. Then everyone else starts signed in, on the dashboard. And the opted-out test lands on the sign-in page, asking for credentials."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Session storage isn't saved, so save it with evaluate and restore it with add init script. IndexedDB comes along only with indexed DB true. Opt out with an empty storage state. And keep the auth folder out of git."
+  },
+  {
+   "id": "c09",
+   "text": "Next, a second factor. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

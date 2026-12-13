@@ -1,0 +1,48 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Two Orderly tests in different files change the same thing: the task board of the shared demo workspace. Setting workers to one is the tempting fix, and it slows down the whole suite. This test imports the demo admin and a move task helper."
+  },
+  {
+   "id": "c02",
+   "text": "Move task posts to the reorder endpoint, and throws if the move fails."
+  },
+  {
+   "id": "c03",
+   "text": "The test takes a lock named demo board, in its details. It signs in, moves a to-do task into Done, and expects Done to show four tasks. And in finally, it always moves the task back."
+  },
+  {
+   "id": "c04",
+   "text": "The other file moves a doing task into Done, and holds the same lock for every test in the file, with describe configure. Tests sharing a lock never run at the same time, across files, workers and projects."
+  },
+  {
+   "id": "c05",
+   "text": "And a third test resets the whole demo workspace, which would pull data out from under any test. So it takes the built-in exclusive lock, and runs only when nothing else runs."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run the folder on four workers."
+  },
+  {
+   "id": "c07",
+   "text": "Three tests, using three workers. The two board tests take turns on the demo board lock, the reset waits for an empty moment, and all three pass. Everything else in a bigger suite would keep running in parallel."
+  },
+  {
+   "id": "c08",
+   "text": "Now take the locks away: this one, and the describe configure line in the other file. Run just the two board files, three times each, on two workers, and all six attempts fail. Expected four tasks, received five tasks. Each test sees the other one's task in Done."
+  },
+  {
+   "id": "c09",
+   "text": "Put the lock back."
+  },
+  {
+   "id": "c10",
+   "text": "So, remember. A lock serialises only the tests that share it. Put it in the test details, or in describe configure. Locks work across files, workers and projects. And the exclusive lock runs a test only when nothing else runs."
+  },
+  {
+   "id": "c11",
+   "text": "Next, worker index and per-worker data. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

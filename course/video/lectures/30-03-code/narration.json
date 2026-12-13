@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The incident log shows two workers touching the same customer. So how does the scheduler deal tests out? This file has a module-level counter, and each worker process gets its own copy of it. Before each test, we sign in as the read-only viewer."
+  },
+  {
+   "id": "c02",
+   "text": "After each test, the counter goes up, and the test prints its title, its worker index, its parallel index, and how many tests this worker has run."
+  },
+  {
+   "id": "c03",
+   "text": "Then three tests: the customers table loads, the filters are there, and pages of ten."
+  },
+  {
+   "id": "c04",
+   "text": "The config runs two worker processes, with fully parallel off. Files go out in parallel, and the tests inside one file run in order, in one worker. The orders file is the same shape, for the orders page."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "Six tests, using two workers. All the customers tests share one worker index, and all the orders tests share the other. Each counter goes one, two, three. Two files, two workers, and two separate copies of the same variable. With dash dash fully parallel, the six tests would spread one by one, and every counter would start at one again."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. Each worker is its own process. Without fully parallel, one file goes to one worker, and its tests run in order. Worker index and parallel index tell you where a test ran. And a module variable is not shared state."
+  },
+  {
+   "id": "c08",
+   "text": "Next, one test's life. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

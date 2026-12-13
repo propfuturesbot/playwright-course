@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "The incident trace is missing for one test, so let's find out who should have written each file, and when. This spec records a trace and a video and keeps them only for a failed attempt, takes a screenshot only on failure, and allows one retry."
+  },
+  {
+   "id": "c02",
+   "text": "The test prints the process id of the worker it runs in. It creates a workspace and signs in. And on the first attempt only, a planted failure: Orderly's fault switch makes the page's API calls answer five hundred."
+  },
+  {
+   "id": "c03",
+   "text": "Then it fills in a new customer, saves, and expects the notifications to say Customer saved."
+  },
+  {
+   "id": "c04",
+   "text": "A tiny reporter listens. On begin, it prints its own process id. On test end, it prints the attempt and its status, and every attachment with its path. On end, it prints how the run ended. It makes no files itself."
+  },
+  {
+   "id": "c05",
+   "text": "And the config: workers write into the output directory, and reporters turn the events into reports at the end. The HTML report goes into playwright report."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "The reporter prints its process id, and the test prints a different one: the worker's. The first attempt fails, because the toast never says Customer saved. The reporter lists what that attempt kept: a screenshot, a video, an error context and a trace. The retry runs in a new worker, with a new process id, passes, and keeps nothing. One flaky. Three process ids: two workers, and the runner where the reporter lives."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. The worker writes the trace, the video and the screenshot. Videos are saved when the browser context closes. Reporters run in the runner process. And the HTML report is written at the end of the run."
+  },
+  {
+   "id": "c09",
+   "text": "Next, what a failure does to a worker. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

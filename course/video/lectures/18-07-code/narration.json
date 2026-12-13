@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A save-order test fails once in a while on Orderly. Adding a wait or a retry is the tempting fix, and it leaves the race in place. So we follow a method. Here's the test before the fix. It uses a place order helper."
+  },
+  {
+   "id": "c02",
+   "text": "Place order fills the order form for Avery Abbot, picks a notebook, and confirms Place order in the dialog."
+  },
+  {
+   "id": "c03",
+   "text": "The test creates a workspace, signs in, and places the order. Then, right away, it asks the API for the orders, and expects the total to be forty-one. It assumes the order is saved the moment the button is clicked. On a fast laptop that passes every time."
+  },
+  {
+   "id": "c04",
+   "text": "So we widen the race without touching the test. The slow API project turns on Orderly's delay switch in the page's local storage. Every API call the UI makes is now two seconds late, and the test's own check is not."
+  },
+  {
+   "id": "c05",
+   "text": "And the fix waits for what the user waits for: the heading Order ORD one zero four one, with a web-first assertion. Only then does it ask the API."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run both versions on the slow API project."
+  },
+  {
+   "id": "c07",
+   "text": "Now the before version fails every time: expected forty-one, received forty. The test read the orders while the UI's own save was still on its way, and its trace is kept for the failed attempt. The fixed version waits for the heading, and passes. On the as-is project, twenty repeats of both passed: the race was always there, just invisible."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Reproduce, widen the race, read the trace. Slowing the app on purpose turns sometimes into always. Wait for what the user waits for. And prove the fix with repeat each."
+  },
+  {
+   "id": "c09",
+   "text": "Next, the interview corner on timeouts and flaky tests. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

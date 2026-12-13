@@ -1,0 +1,139 @@
+{
+ "lecture": "30-09",
+ "title": "Where traces, videos, screenshots and reports come from",
+ "file": "save-customer.spec.ts",
+ "code_from": "course/lessons/30-09-where-traces-videos-screenshots-and-reports-come-from/save-customer.spec.ts",
+ "voice": "lectures/30-09-code/voice",
+ "narration": "lectures/30-09-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/30-09/run/run.mp4",
+   "terminal": "lectures/30-09/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/30-09-where-traces-videos-screenshots-and-reports-come-from/artifacts.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/30-09-where-traces-videos-screenshots-and-reports-come-from/artifacts.config.ts",
+  "args": [
+   "--reporter=list,json,./course/lessons/30-09-where-traces-videos-screenshots-and-reports-come-from/artifact-reporter.ts"
+  ],
+  "env": {
+   "PLAYWRIGHT_JSON_OUTPUT_FILE": "course/video/lectures/30-09/run/results.json"
+  },
+  "cmd": "npx playwright test -c course/lessons/30-09-where-traces-videos-screenshots-and-reports-come-from/artifacts.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 7,
+     "text": "trace: 'retain-on-failure'",
+     "note": "keep trace on failure"
+    },
+    {
+     "line": 9,
+     "text": "screenshot: 'only-on-failure'",
+     "note": "screenshot on failure"
+    },
+    {
+     "line": 11,
+     "text": "retries: 1",
+     "note": "one retry"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 12,
+   "showLines": 24,
+   "marks": [
+    {
+     "line": 14,
+     "text": "process.pid",
+     "note": "the worker's process"
+    },
+    {
+     "line": 21,
+     "text": "localStorage.setItem('orderly.fail', '500')",
+     "note": "planted failure"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 24,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 32,
+     "text": "toContainText('Customer saved')",
+     "note": "the save toast"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 33,
+   "focus": [
+    13,
+    14
+   ],
+   "method": {
+    "signature": "onTestEnd(test: TestCase, result: TestResult) {",
+    "text": "artifact-reporter.ts prints its own process id, then each attempt's status and attachment paths."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 33,
+   "focus": [
+    5,
+    10
+   ],
+   "method": {
+    "signature": "outputDir: '../../../test-results',",
+    "text": "artifacts.config.ts: workers write into outputDir; the list, artifact and html reporters write at the end."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Who writes what, and when",
+   "points": [
+    "The worker writes trace, video and screenshot",
+    "Videos are saved when the context closes",
+    "Reporters run in the runner process",
+    "The HTML report is written at the end"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "What a failure does to a worker"
+  }
+ ]
+}

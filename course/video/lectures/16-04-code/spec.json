@@ -1,0 +1,143 @@
+{
+ "lecture": "16-04",
+ "title": "Devices and mobile emulation",
+ "file": "phones.config.ts",
+ "code_from": "course/lessons/16-04-devices-and-mobile-emulation/phones.config.ts",
+ "voice": "lectures/16-04-code/voice",
+ "narration": "lectures/16-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/16-04/run/run.mp4",
+   "terminal": "lectures/16-04/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/16-04-devices-and-mobile-emulation/phones.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/16-04-devices-and-mobile-emulation/phones.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/16-04-devices-and-mobile-emulation/phones.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 11,
+   "marks": [
+    {
+     "line": 10,
+     "text": "devices['Desktop Chrome']",
+     "note": "the desktop project"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 11,
+   "showLines": 19,
+   "marks": [
+    {
+     "line": 14,
+     "text": "devices['Pixel 5']",
+     "note": "a Pixel 5"
+    },
+    {
+     "line": 18,
+     "text": "devices['iPhone 12']",
+     "note": "iPhone 12, on WebKit"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 19,
+   "showLines": 29,
+   "marks": [
+    {
+     "line": 25,
+     "text": "...devices['Pixel 5']",
+     "note": "spread the device first"
+    },
+    {
+     "line": 26,
+     "text": "viewport: { width: 360, height: 640 }",
+     "note": "then override it"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 29,
+   "showLines": 40,
+   "marks": [
+    {
+     "line": 38,
+     "text": "reuseExistingServer",
+     "note": "reuse a running Orderly"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 40,
+   "focus": [
+    7,
+    29
+   ],
+   "method": {
+    "signature": "test.skip(!isMobile, 'Runs in the phone projects only');",
+    "text": "store-header.spec.ts skips its phone group where isMobile is false, and its desktop test where it is true."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "method",
+   "showLines": 40,
+   "focus": [
+    12,
+    19
+   ],
+   "method": {
+    "signature": "test('add to cart with a tap', async ({ page }) => {",
+    "text": "On a phone it taps Add to cart in the featured product, then expects the link Cart, 1 item."
+   }
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c08",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c09",
+   "kind": "remember",
+   "heading": "Devices and emulation",
+   "points": [
+    "A descriptor sets viewport, user agent, scale and touch",
+    "Spread the device, then override",
+    "isMobile decides what runs where",
+    "Emulation is not a real phone"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "outro",
+   "next": "Locale, time zone, geolocation, permissions and colour scheme"
+  }
+ ]
+}

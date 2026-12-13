@@ -1,0 +1,40 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's login form is tested once, in its own spec. For setup, it's the slowest and most fragile way to get a cookie. So setup signs in through the API side door. This is a setup test, and it saves to the API auth file."
+  },
+  {
+   "id": "c02",
+   "text": "It uses the request fixture. One post to the login endpoint, with the admin's email and password. To be OK checks it worked, and the response sets the session cookie in the request context. Then request dot storage state writes that state to the file. It's the same format a browser context loads."
+  },
+  {
+   "id": "c03",
+   "text": "Next to it, the UI way: open the login page, fill the form, sign in, wait for the dashboard, and save. It's kept only to compare the two durations."
+  },
+  {
+   "id": "c04",
+   "text": "In the config, a setup project runs both setup files. The chromium project depends on it, and loads the API auth file as its storage state."
+  },
+  {
+   "id": "c05",
+   "text": "So the orders test just opens the orders list, and expects the Orders table. No login page is ever shown."
+  },
+  {
+   "id": "c06",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c07",
+   "text": "Three tests. First the two setups, log in through the API and log in through the UI, each with its own duration. Compare the two numbers in the terminal. Then the orders test opens the orders list, already signed in. The browser never saw the login page."
+  },
+  {
+   "id": "c08",
+   "text": "So, remember. Test the login form once, in its own spec. For setup, send one post, then save request dot storage state. Storage state works the same for a request context and a browser context. And per worker, make a new context, log in, save and dispose it."
+  },
+  {
+   "id": "c09",
+   "text": "Next, multiple roles. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

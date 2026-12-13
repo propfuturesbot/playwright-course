@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly's staff start checking orders on their phones. Resizing the window by hand is the tempting way. But a device descriptor does more: it also sets the user agent, is mobile, touch and the scale factor. Here's the config. First, a desktop project with Desktop Chrome."
+  },
+  {
+   "id": "c02",
+   "text": "Then two phones. Mobile Chrome spreads the Pixel 5 descriptor. Mobile Safari spreads the iPhone 12, which runs on WebKit. Both of them set has touch."
+  },
+  {
+   "id": "c03",
+   "text": "The fourth project is a small phone. It spreads the Pixel 5 first, and then overrides the viewport. The later key wins, so the override has to come after the spread."
+  },
+  {
+   "id": "c04",
+   "text": "And the usual web server block, which reuses a running Orderly."
+  },
+  {
+   "id": "c05",
+   "text": "The spec has two groups, and each one starts with a before each hook that reads the is mobile fixture. The phone group skips itself where it's false, and the desktop group skips itself where it's true. On a phone width the store header hides its Sign in link, so the first phone test expects that link to be hidden, and the cart link to be visible."
+  },
+  {
+   "id": "c06",
+   "text": "The second phone test taps Add to cart in the featured product. Tap needs has touch, which both phone descriptors set. Then the cart link reads Cart, one item."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c08",
+   "text": "Twelve tests: the same three in each of the four projects. The desktop project runs only its desktop test and skips the phone group. The three phone projects run both phone tests and skip the desktop one. Five skipped, seven passed."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. A descriptor sets the viewport, user agent, scale and touch. Spread the device first, then override. Is mobile decides what runs where. And emulation is the same browser engine dressed as a phone. It's not a real phone."
+  },
+  {
+   "id": "c10",
+   "text": "Next, locale, time zone and colour scheme. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

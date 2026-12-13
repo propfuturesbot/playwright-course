@@ -10,8 +10,19 @@
   "pass": {
    "video": "lectures/33-13/run/run.mp4",
    "terminal": "lectures/33-13/run/run-terminal.txt",
-   "cmd": "npx playwright test"
+   "cmd": "npx playwright test -c course/lessons/33-13-a-tags-and-annotations-policy-and-a-reporter-hook-up-point/tags.config.ts"
   }
+ },
+ "record": {
+  "config": "course/lessons/33-13-a-tags-and-annotations-policy-and-a-reporter-hook-up-point/tags.config.ts",
+  "args": [
+   "--reporter=list,json,./course/lessons/33-13-a-tags-and-annotations-policy-and-a-reporter-hook-up-point/tag-reporter.ts"
+  ],
+  "env": {
+   "PLAYWRIGHT_JSON_OUTPUT_FILE": "course/video/lectures/33-13/run/results.json"
+  },
+  "cmd": "npx playwright test -c course/lessons/33-13-a-tags-and-annotations-policy-and-a-reporter-hook-up-point/tags.config.ts",
+  "expect_fail": false
  },
  "steps": [
   {

@@ -1,0 +1,121 @@
+{
+ "lecture": "30-03",
+ "title": "The scheduler and worker processes",
+ "file": "customers.spec.ts",
+ "code_from": "course/lessons/30-03-the-scheduler-and-worker-processes/customers.spec.ts",
+ "voice": "lectures/30-03-code/voice",
+ "narration": "lectures/30-03-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/30-03/run/run.mp4",
+   "terminal": "lectures/30-03/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/30-03-the-scheduler-and-worker-processes/workers.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/30-03-the-scheduler-and-worker-processes/workers.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/30-03-the-scheduler-and-worker-processes/workers.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 12,
+   "marks": [
+    {
+     "line": 5,
+     "text": "let testsInThisWorker = 0;",
+     "note": "one copy per worker"
+    },
+    {
+     "line": 9,
+     "text": "viewer@orderly.test",
+     "note": "the read-only viewer"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 12,
+   "showLines": 21,
+   "marks": [
+    {
+     "line": 15,
+     "text": "testsInThisWorker += 1;",
+     "note": "count this worker's tests"
+    },
+    {
+     "line": 17,
+     "text": "testInfo.workerIndex",
+     "note": "which worker"
+    },
+    {
+     "line": 18,
+     "text": "testInfo.parallelIndex",
+     "note": "which parallel slot"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 21,
+   "showLines": 42,
+   "marks": [
+    {
+     "line": 23,
+     "text": "'customers: the table loads'",
+     "note": "three read-only tests"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 42,
+   "focus": [
+    14,
+    21
+   ],
+   "method": {
+    "signature": "workers: 2,",
+    "text": "workers.config.ts: two worker processes with fullyParallel: false. orders.spec.ts is the same shape for /orders."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Workers",
+   "points": [
+    "Each worker is its own process",
+    "No fullyParallel: one file, one worker, in order",
+    "workerIndex and parallelIndex say where",
+    "A module variable is not shared state"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "One test's life: fixtures, hooks, body, teardown"
+  }
+ ]
+}

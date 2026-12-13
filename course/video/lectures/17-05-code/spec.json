@@ -1,0 +1,162 @@
+{
+ "lecture": "17-05",
+ "title": "Test locks and -exclusive-",
+ "file": "board-todo.spec.ts",
+ "code_from": "course/lessons/17-05-test-locks-and-exclusive/board-todo.spec.ts",
+ "voice": "lectures/17-05-code/voice",
+ "narration": "lectures/17-05-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/17-05/run/run.mp4",
+   "terminal": "lectures/17-05/run/run-terminal.txt",
+   "cmd": "npx playwright test course/lessons/17-05-test-locks-and-exclusive --project=chromium --workers=4"
+  }
+ },
+ "record": {
+  "config": "playwright.config.ts",
+  "args": [
+   "course/lessons/17-05-test-locks-and-exclusive",
+   "--project=chromium",
+   "--workers=4"
+  ],
+  "cmd": "npx playwright test course/lessons/17-05-test-locks-and-exclusive --project=chromium --workers=4",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 3,
+   "marks": [
+    {
+     "line": 3,
+     "text": "demoAdmin, moveTask",
+     "note": "the shared board helper"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 3,
+   "focus": [
+    3,
+    3
+   ],
+   "method": {
+    "signature": "export async function moveTask(",
+    "text": "demo-board.ts moves a task on the shared demo board through POST /api/tasks/reorder."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 3,
+   "showLines": 18,
+   "marks": [
+    {
+     "line": 6,
+     "text": "lock: 'demo-board'",
+     "note": "one named lock"
+    },
+    {
+     "line": 9,
+     "text": "moveTask(page, 'tsk_001', 'done', 99)",
+     "note": "into Done"
+    },
+    {
+     "line": 13,
+     "text": "'4 tasks'",
+     "note": "expects four"
+    },
+    {
+     "line": 16,
+     "text": "moveTask(page, 'tsk_001', 'todo', 0)",
+     "note": "always put back"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 18,
+   "focus": [
+    5,
+    7
+   ],
+   "method": {
+    "signature": "test.describe.configure({ lock: 'demo-board' });",
+    "text": "board-doing.spec.ts moves a different task to Done; every test in the file holds the same lock."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 18,
+   "focus": [
+    5,
+    7
+   ],
+   "method": {
+    "signature": "lock: '-exclusive-',",
+    "text": "reset-demo.spec.ts resets the whole demo workspace, so it runs only when no other test runs."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "edit",
+   "edit": [
+    "test('a to-do task moved to Done', {\n  lock: 'demo-board',\n}, async ({ page }) => {",
+    "test('a to-do task moved to Done', async ({ page }) => {"
+   ],
+   "showLines": 16,
+   "marks": [
+    {
+     "line": 5,
+     "text": "async ({ page })",
+     "note": "no lock now"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "edit",
+   "edit": [
+    "test('a to-do task moved to Done', async ({ page }) => {",
+    "test('a to-do task moved to Done', {\n  lock: 'demo-board',\n}, async ({ page }) => {"
+   ],
+   "showLines": 18
+  },
+  {
+   "id": "c10",
+   "kind": "remember",
+   "heading": "Test locks",
+   "points": [
+    "A lock serialises only the tests that share it",
+    "lock in the details, or describe.configure",
+    "Locks work across files, workers and projects",
+    "'-exclusive-' runs when nothing else runs"
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "outro",
+   "next": "Worker index, per-worker data, --shuffle and maxFailures"
+  }
+ ]
+}

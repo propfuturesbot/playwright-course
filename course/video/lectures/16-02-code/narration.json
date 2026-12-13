@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "An Orderly customer reports a date picker bug in Safari. Testing only on Chromium would never catch it. So here's one config for three engines. Notice the comment: Firefox and WebKit here are Playwright's own builds, not branded Firefox or Safari. And the base URL points at Orderly."
+  },
+  {
+   "id": "c02",
+   "text": "The projects array is where it happens. Three projects. Chromium uses the Desktop Chrome device, firefox uses Desktop Firefox, and webkit uses Desktop Safari. WebKit is the closest you'll get to Safari on any machine. And Playwright runs all projects by default, so one command runs the suite three times."
+  },
+  {
+   "id": "c03",
+   "text": "The web server block starts Orderly with a fresh in-memory database, or reuses one that's already running."
+  },
+  {
+   "id": "c04",
+   "text": "And the test doesn't know about browsers at all. It signs in, opens the new order form, opens the calendar and clicks day fifteen. Then the calendar closes, and the due date field holds a date ending in fifteen."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it."
+  },
+  {
+   "id": "c06",
+   "text": "One test, run once in each project. Every line in the terminal starts with its project name: chromium, firefox and webkit. Same key, three different locks. And to run a single engine, you add dash dash project equals firefox."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. One project per engine, in the projects array. Desktop Chrome, Desktop Firefox and Desktop Safari. They're Playwright's own builds, not the branded browsers. And dash dash project picks one engine."
+  },
+  {
+   "id": "c08",
+   "text": "Next, branded channels and the headless shell. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

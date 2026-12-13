@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Management wants a summary in the team's own words, and no built-in reporter prints it. People end up parsing the log with scripts. A reporter gets the real data instead. This class implements Reporter, and keeps a map from each test case to its latest result."
+  },
+  {
+   "id": "c02",
+   "text": "On begin, it counts every test in the suite and prints how many are starting. On test end, it stores the result. That runs once per attempt, so a retry overwrites the earlier one."
+  },
+  {
+   "id": "c03",
+   "text": "On end, it walks the map. Test dot outcome decides with all the attempts: expected, unexpected, flaky or skipped. A flaky test gets a line. A failure gets its title, its tags and its annotations, and the first line of its error. Error messages carry terminal colour codes, so strip V T control characters removes them first."
+  },
+  {
+   "id": "c04",
+   "text": "Then it prints the summary: how the run ended, the four counts, and the lines."
+  },
+  {
+   "id": "c05",
+   "text": "The config adds it by its file path, next to dot and HTML."
+  },
+  {
+   "id": "c06",
+   "text": "With the reporter demo variable set, the spec adds two tests. Open orders count expects seventeen and the seed has sixteen, so it fails on purpose. It carries the dashboard tag and an issue annotation. And tasks due count fails only on its first attempt."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run it with the demo tests."
+  },
+  {
+   "id": "c08",
+   "text": "Our reporter's first line: Orderly suite, five tests starting. Then the dots. Then the summary: failed. Passed three, failed one, flaky one, skipped zero. The failure line carries its tag, dashboard, and its issue, ORD four eight two, then the first line of its error. And tasks due count is listed as flaky."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. A reporter implements Reporter from Playwright test slash reporter. On test end runs once per attempt. Outcome decides over all the attempts. And a reporter watches results. It can't change or fail a test."
+  },
+  {
+   "id": "c10",
+   "text": "Next, a Slack notification from this reporter. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

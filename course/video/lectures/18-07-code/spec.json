@@ -1,0 +1,135 @@
+{
+ "lecture": "18-07",
+ "title": "A method for finding the root cause of a flaky test",
+ "file": "order-saved.flaky.ts",
+ "code_from": "course/lessons/18-07-a-method-for-finding-the-root-cause-of-a-flaky-test/order-saved.flaky.ts",
+ "voice": "lectures/18-07-code/voice",
+ "narration": "lectures/18-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/18-07/run/run.mp4",
+   "terminal": "lectures/18-07/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/18-07-a-method-for-finding-the-root-cause-of-a-flaky-test/method.config.ts --project=slow-api"
+  }
+ },
+ "record": {
+  "config": "course/lessons/18-07-a-method-for-finding-the-root-cause-of-a-flaky-test/method.config.ts",
+  "args": [
+   "--project=slow-api"
+  ],
+  "cmd": "npx playwright test -c course/lessons/18-07-a-method-for-finding-the-root-cause-of-a-flaky-test/method.config.ts --project=slow-api",
+  "expect_fail": true
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 7,
+   "marks": [
+    {
+     "line": 4,
+     "text": "placeOrder",
+     "note": "fills and confirms"
+    },
+    {
+     "line": 6,
+     "text": "BEFORE the fix",
+     "note": "the before version"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "method",
+   "showLines": 7,
+   "focus": [
+    4,
+    4
+   ],
+   "method": {
+    "signature": "export async function placeOrder(page: Page): Promise<void> {",
+    "text": "place-order.ts fills the order form for Avery Abbot and confirms Place order in the dialog."
+   }
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 7,
+   "showLines": 16,
+   "marks": [
+    {
+     "line": 11,
+     "text": "await placeOrder(page);",
+     "note": "the click"
+    },
+    {
+     "line": 13,
+     "text": "page.request.get('/api/orders')",
+     "note": "asks right away"
+    },
+    {
+     "line": 15,
+     "text": "toBe(41)",
+     "note": "one more order"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    11,
+    13
+   ],
+   "method": {
+    "signature": "{ name: 'orderly.delay', value: '2000' },",
+    "text": "method.config.ts: the slow-api project turns on Orderly's delay switch, so the UI's API calls are 2 s late."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 16,
+   "focus": [
+    13,
+    15
+   ],
+   "method": {
+    "signature": "page.getByRole('heading', { name: 'Order ORD-1041' }),",
+    "text": "order-saved.spec.ts is the fix: wait for this heading with a web-first assertion, then ask the API."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Find the cause, don't hide it",
+   "points": [
+    "Reproduce, widen the race, read the trace",
+    "Slow the app on purpose: sometimes becomes always",
+    "Wait for what the user waits for",
+    "Prove it with --repeat-each"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Interview corner: Timeouts, retries and flaky tests"
+  }
+ ]
+}

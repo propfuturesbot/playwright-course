@@ -1,0 +1,126 @@
+{
+ "lecture": "16-07",
+ "title": "default: false, --project and environments as projects",
+ "file": "environments.config.ts",
+ "code_from": "course/lessons/16-07-default-false-project-and-environments-as-projects/environments.config.ts",
+ "voice": "lectures/16-07-code/voice",
+ "narration": "lectures/16-07-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/16-07/run/run.mp4",
+   "terminal": "lectures/16-07/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/16-07-default-false-project-and-environments-as-projects/environments.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/16-07-default-false-project-and-environments-as-projects/environments.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/16-07-default-false-project-and-environments-as-projects/environments.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 9,
+   "marks": [
+    {
+     "line": 3,
+     "text": "devices['Desktop Chrome']",
+     "note": "one device for all"
+    },
+    {
+     "line": 4,
+     "text": "slow-report",
+     "note": "the slow file"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 9,
+   "showLines": 23,
+   "marks": [
+    {
+     "line": 13,
+     "text": "retries: 0",
+     "note": "no retries locally"
+    },
+    {
+     "line": 21,
+     "text": "retries: 2",
+     "note": "two retries on staging"
+    },
+    {
+     "line": 22,
+     "text": "'http://127.0.0.1:4100'",
+     "note": "a stand-in for staging"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 23,
+   "showLines": 36,
+   "marks": [
+    {
+     "line": 26,
+     "text": "testMatch: /smoke\\.spec\\.ts/",
+     "note": "one file only"
+    },
+    {
+     "line": 32,
+     "text": "default: false",
+     "note": "left out of plain runs"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 36,
+   "focus": [
+    24,
+    28
+   ],
+   "method": {
+    "signature": "test('the dashboard opens', async ({ page, baseURL }) => {",
+    "text": "smoke.spec.ts prints the baseURL it got, signs in and expects the Dashboard heading."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "Environments as projects",
+   "points": [
+    "One project per environment: its own baseURL and retries",
+    "testMatch and testIgnore split the files",
+    "default: false keeps a project out of a plain run",
+    "--project=\"*\" or a wildcard selects it"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Browser contexts: the unit of isolation"
+  }
+ ]
+}

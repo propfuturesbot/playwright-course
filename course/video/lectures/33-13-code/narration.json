@@ -22,11 +22,11 @@
   },
   {
    "id": "c06",
-   "text": "Let's run it."
+   "text": "Let's run it with tags config."
   },
   {
    "id": "c07",
-   "text": "All three pass. This run uses a plain config, without the tag reporter. With tags config, the same three tests end with one line: smoke, two passed, regression, one passed."
+   "text": "All three pass. The tag reporter prints the issue annotation: a viewer cannot delete a customer. Viewers see Delete customer, the API refuses. And at the very end, one summary line: tags, passed. Smoke, two passed. Regression, one passed."
   },
   {
    "id": "c08",

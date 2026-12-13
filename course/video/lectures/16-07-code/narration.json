@@ -1,0 +1,36 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "Orderly now has local and staging environments. A separate config file per environment drifts apart, so we model environments as projects in one config. At the top, one device for everyone, and a pattern that matches the slow report file."
+  },
+  {
+   "id": "c02",
+   "text": "The local project ignores the slow file, has no retries, and uses localhost. Staging runs the same tests with two retries and a different base URL. There's no real staging Orderly, so this is a stand-in: the same Orderly, reached through a second address."
+  },
+  {
+   "id": "c03",
+   "text": "The smoke project picks one file with test match. And the slow project runs the sales report, which takes about four and a half seconds. Default false keeps it out of a plain run. Name it with dash dash project to run it."
+  },
+  {
+   "id": "c04",
+   "text": "The smoke test prints the base URL it got, signs in and expects the Dashboard heading. The customers test and the slow report test sign in the same way."
+  },
+  {
+   "id": "c05",
+   "text": "Let's run it, plain, with no project named."
+  },
+  {
+   "id": "c06",
+   "text": "Five tests. Local and staging each run customers and smoke, and the smoke project runs smoke. The log says dashboard on localhost twice, and once on one two seven dot zero dot zero dot one. And there's no slow project at all. Run with dash dash project equals star, and the slow report joins in."
+  },
+  {
+   "id": "c07",
+   "text": "So, remember. One project per environment, with its own base URL and retries. Test match and test ignore split the files. Default false keeps a project out of a plain run. And dash dash project with a star, or a wildcard name, selects it."
+  },
+  {
+   "id": "c08",
+   "text": "Next, browser contexts. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

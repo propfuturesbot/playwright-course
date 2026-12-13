@@ -1,0 +1,121 @@
+{
+ "lecture": "16-02",
+ "title": "Cross-browser runs: Chromium, Firefox, WebKit",
+ "file": "three-browsers.config.ts",
+ "code_from": "course/lessons/16-02-cross-browser-runs-chromium-firefox-webkit/three-browsers.config.ts",
+ "voice": "lectures/16-02-code/voice",
+ "narration": "lectures/16-02-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/16-02/run/run.mp4",
+   "terminal": "lectures/16-02/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/16-02-cross-browser-runs-chromium-firefox-webkit/three-browsers.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/16-02-cross-browser-runs-chromium-firefox-webkit/three-browsers.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/16-02-cross-browser-runs-chromium-firefox-webkit/three-browsers.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 8,
+   "marks": [
+    {
+     "line": 4,
+     "text": "Playwright's own builds",
+     "note": "not branded browsers"
+    },
+    {
+     "line": 8,
+     "text": "baseURL: 'http://localhost:4100'",
+     "note": "one Orderly address"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 8,
+   "showLines": 22,
+   "marks": [
+    {
+     "line": 12,
+     "text": "devices['Desktop Chrome']",
+     "note": "the Chromium engine"
+    },
+    {
+     "line": 16,
+     "text": "devices['Desktop Firefox']",
+     "note": "the Firefox engine"
+    },
+    {
+     "line": 20,
+     "text": "devices['Desktop Safari']",
+     "note": "WebKit, closest to Safari"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 22,
+   "showLines": 33,
+   "marks": [
+    {
+     "line": 31,
+     "text": "reuseExistingServer",
+     "note": "reuse a running Orderly"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 33,
+   "focus": [
+    9,
+    22
+   ],
+   "method": {
+    "signature": "test('choose a due date in the calendar', async ({ page }) => {",
+    "text": "date-picker.spec.ts opens the order form, picks day 15 in the calendar and checks the due date."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c07",
+   "kind": "remember",
+   "heading": "One suite, three engines",
+   "points": [
+    "One project per engine in the projects array",
+    "Desktop Chrome, Desktop Firefox, Desktop Safari",
+    "Playwright's own builds, not branded browsers",
+    "--project=firefox runs one engine"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "outro",
+   "next": "Branded channels, Chrome for Testing and the headless shell"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "text": "A flaky toast test keeps turning sale-weekend builds green by luck. Retries turn a flaky test green, and the flakiness is forgotten. So the team writes a policy, and the config is where it lives. It matches spec files and flaky files."
+  },
+  {
+   "id": "c02",
+   "text": "Retries are conditional, new in Playwright one sixty-six. Any failure gets one retry. A crashed browser or worker gets up to three. And fail on flaky tests is on when CI is set. On CI, a test that needed a retry fails the run."
+  },
+  {
+   "id": "c03",
+   "text": "Every first retry records a trace. Then two projects. The gate, for pull requests, leaves the quarantine tag out with grep invert. Nightly runs everything, quarantine included."
+  },
+  {
+   "id": "c04",
+   "text": "And the usual web server block."
+  },
+  {
+   "id": "c05",
+   "text": "Here's the known flaky test. Orderly's waiting page shows The courier has arrived after a random one to four seconds, and this test allows only two and a half. So it carries the quarantine tag, and an issue annotation that links the tracker."
+  },
+  {
+   "id": "c06",
+   "text": "The fixed version leaves quarantine. It waits with the default five-second assertion timeout, longer than the page can take, and it has no tag."
+  },
+  {
+   "id": "c07",
+   "text": "Let's run the gate project."
+  },
+  {
+   "id": "c08",
+   "text": "One test. The courier arrives, from the fixed spec, and it passes. The quarantined test never ran in the gate. In the nightly project it still runs, and when it fails first and passes on the retry, it's flaky. With fail on flaky tests, that fails the run."
+  },
+  {
+   "id": "c09",
+   "text": "So, remember. Retries collect a trace, not forgiveness. Fail on flaky tests fails the main branch. A quarantine tag keeps a known flaky test out of the gate, but it still runs nightly. And once it's fixed, drop the tag."
+  },
+  {
+   "id": "c10",
+   "text": "Next, why tests pass locally and fail in CI. Thanks for watching, and I'll see you in the next one."
+  }
+ ]
+}

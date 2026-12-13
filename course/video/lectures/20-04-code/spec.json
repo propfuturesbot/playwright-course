@@ -1,0 +1,133 @@
+{
+ "lecture": "20-04",
+ "title": "Log in through the API",
+ "file": "api-auth.setup.ts",
+ "code_from": "course/lessons/20-04-log-in-through-the-api/api-auth.setup.ts",
+ "voice": "lectures/20-04-code/voice",
+ "narration": "lectures/20-04-code/narration.json",
+ "shots": [],
+ "runs": {
+  "pass": {
+   "video": "lectures/20-04/run/run.mp4",
+   "terminal": "lectures/20-04/run/run-terminal.txt",
+   "cmd": "npx playwright test -c course/lessons/20-04-log-in-through-the-api/api-setup.config.ts"
+  }
+ },
+ "record": {
+  "config": "course/lessons/20-04-log-in-through-the-api/api-setup.config.ts",
+  "args": [],
+  "cmd": "npx playwright test -c course/lessons/20-04-log-in-through-the-api/api-setup.config.ts",
+  "expect_fail": false
+ },
+ "steps": [
+  {
+   "id": "c01",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 0,
+   "showLines": 7,
+   "marks": [
+    {
+     "line": 1,
+     "text": "test as setup",
+     "note": "a setup test"
+    },
+    {
+     "line": 2,
+     "text": "apiAuthFile",
+     "note": "where state goes"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "type",
+   "cps": 30,
+   "typeFrom": 7,
+   "showLines": 17,
+   "marks": [
+    {
+     "line": 8,
+     "text": "request.post('/api/auth/login'",
+     "note": "one request"
+    },
+    {
+     "line": 14,
+     "text": "toBeOK()",
+     "note": "logged in"
+    },
+    {
+     "line": 16,
+     "text": "request.storageState({ path: apiAuthFile })",
+     "note": "save the cookie"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    7,
+    7
+   ],
+   "method": {
+    "signature": "setup('log in through the UI', async ({ page }) => {",
+    "text": "ui-auth.setup.ts is the slow way through the login form, kept only to compare durations."
+   }
+  },
+  {
+   "id": "c04",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    16,
+    16
+   ],
+   "method": {
+    "signature": "dependencies: ['setup'],",
+    "text": "api-setup.config.ts: the chromium project loads storageState: apiAuthFile and runs after the setup project."
+   }
+  },
+  {
+   "id": "c05",
+   "kind": "method",
+   "showLines": 17,
+   "focus": [
+    16,
+    16
+   ],
+   "method": {
+    "signature": "test('opens the orders list signed in', async ({ page }) => {",
+    "text": "orders.test.ts opens /orders and expects the Orders table: no login page is ever shown."
+   }
+  },
+  {
+   "id": "c06",
+   "kind": "run",
+   "run": "pass"
+  },
+  {
+   "id": "c07",
+   "kind": "run",
+   "run": "pass",
+   "continue": true
+  },
+  {
+   "id": "c08",
+   "kind": "remember",
+   "heading": "Log in through the API",
+   "points": [
+    "Test the login form once, in its own spec",
+    "Setup: one POST, then request.storageState",
+    "Storage state works for request and browser",
+    "Per worker: newContext, log in, save, dispose"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "outro",
+   "next": "Multiple roles, and two roles in one test"
+  }
+ ]
+}
