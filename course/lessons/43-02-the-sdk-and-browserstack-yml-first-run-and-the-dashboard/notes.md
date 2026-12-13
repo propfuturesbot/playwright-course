@@ -1,21 +1,50 @@
 # 43.2 The SDK and `browserstack.yml`: first run and the dashboard
 
 - **Type:** demo
-- **Code:** `research/04-integrations.md`
-- **Playwright:** 1.66.0
+- **Code:** `browserstack.yml`, `bs.config.ts`, `todo.spec.ts`, `browserstack-ci.yml`, `.github/workflows/lesson-43-2-browserstack.yml`
+- **Playwright:** 1.66.0 (the BrowserStack runs use 1.65.2, see below)
 
-NOT DONE (2026-12-12). No lesson code exists yet. `research/04-integrations.md` is named only because it holds the
-verified path this lecture will follow; it is not code for this lecture.
-
-Blocked: BrowserStack Automate is paid after a small one-time trial. It needs a BrowserStack account (username and access key), the `browserstack-node-sdk` package (not in `package.json`; adding it is an owner decision) and trial minutes for every run. No account exists for this course yet.
+Written 2026-12-13 now that a BrowserStack account exists. Not yet run: needs the credentials below.
 
 ## What it demonstrates
 
-Planned: `browserstack.yml` with two `platforms`, `projectName`, `buildName`, and the SDK run of the smoke set.
+The BrowserStack SDK (`browserstack-node-sdk`) wraps the normal test command: `npx browserstack-node-sdk playwright
+test`. Everything vendor-specific sits in `browserstack.yml`: `projectName`, `buildName`, `buildIdentifier`,
+`framework: playwright`, two `platforms` (Windows 11 Chrome and macOS Sequoia `playwright-webkit`),
+`parallelsPerPlatform`, `browserstackLocal: false`, `testObservability`. The test and `bs.config.ts` contain nothing
+BrowserStack-specific. The test opens a public page, so this first run needs no tunnel (Orderly comes in 43.3).
+
+Playwright version: BrowserStack's list (read 2026-12-13 on
+https://www.browserstack.com/docs/automate/playwright/browsers-and-os) ends at 1.65; the course is on 1.66.0, and
+BrowserStack picks the server version from the client's. So the workflow runs
+`npm install --no-save @playwright/test@1.65.2 browserstack-node-sdk@1.81.7` after `npm ci`: the runs use
+Playwright 1.65.2, and `package.json` stays on 1.66.0. Neither package is added to `package.json`.
+
+Credentials: the SDK reads `BROWSERSTACK_USERNAME` and `BROWSERSTACK_ACCESS_KEY` from the environment (the official
+sample's `browserstack.yml` says so), so `userName` / `accessKey` are left out of the file. `BROWSERSTACK_CONFIG_FILE`
+points the SDK at this lesson's yml (the SDK reads that variable; found in `browserstack-node-sdk` 1.81.7's code).
+
+`browserstack-ci.yml` and `.github/workflows/lesson-43-2-browserstack.yml` are identical; only `workflow_dispatch`.
+
+## Setup (owner, once)
+
+Repository secrets `BROWSERSTACK_USERNAME` and `BROWSERSTACK_ACCESS_KEY` (BrowserStack: Account > Access keys).
 
 ## Commands on camera
 
-None yet. Nothing was run.
+```sh
+gh workflow run lesson-43-2-browserstack.yml
+# locally (your own shell holds the two variables):
+npm install --no-save @playwright/test@1.65.2 browserstack-node-sdk@1.81.7
+BROWSERSTACK_CONFIG_FILE=course/lessons/43-02-the-sdk-and-browserstack-yml-first-run-and-the-dashboard/browserstack.yml npx browserstack-node-sdk playwright test --config=course/lessons/43-02-the-sdk-and-browserstack-yml-first-run-and-the-dashboard/bs.config.ts
+npm ci   # back to Playwright 1.66.0 afterwards
+```
+
+Real result (SDK output, the build and one session's video and logs in the dashboard): TODO: run once secrets are
+set.
+
+Local without an account on 2026-12-13: `browserstack-node-sdk` 1.81.7 installs and `npx browserstack-node-sdk
+--help` lists the `playwright` command. Nothing was sent to BrowserStack.
 
 ## Deliberate failure
 
@@ -23,6 +52,11 @@ None.
 
 ## VERIFY
 
-- Resolved: the plan above follows the outline entry and `research/04-integrations.md`; nothing in it was run.
-- Open (blocking): a BrowserStack account and the SDK package (owner).
-- Open: copy the yml keys from the file the SDK generates; the research file does not list them all.
+- Resolved: yml keys from the official sample repository `browserstack/node-js-playwright-browserstack` (branch
+  `tra`) and the SDK's own `browserstack.yml.sample` (1.81.7, Android entry `deviceName` / `browserName` /
+  `osVersion`); the run command and `--config=` from the sample's `package.json`.
+- Resolved: the workflow parses as YAML with `workflow_dispatch` only; `tsc`, ESLint, `npm run lint:lessons` pass.
+- Open: macOS `osVersion: Sequoia` with `playwright-webkit` (the research says WebKit was removed on Ventura and
+  Sonoma; the sample still lists Ventura). If the run refuses it, use a macOS version from BrowserStack's list.
+- Open: that a 1.65.2 client is what BrowserStack wants (the docs say the server version follows the client's).
+- Open: trial minutes are few: record in one take.

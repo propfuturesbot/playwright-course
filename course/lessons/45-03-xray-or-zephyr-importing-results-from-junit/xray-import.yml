@@ -1,0 +1,48 @@
+# Lesson 45.3: import a Playwright run into Xray Cloud (a paid
+# Jira app; trial first). Runs only when started by hand.
+# Needs the secrets XRAY_CLIENT_ID and XRAY_CLIENT_SECRET (an
+# Xray API key from Jira > Apps > Xray > API Keys; not the Jira
+# API token) and the variable JIRA_PROJECT (the project key).
+name: "Lesson 45.3: Xray JUnit import"
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install the Xray JUnit reporter
+        run: npm install --no-save @xray-app/playwright-junit-reporter@0.16.0
+      - name: Install and build Orderly
+        run: npm ci --prefix app && npm run build --prefix app
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run Playwright tests (Xray XML)
+        run: >-
+          npx playwright test
+          -c course/lessons/45-03-xray-or-zephyr-importing-results-from-junit/xray.config.ts
+      # Even after failures: the failed run is what Xray must show.
+      - name: Import the results into Xray
+        if: ${{ !cancelled() }}
+        env:
+          XRAY_CLIENT_ID: ${{ secrets.XRAY_CLIENT_ID }}
+          XRAY_CLIENT_SECRET: ${{ secrets.XRAY_CLIENT_SECRET }}
+          PROJECT: ${{ vars.JIRA_PROJECT }}
+          XML: course/lessons/45-03-xray-or-zephyr-importing-results-from-junit/test-results/xray-report.xml
+        run: |
+          body=$(jq -n --arg id "$XRAY_CLIENT_ID" \
+            --arg secret "$XRAY_CLIENT_SECRET" \
+            '{client_id: $id, client_secret: $secret}')
+          token=$(curl -sf -H "Content-Type: application/json" \
+            -X POST --data "$body" \
+            https://xray.cloud.getxray.app/api/v2/authenticate | tr -d '"')
+          echo "::add-mask::$token"
+          curl -sf -H "Content-Type: text/xml" \
+            -H "Authorization: Bearer $token" \
+            -X POST --data @"$XML" \
+            "https://xray.cloud.getxray.app/api/v2/import/execution/junit?projectKey=$PROJECT"

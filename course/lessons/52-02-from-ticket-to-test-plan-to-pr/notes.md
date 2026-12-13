@@ -27,6 +27,17 @@ each test's annotations as `[{ type: 'issue', description: 'set ORDERLY_TICKET_U
 printed `VERIFY PASS`. The first command with a real ticket link, the report, the Jira story and the pull request
 were not made here (no Jira site or GitHub repository in this session).
 
+## What the person does (now that Jira and GitHub exist, 2026-12-13)
+
+No workflow: the chain is a recorded session. With 52.1's servers connected: (1) create the story from `story.md`
+in Jira and note its key; (2) ask the agent to read the story through the Atlassian server and write the scenario
+list; (3) approve or reject each row in `scenarios.md` yourself; (4) let the agent write the tests for the approved
+rows; (5) run them with the real link:
+`ORDERLY_TICKET_URL=<JIRA_BASE_URL>/browse/<KEY> npx playwright test course/lessons/52-02-from-ticket-to-test-plan-to-pr --project=chromium`;
+(6) for the pull request, switch the GitHub server out of read-only (remove `X-MCP-Readonly` and give the token
+Pull requests: write) and let the agent open a draft PR with `pr-description.md`, which links the ticket; (7) the
+existing CI (`.github/workflows/ci.yml`) runs on that PR. Real result: TODO: record the session.
+
 ## Deliberate failure
 
 None.

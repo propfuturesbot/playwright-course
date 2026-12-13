@@ -1,0 +1,18 @@
+# browserstack.yml for lesson 43.3: the same as 43.2 with the
+# one line that matters here, browserstackLocal: true. The SDK
+# starts the BrowserStack Local tunnel before the run.
+projectName: Orderly
+buildName: orderly-43-3
+buildIdentifier: '#${BUILD_NUMBER}'
+framework: playwright
+platforms:
+  - os: Windows
+    osVersion: 11
+    browserName: chrome
+    browserVersion: latest
+parallelsPerPlatform: 1
+browserstackLocal: true
+debug: false
+networkLogs: false
+consoleLogs: errors
+testObservability: true

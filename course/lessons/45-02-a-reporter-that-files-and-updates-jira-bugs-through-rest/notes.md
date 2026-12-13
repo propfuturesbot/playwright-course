@@ -1,7 +1,7 @@
 # 45.2 A reporter that files and updates Jira bugs through REST
 
 - **Type:** demo
-- **Code:** `jira-reporter.ts`, `jira.ts`, `jira.config.ts`, `orders.spec.ts`
+- **Code:** `jira-reporter.ts`, `jira.ts`, `jira.config.ts`, `orders.spec.ts`, `jira-bugs.yml`, `.github/workflows/lesson-45-2-jira-bugs.yml`
 - **Playwright:** 1.66.0
 
 ## What it demonstrates
@@ -12,6 +12,22 @@ per failing test through the Jira Cloud REST API v3: it searches for an open bug
 (`POST /rest/api/3/issue`). Auth is Basic with email and API token. The label is a short hash of the test's title
 path, the description (ADF) holds the error, the test's `issue` annotation and the run link. It runs only on the
 main branch with a token present, and a Jira error is logged, never thrown.
+
+## CI workflow (added 2026-12-13, now that a Jira site exists)
+
+`jira-bugs.yml` and `.github/workflows/lesson-45-2-jira-bugs.yml` are identical and run only on
+`workflow_dispatch`. They start Orderly, run `jira.config.ts` with `REPORTER_DEMO=1` (input `demo_failure`, default
+on) and pass the Jira settings. Owner setup: repository secret `JIRA_API_TOKEN` (an Atlassian API token of the
+account in `JIRA_EMAIL`); repository variables `JIRA_BASE_URL` (`https://<site>.atlassian.net`, no trailing slash),
+`JIRA_EMAIL` and `JIRA_PROJECT` (the project key). The reporter acts only when `GITHUB_REF_NAME` is `main`, so
+dispatch it on `main`. With the demo failure the job ends red on purpose.
+
+```sh
+gh workflow run lesson-45-2-jira-bugs.yml            # first run: "Jira: created <KEY>"
+gh workflow run lesson-45-2-jira-bugs.yml            # second run: "Jira: commented on <KEY>"
+```
+
+Real result on the owner's Jira site: TODO: run once secrets are set.
 
 ## Commands on camera
 
@@ -82,5 +98,6 @@ with an empty root and an empty project name, so the title read `Test:  > orders
 - Open (blocking for "Real on screen"): a Jira Free site, project `ORD`, an API token, and two real failing CI
   runs. In particular `issuetype: { name: 'Bug' }` is not in the OpenAPI examples (they use `{ id }`): confirm it
   on the real site, or read the id from create metadata. Confirm API tokens work on Jira Free.
-- Open: the GitHub workflow step that passes `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN` and `JIRA_PROJECT` as
-  secrets is not written yet; add it with the real site.
+- Resolved (2026-12-13): the workflow step is written (above): token as a secret, the other three as variables.
+- Open: the `issue` annotation in `orders.spec.ts` links to `orderly-course.atlassian.net/browse/ORD-12`, a
+  stand-in; point it at a real story on the owner's site before recording.

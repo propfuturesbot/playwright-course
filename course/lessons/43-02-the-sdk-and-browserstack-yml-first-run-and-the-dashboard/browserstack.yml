@@ -1,0 +1,24 @@
+# browserstack.yml for lesson 43.2, read by browserstack-node-sdk.
+# Credentials come from BROWSERSTACK_USERNAME and
+# BROWSERSTACK_ACCESS_KEY in the environment, never this file.
+# The SDK looks for browserstack.yml in the folder it runs in;
+# BROWSERSTACK_CONFIG_FILE points it here instead.
+projectName: Orderly
+buildName: orderly-43-2
+buildIdentifier: '#${BUILD_NUMBER}'
+framework: playwright
+platforms:
+  - os: Windows
+    osVersion: 11
+    browserName: chrome
+    browserVersion: latest
+  - os: OS X
+    osVersion: Sequoia
+    browserName: playwright-webkit
+    browserVersion: latest
+parallelsPerPlatform: 1
+browserstackLocal: false
+debug: false
+networkLogs: false
+consoleLogs: errors
+testObservability: true

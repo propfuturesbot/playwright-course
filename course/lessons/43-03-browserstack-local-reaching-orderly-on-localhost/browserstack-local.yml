@@ -1,0 +1,32 @@
+# Lesson 43.3: Orderly runs on this runner (webServer), the
+# browser runs at BrowserStack, and BrowserStack Local joins
+# them. Runs only when started by hand. Needs the secrets
+# BROWSERSTACK_USERNAME and BROWSERSTACK_ACCESS_KEY.
+# BrowserStack supports Playwright up to 1.65 (1.65.2 here).
+name: "Lesson 43.3: BrowserStack Local"
+on:
+  workflow_dispatch:
+jobs:
+  browserstack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Playwright 1.65.2 and the BrowserStack SDK
+        run: >-
+          npm install --no-save
+          @playwright/test@1.65.2 browserstack-node-sdk@1.81.7
+      - name: Install and build Orderly
+        run: npm ci --prefix app && npm run build --prefix app
+      - name: Run on BrowserStack through the tunnel
+        run: >-
+          npx browserstack-node-sdk playwright test
+          --config=course/lessons/43-03-browserstack-local-reaching-orderly-on-localhost/bs.config.ts
+        env:
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+          BROWSERSTACK_CONFIG_FILE: course/lessons/43-03-browserstack-local-reaching-orderly-on-localhost/browserstack.yml

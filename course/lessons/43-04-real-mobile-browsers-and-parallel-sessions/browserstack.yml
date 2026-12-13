@@ -1,0 +1,22 @@
+# browserstack.yml for lesson 43.4: a real Android phone next
+# to a desktop browser. Two platforms x 1 parallel each = two
+# sessions at once, if the plan allows two; otherwise one waits
+# in BrowserStack's queue. The plan decides, not `workers`.
+projectName: Orderly
+buildName: orderly-43-4
+buildIdentifier: '#${BUILD_NUMBER}'
+framework: playwright
+platforms:
+  - deviceName: Samsung Galaxy S22 Ultra
+    osVersion: 12.0
+    browserName: chrome
+  - os: Windows
+    osVersion: 11
+    browserName: chrome
+    browserVersion: latest
+parallelsPerPlatform: 1
+browserstackLocal: true
+debug: false
+networkLogs: false
+consoleLogs: errors
+testObservability: true

@@ -1,0 +1,56 @@
+# Lesson 45.5: results land on fixed TestRail cases by the ID in
+# each test title. Runs only when started by hand. Same secret
+# and variables as 45.4 (TESTRAIL_API_KEY; TESTRAIL_HOST,
+# TESTRAIL_USERNAME, TESTRAIL_PROJECT).
+#   right: --case-matcher name with -n (never create cases)
+#   wrong: -y with the default matcher, which makes new cases
+#          (the duplicates shown on camera)
+name: "Lesson 45.5: TestRail case IDs"
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: How to upload
+        type: choice
+        options: [right, wrong]
+        default: right
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install and build Orderly
+        run: npm ci --prefix app && npm run build --prefix app
+      - name: Install Chromium and Firefox
+        run: npx playwright install --with-deps chromium firefox
+      - name: Run Playwright tests (JUnit file)
+        run: >-
+          npx playwright test
+          -c course/lessons/45-05-mapping-tests-to-testrail-case-ids/case-ids.config.ts
+      - uses: actions/setup-python@v6
+        if: ${{ !cancelled() }}
+        with:
+          python-version: '3.12'
+      - name: Install trcli
+        if: ${{ !cancelled() }}
+        run: pip install trcli==1.16.1
+      - name: Upload the results to TestRail
+        if: ${{ !cancelled() }}
+        env:
+          TR_CLI_HOST: ${{ vars.TESTRAIL_HOST }}
+          TR_CLI_USERNAME: ${{ vars.TESTRAIL_USERNAME }}
+          TR_CLI_PROJECT: ${{ vars.TESTRAIL_PROJECT }}
+          TR_CLI_KEY: ${{ secrets.TESTRAIL_API_KEY }}
+          TRCLI_NO_MIGRATION_NOTICE: 1
+          FLAGS: ${{ inputs.mode == 'right' && '-n' || '-y' }}
+          MATCHER: ${{ inputs.mode == 'right' && 'name' || 'auto' }}
+        run: >-
+          trcli $FLAGS parse_junit
+          --case-matcher $MATCHER
+          --title "Case IDs (${{ inputs.mode }}) ${{ github.run_number }}"
+          -f course/lessons/45-05-mapping-tests-to-testrail-case-ids/test-results/junit.xml

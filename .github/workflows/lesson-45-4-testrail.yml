@@ -1,0 +1,49 @@
+# Lesson 45.4: upload a Playwright run to TestRail with trcli,
+# TestRail's official command-line tool (Python). Runs only when
+# started by hand. Needs the secret TESTRAIL_API_KEY and the
+# variables TESTRAIL_HOST (https://<name>.testrail.io),
+# TESTRAIL_USERNAME and TESTRAIL_PROJECT (the project's name).
+# trcli reads TR_CLI_* variables, so the key never appears on
+# the command line.
+name: "Lesson 45.4: TestRail with trcli"
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Install and build Orderly
+        run: npm ci --prefix app && npm run build --prefix app
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run Playwright tests (JUnit file)
+        run: >-
+          npx playwright test
+          -c course/lessons/45-04-testrail-with-trcli/testrail.config.ts
+      - uses: actions/setup-python@v6
+        if: ${{ !cancelled() }}
+        with:
+          python-version: '3.12'
+      - name: Install trcli
+        if: ${{ !cancelled() }}
+        run: pip install trcli==1.16.1
+      # -y: create the cases on the first upload (code-first,
+      # matched by automation_id). Runs after failures too.
+      - name: Upload the results to TestRail
+        if: ${{ !cancelled() }}
+        env:
+          TR_CLI_HOST: ${{ vars.TESTRAIL_HOST }}
+          TR_CLI_USERNAME: ${{ vars.TESTRAIL_USERNAME }}
+          TR_CLI_PROJECT: ${{ vars.TESTRAIL_PROJECT }}
+          TR_CLI_KEY: ${{ secrets.TESTRAIL_API_KEY }}
+          TRCLI_NO_MIGRATION_NOTICE: 1
+        run: >-
+          trcli -y parse_junit
+          --title "Playwright run ${{ github.run_number }}"
+          -f course/lessons/45-04-testrail-with-trcli/test-results/junit.xml

@@ -1,0 +1,30 @@
+# Lesson 43.2: the first BrowserStack run, from GitHub Actions.
+# Runs only when started by hand. Needs the secrets
+# BROWSERSTACK_USERNAME and BROWSERSTACK_ACCESS_KEY.
+# BrowserStack supports Playwright up to 1.65, so this job
+# swaps the course's 1.66.0 for 1.65.2 before the run.
+name: "Lesson 43.2: BrowserStack first run"
+on:
+  workflow_dispatch:
+jobs:
+  browserstack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: npm ci
+      - name: Playwright 1.65.2 and the BrowserStack SDK
+        run: >-
+          npm install --no-save
+          @playwright/test@1.65.2 browserstack-node-sdk@1.81.7
+      - name: Run on BrowserStack
+        run: >-
+          npx browserstack-node-sdk playwright test
+          --config=course/lessons/43-02-the-sdk-and-browserstack-yml-first-run-and-the-dashboard/bs.config.ts
+        env:
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+          BROWSERSTACK_CONFIG_FILE: course/lessons/43-02-the-sdk-and-browserstack-yml-first-run-and-the-dashboard/browserstack.yml
