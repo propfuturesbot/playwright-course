@@ -42,7 +42,7 @@
   },
   {
    "id": "c11",
-   "text": "You don't have to build this. The playwright slack report package on npm does it ready-made, and Allure 3 has a slack command too."
+   "text": "You don't have to build this. The playwright slack report package does it ready-made: here's the package's repository on GitHub. And Allure 3 has a slack command too."
   },
   {
    "id": "c12",
