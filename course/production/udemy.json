@@ -1411,7 +1411,10 @@
   },
   "30.7": {
    "id": 60061635,
-   "wrong_upload": "2026-12-13: the 30.8 film (sha bd6bac74...) was uploaded into this slot by mistake (title prefix 'Follow the request' matched both). Remove or replace it; 30.7 itself has no film yet."
+   "sha256": "0c1300d44961acba110f70b3082e4285d326dde24e9d8cc082a1e24c664a480f",
+   "made_with": "CourseSmith/Gemini explanation + real capture walk (DEBUG=pw:api log + trace viewer, course/video/captures/30-07) via EC2 worker --cs",
+   "owner_review": "pending",
+   "uploaded": "udemy 2026-12-13 (replaced the wrong 30.8 film in Lecture 224)"
   },
   "30.8": {
    "id": 60061637,
